@@ -21,3 +21,6 @@ import FareyGoldbach.ShortFixedPairGoldbach
 import FareyGoldbach.ShortSingleAverageGoldbach
 import FareyGoldbach.TernaryGoldbach
 import FareyGoldbach.ShortWindowExists
+import FareyGoldbach.ChenElementaryError
+import FareyGoldbach.ChenNumericalCertificate
+import FareyGoldbach.PrimitiveLargeSieve
