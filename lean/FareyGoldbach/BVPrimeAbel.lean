@@ -11,7 +11,7 @@ namespace FareyGoldbach
 noncomputable def bvPrimeWeight (N i : ℕ) : ℝ :=
   (Real.log (max (Real.sqrt N) (i:ℝ)))⁻¹
 
-private theorem bvWeight_bounds {N : ℕ} (hN : 2≤Real.log (N:ℝ)) :
+theorem bvWeight_bounds {N : ℕ} (hN : 2≤Real.log (N:ℝ)) :
     (∀ i, 0≤bvPrimeWeight N i ∧ bvPrimeWeight N i≤1) ∧
     Antitone (bvPrimeWeight N) ∧ bvPrimeWeight N 0=2/Real.log (N:ℝ) := by
   have hs : 1≤Real.log (Real.sqrt N) := by rw [Real.log_sqrt (Nat.cast_nonneg _)]; linarith
@@ -33,7 +33,7 @@ private theorem bvPrimes_eq (N : ℕ) : (Icc 1 N).filter Nat.Prime=N.primesLE :=
   simp only [mem_filter,mem_Icc,Nat.mem_primesLE]
   exact ⟨fun h => ⟨h.1.2,h.2⟩, fun h => ⟨⟨h.2.pos,h.1⟩,h.2⟩⟩
 
-private theorem bv_range_mangoldt (n : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) :
+theorem bv_range_mangoldt (n : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) :
     (∑ i∈range (n+1),(ArithmeticFunction.vonMangoldt i:ℂ)*χ i) =
     ∑ i∈Icc 1 n,(ArithmeticFunction.vonMangoldt i:ℂ)*χ i := by
   have hh : range (n+1) = insert 0 (Icc 1 n) := by ext i; simp; omega

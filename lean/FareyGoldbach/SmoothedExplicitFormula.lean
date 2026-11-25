@@ -505,77 +505,73 @@ lemma integrable_two_line {d : ℕ} [NeZero d] (χ : DirichletCharacter ℂ d)
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (norm_negLogDerivL_two_le χ u) (norm_nonneg _)
 
-/-- Inversion of an analytic kernel on the right side of the contour, with the
-Dirichlet series interchanged with the integral using absolute integrability. -/
-theorem weightedVonMangoldt_eq_verticalIntegral {d : ℕ} [NeZero d]
+/-- Inversion on any line of absolute convergence, with the absolute series
+on the real axis providing the dominating Dirichlet sum. -/
+theorem weightedVonMangoldt_eq_verticalIntegral_of_one_lt {d : ℕ} [NeZero d]
     (χ : DirichletCharacter ℂ d) (K : ℂ → ℂ) (w : ℝ → ℂ) (Y : ℕ)
-    (hker : Integrable (fun u : ℝ => K (2 + (u : ℂ) * Complex.I)))
-    (hInv : ∀ x : ℝ, 0 < x → mellinInv 2 K x = w x)
+    {σ : ℝ} (hσ : 1 < σ)
+    (hker : Integrable (fun u : ℝ => K ((σ : ℂ) + (u : ℂ) * Complex.I)))
+    (hInv : ∀ x : ℝ, 0 < x → mellinInv σ K x = w x)
     (hSupp : ∀ n : ℕ, Y < n → w (n : ℝ) = 0) :
     (∑ n ∈ Finset.Icc 1 Y, (ArithmeticFunction.vonMangoldt n : ℂ) * χ (n : ZMod d) * w n) =
       ((1 / (2 * Real.pi) : ℝ) : ℂ) *
-        ∫ u : ℝ, K (2 + (u : ℂ) * Complex.I) *
-          negLogDerivL χ (2 + (u : ℂ) * Complex.I) := by
+        ∫ u : ℝ, K ((σ : ℂ) + (u : ℂ) * Complex.I) *
+          negLogDerivL χ ((σ : ℂ) + (u : ℂ) * Complex.I) := by
   let a : ℕ → ℂ := fun n => χ (n : ZMod d) * (ArithmeticFunction.vonMangoldt n : ℂ)
+  let m (n : ℕ) := ‖LSeries.term a (σ:ℂ) n‖
   let F : ℕ → ℝ → ℂ := fun n u =>
-    K (2 + (u : ℂ) * Complex.I) *
-      LSeries.term a (2 + (u : ℂ) * Complex.I) n
-  have hF_norm : ∀ n u, ‖F n u‖ ≤ ‖K (2 + (u : ℂ) * Complex.I)‖ *
-      (2 / (n : ℝ) ^ ((3 : ℝ) / 2)) := by
+    K ((σ : ℂ) + (u : ℂ) * Complex.I) *
+      LSeries.term a ((σ : ℂ) + (u : ℂ) * Complex.I) n
+  have hm : Summable m := by
+    have h : LSeriesSummable a (σ:ℂ) :=
+      χ.LSeriesSummable_twist_vonMangoldt (by simpa only [Complex.ofReal_re] using hσ)
+    exact (summable_norm_iff).mpr h
+  have hF_norm : ∀ n u, ‖F n u‖ ≤ ‖K ((σ : ℂ) + (u : ℂ) * Complex.I)‖ * m n := by
     intro n u
-    dsimp [F]
+    dsimp only [F,m]
     rw [norm_mul]
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
     by_cases hn : n = 0
-    · subst hn; simp [LSeries.term]
+    · simp [LSeries.term,hn]
     · have hn_pos : 0 < n := Nat.pos_of_ne_zero hn
-      rw [LSeries.term_of_ne_zero hn, norm_div, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-          abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg,
-          Complex.norm_natCast_cpow_of_pos hn_pos]
-      have hs_re : ((2 : ℂ) + (u : ℂ) * Complex.I).re = 2 := by simp
-      rw [hs_re, Real.rpow_two]
-      have h1 : ‖χ (n : ZMod d)‖ * (ArithmeticFunction.vonMangoldt n : ℝ) ≤
-          (ArithmeticFunction.vonMangoldt n : ℝ) := by
-        have hχ := norm_dirichletChar_le_one χ (n : ZMod d)
-        nlinarith only [hχ, ArithmeticFunction.vonMangoldt_nonneg (n := n)]
-      exact (div_le_div_of_nonneg_right h1 (by positivity)).trans (vonMangoldt_div_sq_le n)
+      rw [LSeries.term_of_ne_zero hn,LSeries.term_of_ne_zero hn,norm_div,norm_div,
+        Complex.norm_natCast_cpow_of_pos hn_pos,Complex.norm_natCast_cpow_of_pos hn_pos,
+        show ((σ:ℂ)+(u:ℂ)*Complex.I).re=σ by simp,Complex.ofReal_re]
   have hF_int : ∀ n : ℕ, Integrable (F n) := by
     intro n
-    have hcont_term : Continuous (fun u : ℝ => LSeries.term a (2 + (u : ℂ) * Complex.I) n) := by
+    have hcont_term : Continuous (fun u : ℝ => LSeries.term a ((σ : ℂ) + (u : ℂ) * Complex.I) n) := by
       by_cases hn : n = 0
       · subst hn; simp [LSeries.term]; exact continuous_const
       · simp only [LSeries.term_of_ne_zero hn]
         have hnC : ((n : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
-        have hcp : Continuous (fun u : ℝ => ((n : ℕ) : ℂ) ^ ((2 : ℂ) + (u : ℂ) * Complex.I)) :=
+        have hcp : Continuous (fun u : ℝ => ((n : ℕ) : ℂ) ^ ((σ : ℂ) + (u : ℂ) * Complex.I)) :=
           Continuous.const_cpow (by fun_prop) (Or.inl hnC)
         exact continuous_const.div hcp fun u => Complex.cpow_ne_zero_iff.mpr (Or.inl hnC)
-    refine (hker.norm.mul_const (2 / (n : ℝ) ^ ((3 : ℝ) / 2))).mono'
+    refine (hker.norm.mul_const (m n)).mono'
       (hker.aestronglyMeasurable.mul hcont_term.aestronglyMeasurable)
       (Eventually.of_forall (hF_norm n))
   have hF_sum : Summable fun n : ℕ => ∫ u : ℝ, ‖F n u‖ := by
     have hsum_dom : Summable fun n : ℕ =>
-        (∫ u : ℝ, ‖K (2 + (u : ℂ) * Complex.I)‖) *
-          (2 / (n : ℝ) ^ ((3 : ℝ) / 2)) := by
-      have h1 : Summable (fun n : ℕ => ((n : ℝ) ^ ((3 : ℝ) / 2))⁻¹) :=
-        Real.summable_nat_rpow_inv.mpr (by norm_num)
-      simpa [div_eq_mul_inv, mul_assoc] using (h1.mul_left 2).mul_left _
+        (∫ u : ℝ, ‖K ((σ : ℂ) + (u : ℂ) * Complex.I)‖) *
+          (m n) := by
+      exact hm.mul_left _
     refine hsum_dom.of_nonneg_of_le (fun n => integral_nonneg fun _ => norm_nonneg _) fun n => ?_
     calc ∫ u : ℝ, ‖F n u‖
-        ≤ ∫ u : ℝ, ‖K (2 + (u : ℂ) * Complex.I)‖ *
-            (2 / (n : ℝ) ^ ((3 : ℝ) / 2)) :=
+        ≤ ∫ u : ℝ, ‖K ((σ : ℂ) + (u : ℂ) * Complex.I)‖ *
+            (m n) :=
           integral_mono (hF_int n).norm (hker.norm.mul_const _) (hF_norm n)
-      _ = (∫ u : ℝ, ‖K (2 + (u : ℂ) * Complex.I)‖) *
-            (2 / (n : ℝ) ^ ((3 : ℝ) / 2)) := integral_mul_const _ _
+      _ = (∫ u : ℝ, ‖K ((σ : ℂ) + (u : ℂ) * Complex.I)‖) *
+            (m n) := integral_mul_const _ _
   have hswap := MeasureTheory.integral_tsum_of_summable_integral_norm hF_int hF_sum
   have htsum_eq : ∀ u : ℝ,
-      (∑' n : ℕ, F n u) = K (2 + (u : ℂ) * Complex.I) *
-        negLogDerivL χ (2 + (u : ℂ) * Complex.I) := by
+      (∑' n : ℕ, F n u) = K ((σ : ℂ) + (u : ℂ) * Complex.I) *
+        negLogDerivL χ ((σ : ℂ) + (u : ℂ) * Complex.I) := by
     intro u
-    have hs : 1 < ((2 : ℂ) + (u : ℂ) * Complex.I).re := by simp
+    have hs : 1 < ((σ : ℂ) + (u : ℂ) * Complex.I).re := by simpa using hσ
     rw [← LSeries_twist_vonMangoldt_eq_negLogDerivL χ hs]
     unfold LSeries
-    change (∑' n : ℕ, K (2 + (u : ℂ) * Complex.I) *
-      LSeries.term a (2 + (u : ℂ) * Complex.I) n) = _
+    change (∑' n : ℕ, K ((σ : ℂ) + (u : ℂ) * Complex.I) *
+      LSeries.term a ((σ : ℂ) + (u : ℂ) * Complex.I) n) = _
     rw [tsum_mul_left]
   simp_rw [htsum_eq] at hswap
   have hterm_eval : ∀ n : ℕ,
@@ -586,8 +582,8 @@ theorem weightedVonMangoldt_eq_verticalIntegral {d : ℕ} [NeZero d]
     · subst hn
       simp [F, LSeries.term]
     · have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)
-      have hF_rw : ∀ u : ℝ, F n u = a n * (((n : ℝ) : ℂ) ^ (-((2 : ℂ) + (u : ℂ) * Complex.I)) *
-          K (2 + (u : ℂ) * Complex.I)) := by
+      have hF_rw : ∀ u : ℝ, F n u = a n * (((n : ℝ) : ℂ) ^ (-((σ : ℂ) + (u : ℂ) * Complex.I)) *
+          K ((σ : ℂ) + (u : ℂ) * Complex.I)) := by
         intro u
         dsimp [F]
         rw [LSeries.term_of_ne_zero hn, div_eq_mul_inv, ← Complex.cpow_neg]
@@ -596,13 +592,13 @@ theorem weightedVonMangoldt_eq_verticalIntegral {d : ℕ} [NeZero d]
       rw [integral_const_mul]
       have hinv := hInv (n : ℝ) hn_pos
       unfold mellinInv at hinv
-      simp only [smul_eq_mul, Complex.real_smul, Complex.ofReal_ofNat] at hinv
+      simp only [smul_eq_mul, Complex.real_smul] at hinv
       calc ((1 / (2 * Real.pi) : ℝ) : ℂ) *
-            (a n * ∫ u : ℝ, ((n : ℝ) : ℂ) ^ (-((2 : ℂ) + (u : ℂ) * Complex.I)) *
-              K (2 + (u : ℂ) * Complex.I))
+            (a n * ∫ u : ℝ, ((n : ℝ) : ℂ) ^ (-((σ : ℂ) + (u : ℂ) * Complex.I)) *
+              K ((σ : ℂ) + (u : ℂ) * Complex.I))
           = a n * (((1 / (2 * Real.pi) : ℝ) : ℂ) *
-              ∫ u : ℝ, ((n : ℝ) : ℂ) ^ (-((2 : ℂ) + (u : ℂ) * Complex.I)) *
-                K (2 + (u : ℂ) * Complex.I)) := by ring
+              ∫ u : ℝ, ((n : ℝ) : ℂ) ^ (-((σ : ℂ) + (u : ℂ) * Complex.I)) *
+                K ((σ : ℂ) + (u : ℂ) * Complex.I)) := by ring
         _ = a n * w (n : ℝ) := by rw [hinv]
         _ = (ArithmeticFunction.vonMangoldt n : ℂ) * χ (n : ZMod d) * w (n : ℝ) := by
             dsimp [a]; ring
@@ -615,6 +611,20 @@ theorem weightedVonMangoldt_eq_verticalIntegral {d : ℕ} [NeZero d]
     · subst n; simp
     · rw [hSupp n (by simpa [Finset.mem_Icc, Nat.one_le_iff_ne_zero, hn0] using hn), mul_zero]
   rw [← hsum_collapse, tsum_mul_left, hswap]
+
+/-- Mellin inversion on the line of real part two. -/
+theorem weightedVonMangoldt_eq_verticalIntegral {d : ℕ} [NeZero d]
+    (χ : DirichletCharacter ℂ d) (K : ℂ → ℂ) (w : ℝ → ℂ) (Y : ℕ)
+    (hker : Integrable (fun u : ℝ => K (2 + (u : ℂ) * Complex.I)))
+    (hInv : ∀ x : ℝ, 0 < x → mellinInv 2 K x = w x)
+    (hSupp : ∀ n : ℕ, Y < n → w (n : ℝ) = 0) :
+    (∑ n ∈ Finset.Icc 1 Y, (ArithmeticFunction.vonMangoldt n : ℂ) * χ (n : ZMod d) * w n) =
+      ((1 / (2 * Real.pi) : ℝ) : ℂ) *
+        ∫ u : ℝ, K (2 + (u : ℂ) * Complex.I) *
+          negLogDerivL χ (2 + (u : ℂ) * Complex.I) := by
+  simpa only [Complex.ofReal_ofNat] using
+    weightedVonMangoldt_eq_verticalIntegral_of_one_lt χ K w Y (σ:=2) (by norm_num)
+      (by simpa only [Complex.ofReal_ofNat] using hker) hInv hSupp
 
 /-- Mellin inversion for the quartic weight on the right side of the contour. -/
 theorem smoothedPrimeSum_eq_verticalIntegral {d : ℕ} [NeZero d] (χ : DirichletCharacter ℂ d)

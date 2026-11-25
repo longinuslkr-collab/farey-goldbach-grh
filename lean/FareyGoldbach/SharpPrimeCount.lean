@@ -77,7 +77,7 @@ private theorem weighted_prime_twist (h : SharpVonMangoldtTwistBound) :
     _ ≤ _ := add_le_add h₁ h₂
     _ = _ := by unfold primeErrorScale; ring
 
-private theorem abel_prime_bound {N : ℕ} (w : ℕ → ℝ) (g : ℕ → ℂ) (B : ℝ)
+theorem abel_prime_bound {N : ℕ} (w : ℕ → ℝ) (g : ℕ → ℂ) (B : ℝ)
     (hw : ∀ n, 0 ≤ w n) (hm : Antitone w)
     (hs : ∀ j ≤ N, ‖∑ i ∈ range (j+1), g i‖ ≤ B) :
     ‖∑ i ∈ range (N+1), w i • g i‖ ≤ w 0 * B := by

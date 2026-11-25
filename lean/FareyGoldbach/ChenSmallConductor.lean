@@ -13,7 +13,7 @@ def SmallConductorPrimeTwists : Prop :=
     χ.IsPrimitive → 1<q → 2≤X → (q:ℝ)≤(Real.log (X:ℝ))^A →
       ‖∑ p ∈ X.primesLE, χ (p:ZMod q)‖ ≤ C*(X:ℝ)/(Real.log (X:ℝ))^B
 
-private theorem log_pow_le_sqrt (b : ℕ) {x : ℝ} (hx : 1≤x) :
+theorem log_pow_le_sqrt (b : ℕ) {x : ℝ} (hx : 1≤x) :
     Real.log x^b ≤ (2:ℝ)^b*(b.factorial:ℝ)*Real.sqrt x := by
   have hx₀ : 0<x := zero_lt_one.trans_le hx
   have hL := Real.log_nonneg hx

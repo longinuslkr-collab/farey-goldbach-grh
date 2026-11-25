@@ -8,7 +8,7 @@ open MeasureTheory
 
 namespace FareyGoldbach
 
-private theorem mellinInv_mul_positive_cpow {X x : ℝ} (hX : 0<X) (hx : 0<x)
+theorem mellinInv_mul_positive_cpow {X x : ℝ} (hX : 0<X) (hx : 0<x)
     (K : ℂ → ℂ) (σ : ℝ) :
     mellinInv σ (fun s => (X:ℂ)^s * K s) x = mellinInv σ K (x/X) := by
   have he (s : ℂ) : ((x/X:ℝ):ℂ)^(-s) = (x:ℂ)^(-s) * (X:ℂ)^s := by
