@@ -10,3 +10,8 @@ import FareyGoldbach.LocalLogDerivative
 import FareyGoldbach.SmoothedExplicitFormula
 import FareyGoldbach.PrimitiveSmoothedTwist
 import FareyGoldbach.SmoothedTwistOfGRH
+import FareyGoldbach.SharpRankin
+import FareyGoldbach.AveragedRemainder
+import FareyGoldbach.DoubleAverageGoldbach
+import FareyGoldbach.SingleAverageGoldbach
+import FareyGoldbach.SelbergFourthMoment
