@@ -24,7 +24,8 @@ In particular, density-one representation holds uniformly for all `r ≤ X / log
 -/
 
 open Real Complex Set
-open scoped BigOperators Classical
+open Filter
+open scoped BigOperators Classical Topology
 
 namespace FareyGoldbach
 
@@ -1513,5 +1514,63 @@ theorem double_average_of_dirichletGRH :
   fun hGRH => double_average_of_smoothedTwist (smoothedTwistEstimate_of_dirichletGRH hGRH)
 
 end DyadicAndGlobalDoubleAverage
+
+/-- The squared reciprocal of the normalized analytic term in the double-average bound. -/
+noncomputable def doubleAvgParameter (X r : ℕ) : ℝ :=
+  ((r : ℝ) / r.totient) ^ 4 * ((X : ℝ) / r) / Real.log (2 * (X : ℝ)) ^ 6
+
+private theorem doubleAvg_normalized_term {X r : ℕ} (hr : 0 < r) (hX : 2 ≤ X) :
+    (((r.totient : ℝ) / r) ^ 2 * Real.sqrt ((X : ℝ) / r) * Real.log (2 * (X : ℝ)) ^ 3) /
+      ((X : ℝ) / r) = (Real.sqrt (doubleAvgParameter X r))⁻¹ := by
+  have hr' : (0 : ℝ) < r := Nat.cast_pos.mpr hr
+  have ht : (0 : ℝ) < r.totient := Nat.cast_pos.mpr (Nat.totient_pos.mpr hr)
+  have hX' : (0 : ℝ) < X := Nat.cast_pos.mpr (by omega)
+  let H : ℝ := (X : ℝ) / r
+  let L := Real.log (2 * (X : ℝ))
+  let κ : ℝ := (r : ℝ) / r.totient
+  let a : ℝ := (r.totient : ℝ) / r
+  have hH : 0 < H := div_pos hX' hr'
+  have hL : 0 < L := Real.log_pos (by exact_mod_cast (by omega : 1 < 2 * X))
+  have hκ : 0 < κ := div_pos hr' ht
+  have haκ : a * κ = 1 := by dsimp [a, κ]; field_simp
+  have hs : Real.sqrt (doubleAvgParameter X r) = κ ^ 2 * Real.sqrt H / L ^ 3 := by
+    change Real.sqrt (κ ^ 4 * H / L ^ 6) = _
+    rw [Real.sqrt_div (by positivity), Real.sqrt_mul (by positivity)]
+    have hκ4 : κ ^ 4 = (κ ^ 2) ^ 2 := by ring
+    have hL6 : L ^ 6 = (L ^ 3) ^ 2 := by ring
+    rw [hκ4, hL6, Real.sqrt_sq (by positivity), Real.sqrt_sq (by positivity)]
+  have hs' : 0 < Real.sqrt (doubleAvgParameter X r) := by rw [hs]; positivity
+  change (a ^ 2 * Real.sqrt H * L ^ 3) / H = _
+  rw [← one_div]
+  symm
+  apply (div_eq_iff hs'.ne').2
+  symm
+  rw [hs]
+  calc a ^ 2 * Real.sqrt H * L ^ 3 / H * (κ ^ 2 * Real.sqrt H / L ^ 3) =
+      (a * κ) ^ 2 * (Real.sqrt H) ^ 2 / H := by field_simp
+    _ = 1 := by rw [haκ, Real.sq_sqrt hH.le]; simp [hH.ne']
+
+/-- The double-averaged exceptional proportion tends to zero whenever
+`(r/φ(r))⁴ (X/r) / log⁶(2X)` tends to infinity along the chosen sequence. -/
+theorem double_average_density_one_of_dirichletGRH (h : DirichletGRH)
+    (X r : ℕ → ℕ) (hr : ∀ n, 0 < r n) (hX : ∀ n, 2 ≤ X n) (hrX : ∀ n, r n ≤ X n)
+    (hP : Tendsto (fun n => doubleAvgParameter (X n) (r n)) atTop atTop) :
+    Tendsto (fun n => doubleAvgExceptions (X n) (r n) (hr n) / ((X n : ℝ) / r n))
+      atTop (𝓝 0) := by
+  obtain ⟨C, hC, hbound⟩ := double_average_of_dirichletGRH h
+  have hs : Tendsto (fun n => (Real.sqrt (doubleAvgParameter (X n) (r n)))⁻¹) atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp (Real.tendsto_sqrt_atTop.comp hP)
+  have hsC : Tendsto (fun n => C * (Real.sqrt (doubleAvgParameter (X n) (r n)))⁻¹)
+      atTop (𝓝 0) := by simpa using hs.const_mul C
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsC
+    (Filter.Eventually.of_forall ?_) (Filter.Eventually.of_forall ?_)
+  · intro n
+    unfold doubleAvgExceptions
+    positivity
+  · intro n
+    have hn := (hbound (X n) (r n) (hr n) (hX n) (hrX n)).trans
+      (mul_le_mul_of_nonneg_left (min_le_right _ _) hC.le)
+    refine (div_le_div_of_nonneg_right hn (by positivity)).trans_eq ?_
+    rw [mul_div_assoc, doubleAvg_normalized_term (hr n) (hX n)]
 
 end FareyGoldbach

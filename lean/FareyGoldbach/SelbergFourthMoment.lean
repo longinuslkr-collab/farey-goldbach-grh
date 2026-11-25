@@ -825,4 +825,21 @@ theorem single_average_density_one_of_dirichletGRH (h : DirichletGRH)
       (smoothedTwistEstimate_of_dirichletGRH h) smoothedPrimeSum_fourth_le_selberg)
     X r hr b₁ hX hrX hK
 
+/-- The stronger of the log-edge and sharp single-average budgets, with one
+uniform constant. -/
+theorem single_average_combined_of_dirichletGRH (h : DirichletGRH) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (X r : ℕ) (hr : 0 < r) (b₁ : ReducedClass r), 2 ≤ X → r ≤ X →
+      singleAvgExceptions X r hr b₁ ≤ C * min (singleAvgLogEdgeBudget X r) (singleAvgSharpBudget X r) := by
+  obtain ⟨C₁, hC₁, h₁⟩ := single_average_log_edge_of_dirichletGRH h
+  obtain ⟨C₂, hC₂, h₂⟩ := single_average_sharp_of_dirichletGRH h
+  refine ⟨max C₁ C₂, hC₁.trans_le (le_max_left _ _), fun X r hr b₁ hX hrX => ?_⟩
+  have h₁' := h₁ X r hr b₁ hX hrX
+  have h₂' := h₂ X r hr b₁ hX hrX
+  have he : 0 ≤ singleAvgExceptions X r hr b₁ := by unfold singleAvgExceptions; positivity
+  have hlog := nonneg_of_mul_nonneg_right (he.trans h₁') hC₁
+  have hsharp := nonneg_of_mul_nonneg_right (he.trans h₂') hC₂
+  rw [mul_min_of_nonneg _ _ (hC₁.trans_le (le_max_left C₁ C₂)).le]
+  exact le_min (h₁'.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hlog))
+    (h₂'.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hsharp))
+
 end FareyGoldbach
