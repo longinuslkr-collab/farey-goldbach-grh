@@ -33,3 +33,4 @@ import FareyGoldbach.RosserBasePoints
 import FareyGoldbach.ChenUnconditionalComparisons
 import FareyGoldbach.ChenPrimeAPDistributionOfGRH
 import FareyGoldbach.ChenTheoremOfGRH
+import FareyGoldbach.ChenTheoremOfSmallConductor

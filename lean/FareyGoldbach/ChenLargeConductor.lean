@@ -7,12 +7,12 @@ open scoped Classical BigOperators
 
 namespace FareyGoldbach
 
-private lemma shell_roots {M W Q R D X : ℝ}
+private lemma shell_roots {M W Q R D X α : ℝ}
     (hM₀ : 0 ≤ M) (hW₀ : 0 ≤ W) (hX : 0 < X) (hQ : 0 < Q) (hR : 0 < R)
     (hRQ : R ≤ 2*Q) (hQD : Q ≤ D) (hMW : M*W ≤ 2*X)
-    (hM : M ≤ 2*X^(3/4:ℝ)) (hW : W ≤ 2*X^(3/4:ℝ)) :
+    (hM : M ≤ 2*X^α) (hW : W ≤ 2*X^α) :
     Real.sqrt ((M+Q^2)*M)*Real.sqrt ((W+Q^2)*W)/Q ≤
-      8*(X/R+X^(7/8:ℝ)+D*Real.sqrt X) := by
+      8*(X/R+X^((1+α)/2)+D*Real.sqrt X) := by
   have hx₀ := hX.le
   have root_lin (u : ℝ) (hu : 0 ≤ u) :
       Real.sqrt ((u+Q^2)*u) ≤ u+Q*Real.sqrt u := by
@@ -20,21 +20,22 @@ private lemma shell_roots {M W Q R D X : ℝ}
     refine ⟨by positivity, ?_⟩
     nlinarith only [mul_nonneg (mul_nonneg hu hQ.le) (Real.sqrt_nonneg u),
       congrArg (fun t => Q^2*t) (Real.sq_sqrt hu)]
-  have hsize (u : ℝ) (hu : u ≤ 2*X^(3/4:ℝ)) :
-      Real.sqrt u ≤ 2*X^(3/8:ℝ) := by
-    have he : X^(3/8:ℝ)*X^(3/8:ℝ)=X^(3/4:ℝ) := by rw [← Real.rpow_add hX]; norm_num
+  have hsize (u : ℝ) (hu : u ≤ 2*X^α) :
+      Real.sqrt u ≤ 2*X^(α/2) := by
+    have he : X^(α/2)*X^(α/2)=X^α := by rw [← Real.rpow_add hX]; congr 1; ring
     apply Real.sqrt_le_iff.mpr
     refine ⟨by positivity, ?_⟩
-    nlinarith only [hu, he, Real.rpow_nonneg hx₀ (3/4:ℝ)]
+    nlinarith only [hu, he, Real.rpow_nonneg hx₀ α]
   have hroot : Real.sqrt (M*W) ≤ 2*Real.sqrt X := by
     apply Real.sqrt_le_iff.mpr
     refine ⟨by positivity, ?_⟩
     nlinarith only [hMW, hx₀, Real.sq_sqrt hx₀]
-  have hpow : Real.sqrt X*X^(3/8:ℝ)=X^(7/8:ℝ) := by
+  have hpow : Real.sqrt X*X^(α/2)=X^((1+α)/2) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_add hX]
-    norm_num
-  have hmix (u : ℝ) (hu : u ≤ 2*X^(3/4:ℝ)) :
-      Real.sqrt (M*W)*Real.sqrt u ≤ 4*X^(7/8:ℝ) := by
+    congr 1
+    ring
+  have hmix (u : ℝ) (hu : u ≤ 2*X^α) :
+      Real.sqrt (M*W)*Real.sqrt u ≤ 4*X^((1+α)/2) := by
     have hh := mul_le_mul hroot (hsize u hu) (Real.sqrt_nonneg _) (by positivity)
     nlinarith only [hh, hpow]
   have hfirst : M*W/Q ≤ 4*(X/R) := by
@@ -64,20 +65,20 @@ private lemma shell_roots {M W Q R D X : ℝ}
 
 /-- Global large-conductor estimate after an exact binary decomposition of each
 moving summation interval and summation over dyadic conductor shells. -/
-theorem chen_large_conductor_interval_bound (M W D R N : ℕ) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ)
+theorem chen_large_conductor_interval_energy (M W D R N : ℕ) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ) {α A B : ℝ} (hA : 0≤A) (hB : 0≤B)
     (hN : 1 ≤ N) (hW : 1 ≤ W) (hWN : W ≤ N) (hDN : D ≤ N) (hR : 1 ≤ R)
-    (hMW : (M:ℝ)*W ≤ 2*N) (hM : (M:ℝ) ≤ 2*(N:ℝ)^(3/4:ℝ))
-    (hWpow : (W:ℝ) ≤ 2*(N:ℝ)^(3/4:ℝ))
-    (ha : ∀ m ∈ Finset.Icc 1 M, ‖a m‖ ≤ 1) (hb : ∀ w ∈ Finset.Icc 1 W, ‖b w‖ ≤ 1)
+    (hMW : (M:ℝ)*W ≤ 2*N) (hM : (M:ℝ) ≤ 2*(N:ℝ)^α)
+    (hWpow : (W:ℝ) ≤ 2*(N:ℝ)^α)
+    (ha : (∑ m∈Finset.Icc 1 M, ‖a m‖^2)≤(M:ℝ)*A^2) (hb : (∑ w∈Finset.Icc 1 W, ‖b w‖^2)≤(W:ℝ)*B^2)
     (hlo : ∀ m ∈ Finset.Icc 1 M, 1 ≤ lo m) (hhi : ∀ m ∈ Finset.Icc 1 M, hi m ≤ W) :
     (∑ q ∈ Finset.Ioc R D, chenPrimitiveNorm q (fun χ =>
        ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
          (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod q))) / (q:ℝ)) ≤
-      100000*(chenSwitchLog N)^2*((N:ℝ)/R+(N:ℝ)^(7/8:ℝ)+(D:ℝ)*Real.sqrt N) := by
+      100000*(chenSwitchLog N)^2*(A*B)*((N:ℝ)/R+(N:ℝ)^((1+α)/2)+(D:ℝ)*Real.sqrt N) := by
   let E (q : ℕ) := chenPrimitiveNorm q (fun χ =>
       ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
         (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod q)))
-  let G := (N:ℝ)/R+(N:ℝ)^(7/8:ℝ)+(D:ℝ)*Real.sqrt N
+  let G := (N:ℝ)/R+(N:ℝ)^((1+α)/2)+(D:ℝ)*Real.sqrt N
   let I := Finset.range (N.log2+1)
   let S (i : ℕ) := (Finset.Ioc R D).filter (fun q => chenShellIndex q = i)
   have hN' : (0:ℝ)<N := Nat.cast_pos.mpr hN
@@ -98,7 +99,7 @@ theorem chen_large_conductor_interval_bound (M W D R N : ℕ) (a b : ℕ → ℂ
     obtain ⟨hl,hu⟩ := Finset.mem_Ioc.mp hq
     rw [Finset.sum_ite_eq]
     simp [I, chenShellIndex_mem_range (by omega : 2≤q) (hu.trans hDN)]
-  have per (i : ℕ) : (∑ q ∈ S i, E q / q) ≤ 8000*chenSwitchLog N*G := by
+  have per (i : ℕ) : (∑ q ∈ S i, E q / q) ≤ 8000*chenSwitchLog N*(A*B)*G := by
     by_cases he : (S i).Nonempty
     · let Q := 2^i
       obtain ⟨q₀, h₀⟩ := he
@@ -112,7 +113,11 @@ theorem chen_large_conductor_interval_bound (M W D R N : ℕ) (a b : ℕ → ℂ
       have hs := shell_roots (M:=(M:ℝ)) (W:=(W:ℝ)) (Q:=(Q:ℝ)) (D:=(D:ℝ))
         (Nat.cast_nonneg _) (Nat.cast_nonneg _) hN' hQ' hR'
         (by exact_mod_cast (by omega : R ≤ 2*Q)) (by exact_mod_cast (by omega : Q ≤ D)) hMW hM hWpow
-      have htotal := chen_interval_bilinear_large_sieve M W Q a b lo hi hW ha hb hlo hhi
+      have htotal := chen_interval_bilinear_large_sieve_of_energy M W Q a b lo hi hW ha hb hlo hhi
+      have hroot (m : ℕ) (C : ℝ) (hC : 0≤C) :
+          Real.sqrt (((m:ℝ)+(Q:ℝ)^2)*((m:ℝ)*C^2)) = Real.sqrt (((m:ℝ)+(Q:ℝ)^2)*m)*C := by
+        rw [←mul_assoc,Real.sqrt_mul (by positivity),Real.sqrt_sq hC]
+      rw [hroot _ A hA,hroot _ B hB] at htotal
       change (∑ q ∈ Finset.Ioc Q (2*Q), E q) ≤ _ at htotal
       calc
         _ ≤ ∑ q ∈ S i, E q / Q := by
@@ -125,22 +130,38 @@ theorem chen_large_conductor_interval_bound (M W D R N : ℕ) (a b : ℕ → ℂ
           apply Finset.sum_le_sum_of_subset_of_nonneg (fun q h => hmem h)
           exact fun _ _ _ => div_nonneg (chenPrimitiveNorm_nonneg _ _) hQ'.le
         _ ≤ _ := div_le_div_of_nonneg_right htotal hQ'.le
-        _ = 1000*Real.log (2*(W:ℝ)) *
-            (Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*M)*Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*W)/Q) := by ring
-        _ ≤ (1000*chenSwitchLog N)*(8*G) :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hlog (by norm_num)) hs (by positivity) (by positivity)
+        _ = (1000*Real.log (2*(W:ℝ)) *
+            (Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*M)*Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*W)/Q))*(A*B) := by ring
+        _ ≤ ((1000*chenSwitchLog N)*(8*G))*(A*B) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul (mul_le_mul_of_nonneg_left hlog (by norm_num)) hs (by positivity) (by positivity)) (mul_nonneg hA hB)
         _ = _ := by ring
     · rw [Finset.not_nonempty_iff_eq_empty.mp he, Finset.sum_empty]
       positivity
   change (∑ q ∈ Finset.Ioc R D, E q / q) ≤ _
   rw [hpartition]
   calc
-    _ ≤ ∑ _i ∈ I, 8000*chenSwitchLog N*G := Finset.sum_le_sum fun i _ => per i
-    _ = (I.card:ℝ)*(8000*chenSwitchLog N*G) := by simp
-    _ ≤ (3*chenSwitchLog N)*(8000*chenSwitchLog N*G) := by
+    _ ≤ ∑ _i ∈ I, 8000*chenSwitchLog N*(A*B)*G := Finset.sum_le_sum fun i _ => per i
+    _ = (I.card:ℝ)*(8000*chenSwitchLog N*(A*B)*G) := by simp
+    _ ≤ (3*chenSwitchLog N)*(8000*chenSwitchLog N*(A*B)*G) := by
       exact mul_le_mul_of_nonneg_right (chen_log2_range_card_le hN) (by positivity)
     _ ≤ _ := by
-      change _ ≤ 100000*(chenSwitchLog N)^2*G
-      nlinarith only [mul_nonneg (sq_nonneg (chenSwitchLog N)) hG]
+      change _ ≤ 100000*(chenSwitchLog N)^2*(A*B)*G
+      nlinarith only [mul_nonneg (mul_nonneg (sq_nonneg (chenSwitchLog N)) (mul_nonneg hA hB)) hG]
+
+theorem chen_large_conductor_interval_bound (M W D R N : ℕ) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ)
+    (hN : 1 ≤ N) (hW : 1 ≤ W) (hWN : W ≤ N) (hDN : D ≤ N) (hR : 1 ≤ R)
+    (hMW : (M:ℝ)*W ≤ 2*N) (hM : (M:ℝ) ≤ 2*(N:ℝ)^(3/4:ℝ))
+    (hWpow : (W:ℝ) ≤ 2*(N:ℝ)^(3/4:ℝ))
+    (ha : ∀ m ∈ Finset.Icc 1 M, ‖a m‖ ≤ 1) (hb : ∀ w ∈ Finset.Icc 1 W, ‖b w‖ ≤ 1)
+    (hlo : ∀ m ∈ Finset.Icc 1 M, 1 ≤ lo m) (hhi : ∀ m ∈ Finset.Icc 1 M, hi m ≤ W) :
+    (∑ q ∈ Finset.Ioc R D, chenPrimitiveNorm q (fun χ =>
+       ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
+         (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod q))) / (q:ℝ)) ≤
+      100000*(chenSwitchLog N)^2*((N:ℝ)/R+(N:ℝ)^(7/8:ℝ)+(D:ℝ)*Real.sqrt N) := by
+  have h := chen_large_conductor_interval_energy M W D R N a b lo hi
+    (α:=3/4) (A:=1) (B:=1) zero_le_one zero_le_one hN hW hWN hDN hR hMW hM hWpow
+    (by simpa using Finset.sum_le_sum (fun m hm => pow_le_one₀ (norm_nonneg _) (ha m hm) (n:=2)))
+    (by simpa using Finset.sum_le_sum (fun w hw => pow_le_one₀ (norm_nonneg _) (hb w hw) (n:=2))) hlo hhi
+  simpa only [one_mul,mul_one,show ((1:ℝ)+3/4)/2=7/8 by norm_num] using h
 
 end FareyGoldbach
