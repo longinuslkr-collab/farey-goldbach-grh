@@ -14,7 +14,7 @@ open scoped BigOperators Classical Topology
 
 namespace FareyGoldbach
 
-private noncomputable def shortPrimeFunction (r b Y : ℕ) : BoundedPeriodicFunction where
+noncomputable def shortPrimeFunction (r b Y : ℕ) : BoundedPeriodicFunction where
   toFun := smoothedPrimeSum r b Y
   measurable := (continuous_smoothedPrimeSum r b Y).measurable
   bounded := by
@@ -32,7 +32,7 @@ private noncomputable def shortPrimeFunction (r b Y : ℕ) : BoundedPeriodicFunc
     push_cast
     ring
 
-private def shortDifference (s m : BoundedPeriodicFunction) : BoundedPeriodicFunction where
+def shortDifference (s m : BoundedPeriodicFunction) : BoundedPeriodicFunction where
   toFun := fun x => s x - m x
   measurable := s.measurable.sub m.measurable
   bounded := by
@@ -41,7 +41,7 @@ private def shortDifference (s m : BoundedPeriodicFunction) : BoundedPeriodicFun
     exact ⟨A+B,fun x => (norm_sub_le _ _).trans (add_le_add (hA x) (hB x))⟩
   periodic := s.periodic.sub m.periodic
 
-private noncomputable def shortPC (u v : BoundedPeriodicFunction) (k : ℕ) :=
+noncomputable def shortPC (u v : BoundedPeriodicFunction) (k : ℕ) :=
   shortFourierCoeff (fun x => u x*v x) k
 
 private lemma shortPC_int (u v : BoundedPeriodicFunction) (k : ℕ) :
@@ -68,7 +68,7 @@ private lemma shortPC_split (s₁ s₂ m₁ m₂ : BoundedPeriodicFunction) (k :
   change _ = ((s₂ x-m₂ x)*s₁ x)*_ + ((s₁ x-m₁ x)*m₂ x)*_
   ring
 
-private lemma shortCountPair (P : Progressions) {X Δ : ℕ} (hrX : P.r ≤ X)
+lemma shortCountPair (P : Progressions) {X Δ : ℕ} (hrX : P.r ≤ X)
     (_hΔ : Δ ≤ X) (M₁ M₂ : BoundedPeriodicFunction) {T : ℝ} (hT : 0 ≤ T)
     (hmodel : ∀ k ∈ shortBadFrequencies P X Δ, T ≤ (shortPC M₁ M₂ k).re) :
     let S₁ := shortPrimeFunction P.r P.b₁ (X+Δ)
