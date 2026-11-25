@@ -20,3 +20,4 @@ import FareyGoldbach.LocalTwistedMeanSquareOfGRH
 import FareyGoldbach.ShortFixedPairGoldbach
 import FareyGoldbach.ShortSingleAverageGoldbach
 import FareyGoldbach.TernaryGoldbach
+import FareyGoldbach.ShortWindowExists

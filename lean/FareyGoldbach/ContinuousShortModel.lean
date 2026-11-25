@@ -268,7 +268,7 @@ private lemma shortCont_unit_im {Y : ℕ} (hY : 1 ≤ Y) (r b₁ b₂ k : ℕ) :
   change (∫ β in (-(1/2):ℝ)..1/2, f β).im = 0
   linarith
 
-private lemma shortCont_unit_tail {Y : ℕ} (hY : 1 ≤ Y) (r b₁ b₂ k : ℕ) :
+lemma shortCont_unit_tail {Y : ℕ} (hY : 1 ≤ Y) (r b₁ b₂ k : ℕ) :
     let f := fun β ↦ shortContKernel r b₁ Y β * shortContKernel r b₂ Y β * e (-((k:ℝ)*β))
     ‖(∫ β, f β) - (∫ β in (-(1/2):ℝ)..1/2, f β)‖ ≤ 80 := by
   intro f
