@@ -149,4 +149,13 @@ theorem chen_band_mass_tendsto_of_mertens (h : ChenReciprocalMertens) {u v : ℝ
   · filter_upwards [hz.eventually_ge_atTop 2,eventually_ge_atTop (1:ℕ)] with N hz₂ hn
     simpa only [Function.comp_apply,div_eq_mul_inv] using (reciprocal_band_diff (chenPowerLevel v N) hn hz₂).2
 
+/-- Mertens mass for the full prime band, without omitting divisors of the ambient integer. -/
+theorem chen_prime_harmonic_band_tendsto (h : ChenReciprocalMertens) {u v : ℝ}
+    (hu : 0<u) (huv : u≤v) :
+    Tendsto (fun N : ℕ => ∑ p∈chenMediumPrimes (chenPowerLevel u N) (chenPowerLevel v N),
+      1/(p:ℝ)) atTop (𝓝 (Real.log v-Real.log u)) := by
+  apply (harmonic_band_tendsto h hu huv).congr
+  intro N
+  simp only [chenMediumPrimes,Finset.sum_filter,harmonicWeight]
+
 end FareyGoldbach
