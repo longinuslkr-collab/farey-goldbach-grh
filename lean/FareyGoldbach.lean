@@ -16,3 +16,4 @@ import FareyGoldbach.DoubleAverageGoldbach
 import FareyGoldbach.SingleAverageGoldbach
 import FareyGoldbach.SelbergFourthMoment
 import FareyGoldbach.ShortDoubleAverageGoldbach
+import FareyGoldbach.LocalTwistedMeanSquareOfGRH
