@@ -57,37 +57,61 @@ private theorem log_poly_bounds {v : ℝ} (hv : 0≤v) :
         first | rfl | (field_simp [show 1+t≠0 by linarith]; ring)
     · norm_num [polyFive,polyFour]
 
-private def gridPoint (i : ℕ) : ℚ := 1/8+(i:ℚ)*(5/1152)
+/-- The sixth alternating partial sum bounds the logarithm from below for nonnegative arguments. -/
+theorem chen_log_lower_six {x : ℝ} (hx : 0≤x) :
+    x-x^2/2+x^3/3-x^4/4+x^5/5-x^6/6 ≤ Real.log (1+x) := by
+  apply sub_nonneg.mp
+  apply zero_le_of_deriv (g:=fun t => t^6/(1+t)) _ (fun t ht => by positivity) _ hx
+  · intro t ht
+    have hid : HasDerivAt (fun s : ℝ => s) 1 t := hasDerivAt_id _
+    have hd : HasDerivAt (fun s : ℝ => Real.log (1+s)) (1/(1+t)) t := by
+      simpa only [zero_add,Pi.add_apply,id_eq] using (((hasDerivAt_const t (1:ℝ)).add
+        (hasDerivAt_id t)).log (by dsimp; linarith))
+    convert hd.sub (((polyFour_deriv t).add ((hid.pow 5).div_const 5)).sub
+      ((hid.pow 6).div_const 6)) using 1 <;>
+      first | rfl | (field_simp [show 1+t≠0 by linarith]; ring)
+  · norm_num
 
-/-- Rational rectangular area after replacing the logarithm by its fifth alternating partial sum. -/
-def chenGridArea (i : ℕ) : ℚ :=
-  (5/1152)*polyFive (1-3*gridPoint i)/(gridPoint i*(1-gridPoint i))
+private def gridPoint (w : ℚ) (i : ℕ) : ℚ := 1/8+(i:ℚ)*w
+
+private def gridArea (w : ℚ) (i : ℕ) : ℚ :=
+  w*polyFive (1-3*gridPoint w i)/(gridPoint w i*(1-gridPoint w i))
+
+/-- Rational rectangular area on the original 48-cell grid. -/
+def chenGridArea (i : ℕ) : ℚ := gridArea (5/1152) i
+
+/-- Rational rectangular area on the refined 192-cell grid. -/
+def chenGridAreaRefined (i : ℕ) : ℚ := gridArea (5/4608) i
 
 /-- Upper roundings to millionths, all computed using exact rational arithmetic. -/
 theorem chen_grid_ceiling_sum :
     (∑ i ∈ Finset.range 48, ⌈(1000000:ℚ)*chenGridArea i⌉₊) = 374518 := by
   decide +kernel
 
-private noncomputable def grid (i : ℕ) : ℝ := 1/8+(i:ℝ)*(5/1152)
+theorem chen_grid_ceiling_sum_refined :
+    (∑ i ∈ Finset.range 192, ⌈(1000000:ℚ)*chenGridAreaRefined i⌉₊) = 367226 := by
+  decide +kernel
+
+private noncomputable def grid (w : ℚ) (i : ℕ) : ℝ := 1/8+(i:ℝ)*(w:ℝ)
 private noncomputable def integrand (u : ℝ) : ℝ := Real.log (2-3*u)/(u*(1-u))
 
 /-- Chen's integral after doing the inner integration over the two larger prime factors. -/
 @[expose] noncomputable def chenSwitchIntegral : ℝ :=
   ∫ u in (1/8:ℝ)..1/3, Real.log (2-3*u)/(u*(1-u))
 
-private theorem grid_bounds {i : ℕ} (hi : i<48) :
-    1/8 ≤ grid i ∧ grid i ≤ grid (i+1) ∧ grid (i+1) ≤ 1/3 := by
-  have h : (i:ℝ)≤47 := Nat.cast_le.mpr (by omega : i≤47)
-  have h0 : 0≤(i:ℝ) := Nat.cast_nonneg _
-  dsimp [grid]
-  push_cast
-  constructor
-  · linarith
-  · constructor <;> linarith
+private theorem grid_bounds {w : ℚ} {n i : ℕ} (hw : 0≤(w:ℝ)) (hend : (n:ℝ)*(w:ℝ)=5/24)
+    (hi : i<n) : 1/8 ≤ grid w i ∧ grid w i ≤ grid w (i+1) ∧ grid w (i+1) ≤ 1/3 := by
+  have hie : ((i+1:ℕ):ℝ) ≤ n := by exact_mod_cast hi
+  have hle := mul_le_mul_of_nonneg_right hie hw
+  have h₀ := mul_nonneg (Nat.cast_nonneg (α:=ℝ) i) hw
+  dsimp only [grid]
+  push_cast at *
+  exact ⟨by linarith, by nlinarith, by linarith⟩
 
-private theorem cell_integrable {i : ℕ} (hi : i<48) :
-    IntervalIntegrable integrand volume (grid i) (grid (i+1)) := by
-  obtain ⟨ha,hab,hb⟩ := grid_bounds hi
+private theorem cell_integrable {w : ℚ} {n i : ℕ} (hw : 0≤(w:ℝ))
+    (hend : (n:ℝ)*(w:ℝ)=5/24) (hi : i<n) :
+    IntervalIntegrable integrand volume (grid w i) (grid w (i+1)) := by
+  obtain ⟨ha,hab,hb⟩ := grid_bounds hw hend hi
   apply ContinuousOn.intervalIntegrable_of_Icc hab
   intro t ht
   have ht₁ := ha.trans ht.1
@@ -95,12 +119,13 @@ private theorem cell_integrable {i : ℕ} (hi : i<48) :
   change ContinuousWithinAt (fun u : ℝ => Real.log (2-3*u)/(u*(1-u))) _ t
   fun_prop (disch := first | positivity | apply mul_ne_zero <;> linarith | linarith)
 
-private theorem cell_le {i : ℕ} (hi : i<48) :
-    (∫ t in grid i..grid (i+1), integrand t) ≤ (chenGridArea i:ℝ) := by
-  let a := grid i
+private theorem cell_le {w : ℚ} {n i : ℕ} (hw : 0≤(w:ℝ))
+    (hend : (n:ℝ)*(w:ℝ)=5/24) (hi : i<n) :
+    (∫ t in grid w i..grid w (i+1), integrand t) ≤ (gridArea w i:ℝ) := by
+  let a := grid w i
   let v := 1-3*a
   let U := polyFive v/(a*(1-a))
-  obtain ⟨ha,hab,hb⟩ := grid_bounds hi
+  obtain ⟨ha,hab,hb⟩ := grid_bounds hw hend hi
   have hpos : 0<a := by dsimp [a]; linarith
   have hahi : a≤1/3 := hab.trans hb
   have hda : 0<a*(1-a) := mul_pos hpos (by linarith)
@@ -108,7 +133,7 @@ private theorem cell_le {i : ℕ} (hi : i<48) :
     rw [show 2-3*a=1+v by dsimp [v]; ring]
     exact (log_poly_bounds (by dsimp [v]; linarith)).2
   have hpoly : 0≤polyFive v := (Real.log_nonneg (by linarith : 1≤2-3*a)).trans hlog
-  have hm (t : ℝ) (ht : t∈Icc (grid i) (grid (i+1))) : integrand t ≤ U := by
+  have hm (t : ℝ) (ht : t∈Icc (grid w i) (grid w (i+1))) : integrand t ≤ U := by
     have hta : a≤t := ht.1
     have ht₃ := ht.2.trans hb
     have hd : a*(1-a) ≤ t*(1-t) := by
@@ -116,30 +141,43 @@ private theorem cell_le {i : ℕ} (hi : i<48) :
     have hn := Real.log_le_log (by linarith : 0<2-3*t) (show 2-3*t≤2-3*a by linarith)
     exact div_le_div₀ hpoly (hn.trans hlog) hda hd
   have huc : Continuous (fun _ : ℝ => U) := continuous_const
-  have hcomp := intervalIntegral.integral_mono_on hab (cell_integrable hi)
-    (huc.intervalIntegrable (grid i) (grid (i+1))) hm
+  have hcomp := intervalIntegral.integral_mono_on hab (cell_integrable hw hend hi)
+    (huc.intervalIntegrable (grid w i) (grid w (i+1))) hm
   rw [intervalIntegral.integral_const,smul_eq_mul] at hcomp
   convert hcomp using 1
-  dsimp [chenGridArea,gridPoint,grid,U,v,a,polyFive,polyFour]
+  dsimp [gridArea,gridPoint,grid,U,v,a,polyFive,polyFour]
   push_cast
   ring
 
-theorem chenSwitchIntegral_le : chenSwitchIntegral ≤ 374518/1000000 := by
-  have hsum := intervalIntegral.sum_integral_adjacent_intervals (a:=grid) (n:=48) (fun _ hi => cell_integrable hi)
-  have h0 : grid 0=1/8 := by norm_num [grid]
-  have h48 : grid 48=1/3 := by norm_num [grid]
-  rw [h0,h48] at hsum
+private theorem integral_le_grid {w : ℚ} {n : ℕ} (hw : 0≤(w:ℝ))
+    (hend : (n:ℝ)*(w:ℝ)=5/24) :
+    chenSwitchIntegral ≤ ((∑ i ∈ Finset.range n, ⌈(1000000:ℚ)*gridArea w i⌉₊ : ℕ):ℝ)/1000000 := by
+  have hsum := intervalIntegral.sum_integral_adjacent_intervals (a:=grid w) (n:=n)
+    (fun _ hi => cell_integrable hw hend hi)
+  have h0 : grid w 0=1/8 := by simp [grid]
+  have hn : grid w n=1/3 := by dsimp only [grid]; rw [hend]; norm_num
+  rw [h0,hn] at hsum
   calc
-    chenSwitchIntegral = ∑ i ∈ Finset.range 48, ∫ t in grid i..grid (i+1), integrand t := hsum.symm
-    _ ≤ ∑ i ∈ Finset.range 48, (((⌈(1000000:ℚ)*chenGridArea i⌉₊:ℕ):ℝ)/1000000) := by
+    chenSwitchIntegral = ∑ i ∈ Finset.range n, ∫ t in grid w i..grid w (i+1), integrand t := hsum.symm
+    _ ≤ ∑ i ∈ Finset.range n, (((⌈(1000000:ℚ)*gridArea w i⌉₊:ℕ):ℝ)/1000000) := by
       apply Finset.sum_le_sum
       intro i hi
-      refine (cell_le (Finset.mem_range.mp hi)).trans ?_
-      have h := Nat.le_ceil ((1000000:ℚ)*chenGridArea i)
+      refine (cell_le hw hend (Finset.mem_range.mp hi)).trans ?_
+      have h := Nat.le_ceil ((1000000:ℚ)*gridArea w i)
       apply (le_div_iff₀ (by norm_num)).2
       rw [mul_comm]
       exact_mod_cast h
-    _ = _ := by rw [←Finset.sum_div,←Nat.cast_sum,chen_grid_ceiling_sum]; norm_num
+    _ = _ := by rw [←Finset.sum_div,←Nat.cast_sum]
+
+theorem chenSwitchIntegral_le : chenSwitchIntegral ≤ 374518/1000000 := by
+  have h := integral_le_grid (n:=48) (w:=5/1152) (by norm_num) (by norm_num)
+  change chenSwitchIntegral ≤ ((∑ i ∈ Finset.range 48, ⌈(1000000:ℚ)*chenGridArea i⌉₊ : ℕ):ℝ)/1000000 at h
+  simpa only [chen_grid_ceiling_sum,Nat.cast_ofNat] using h
+
+theorem chenSwitchIntegral_le_refined : chenSwitchIntegral ≤ 367226/1000000 := by
+  have h := integral_le_grid (n:=192) (w:=5/4608) (by norm_num) (by norm_num)
+  change chenSwitchIntegral ≤ ((∑ i ∈ Finset.range 192, ⌈(1000000:ℚ)*chenGridAreaRefined i⌉₊ : ℕ):ℝ)/1000000 at h
+  simpa only [chen_grid_ceiling_sum_refined,Nat.cast_ofNat] using h
 
 /-- A simple strictly larger rational bound for Chen's switching integral. -/
 theorem chenSwitchIntegral_lt_three_eighths : chenSwitchIntegral < 3/8 := by

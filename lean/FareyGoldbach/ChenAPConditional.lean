@@ -8,21 +8,21 @@ open scoped Classical Topology
 
 namespace FareyGoldbach
 
-private noncomputable def apSieveScale (N r : ℕ) : ℝ :=
+noncomputable def apSieveScale (N r : ℕ) : ℝ :=
   chenCanonicalU (r*N)*chenAPLogScale N r
 
-private noncomputable def apLowerTerm (N r b : ℕ) : ℝ :=
+noncomputable def apLowerTerm (N r b : ℕ) : ℝ :=
   (chenSifted (r*N) (chenLowerCutoff N) (chenAPA N r b)).card
 
-private noncomputable def apMediumTerm (N r b : ℕ) : ℝ :=
+noncomputable def apMediumTerm (N r b : ℕ) : ℝ :=
   ∑ q∈chenMediumPrimes (chenLowerCutoff N) (chenUpperCutoff N),
     ((chenSifted (r*N) (chenLowerCutoff N) (chenDivisible (chenAPA N r b) q)).card:ℝ)
 
-private noncomputable def apSwitchedTerm (N r b : ℕ) : ℝ :=
+noncomputable def apSwitchedTerm (N r b : ℕ) : ℝ :=
   (chenSifted (r*N) (chenUpperCutoff N)
     (chenAPUnrestrictedB N r b (chenLowerCutoff N) (chenUpperCutoff N))).card
 
-private theorem ap_sieve_terms_of_distributions {δ θ : ℝ} (hδ : δ<1)
+theorem ap_sieve_terms_of_distributions {δ θ : ℝ} (hδ : δ<1)
     (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
     (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ)
     {ε : ℝ} (hε : 0<ε) :
@@ -117,9 +117,9 @@ private theorem ap_sieve_terms_of_distributions {δ θ : ℝ} (hδ : δ<1)
 
 /-- Uniform quantitative Chen bound in two prescribed reduced classes,
 given the prime and switched distribution estimates at the same level. -/
-theorem chen_ap_count_lower_of_distributions {δ θ : ℝ}
+theorem chen_ap_count_lower_of_distributions_pos {δ θ : ℝ}
     (hδ₀ : 0<δ) (hδ : δ<1/8) (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
-    (hmargin : 1/20<chenMainMargin θ)
+    (hmargin : 0<chenMainMargin θ)
     (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ) :
     ∃ c : ℝ, 0<c ∧ ∀ᶠ N : ℕ in atTop, Even N →
       ∀ (r b₁ b₂ : ℕ), 0<r → (r:ℝ)≤(N:ℝ)^δ →
@@ -127,10 +127,12 @@ theorem chen_ap_count_lower_of_distributions {δ θ : ℝ}
         c*(N:ℝ)/((r.totient:ℝ)*Real.log (N:ℝ)^2) ≤
           ((chenAPRepresentations N r b₁ b₂).card:ℝ) := by
   have hδ' : δ∈Set.Ioo (0:ℝ) 1 := ⟨hδ₀,hδ.trans (by norm_num)⟩
-  refine ⟨1/100, by norm_num, ?_⟩
+  let m := chenMainMargin θ
+  have hm : 0<m := hmargin
+  refine ⟨m/4, by positivity, ?_⟩
   filter_upwards [eventually_ge_atTop (2^24:ℕ),
-    ap_sieve_terms_of_distributions hδ'.2 hθ₁ hθ₂ hA hB (ε:=1/200) (by norm_num),
-    chenAP_power_error_eventually_le hδ (ε:=1/400) (by norm_num)] with N hN ht hp hEven
+    ap_sieve_terms_of_distributions hδ'.2 hθ₁ hθ₂ hA hB (ε:=m/8) (by positivity),
+    chenAP_power_error_eventually_le hδ (ε:=m/16) (by positivity)] with N hN ht hp hEven
   intro r b₁ b₂ hr hrpow hb₁ hb₂ hcompat
   have ⟨hLo,hMed,hSwi⟩ := ht hEven r b₁ b₂ hr hrpow hb₁ hb₂ hcompat
   have hSw := chenAP_switching_inequality_floor_explicit hN hb₂ hcompat
@@ -146,29 +148,33 @@ theorem chen_ap_count_lower_of_distributions {δ θ : ℝ}
     have hh := mul_le_mul_of_nonneg_right hU hScale
     unfold apSieveScale
     linarith only [hh]
-  have hPower : 2*(N:ℝ)^(7/8:ℝ)+(N:ℝ)^(1/3:ℝ)≤(1/200)*apSieveScale N r := by
-    linarith only [hp r hr hrpow,hhalf]
-  have hMargin := mul_le_mul_of_nonneg_right hmargin.le hT
-  unfold chenMainMargin at hMargin
-  have hCount : (1/50)*apSieveScale N r≤(chenAPCount N r b₁:ℝ) := by
-    linarith only [hSw,hLo,hMed,hSwi,hPower,hMargin,hT]
-  rw [← chenAPCount_eq_representations_card hcompat]
-  rw [mul_div_assoc]
-  change (1/100)*chenAPLogScale N r≤(chenAPCount N r b₁:ℝ)
-  linarith only [hCount,hhalf]
+  have hPower : 2*(N:ℝ)^(7/8:ℝ)+(N:ℝ)^(1/3:ℝ)≤(m/8)*apSieveScale N r := by
+    calc _ ≤ (m/16)*chenAPLogScale N r := hp r hr hrpow
+         _ ≤ (m/16)*(2*apSieveScale N r) :=
+           mul_le_mul_of_nonneg_left hhalf (by positivity)
+         _ = _ := by ring
+  have he : m*apSieveScale N r = (chenLowerMainCoeff θ -
+      (1/2)*chenMediumMainCoeff θ - (1/2)*chenSwitchedMainCoeff θ)*apSieveScale N r := rfl
+  have hCount : (m/2)*apSieveScale N r≤(chenAPCount N r b₁:ℝ) := by
+    linarith only [hSw,hLo,hMed,hSwi,hPower,he,mul_nonneg hm.le hT]
+  rw [← chenAPCount_eq_representations_card hcompat,mul_div_assoc]
+  change (m/4)*chenAPLogScale N r≤(chenAPCount N r b₁:ℝ)
+  calc _ ≤ (m/4)*(2*apSieveScale N r) := mul_le_mul_of_nonneg_left hhalf (by positivity)
+       _ = (m/2)*apSieveScale N r := by ring
+       _ ≤ _ := hCount
 
 /-- The quantitative lower bound persists when only complements greater than one
 are counted. -/
-theorem chen_ap_nontrivial_count_lower_of_distributions {δ θ : ℝ}
+theorem chen_ap_nontrivial_count_lower_of_distributions_pos {δ θ : ℝ}
     (hδ₀ : 0<δ) (hδ : δ<1/8) (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
-    (hmargin : 1/20<chenMainMargin θ)
+    (hmargin : 0<chenMainMargin θ)
     (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ) :
     ∃ c : ℝ, 0<c ∧ ∀ᶠ N : ℕ in atTop, Even N →
       ∀ (r b₁ b₂ : ℕ), 0<r → (r:ℝ)≤(N:ℝ)^δ →
         b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
         c*(N:ℝ)/((r.totient:ℝ)*Real.log (N:ℝ)^2) ≤
           (((chenAPRepresentations N r b₁ b₂).filter (fun p => 1<N-p)).card:ℝ) := by
-  obtain ⟨c,hc,hLower⟩ := chen_ap_count_lower_of_distributions hδ₀ hδ hθ₁ hθ₂ hmargin hA hB
+  obtain ⟨c,hc,hLower⟩ := chen_ap_count_lower_of_distributions_pos hδ₀ hδ hθ₁ hθ₂ hmargin hA hB
   have hδ' : δ<1 := by linarith only [hδ]
   refine ⟨c/2, by positivity, ?_⟩
   filter_upwards [hLower,chenAPLogScale_eventually_gt hδ' (show 0<4/c by positivity)]
@@ -199,9 +205,9 @@ theorem chen_ap_nontrivial_count_lower_of_distributions {δ θ : ℝ}
 
 /-- Conditional Chen theorem for each admissible pair of reduced
 classes, with a complement strictly greater than one. -/
-theorem chen_ap_theorem_of_distributions {δ θ : ℝ}
+theorem chen_ap_theorem_of_distributions_pos {δ θ : ℝ}
     (hδ₀ : 0<δ) (hδ : δ<1/8) (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
-    (hmargin : 1/20<chenMainMargin θ)
+    (hmargin : 0<chenMainMargin θ)
     (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ) :
     ∀ᶠ N : ℕ in atTop, Even N →
       ∀ (r b₁ b₂ : ℕ), 0<r → (r:ℝ)≤(N:ℝ)^δ →
@@ -209,7 +215,7 @@ theorem chen_ap_theorem_of_distributions {δ θ : ℝ}
         ∃ p m : ℕ, p.Prime ∧ IsAlmostPrimeTwo m ∧ 1<m ∧
           p+m=N ∧ p%r=b₁%r ∧ m%r=b₂%r := by
   obtain ⟨c,hc,hLower⟩ :=
-    chen_ap_nontrivial_count_lower_of_distributions hδ₀ hδ hθ₁ hθ₂ hmargin hA hB
+    chen_ap_nontrivial_count_lower_of_distributions_pos hδ₀ hδ hθ₁ hθ₂ hmargin hA hB
   have hδ' : δ<1 := by linarith only [hδ]
   filter_upwards [hLower,chenAPLogScale_eventually_gt hδ' (show (0:ℝ)<1 by norm_num)]
     with N hLower hScale hEven
@@ -227,5 +233,41 @@ theorem chen_ap_theorem_of_distributions {δ θ : ℝ}
   obtain ⟨hpN,hPrime,hAlmost⟩ := Finset.mem_filter.mp hpR
   have hpN' : p≤N := by simpa using Finset.mem_range.mp hpN
   exact ⟨p,N-p,hPrime,hAlmost,hm,Nat.add_sub_of_le hpN',hp₁,hp₂⟩
+
+theorem chen_ap_count_lower_of_distributions {δ θ : ℝ}
+    (hδ₀ : 0<δ) (hδ : δ<1/8) (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
+    (hmargin : 1/20<chenMainMargin θ)
+    (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ) :
+    ∃ c : ℝ, 0<c ∧ ∀ᶠ N : ℕ in atTop, Even N →
+      ∀ (r b₁ b₂ : ℕ), 0<r → (r:ℝ)≤(N:ℝ)^δ →
+        b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+        c*(N:ℝ)/((r.totient:ℝ)*Real.log (N:ℝ)^2) ≤
+          ((chenAPRepresentations N r b₁ b₂).card:ℝ) :=
+  chen_ap_count_lower_of_distributions_pos hδ₀ hδ hθ₁ hθ₂
+    (lt_trans (by norm_num) hmargin) hA hB
+
+theorem chen_ap_nontrivial_count_lower_of_distributions {δ θ : ℝ}
+    (hδ₀ : 0<δ) (hδ : δ<1/8) (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
+    (hmargin : 1/20<chenMainMargin θ)
+    (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ) :
+    ∃ c : ℝ, 0<c ∧ ∀ᶠ N : ℕ in atTop, Even N →
+      ∀ (r b₁ b₂ : ℕ), 0<r → (r:ℝ)≤(N:ℝ)^δ →
+        b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+        c*(N:ℝ)/((r.totient:ℝ)*Real.log (N:ℝ)^2) ≤
+          (((chenAPRepresentations N r b₁ b₂).filter (fun p => 1<N-p)).card:ℝ) :=
+  chen_ap_nontrivial_count_lower_of_distributions_pos hδ₀ hδ hθ₁ hθ₂
+    (lt_trans (by norm_num) hmargin) hA hB
+
+theorem chen_ap_theorem_of_distributions {δ θ : ℝ}
+    (hδ₀ : 0<δ) (hδ : δ<1/8) (hθ₁ : 11/24<θ) (hθ₂ : θ<1/2)
+    (hmargin : 1/20<chenMainMargin θ)
+    (hA : ChenAPPrimeDistributionAt δ θ) (hB : ChenAPSwitchingDistributionAt δ θ) :
+    ∀ᶠ N : ℕ in atTop, Even N →
+      ∀ (r b₁ b₂ : ℕ), 0<r → (r:ℝ)≤(N:ℝ)^δ →
+        b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+        ∃ p m : ℕ, p.Prime ∧ IsAlmostPrimeTwo m ∧ 1<m ∧
+          p+m=N ∧ p%r=b₁%r ∧ m%r=b₂%r :=
+  chen_ap_theorem_of_distributions_pos hδ₀ hδ hθ₁ hθ₂
+    (lt_trans (by norm_num) hmargin) hA hB
 
 end FareyGoldbach

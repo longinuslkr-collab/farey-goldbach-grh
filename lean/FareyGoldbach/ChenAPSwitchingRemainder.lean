@@ -11,21 +11,23 @@ open scoped Topology Classical
 
 namespace FareyGoldbach
 
-private theorem conductor_box_weights_le {N r D : ℕ} (hN : 1≤N) (hr : 0<r) (hD : D≤N)
+theorem chen_ap_pair_box_weights_le {N r D : ℕ} (hN : 1≤N) (hr : 0<r) (hD : D≤N)
+    (P : Finset (ℕ×ℕ)) (F : ∀ q : ℕ, ℕ → ℕ → DirichletCharacter ℂ q → ℂ)
+    (hdecomp : ∀ q k (χ : DirichletCharacter ℂ q),
+      (∑ x∈P,chenMaskedChar χ k x.1*chenMaskedChar χ k x.2) =
+        ∑ i∈Finset.range (N.log2+1),F q i k χ)
     {J : ℕ→ℝ} (hJ : ∀ a∈r.divisors, 0≤J a)
     (hbox : ∀ a∈r.divisors, ∀ k∈Finset.Ico 1 D, ∀ i∈Finset.range (N.log2+1),
       (∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
-        chenPrimitiveNorm (a*q) (chenSwitchBoxSum N (chenLowerCutoff N) (chenUpperCutoff N) i
+        chenPrimitiveNorm (a*q) (F (a*q) i
           ((r/a)*k))/(q:ℝ))≤J a) :
     (∑ a∈r.divisors, ∑ k∈Finset.Ico 1 D, (1/(k.totient:ℝ))*
       ∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
-        chenMaskedPrimitiveMass (chenSwitchPairs N (chenLowerCutoff N) (chenUpperCutoff N))
+        chenMaskedPrimitiveMass P
           (a*q) ((r/a)*k)/(q.totient:ℝ))≤
         6*(chenSwitchLog N)^3*∑ a∈r.divisors,J a := by
   let I := Finset.range (N.log2+1)
   let S := Finset.Ico 1 D
-  let z := chenLowerCutoff N
-  let y := chenUpperCutoff N
   let L := chenSwitchLog N
   have hL : 0≤L := zero_le_one.trans (one_le_chenSwitchLog hN)
   have hS : S⊆Finset.Icc 1 N := fun k hk =>
@@ -35,18 +37,18 @@ private theorem conductor_box_weights_le {N r D : ℕ} (hN : 1≤N) (hr : 0<r) (
       (chen_sum_inv_totient_le hN)
   have hrow (a : ℕ) (ha : a∈r.divisors) (k : ℕ) (hk : k∈S) :
       (∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
-        chenMaskedPrimitiveMass (chenSwitchPairs N z y) (a*q) ((r/a)*k)/(q.totient:ℝ))≤
+        chenMaskedPrimitiveMass P (a*q) ((r/a)*k)/(q.totient:ℝ))≤
           3*L*J a := by
     let Q := (Finset.Ico 2 D).filter (fun q => a.Coprime q)
     have hap : 0<a := Nat.pos_of_dvd_of_pos (Nat.mem_divisors.mp ha).1 hr
     calc
       _ ≤ ∑ q∈Q,∑ i∈I,chenPrimitiveNorm (a*q)
-          (chenSwitchBoxSum N z y i ((r/a)*k))/(q:ℝ) := by
+          (F (a*q) i ((r/a)*k))/(q:ℝ) := by
         apply Finset.sum_le_sum
         intro q hq
         obtain ⟨hq',hc⟩ := Finset.mem_filter.mp hq
-        exact chen_ap_masked_mass_le_boxes hap (by have := (Finset.mem_Ico.mp hq').1; omega)
-          hc N z y ((r/a)*k)
+        exact chen_ap_masked_mass_le_of_sum_boxes hap (by have := (Finset.mem_Ico.mp hq').1; omega)
+          hc P ((r/a)*k) I (fun i => F (a*q) i ((r/a)*k)) (hdecomp (a*q) ((r/a)*k))
       _ ≤ ∑ _i∈I,J a := by
         rw [Finset.sum_comm]
         exact Finset.sum_le_sum fun i hi => hbox a ha k hk i hi
@@ -65,6 +67,64 @@ private theorem conductor_box_weights_le {N r D : ℕ} (hN : 1≤N) (hr : 0<r) (
       exact mul_le_mul_of_nonneg_right hw (by positivity)
     _ = _ := by dsimp only [L]; ring
 
+/-- The numerical conductor budget is independent of the switched carrier. -/
+theorem chen_ap_remainder_finite_bound {δ θ C E : ℝ}
+    (hθ : 0<θ) (hsum : δ+θ<1/2) (hC : 0≤C)
+    {N r z : ℕ} (hN : 1≤N) (hr : 0<r) (hrpow : (r:ℝ)≤(N:ℝ)^δ)
+    (hz : (N:ℝ)^(1/16:ℝ)+1≤(z:ℝ))
+    (hbase : (r.totient:ℝ)*E ≤
+      (r.totient:ℝ)*(4*(chenSwitchLog N)^3*((N:ℝ)/z)) +
+      6*(chenSwitchLog N)^3*∑ a∈r.divisors,
+        chenAPBoxBudget N a (chenPowerLevel θ N) (chenAPConductorCut N r)
+          (C*(N:ℝ)^(7/8:ℝ)*(chenSwitchLog N)^2)) :
+    let β := max (δ+15/16) (max (2*δ+7/8) (δ+θ+1/2))
+    (r.totient:ℝ)*E ≤
+      (4+6*(2*C+200000))*((N:ℝ)/(chenSwitchLog N)^4+(N:ℝ)^β*(chenSwitchLog N)^20) := by
+  let D := chenPowerLevel θ N
+  let L := chenSwitchLog N
+  let β := max (δ+15/16) (max (2*δ+7/8) (δ+θ+1/2))
+  let H := (N:ℝ)^β
+  have hn : (1:ℝ)≤N := Nat.one_le_cast.mpr hN
+  have hp : (0:ℝ)<N := zero_lt_one.trans_le hn
+  have hL := one_le_chenSwitchLog hN
+  have hDpow : (D:ℝ)≤(N:ℝ)^θ := Nat.floor_le (by positivity)
+  have hrN : r≤N := Nat.cast_le.mp (hrpow.trans
+    (by simpa using Real.rpow_le_rpow_of_exponent_le hn (show δ≤1 by linarith only [hθ,hsum])))
+
+  have hsmall : (r:ℝ)^2*(N:ℝ)^(7/8:ℝ)≤H := by
+    calc
+      _ ≤ ((N:ℝ)^δ)^2*(N:ℝ)^(7/8:ℝ) :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) hrpow _) (by positivity)
+      _ = (N:ℝ)^(2*δ+7/8) := by
+        rw [sq,←Real.rpow_add hp,←Real.rpow_add hp,show δ+δ=2*δ by ring]
+      _ ≤ H := Real.rpow_le_rpow_of_exponent_le hn
+        ((le_max_left _ _).trans (le_max_right (δ+15/16) _))
+  have hlarge : (r:ℝ)*(D:ℝ)*Real.sqrt N≤H := by
+    rw [Real.sqrt_eq_rpow]
+    calc
+      _ ≤ (N:ℝ)^δ*(N:ℝ)^θ*(N:ℝ)^(1/2:ℝ) := by
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul hrpow hDpow (Nat.cast_nonneg _) (by positivity)) (by positivity)
+      _ = (N:ℝ)^(δ+θ+1/2) := by rw [Real.rpow_add hp, Real.rpow_add hp δ θ]
+      _ ≤ H := Real.rpow_le_rpow_of_exponent_le hn
+        ((le_max_right _ _).trans (le_max_right (δ+15/16) _))
+  have hprincipal : (r.totient:ℝ)*((N:ℝ)/(z:ℝ))≤H := by
+    have hz' : (N:ℝ)^(1/16:ℝ)≤z := by linarith only [hz]
+    calc
+      _ ≤ (N:ℝ)^δ*((N:ℝ)/(N:ℝ)^(1/16:ℝ)) :=
+        mul_le_mul ((Nat.cast_le.mpr (Nat.totient_le r)).trans hrpow)
+          (div_le_div_of_nonneg_left hp.le (by positivity) hz') (by positivity) (by positivity)
+      _ = (N:ℝ)^(δ+15/16) := by
+        rw [show (15/16:ℝ)=1-1/16 by norm_num,Real.rpow_add hp,Real.rpow_sub hp,Real.rpow_one]
+      _ ≤ H := Real.rpow_le_rpow_of_exponent_le hn (le_max_left ..)
+  have hH : 0≤H := by dsimp only [H]; positivity
+  have hBgt := chen_ap_sum_box_budget hN hr hrN hC hH hsmall hlarge
+  have hpc : (r.totient:ℝ)*(4*L^3*((N:ℝ)/z))≤4*L^3*H := by
+    rw [mul_left_comm]
+    exact mul_le_mul_of_nonneg_left hprincipal (by positivity)
+  have ht := hbase.trans (add_le_add hpc (mul_le_mul_of_nonneg_left hBgt (by positivity)))
+  exact ht.trans (chenSwitchTotal_budget_absorb hL hp.le hH hC)
+
 private theorem chen_ap_switching_finite_budget {δ θ C : ℝ}
     (hδ : 0<δ) (hθ : 0<θ) (hsum : δ+θ<1/2) (hC : 0≤C)
     {N r b : ℕ} (hN : 1≤N) (hr : 0<r) (hrpow : (r:ℝ)≤(N:ℝ)^δ) (hb : b.Coprime r)
@@ -81,18 +141,13 @@ private theorem chen_ap_switching_finite_budget {δ θ C : ℝ}
   let y := chenUpperCutoff N
   let L := chenSwitchLog N
   let R := chenAPConductorCut N r
-  let β := max (δ+15/16) (max (2*δ+7/8) (δ+θ+1/2))
-  let H := (N:ℝ)^β
   let B := C*(N:ℝ)^(7/8:ℝ)*L^2
   let J (a : ℕ) := chenAPBoxBudget N a D R B
   have hn : (1:ℝ)≤N := Nat.one_le_cast.mpr hN
   have hp : (0:ℝ)<N := zero_lt_one.trans_le hn
-  have hL := one_le_chenSwitchLog hN
   have hR := (chenAPConductorCut_bounds hN hr).1
   have hφ : (0:ℝ)<r.totient := Nat.cast_pos.mpr (Nat.totient_pos.mpr hr)
   have hDpow : (D:ℝ)≤(N:ℝ)^θ := Nat.floor_le (by positivity)
-  have hrN : r≤N := Nat.cast_le.mp (hrpow.trans
-    (by simpa using Real.rpow_le_rpow_of_exponent_le hn (show δ≤1 by linarith only [hθ,hsum])))
   have hD : D≤N := chenPowerLevel_le_self (by linarith only [hδ,hsum]) hN
   have hrD : r*D≤N := by
     suffices ((r*D:ℕ):ℝ)≤(N:ℝ) by exact_mod_cast this
@@ -128,50 +183,17 @@ private theorem chen_ap_switching_finite_budget {δ θ C : ℝ}
       have hprim : χ.conductor=a*q := hχ
       omega
     exact htwist χ hN hy hK hKN hQ hQN hnon
-  have hsumJ := conductor_box_weights_le hN hr hD (J:=J)
+  have hsumJ := chen_ap_pair_box_weights_le hN hr hD (chenSwitchPairs N z y)
+    (fun _ i k => chenSwitchBoxSum N z y i k)
+    (fun _ k χ => chenSwitch_masked_sum_eq_sum_boxes N z y k χ) (J:=J)
     (fun a _ => by dsimp [J,chenAPBoxBudget]; positivity) hbox
   have hchar := chenAP_switching_error_le_conductors hN hr hNZ hD hb
-  have hsmall : (r:ℝ)^2*(N:ℝ)^(7/8:ℝ)≤H := by
-    calc
-      _ ≤ ((N:ℝ)^δ)^2*(N:ℝ)^(7/8:ℝ) :=
-        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) hrpow _) (by positivity)
-      _ = (N:ℝ)^(2*δ+7/8) := by
-        rw [sq,←Real.rpow_add hp,←Real.rpow_add hp,show δ+δ=2*δ by ring]
-      _ ≤ H := Real.rpow_le_rpow_of_exponent_le hn
-        ((le_max_left _ _).trans (le_max_right (δ+15/16) _))
-  have hlarge : (r:ℝ)*(D:ℝ)*Real.sqrt N≤H := by
-    rw [Real.sqrt_eq_rpow]
-    calc
-      _ ≤ (N:ℝ)^δ*(N:ℝ)^θ*(N:ℝ)^(1/2:ℝ) := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul hrpow hDpow (Nat.cast_nonneg _) (by positivity)) (by positivity)
-      _ = (N:ℝ)^(δ+θ+1/2) := by rw [Real.rpow_add hp, Real.rpow_add hp δ θ]
-      _ ≤ H := Real.rpow_le_rpow_of_exponent_le hn
-        ((le_max_right _ _).trans (le_max_right (δ+15/16) _))
-  have hprincipal : (r.totient:ℝ)*((N:ℝ)/(z:ℝ))≤H := by
-    have hz' : (N:ℝ)^(1/16:ℝ)≤z := by linarith only [hz]
-    calc
-      _ ≤ (N:ℝ)^δ*((N:ℝ)/(N:ℝ)^(1/16:ℝ)) :=
-        mul_le_mul ((Nat.cast_le.mpr (Nat.totient_le r)).trans hrpow)
-          (div_le_div_of_nonneg_left hp.le (by positivity) hz') (by positivity) (by positivity)
-      _ = (N:ℝ)^(δ+15/16) := by
-        rw [show (15/16:ℝ)=1-1/16 by norm_num,Real.rpow_add hp,Real.rpow_sub hp,Real.rpow_one]
-      _ ≤ H := Real.rpow_le_rpow_of_exponent_le hn (le_max_left ..)
-  have hH : 0≤H := by dsimp only [H]; positivity
-  have hBgt := chen_ap_sum_box_budget hN hr hrN hC hH hsmall hlarge
-  have ht : (r.totient:ℝ)*chenReducedError (r*N) D (chenAPSwitchedError N r b)≤
-      4*L^3*H+6*L^3*∑ a∈r.divisors,J a := by
-    have hh := mul_le_mul_of_nonneg_left hchar hφ.le
-    rw [mul_add] at hh
-    have hcancel : (r.totient:ℝ)*(1/(r.totient:ℝ))=1 := by field_simp
-    rw [←mul_assoc (r.totient:ℝ) (1/(r.totient:ℝ)),hcancel,one_mul] at hh
-    have hpc : (r.totient:ℝ)*(4*L^3*((N:ℝ)/z))≤4*L^3*H := by
-      rw [mul_left_comm]
-      exact mul_le_mul_of_nonneg_left hprincipal (by positivity)
-    exact hh.trans (add_le_add hpc hsumJ)
-  change _ ≤ (4+6*(2*C+200000))*((N:ℝ)/L^4+H*L^20)
-  exact ht.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left hBgt (by positivity))).trans
-    (chenSwitchTotal_budget_absorb hL hp.le hH hC))
+  refine chen_ap_remainder_finite_bound hθ hsum hC hN hr hrpow hz ?_
+  have hh := mul_le_mul_of_nonneg_left hchar hφ.le
+  rw [mul_add] at hh
+  have hcancel : (r.totient:ℝ)*(1/(r.totient:ℝ))=1 := by field_simp
+  rw [←mul_assoc (r.totient:ℝ) (1/(r.totient:ℝ)),hcancel,one_mul] at hh
+  exact hh.trans (add_le_add le_rfl hsumJ)
 
 /-- GRH supplies both the switched mass and the reduced AP switching error
 uniformly for every modulus below the fixed polynomial cutoff. -/

@@ -61,19 +61,20 @@ private theorem ap_pair_discrepancy (P : Finset (ℕ×ℕ)) {r d b n : ℕ}
     (div_le_div_of_nonneg_right htw (by positivity))) (Nat.cast_nonneg (α:=ℝ) (d.totient))
   simpa only [div_eq_mul_inv, one_mul, mul_left_comm, mul_comm, mul_assoc] using h
 
-/-- The principal term is bounded by the unfiltered switched sequence. The
-remaining terms are organized by the two primitive conductors. -/
-theorem chenAP_switching_error_le_conductors {N r b D : ℕ} (hN : 1≤N) (hr : 0<r)
-    (hz : 0<chenLowerCutoff N) (hD : D≤N) (hb : b.Coprime r) :
-    let P := chenSwitchPairs N (chenLowerCutoff N) (chenUpperCutoff N)
-    chenReducedError (r*N) D (chenAPSwitchedError N r b) ≤
-      4*(chenSwitchLog N)^3*((N:ℝ)/(chenLowerCutoff N:ℝ)) +
+/-- Expanding both residue conditions and grouping by primitive conductor
+works for any finite carrier with distinct rough products. -/
+theorem chenAP_pair_error_le_conductors {N r b D z : ℕ} (hN : 1≤N) (hr : 0<r)
+    (hz : 0<z) (hD : D≤N) (hb : b.Coprime r) (P : Finset (ℕ×ℕ)) (err : ℕ→ℝ)
+    (hinj : Set.InjOn (fun x : ℕ×ℕ => x.1*x.2) P)
+    (hprod : ∀ x∈P, 0<x.1*x.2 ∧ x.1*x.2≤N)
+    (hrough : ∀ x∈P, ∀ p : ℕ, p.Prime → p∣x.1*x.2 → z≤p)
+    (herr : ∀ d, let A := P.filter (fun x => (x.1*x.2)%r=b%r)
+      err d = ((A.filter (fun x => (x.1*x.2)%d=N%d)).card:ℝ)-(A.card:ℝ)/(d.totient:ℝ)) :
+    chenReducedError (r*N) D err ≤
+      4*(chenSwitchLog N)^3*((N:ℝ)/(z:ℝ)) +
       (1/(r.totient:ℝ))*∑ a∈r.divisors, ∑ k∈Finset.Ico 1 D, (1/(k.totient:ℝ))*
         ∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
           chenMaskedPrimitiveMass P (a*q) ((r/a)*k)/(q.totient:ℝ) := by
-  let z := chenLowerCutoff N
-  let y := chenUpperCutoff N
-  let P := chenSwitchPairs N z y
   let S := (Finset.Ico 1 D).filter (fun d => d.Coprime (r*N))
   let G (d : ℕ) := ((P.filter (fun x => ¬(x.1*x.2).Coprime d)).card:ℝ)/(d.totient:ℝ)
   let E (a q k : ℕ) := chenMaskedPrimitiveMass P (a*q) ((r/a)*k)
@@ -85,11 +86,9 @@ theorem chenAP_switching_error_le_conductors {N r b D : ℕ} (hN : 1≤N) (hr : 
       (Nat.coprime_mul_iff_right.mp (Finset.mem_filter.mp hd).2).2⟩
   have hG : (∑ d∈S, G d) ≤ 4*(chenSwitchLog N)^3*((N:ℝ)/(z:ℝ)) :=
     (Finset.sum_le_sum_of_subset_of_nonneg hS (fun _ _ _ => by dsimp [G]; positivity)).trans
-      (chenPair_principal_correction P hN hz hD (chenSwitchPairs_product_injective N z y)
-        (fun _ hx => ⟨chenSwitchPairs_product_pos hx,(chenSwitchPairs_product_lt hx).le⟩)
-        (fun _ hx _ hp hd => chenSwitchPairs_rough hx hp hd))
+      (chenPair_principal_correction P hN hz hD hinj hprod hrough)
   have hF := chenAP_conductor_reindex r N D E (fun a q k => chenMaskedPrimitiveMass_nonneg P _ _)
-  change (∑ d∈S, |chenAPSwitchedError N r b d|) ≤ _
+  change (∑ d∈S, |err d|) ≤ _
   calc
     _ ≤ ∑ d∈S, (G d + (1/(r.totient:ℝ))*F d) := by
       apply Finset.sum_le_sum
@@ -97,11 +96,33 @@ theorem chenAP_switching_error_le_conductors {N r b D : ℕ} (hN : 1≤N) (hr : 
       have hdp := (Finset.mem_Ico.mp (Finset.mem_filter.mp hd).1).1
       obtain ⟨hdr,hdn⟩ := Nat.coprime_mul_iff_right.mp (Finset.mem_filter.mp hd).2
       let _ : NeZero d := ⟨by omega⟩
-      simpa only [chenAPSwitchedError,chenAPError,chenAPUnrestrictedB_card_eq_pair_filter,
-        chenAPUnrestrictedB_card_divisible_pair_filter,Finset.filter_filter,and_comm,G,F,E,P,z,y] using
-        ap_pair_discrepancy P hb hdn.symm hdr.symm
+      rw [herr d]; exact ap_pair_discrepancy P hb hdn.symm hdr.symm
+
     _ = (∑ d∈S,G d)+(1/(r.totient:ℝ))*∑ d∈S,F d := by
       rw [Finset.sum_add_distrib,Finset.mul_sum]
     _ ≤ _ := add_le_add hG (mul_le_mul_of_nonneg_left hF (by positivity))
+
+
+/-- The principal term is bounded by the unfiltered switched sequence. The
+remaining terms are organized by the two primitive conductors. -/
+theorem chenAP_switching_error_le_conductors {N r b D : ℕ} (hN : 1≤N) (hr : 0<r)
+    (hz : 0<chenLowerCutoff N) (hD : D≤N) (hb : b.Coprime r) :
+    let P := chenSwitchPairs N (chenLowerCutoff N) (chenUpperCutoff N)
+    chenReducedError (r*N) D (chenAPSwitchedError N r b) ≤
+      4*(chenSwitchLog N)^3*((N:ℝ)/(chenLowerCutoff N:ℝ)) +
+      (1/(r.totient:ℝ))*∑ a∈r.divisors, ∑ k∈Finset.Ico 1 D, (1/(k.totient:ℝ))*
+        ∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
+          chenMaskedPrimitiveMass P (a*q) ((r/a)*k)/(q.totient:ℝ) := by
+  dsimp only
+  let z := chenLowerCutoff N
+  let y := chenUpperCutoff N
+  let P := chenSwitchPairs N z y
+  apply chenAP_pair_error_le_conductors hN hr hz hD hb P (chenAPSwitchedError N r b)
+    (chenSwitchPairs_product_injective N z y)
+    (fun _ hx => ⟨chenSwitchPairs_product_pos hx,(chenSwitchPairs_product_lt hx).le⟩)
+    (fun _ hx _ hp hd => chenSwitchPairs_rough hx hp hd)
+  intro d
+  simp only [chenAPSwitchedError,chenAPError,chenAPUnrestrictedB_card_eq_pair_filter,
+    chenAPUnrestrictedB_card_divisible_pair_filter,P,z,y,Finset.filter_filter]
 
 end FareyGoldbach
