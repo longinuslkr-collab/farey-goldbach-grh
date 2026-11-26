@@ -1,4 +1,4 @@
-import FareyGoldbach.PrimitiveLargeSieve
+import FareyGoldbach.CongruenceLargeSieve
 
 /-! Exact binary decomposition of moving intervals and the primitive-character large sieve. -/
 
@@ -58,19 +58,19 @@ private lemma energy_nonneg (q : ℕ) (s : Finset ℕ) (v : ℕ → ℂ) :
   unfold primitiveCharacterEnergy
   split <;> positivity
 
-private lemma band_bilinear (Q : ℕ) (s t : Finset ℕ) (v z : ℕ → ℂ) :
-    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm q
+private lemma band_bilinear (r₁ Q : ℕ) (hr₁ : 0<r₁) (s t : Finset ℕ) (v z : ℕ → ℂ) :
+    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm (r₁*q)
       (fun χ => primePoly s v χ * primePoly t z χ)) ≤
-    Real.sqrt (∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy q s v) *
-    Real.sqrt (∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy q t z) := by
-  apply le_trans _ (Real.sum_sqrt_mul_sqrt_le _ (fun i => energy_nonneg i s v)
-    (fun i => energy_nonneg i t z))
+    Real.sqrt (∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy (r₁*q) s v) *
+    Real.sqrt (∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy (r₁*q) t z) := by
+  apply le_trans _ (Real.sum_sqrt_mul_sqrt_le _ (fun i => energy_nonneg (r₁*i) s v)
+    (fun i => energy_nonneg (r₁*i) t z))
   apply Finset.sum_le_sum
   intro q hq
-  have hp : 0 < q := lt_of_le_of_lt (Nat.zero_le _) (Finset.mem_Ioc.mp hq).1
-  let : NeZero q := ⟨hp.ne'⟩
-  let T := (Finset.univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive)
-  let c := (q:ℝ)/q.totient
+  have hp : 0 < r₁*q := Nat.mul_pos hr₁ (lt_of_le_of_lt (Nat.zero_le _) (Finset.mem_Ioc.mp hq).1)
+  let : NeZero (r₁*q) := ⟨hp.ne'⟩
+  let T := (Finset.univ : Finset (DirichletCharacter ℂ (r₁*q))).filter (fun χ => χ.IsPrimitive)
+  let c := (↑(r₁*q):ℝ)/(r₁*q).totient
   have hc : 0 ≤ c := by dsimp [c]; positivity
   simp only [chenPrimitiveNorm, dite_eq_left hp, primitiveCharacterEnergy_of_pos hp, norm_mul]
   change c * (∑ χ ∈ T, ‖primePoly s v χ‖ * ‖primePoly t z χ‖) ≤
@@ -79,18 +79,18 @@ private lemma band_bilinear (Q : ℕ) (s t : Finset ℕ) (v z : ℕ → ℂ) :
   rw [Real.sqrt_mul hc, Real.sqrt_mul hc, mul_mul_mul_comm, Real.mul_self_sqrt hc]
   exact mul_le_mul_of_nonneg_left (Real.sum_mul_le_sqrt_mul_sqrt _ _ _) hc
 
-private lemma band_energy (Q N : ℕ) (v : ℕ → ℂ) :
-    (∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy q (Finset.Icc 1 N) v) ≤
-      200*((N:ℝ)+(Q:ℝ)^2) * ∑ n ∈ Finset.Icc 1 N, ‖v n‖^2 := by
+private lemma band_energy (r₁ Q N : ℕ) (hr₁ : 0<r₁) (v : ℕ → ℂ) :
+    (∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy (r₁*q) (Finset.Icc 1 N) v) ≤
+      200*((N:ℝ)+(r₁:ℝ)*(Q:ℝ)^2) * ∑ n ∈ Finset.Icc 1 N, ‖v n‖^2 := by
   have hs : Finset.Ioc 0 N = Finset.Icc 1 N := by ext n; simp; omega
-  have H := primitive_large_sieve 0 N (2*Q) v
+  have H := primitive_large_sieve_multiple r₁ 0 N (2*Q) hr₁ v
   simp only [zero_add, hs, Nat.cast_mul, Nat.cast_ofNat] at H
   apply le_trans _ (H.trans ?_)
   · apply Finset.sum_le_sum_of_subset_of_nonneg
     · intro n hn
       simp only [Finset.mem_Ioc, Finset.mem_Icc] at hn ⊢
       omega
-    · exact fun i _ _ => energy_nonneg i _ _
+    · exact fun i _ _ => energy_nonneg (r₁*i) _ _
   · apply mul_le_mul_of_nonneg_right _ (Finset.sum_nonneg fun _ _ => by positivity)
     nlinarith [Nat.cast_nonneg (α:=ℝ) N]
 
@@ -105,29 +105,29 @@ private lemma cut_energy (N : ℕ) (J : Finset ℕ) (f : ℕ → ℂ) (tag : ℕ
   rw [Finset.sum_ite_eq]
   split <;> first | rfl | positivity
 
-private lemma level_estimate (M W Q : ℕ) (J : Finset ℕ) (f g : ℕ → ℂ)
+private lemma level_estimate (r₁ M W Q : ℕ) (hr₁ : 0<r₁) (J : Finset ℕ) (f g : ℕ → ℂ)
     (tagA tagB : ℕ → ℕ) {A B : ℝ}
     (hf : (∑ n∈Finset.Icc 1 M, ‖f n‖^2)≤A) (hg : (∑ n∈Finset.Icc 1 W, ‖g n‖^2)≤B) :
-    (∑ j ∈ J, ∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm q
+    (∑ j ∈ J, ∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm (r₁*q)
       (fun χ => primePoly (Finset.Icc 1 M) (cutCoef f tagA j) χ *
        primePoly (Finset.Icc 1 W) (cutCoef g tagB j) χ)) ≤
-      200 * Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*A) * Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*B) := by
+      200 * Real.sqrt (((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*A) * Real.sqrt (((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*B) := by
   let EN (N : ℕ) (F : ℕ → ℂ) (t : ℕ → ℕ) (j : ℕ) :=
-    ∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy q (Finset.Icc 1 N) (cutCoef F t j)
-  have EN0 (N F t j) : 0 ≤ EN N F t j := Finset.sum_nonneg fun q _ => energy_nonneg q _ _
+    ∑ q ∈ Finset.Ioc Q (2*Q), primitiveCharacterEnergy (r₁*q) (Finset.Icc 1 N) (cutCoef F t j)
+  have EN0 (N F t j) : 0 ≤ EN N F t j := Finset.sum_nonneg fun q _ => energy_nonneg (r₁*q) _ _
   have el (N : ℕ) (F : ℕ → ℂ) (t : ℕ → ℕ)
       {E : ℝ} (hF : (∑ n∈Finset.Icc 1 N, ‖F n‖^2)≤E) :
-      ∑ j ∈ J, EN N F t j ≤ 200 * (((N:ℝ)+(Q:ℝ)^2)*E) := by
+      ∑ j ∈ J, EN N F t j ≤ 200 * (((N:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*E) := by
     calc
-      _ ≤ ∑ j ∈ J, (200*((N:ℝ)+(Q:ℝ)^2)) * ∑ n ∈ Finset.Icc 1 N, ‖cutCoef F t j n‖^2 :=
-        Finset.sum_le_sum fun j _ => band_energy Q N _
+      _ ≤ ∑ j ∈ J, (200*((N:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)) * ∑ n ∈ Finset.Icc 1 N, ‖cutCoef F t j n‖^2 :=
+        Finset.sum_le_sum fun j _ => band_energy r₁ Q N hr₁ _
       _ = _ := by rw [← Finset.mul_sum]
       _ ≤ _ := by rw [← mul_assoc]; gcongr; exact cut_energy N J F t hF
   calc
     _ ≤ ∑ j ∈ J, Real.sqrt (EN M f tagA j) * Real.sqrt (EN W g tagB j) :=
-      Finset.sum_le_sum fun j _ => band_bilinear Q _ _ _ _
+      Finset.sum_le_sum fun j _ => band_bilinear r₁ Q hr₁ _ _ _ _
     _ ≤ _ := Real.sum_sqrt_mul_sqrt_le J (EN0 M f tagA) (EN0 W g tagB)
-    _ ≤ Real.sqrt (200*(((M:ℝ)+(Q:ℝ)^2)*A)) * Real.sqrt (200*(((W:ℝ)+(Q:ℝ)^2)*B)) := by
+    _ ≤ Real.sqrt (200*(((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*A)) * Real.sqrt (200*(((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*B)) := by
       exact mul_le_mul (Real.sqrt_le_sqrt (el M f tagA hf)) (Real.sqrt_le_sqrt (el W g tagB hg))
         (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     _ = _ := by rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 200), Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 200),
@@ -230,34 +230,34 @@ private lemma chenNorm_sub (q : ℕ) (F G : DirichletCharacter ℂ q → ℂ) :
     exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun χ _ => norm_sub_le _ _) (by positivity)
   · simp [chenPrimitiveNorm, hq]
 
-private lemma prefix_estimate (M W Q d : ℕ) (hD : W < 2^d) (r : ℕ → ℕ) (a b : ℕ → ℂ) {A B : ℝ}
+private lemma prefix_estimate (r₁ M W Q d : ℕ) (hr₁ : 0<r₁) (hD : W < 2^d) (r : ℕ → ℕ) (a b : ℕ → ℂ) {A B : ℝ}
     (hr : ∀ m ∈ Finset.Icc 1 M, r m ≤ W)
     (ha : (∑ m∈Finset.Icc 1 M, ‖a m‖^2)≤A) (hb : (∑ w∈Finset.Icc 1 W, ‖b w‖^2)≤B) :
-    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm q (fun χ =>
-      ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
-        (∑ w ∈ Finset.Icc 1 (r m), b w * χ (w : ZMod q)))) ≤
-      d * (200 * Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*A) * Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*B)) := by
+    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm (r₁*q) (fun χ =>
+      ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod (r₁*q)) *
+        (∑ w ∈ Finset.Icc 1 (r m), b w * χ (w : ZMod (r₁*q))))) ≤
+      d * (200 * Real.sqrt (((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*A) * Real.sqrt (((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*B)) := by
   let F (k j q : ℕ) (χ : DirichletCharacter ℂ q) :=
       primePoly (Finset.Icc 1 M) (cutCoef (bitCoef k r a) (fun m => digit k (r m)-1) j) χ *
       primePoly (Finset.Icc 1 W) (cutCoef b (fun w => digit k (w-1)) j) χ
   have heq q χ := @moving_prefix q M W d hD r hr a b χ
   calc
     _ ≤ ∑ q ∈ Finset.Ioc Q (2*Q), ∑ k ∈ Finset.range d, ∑ j ∈ Finset.range (W+1),
-       chenPrimitiveNorm q (F k j q) := by
+       chenPrimitiveNorm (r₁*q) (F k j (r₁*q)) := by
       apply Finset.sum_le_sum
       intro q _
       simp_rw [heq]
       apply (chenNorm_sum _ _ _).trans
       exact Finset.sum_le_sum fun k _ => chenNorm_sum _ _ _
     _ = ∑ k ∈ Finset.range d, ∑ j ∈ Finset.range (W+1), ∑ q ∈ Finset.Ioc Q (2*Q),
-       chenPrimitiveNorm q (F k j q) := by
+       chenPrimitiveNorm (r₁*q) (F k j (r₁*q)) := by
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
     _ ≤ ∑ _k ∈ Finset.range d,
-       200 * Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*A) * Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*B) := by
+       200 * Real.sqrt (((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*A) * Real.sqrt (((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*B) := by
       apply Finset.sum_le_sum
       intro k _
-      apply level_estimate _ _ _ _ _ _ _ _ _ hb
+      apply level_estimate r₁ _ _ _ hr₁ _ _ _ _ _ _ hb
       apply le_trans _ ha
       apply Finset.sum_le_sum
       intro m _
@@ -293,23 +293,23 @@ private lemma digit_length_log {W : ℕ} (hW : 1 ≤ W) :
 
 /-- Primitive-character bilinear large sieve for an exact, independently moving
 integer interval in each row. A reversed interval contributes zero. -/
-theorem chen_interval_bilinear_large_sieve_of_energy (M W Q : ℕ) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ) {EA EB : ℝ}
+theorem chen_interval_bilinear_large_sieve_multiple_of_energy (r₁ M W Q : ℕ) (hr₁ : 0<r₁) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ) {EA EB : ℝ}
     (hW : 1 ≤ W) (ha : (∑ m∈Finset.Icc 1 M, ‖a m‖^2)≤EA)
     (hb : (∑ w∈Finset.Icc 1 W, ‖b w‖^2)≤EB)
     (hlo : ∀ m ∈ Finset.Icc 1 M, 1 ≤ lo m)
     (hhi : ∀ m ∈ Finset.Icc 1 M, hi m ≤ W) :
-    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm q (fun χ =>
-       ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
-         (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod q)))) ≤
-      1000 * Real.log (2*(W:ℝ)) * Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*EA) *
-        Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*EB) := by
+    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm (r₁*q) (fun χ =>
+       ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod (r₁*q)) *
+         (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod (r₁*q))))) ≤
+      1000 * Real.log (2*(W:ℝ)) * Real.sqrt (((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*EA) *
+        Real.sqrt (((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*EB) := by
   let d := Nat.log 2 W + 1
   let l (m : ℕ) := min (hi m) (lo m - 1)
   let P (q : ℕ) (r : ℕ → ℕ) (χ : DirichletCharacter ℂ q) :=
     ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
         ∑ w ∈ Finset.Icc 1 (r m), b w * χ (w : ZMod q)
-  let A := Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*EA)
-  let B := Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*EB)
+  let A := Real.sqrt (((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*EA)
+  let B := Real.sqrt (((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*EB)
   have hd : W < 2^d := Nat.lt_pow_succ_log_self (by decide) _
   have hsplit (q : ℕ) (χ : DirichletCharacter ℂ q) :
       (∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
@@ -321,15 +321,15 @@ theorem chen_interval_bilinear_large_sieve_of_energy (M W Q : ℕ) (a b : ℕ �
     intro m hm
     rw [interval_sub_prefix (hlo m hm), mul_sub]
   calc
-    _ ≤ ∑ q ∈ Finset.Ioc Q (2*Q), (chenPrimitiveNorm q (P q hi) + chenPrimitiveNorm q (P q l)) := by
+    _ ≤ ∑ q ∈ Finset.Ioc Q (2*Q), (chenPrimitiveNorm (r₁*q) (P (r₁*q) hi) + chenPrimitiveNorm (r₁*q) (P (r₁*q) l)) := by
       apply Finset.sum_le_sum
       intro q _
       simp_rw [hsplit]
       exact chenNorm_sub _ _ _
     _ ≤ (d:ℝ) * (200*A*B) + (d:ℝ) * (200*A*B) := by
       rw [Finset.sum_add_distrib]
-      exact add_le_add (prefix_estimate M W Q d hd hi a b hhi ha hb)
-        (prefix_estimate M W Q d hd l a b (fun m hm => (min_le_left _ _).trans (hhi m hm)) ha hb)
+      exact add_le_add (prefix_estimate r₁ M W Q d hr₁ hd hi a b hhi ha hb)
+        (prefix_estimate r₁ M W Q d hr₁ hd l a b (fun m hm => (min_le_left _ _).trans (hhi m hm)) ha hb)
     _ = (400 * (d:ℝ)) * A * B := by ring
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
@@ -338,6 +338,38 @@ theorem chen_interval_bilinear_large_sieve_of_energy (M W Q : ℕ) (a b : ℕ �
       have hlog : 0 ≤ Real.log (2*(W:ℝ)) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ 2*W))
       dsimp [d]
       linarith
+
+theorem chen_interval_bilinear_large_sieve_multiple (r₁ M W Q : ℕ) (hr₁ : 0<r₁) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ)
+    (hW : 1 ≤ W) (ha : ∀ m ∈ Finset.Icc 1 M, ‖a m‖ ≤ 1)
+    (hb : ∀ w ∈ Finset.Icc 1 W, ‖b w‖ ≤ 1)
+    (hlo : ∀ m ∈ Finset.Icc 1 M, 1 ≤ lo m)
+    (hhi : ∀ m ∈ Finset.Icc 1 M, hi m ≤ W) :
+    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm (r₁*q) (fun χ =>
+       ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod (r₁*q)) *
+         (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod (r₁*q))))) ≤
+      1000 * Real.log (2*(W:ℝ)) * Real.sqrt (((M:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*M) *
+        Real.sqrt (((W:ℝ)+(r₁:ℝ)*(Q:ℝ)^2)*W) := by
+  apply chen_interval_bilinear_large_sieve_multiple_of_energy r₁ M W Q hr₁ a b lo hi hW _ _ hlo hhi
+  · simpa using Finset.sum_le_sum (fun m hm => pow_le_one₀ (norm_nonneg _) (ha m hm) (n:=2))
+  · simpa using Finset.sum_le_sum (fun w hw => pow_le_one₀ (norm_nonneg _) (hb w hw) (n:=2))
+
+theorem chen_interval_bilinear_large_sieve_of_energy (M W Q : ℕ) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ) {EA EB : ℝ}
+    (hW : 1 ≤ W) (ha : (∑ m∈Finset.Icc 1 M, ‖a m‖^2)≤EA)
+    (hb : (∑ w∈Finset.Icc 1 W, ‖b w‖^2)≤EB)
+    (hlo : ∀ m ∈ Finset.Icc 1 M, 1 ≤ lo m)
+    (hhi : ∀ m ∈ Finset.Icc 1 M, hi m ≤ W) :
+    (∑ q ∈ Finset.Ioc Q (2*Q), chenPrimitiveNorm q (fun χ =>
+       ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod q) *
+         (∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod q)))) ≤
+      1000 * Real.log (2*(W:ℝ)) * Real.sqrt (((M:ℝ)+(Q:ℝ)^2)*EA) *
+        Real.sqrt (((W:ℝ)+(Q:ℝ)^2)*EB) := by
+  convert chen_interval_bilinear_large_sieve_multiple_of_energy 1 M W Q (by decide)
+    a b lo hi hW ha hb hlo hhi using 1
+  · refine Finset.sum_congr rfl (fun q _ => ?_)
+    exact congrArg (fun k => chenPrimitiveNorm k (fun χ =>
+      ∑ m ∈ Finset.Icc 1 M, a m * χ (m : ZMod k) *
+        ∑ w ∈ Finset.Icc (lo m) (hi m), b w * χ (w : ZMod k))) (Nat.one_mul q).symm
+  · simp
 
 theorem chen_interval_bilinear_large_sieve (M W Q : ℕ) (a b : ℕ → ℂ) (lo hi : ℕ → ℕ)
     (hW : 1 ≤ W) (ha : ∀ m ∈ Finset.Icc 1 M, ‖a m‖ ≤ 1)

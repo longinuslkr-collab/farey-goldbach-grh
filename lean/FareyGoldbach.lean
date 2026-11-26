@@ -38,3 +38,4 @@ import FareyGoldbach.UnconditionalZeroFree
 import FareyGoldbach.ChenTheoremUnconditional
 import FareyGoldbach.CongruenceLargeSieve
 import FareyGoldbach.ChenAPConditional
+import FareyGoldbach.ChenAPTheoremOfGRH

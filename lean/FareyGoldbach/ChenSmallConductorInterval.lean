@@ -11,7 +11,7 @@ namespace FareyGoldbach
 private def maskedPrime (k w : ℕ) : ℂ :=
   if w.Prime ∧ w.Coprime k then 1 else 0
 
-private lemma masked_prefix {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (X k : ℕ) (hk : 1≤k) :
+theorem chen_masked_prime_prefix_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (X k : ℕ) (hk : 1≤k) :
     ‖∑ w ∈ Finset.Icc 1 X, maskedPrime k w * χ (w:ZMod q)‖ ≤
       ‖∑ w ∈ X.primesLE, χ (w:ZMod q)‖ + 2*Real.log (2*(k:ℝ)) := by
   let T := X.primesLE.filter (fun w => ¬w.Coprime k)
@@ -46,7 +46,7 @@ private lemma masked_prefix {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
   rw [h_eq]
   exact (norm_sub_le (∑ w ∈ X.primesLE, χ (w:ZMod q)) (∑ w ∈ T, χ (w:ZMod q))).trans (add_le_add le_rfl he)
 
-private lemma split_interval {lo hi : ℕ} (hlo : 1≤lo) (hle : lo≤hi) (f : ℕ→ℂ) :
+theorem chen_sum_interval_eq_prefix_sub {lo hi : ℕ} (hlo : 1≤lo) (hle : lo≤hi) (f : ℕ→ℂ) :
     (∑ w ∈ Finset.Icc lo hi, f w) =
       (∑ w ∈ Finset.Icc 1 hi, f w) - ∑ w ∈ Finset.Icc 1 (lo-1), f w := by
   have hs : Finset.Icc 1 (lo-1) ⊆ Finset.Icc 1 hi := by
@@ -116,7 +116,7 @@ theorem chen_small_conductor_interval_bound (hSmall : SmallConductorPrimeTwists)
       dsimp [L,chenSwitchLog]
       linarith only [Hk]
     have ht := H x q χ hprim hq hx (hqR.trans (pow_le_pow_left₀ hxpLog.le hscale 13))
-    apply (masked_prefix χ x k hk).trans (add_le_add (ht.trans ?_) (by linarith only [hlk]))
+    apply (chen_masked_prime_prefix_le χ x k hk).trans (add_le_add (ht.trans ?_) (by linarith only [hlk]))
     calc
       _ ≤ c*(W:ℝ)/(L/12)^30 := div_le_div₀ (by positivity)
         (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hxW) hc.le) (by positivity)
@@ -140,7 +140,7 @@ theorem chen_small_conductor_interval_bound (hSmall : SmallConductorPrimeTwists)
     have hA : ‖a m * χ (m:ZMod q)‖ ≤ 1 :=
       (norm_mul ..).le.trans ((mul_le_mul (ha m hm) (χ.norm_le_one _) (norm_nonneg _) zero_le_one).trans
         (by norm_num))
-    rw [split_interval hlpos (by omega), norm_mul]
+    rw [chen_sum_interval_eq_prefix_sub hlpos (by omega), norm_mul]
     have hineq := (norm_sub_le ..).trans (add_le_add (hpref (hi m) hupper (hhi m hm))
       (hpref (lo m-1) hlow (by have := hhi m hm; omega)))
     have Hrow := mul_le_mul hA hineq (norm_nonneg _) zero_le_one

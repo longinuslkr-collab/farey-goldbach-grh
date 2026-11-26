@@ -33,7 +33,7 @@ theorem chenDivisible_card_eq_progression (N d : ℕ) :
   · intro p hp
     exact Nat.sub_sub_self (Nat.mem_primesLE.mp (Finset.mem_filter.mp hp).1).1
 
-private theorem chenMedium_coprime_modulus {N z y q d : ℕ}
+theorem chenMedium_coprime_modulus {N z y q d : ℕ}
     (hq : q∈chenMediumPrimes z y) (hd : d∣chenSiftingProduct N z) : q.Coprime d := by
   obtain ⟨hqi,hqp⟩ := Finset.mem_filter.mp hq
   have hqz := (Finset.mem_Ico.mp hqi).1
@@ -44,7 +44,7 @@ private theorem chenMedium_coprime_modulus {N z y q d : ℕ}
   obtain ⟨hpz,hpp,_⟩ := Finset.mem_filter.mp hp
   exact (Nat.coprime_primes hqp hpp).mpr (by have := Finset.mem_range.mp hpz; omega)
 
-private theorem chenDivisible_twice {q d : ℕ} (hd : q.Coprime d) (A : Finset ℕ) :
+theorem chenDivisible_twice {q d : ℕ} (hd : q.Coprime d) (A : Finset ℕ) :
     chenDivisible (chenDivisible A q) d = chenDivisible A (q*d) := by
   ext a
   simp only [chenDivisible,Finset.mem_filter]
@@ -75,7 +75,7 @@ theorem chenMediumAPError_eq_primeAPError {N z y q d : ℕ} (hqm : q∈chenMediu
   simp only [chenMediumAPError,chenPrimeAPError,chenAPError,chenMediumMass,ite_eq_right hqN,
     chenDivisible_twice hc,Nat.totient_mul hc,Nat.cast_mul,div_div]
 
-private theorem sum_filtered_Ico_abs_le {D : ℕ} (P : ℕ→Prop) [DecidablePred P]
+theorem sum_filtered_Ico_abs_le {D : ℕ} (P : ℕ→Prop) [DecidablePred P]
     (E : ℝ) (hE : 0≤E) (err : ℕ→ℝ)
     (h : ∀ d∈(Finset.Ico 1 D).filter P, |err d|≤E) :
     (∑ d∈(Finset.Ico 1 D).filter P, |err d|) ≤ (D:ℝ)*E := by
@@ -130,7 +130,7 @@ private theorem chenDistribution_finite {N D : ℕ} (hN : 2≤N) (hD : D≤N) {E
 
 /-- The sum over conditioned moduli costs at most one harmonic sum. At any fixed
 power below one half, its extra logarithm is absorbed by the remaining power. -/
-private theorem chenPowerLevel_allErrors_small {θ C ε : ℝ} (hθ : θ<1/2)
+theorem chenPowerLevel_allErrors_small {θ C ε : ℝ} (hθ : θ<1/2)
     (hC : 0≤C) (hε : 0<ε) :
     ∀ᶠ N : ℕ in atTop,
       (chenPowerLevel θ N:ℝ)*(C*Real.sqrt (N:ℝ)*Real.log (2*(N:ℝ))^2)*

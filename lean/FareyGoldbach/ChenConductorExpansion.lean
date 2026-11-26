@@ -140,11 +140,11 @@ private theorem chenPair_principal_sum (P : Finset (ℕ × ℕ)) {d : ℕ} [NeZe
 
 /-- AP discrepancy for an arbitrary finite set of ordered pairs. The principal term
 counts products with a nontrivial common factor with the modulus. -/
-theorem chenPairAP_discrepancy_le (P : Finset (ℕ × ℕ)) {d a : ℕ}
+theorem chenPairAP_discrepancy_le_raw (P : Finset (ℕ × ℕ)) {d a : ℕ}
     (hd : 0<d) (ha : a.Coprime d) :
     |((P.filter (fun x => (x.1*x.2)%d=a%d)).card:ℝ) - (P.card:ℝ)/(d.totient:ℝ)| ≤
     (((P.filter (fun x => ¬(x.1*x.2).Coprime d)).card:ℝ) +
-      ∑ q ∈ d.divisors.filter (fun q => 1<q), chenMaskedPrimitiveMass P q (d/q))/(d.totient:ℝ) := by
+      ∑ χ ∈ (univ : Finset (DirichletCharacter ℂ d)).filter (·≠1), ‖∑ x ∈ P, χ ((x.1*x.2 : ℕ) : ZMod d)‖)/(d.totient:ℝ) := by
   classical
   let : NeZero d := ⟨hd.ne'⟩
   let φ : ℝ := d.totient
@@ -181,12 +181,9 @@ theorem chenPairAP_discrepancy_le (P : Finset (ℕ × ℕ)) {d a : ℕ}
     dsimp only [W]
     rw [norm_mul]
     exact mul_le_of_le_one_left (norm_nonneg _) (χ.norm_le_one _)
-  have hgroup : (∑ χ∈S,‖V χ‖) =
-      ∑ q ∈ d.divisors.filter (fun q => 1<q), chenMaskedPrimitiveMass P q (d/q) :=
-    chenNonprincipal_sum_eq_conductors P
   apply (le_div_iff₀ hφ).mpr
   change |(A.card:ℝ)-(P.card:ℝ)/φ| * φ ≤ (B.card:ℝ) + _
-  rw [mul_comm, ← hgroup]
+  rw [mul_comm]
   calc
     _ = ‖(φ:ℂ)*((A.card:ℂ)-(P.card:ℂ)/(φ:ℂ))‖ := by
       rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hφ,← Real.norm_eq_abs,← Complex.norm_real]
@@ -196,6 +193,15 @@ theorem chenPairAP_discrepancy_le (P : Finset (ℕ × ℕ)) {d a : ℕ}
     _ ≤ _ := norm_sub_le _ _
     _ ≤ (B.card:ℝ) + ∑ χ∈S,‖V χ‖ := by simpa [add_comm] using add_le_add_right hnorm ‖(B.card:ℂ)‖
 
+theorem chenPairAP_discrepancy_le (P : Finset (ℕ × ℕ)) {d a : ℕ}
+    (hd : 0<d) (ha : a.Coprime d) :
+    |((P.filter (fun x => (x.1*x.2)%d=a%d)).card:ℝ) - (P.card:ℝ)/(d.totient:ℝ)| ≤
+    (((P.filter (fun x => ¬(x.1*x.2).Coprime d)).card:ℝ) +
+      ∑ q ∈ d.divisors.filter (fun q => 1<q), chenMaskedPrimitiveMass P q (d/q))/(d.totient:ℝ) := by
+  let _ : NeZero d := ⟨hd.ne'⟩
+  have h := chenPairAP_discrepancy_le_raw P hd ha
+  rw [chenNonprincipal_sum_eq_conductors] at h
+  exact h
 /-- Regroup the divisor sum by the cofactor while keeping the original strict product cutoff. -/
 theorem chenSum_divisors_swap (D : ℕ) (F : ℕ → ℕ → ℝ) :
     (∑ d ∈ Ico 1 D, ∑ q ∈ d.divisors.filter (fun q => 1<q), F q (d/q)) =
