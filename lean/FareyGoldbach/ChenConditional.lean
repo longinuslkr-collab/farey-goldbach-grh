@@ -67,6 +67,88 @@ private theorem chenRemainder_le_reduced (N z D : ℕ) (A : Finset ℕ) (X : ℝ
   · intro d _ _
     exact abs_nonneg _
 
+noncomputable def chenCarrierMediumMass (K : ℕ) (A : Finset ℕ) (q : ℕ) : ℝ :=
+  if q∣K then 0 else (A.card:ℝ)/(q.totient:ℝ)
+
+noncomputable def chenCarrierMediumError (K z y D : ℕ) (A : Finset ℕ) : ℝ :=
+  ∑ q∈chenMediumPrimes z y,
+    ∑ d∈(Finset.Ico 1 (D/q)).filter (fun d => d∣chenSiftingProduct K z),
+      |chenAPError (chenDivisible A q) (chenCarrierMediumMass K A q) d|
+
+/-- The finite sieve bounds depend on the two carriers and on the integer
+whose prime divisors are omitted. The cutoffs still use the size N. -/
+theorem chen_finite_sieve_terms_for_carriers {θ : ℝ} (hθ : 11/24 < θ)
+    {N : ℕ} (hN : 2^24≤N) (K : ℕ) (A B : Finset ℕ) :
+    let z := chenLowerCutoff N
+    let y := chenUpperCutoff N
+    let D := chenPowerLevel θ N
+    let P := chenSiftingProduct K z
+    let P' := chenSiftingProduct K y
+    (A.card:ℝ)*linearSieveMain false P D chenDivisorDensity -
+      chenReducedError K D (chenAPError A A.card) ≤ ((chenSifted K z A).card:ℝ) ∧
+    (∑ q∈chenMediumPrimes z y, ((chenSifted K z (chenDivisible A q)).card:ℝ)) ≤
+      (A.card:ℝ)*(∑ q∈chenMediumPrimes z y,
+        if q∣K then 0 else chenDivisorDensity q*linearSieveMain true P (D/q) chenDivisorDensity) +
+      chenCarrierMediumError K z y D A ∧
+    ((chenSifted K y B).card:ℝ) ≤
+      (B.card:ℝ)*linearSieveMain true P' D chenDivisorDensity +
+      chenReducedError K D (chenAPError B B.card) := by
+  let z := chenLowerCutoff N
+  let y := chenUpperCutoff N
+  let D := chenPowerLevel θ N
+  let P := chenSiftingProduct K z
+  let P' := chenSiftingProduct K y
+  have ⟨hz,hy,hzy⟩ : 2≤z ∧ 2≤y ∧ z*y≤D := chenPowerLevel_cutoffs hθ hN
+  have hzD : z≤D := (Nat.le_mul_of_pos_right z (by omega)).trans hzy
+  have hyD : y≤D := (Nat.le_mul_of_pos_left y (by omega)).trans hzy
+  have hP (p : ℕ) (hp : p∈P.primeFactors) : p<z := by
+    rw [show P.primeFactors=chenSiftingPrimes K z from chenSiftingProduct_primeFactors K z] at hp
+    exact Finset.mem_range.mp (Finset.mem_filter.mp hp).1
+  have hP' (p : ℕ) (hp : p∈P'.primeFactors) : p<y := by
+    rw [show P'.primeFactors=chenSiftingPrimes K y from chenSiftingProduct_primeFactors K y] at hp
+    exact Finset.mem_range.mp (Finset.mem_filter.mp hp).1
+  have hfilter (w : ℕ) (C : Finset ℕ) :
+      C.filter (fun n => n.Coprime (chenSiftingProduct K w)) = chenSifted K w C := by
+    ext n
+    simp only [chenSifted,Finset.mem_filter,chenRough_iff_coprime_product]
+  have h₁ := (linearSieveBounds (chenSiftingProduct_squarefree K z) (show 1<D by omega)
+    (fun p hp => (hP p hp).trans_le hzD) A A.card chenDivisorDensity).1
+  have h₃ := (linearSieveBounds (chenSiftingProduct_squarefree K y) (show 1<D by omega)
+    (fun p hp => (hP' p hp).trans_le hyD) B B.card chenDivisorDensity).2
+  rw [hfilter] at h₁ h₃
+  refine ⟨(sub_le_sub_left (chenRemainder_le_reduced K z D A A.card) _).trans h₁,?_,
+    h₃.trans (add_le_add_right (chenRemainder_le_reduced K y D B B.card) _)⟩
+  let Q := chenMediumPrimes z y
+  let W (q : ℕ) := linearSieveMain true P (D/q) chenDivisorDensity
+  let E (q : ℕ) := linearSieveRemainder P (D/q) (chenDivisible A q) (chenCarrierMediumMass K A q)
+    chenDivisorDensity
+  have hw (q : ℕ) (hq : q∈Q) :
+      ((chenSifted K z (chenDivisible A q)).card:ℝ) ≤ chenCarrierMediumMass K A q*W q+E q := by
+    obtain ⟨hqI,hqP⟩ := Finset.mem_filter.mp hq
+    have hzq : z≤D/q := (Nat.le_div_iff_mul_le hqP.pos).2
+      ((Nat.mul_le_mul_left z (Finset.mem_Ico.mp hqI).2.le).trans hzy)
+    have hb := (linearSieveBounds (chenSiftingProduct_squarefree K z) (show 1<D/q by omega)
+      (fun p hp => (hP p hp).trans_le hzq) (chenDivisible A q) (chenCarrierMediumMass K A q)
+        chenDivisorDensity).2
+    rwa [hfilter] at hb
+  have hM : (∑ q∈Q,chenCarrierMediumMass K A q*W q) =
+      (A.card:ℝ)*(∑ q∈Q, if q∣K then 0 else chenDivisorDensity q*W q) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro q _
+    by_cases hq : q∣K
+    · simp [chenCarrierMediumMass,hq]
+    · simp only [chenCarrierMediumMass,hq,ite_false,chenDivisorDensity]
+      ring
+  have hE : (∑ q∈Q, E q) = chenCarrierMediumError K z y D A := by
+    unfold chenCarrierMediumError
+    apply Finset.sum_congr rfl
+    intro q _
+    exact chenRemainder_eq_sum ..
+  change (∑ q∈Q, ((chenSifted K z (chenDivisible A q)).card:ℝ)) ≤ _
+  calc _ ≤ ∑ q∈Q, (chenCarrierMediumMass K A q*W q+E q) := Finset.sum_le_sum hw
+       _ = _ := by rw [Finset.sum_add_distrib,hM,hE]
+
 private theorem chen_finite_sieve_terms {θ : ℝ} (hθ : 11/24 < θ) {N : ℕ} (hN : 2^24≤N) :
     ((chenA N).card:ℝ)*chenLowerPolynomial θ N -
       chenReducedError N (chenPowerLevel θ N) (chenPrimeAPError N) ≤ chenFloorLowerTerm N ∧
@@ -74,66 +156,11 @@ private theorem chen_finite_sieve_terms {θ : ℝ} (hθ : 11/24 < θ) {N : ℕ} 
       chenMediumError N (chenPowerLevel θ N) ∧
     chenFloorSwitchedTerm N ≤
       ((chenUnrestrictedB N (chenLowerCutoff N) (chenUpperCutoff N)).card:ℝ)*chenSwitchedPolynomial θ N +
-      chenReducedError N (chenPowerLevel θ N) (chenSwitchingAPError N) := by
-  let z := chenLowerCutoff N
-  let y := chenUpperCutoff N
-  let D := chenPowerLevel θ N
-  let A := chenA N
-  let B := chenUnrestrictedB N z y
-  let P := chenSiftingProduct N z
-  let P' := chenSiftingProduct N y
-  have ⟨hz,hy,hzy⟩ : 2≤z ∧ 2≤y ∧ z*y≤D := chenPowerLevel_cutoffs hθ hN
-  have hzD : z≤D := (Nat.le_mul_of_pos_right z (by omega)).trans hzy
-  have hyD : y≤D := (Nat.le_mul_of_pos_left y (by omega)).trans hzy
-  have hP (p : ℕ) (hp : p∈P.primeFactors) : p<z := by
-    rw [show P.primeFactors=chenSiftingPrimes N z from chenSiftingProduct_primeFactors N z] at hp
-    exact Finset.mem_range.mp (Finset.mem_filter.mp hp).1
-  have hP' (p : ℕ) (hp : p∈P'.primeFactors) : p<y := by
-    rw [show P'.primeFactors=chenSiftingPrimes N y from chenSiftingProduct_primeFactors N y] at hp
-    exact Finset.mem_range.mp (Finset.mem_filter.mp hp).1
-  have hfilter (w : ℕ) (C : Finset ℕ) :
-      C.filter (fun n => n.Coprime (chenSiftingProduct N w)) = chenSifted N w C := by
-    ext n
-    simp only [chenSifted,Finset.mem_filter,chenRough_iff_coprime_product]
-  have h₁ := (linearSieveBounds (chenSiftingProduct_squarefree N z) (show 1<D by omega)
-    (fun p hp => (hP p hp).trans_le hzD) A A.card chenDivisorDensity).1
-  have h₃ := (linearSieveBounds (chenSiftingProduct_squarefree N y) (show 1<D by omega)
-    (fun p hp => (hP' p hp).trans_le hyD) B B.card chenDivisorDensity).2
-  rw [hfilter] at h₁ h₃
-  refine ⟨(sub_le_sub_left (chenRemainder_le_reduced N z D A A.card) _).trans h₁,?_,
-    h₃.trans (add_le_add_right (chenRemainder_le_reduced N y D B B.card) _)⟩
-  let Q := chenMediumPrimes z y
-  let W (q : ℕ) := linearSieveMain true P (D/q) chenDivisorDensity
-  let E (q : ℕ) := linearSieveRemainder P (D/q) (chenDivisible A q) (chenMediumMass N q)
-    chenDivisorDensity
-  have hw (q : ℕ) (hq : q∈Q) :
-      ((chenSifted N z (chenDivisible A q)).card:ℝ) ≤ chenMediumMass N q*W q+E q := by
-    obtain ⟨hqI,hqP⟩ := Finset.mem_filter.mp hq
-    have hzq : z≤D/q := (Nat.le_div_iff_mul_le hqP.pos).2
-      ((Nat.mul_le_mul_left z (Finset.mem_Ico.mp hqI).2.le).trans hzy)
-    have hb := (linearSieveBounds (chenSiftingProduct_squarefree N z) (show 1<D/q by omega)
-      (fun p hp => (hP p hp).trans_le hzq) (chenDivisible A q) (chenMediumMass N q)
-        chenDivisorDensity).2
-    rwa [hfilter] at hb
-  have hM : (∑ q∈Q,chenMediumMass N q*W q) = (A.card:ℝ)*chenMediumPolynomial θ N := by
-    unfold chenMediumPolynomial
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro q _
-    by_cases hq : q∣N
-    · simp [chenMediumMass,hq]
-    · simp only [chenMediumMass,hq,ite_false,chenDivisorDensity,W,A,P,D,z]
-      ring
-  have hE : (∑ q∈Q, E q) = chenMediumError N D := by
-    unfold chenMediumError
-    apply Finset.sum_congr rfl
-    intro q _
-    exact chenRemainder_eq_sum ..
-  change (∑ q∈Q, ((chenSifted N z (chenDivisible A q)).card:ℝ)) ≤ _
-  calc _ ≤ ∑ q∈Q, (chenMediumMass N q*W q+E q) := Finset.sum_le_sum hw
-       _ = _ := by rw [Finset.sum_add_distrib,hM,hE]
+      chenReducedError N (chenPowerLevel θ N) (chenSwitchingAPError N) :=
+  chen_finite_sieve_terms_for_carriers hθ hN N (chenA N)
+    (chenUnrestrictedB N (chenLowerCutoff N) (chenUpperCutoff N))
 
-private theorem chen_coeff_pos {θ : ℝ} (hθ : 11/24<θ) :
+theorem chen_coeff_pos {θ : ℝ} (hθ : 11/24<θ) :
     0<chenLowerMainCoeff θ ∧ 0≤chenMediumMainCoeff θ ∧ 0<2/θ := by
   have hθp : 0<θ := by linarith
   have h₃ : 0<3*θ-1 := by linarith
@@ -144,14 +171,14 @@ private theorem chen_coeff_pos {θ : ℝ} (hθ : 11/24<θ) :
     apply Real.log_nonneg
     exact (one_le_div h₃).2 (by linarith)
 
-private theorem chenSwitchIntegral_nonneg : 0≤chenSwitchIntegral := by
+theorem chenSwitchIntegral_nonneg : 0≤chenSwitchIntegral := by
   unfold chenSwitchIntegral
   apply intervalIntegral.integral_nonneg (by norm_num)
   intro t ht
   exact div_nonneg (Real.log_nonneg (by linarith [ht.2]))
     (mul_nonneg (by linarith [ht.1]) (by linarith [ht.2]))
 
-private theorem profile_budget {a m b c ε : ℝ} (ha : 0<a) (hm : 0≤m)
+theorem chen_profile_budget {a m b c ε : ℝ} (ha : 0<a) (hm : 0≤m)
     (hb : 0≤b) (hc : 0≤c) (hε : 0<ε) :
     ∃ δ : ℝ, 0<δ ∧ δ≤1 ∧ δ≤a ∧
       a-ε≤(1-δ)*(a-δ)-2*δ ∧
@@ -188,7 +215,7 @@ theorem chenSieveTerms_of_distributions_and_comparisons {θ : ℝ} (hθ : 11/24<
   let c := chenSwitchIntegral
   have ⟨ha,hm,hb⟩ : 0<a ∧ 0≤m ∧ 0<b := chen_coeff_pos hθ
   have hc : 0≤c := chenSwitchIntegral_nonneg
-  obtain ⟨δ,hd,hd₁,hda,hbud₁,hbud₂,hbud₃⟩ := profile_budget ha hm hb.le hc hε
+  obtain ⟨δ,hd,hd₁,hda,hbud₁,hbud₂,hbud₃⟩ := chen_profile_budget ha hm hb.le hc hε
   obtain ⟨hπ,hApr⟩ := hA
   obtain ⟨hBmass,hBpr⟩ := hB
   have hπlo := hπ.eventually (Ioi_mem_nhds (show (1:ℝ)-δ<1 by linarith))

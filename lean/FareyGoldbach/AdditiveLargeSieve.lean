@@ -156,16 +156,16 @@ private lemma reduced_center_sep {Q : ℕ} {c d : RatCenter} (hc : c∈centers Q
   exact (one_div_le_one_div_of_le (mul_pos hq hr) hmul).trans
     ((ratCenter_separation hne).trans (by simpa using abs_wrap_le_abs_sub_int (c.val-d.val) 0))
 
-private theorem range_center_large_sieve (N Q : ℕ) (b : ℕ→ℂ) :
-    (∑ c ∈ centers Q, ‖∑ j ∈ Finset.range N,b j*e (c.val*(j:ℝ))‖^2) ≤
-      50*((N:ℝ)+(Q:ℝ)^2)*(∑ j ∈ Finset.range N, ‖b j‖^2) := by
-  by_cases hQ : Q=0
-  · subst Q; simp [centers]; positivity
-  let h := 1/(8*(N:ℝ)+(Q:ℝ)^2)
-  have hq : 0<(Q:ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hQ)
+private theorem separated_range_large_sieve {ι : Type*} (S : Finset ι) (x : ι → ℝ)
+    {P : ℝ} (hP : 0 < P) (h0 : ∀ i∈S, 0≤x i)
+    (h1 : ∀ i∈S, x i+1/P≤1)
+    (hsep : ∀ i∈S, ∀ j∈S, i≠j → 1/P≤|x i-x j|)
+    (N : ℕ) (b : ℕ→ℂ) :
+    (∑ c ∈ S, ‖∑ j ∈ Finset.range N,b j*e (x c*(j:ℝ))‖^2) ≤
+      50*((N:ℝ)+P)*(∑ j ∈ Finset.range N, ‖b j‖^2) := by
+  let h := 1/(8*(N:ℝ)+P)
   have hh : 0<h := by dsimp [h]; positivity
-  have hδ : h≤1/(Q:ℝ)^2 :=
-    one_div_le_one_div_of_le (sq_pos_of_pos hq) (le_add_of_nonneg_left (by positivity))
+  have hδ : h≤1/P := one_div_le_one_div_of_le hP (le_add_of_nonneg_left (by positivity))
   let F (t : ℝ) := ∑ j ∈ Finset.range N,b j*e (t*(j:ℝ))
   let f (j : ℕ) := b j*(2*(Real.pi:ℂ)*(j:ℂ)*Complex.I)
   let D (t : ℝ) := ∑ j ∈ Finset.range N,f j*e (t*(j:ℝ))
@@ -173,14 +173,12 @@ private theorem range_center_large_sieve (N Q : ℕ) (b : ℕ→ℂ) :
     continuous_sum_finset _ fun j _ => continuous_const.mul (by simpa only [mul_comm] using continuous_e_mul (j:ℝ))
   have hcD : Continuous D :=
     continuous_sum_finset _ fun j _ => continuous_const.mul (by simpa only [mul_comm] using continuous_e_mul (j:ℝ))
-  have h0 (c) (hc : c∈centers Q) : 0≤c.val := (reduced_center_bound hc).1
-  have h1 (c) (hc : c∈centers Q) : c.val+h≤1 :=
-    (add_le_add_right hδ c.val).trans (reduced_center_bound hc).2
-  have hsep (c) (hc : c∈centers Q) (d) (hd : d∈centers Q) (hne : c≠d) :
-      h≤|c.val-d.val| := hδ.trans (reduced_center_sep hc hd hne)
-  have hF := sum_disjoint_interval_le (centers Q) RatCenter.val hh h0 h1 hsep (hcF.norm.pow 2)
+  have h1' (i) (hi : i∈S) : x i+h≤1 := (add_le_add_right hδ _).trans (h1 i hi)
+  have hsep' (i) (hi : i∈S) (j) (hj : j∈S) (hne : i≠j) :
+      h≤|x i-x j| := hδ.trans (hsep i hi j hj hne)
+  have hF := sum_disjoint_interval_le S x hh h0 h1' hsep' (hcF.norm.pow 2)
     (fun t => sq_nonneg ‖F t‖)
-  have hD := sum_disjoint_interval_le (centers Q) RatCenter.val hh h0 h1 hsep (hcD.norm.pow 2)
+  have hD := sum_disjoint_interval_le S x hh h0 h1' hsep' (hcD.norm.pow 2)
     (fun t => sq_nonneg ‖D t‖)
   let A := ∑ j ∈ Finset.range N, ‖b j‖^2
   have hA : 0≤A := Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -200,11 +198,11 @@ private theorem range_center_large_sieve (N Q : ℕ) (b : ℕ→ℂ) :
     have hn := pow_le_pow_left₀ (norm_nonneg _) hnorm 2
     nlinarith only [mul_le_mul_of_nonneg_left hn (sq_nonneg ‖b j‖)]
   have hd : ∀ t, HasDerivAt F (D t) t := hasDerivAt_trig b
-  change ∑ c ∈ centers Q, ‖F c.val‖^2 ≤ _
+  change ∑ c ∈ S, ‖F (x c)‖^2 ≤ _
   calc
-    _ ≤ ∑ c ∈ centers Q, ((2/h)*(∫ t in c.val..c.val+h,‖F t‖^2)+
-        (2*h)*(∫ t in c.val..c.val+h,‖D t‖^2)) := Finset.sum_le_sum fun c _ =>
-          trig_sample hcF hcD hd hh c.val
+    _ ≤ ∑ c ∈ S, ((2/h)*(∫ t in x c..x c+h,‖F t‖^2)+
+        (2*h)*(∫ t in x c..x c+h,‖D t‖^2)) := Finset.sum_le_sum fun c _ =>
+          trig_sample hcF hcD hd hh (x c)
     _ ≤ (2/h)*A+(2*h)*(64*(N:ℝ)^2*A) := by
       rw [Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum]
       exact add_le_add (mul_le_mul_of_nonneg_left (hF.trans_eq (integral_norm_sq_trigPoly N b)) (by positivity))
@@ -212,11 +210,11 @@ private theorem range_center_large_sieve (N Q : ℕ) (b : ℕ→ℂ) :
     _ ≤ _ := by
       have hmul : (8*(N:ℝ))*h≤1 := by
         dsimp only [h]; rw [mul_one_div]; exact (div_le_one (by positivity)).mpr
-          (le_add_of_nonneg_right (sq_nonneg (Q:ℝ)))
-      have he : 2/h=2*(8*(N:ℝ)+(Q:ℝ)^2) := by dsimp [h]; field_simp
+          (le_add_of_nonneg_right hP.le)
+      have he : 2/h=2*(8*(N:ℝ)+P) := by dsimp [h]; field_simp
       rw [he]
       have hmul' := mul_le_mul_of_nonneg_right hmul (show 0≤(N:ℝ)*A by positivity)
-      have hQ' : 0≤(Q:ℝ)^2*A := by positivity
+      have hQ' : 0≤P*A := by positivity
       have hN' : 0≤(N:ℝ)*A := by positivity
       nlinarith only [hmul',hN',hQ']
 
@@ -251,21 +249,24 @@ private lemma sum_range_shift {G : Type*} [AddCommMonoid G] (M N : ℕ) (f : ℕ
   · intro j _
     rfl
 
-/-- An effective additive large sieve, uniform in the left endpoint (M). -/
-theorem additive_large_sieve (M N Q : ℕ) (a : ℕ → ℂ) :
-    (∑ q ∈ Finset.Icc 1 Q, ∑ b ∈ coprimeClasses q,
-      ‖∑ n ∈ Finset.Ioc M (M+N), a n * e ((n:ℝ)*b/q)‖^2) ≤
-    50*((N:ℝ)+(Q:ℝ)^2)*(∑ n ∈ Finset.Ioc M (M+N), ‖a n‖^2) := by
-  have hn (c : RatCenter) :
-      ‖∑ j ∈ Finset.range N, a (M+1+j) * e (c.val*(j:ℝ))‖^2 =
-      ‖∑ n ∈ Finset.Ioc M (M+N), a n * e ((n:ℝ)*c.a/c.q)‖^2 := by
-    have hs : (∑ n ∈ Finset.Ioc M (M+N), a n*e ((n:ℝ)*c.a/c.q)) =
-        e (c.val*((M+1:ℕ):ℝ))*(∑ j ∈ Finset.range N,a (M+1+j)*e (c.val*(j:ℝ))) := by
+/-- The additive large sieve on a finite separated set. Each sampling interval starts
+at its frequency, so the endpoint hypothesis is the right-hand margin within one period. -/
+theorem separated_large_sieve {ι : Type*} (S : Finset ι) (x : ι → ℝ)
+    {P : ℝ} (hP : 0 < P) (h0 : ∀ i∈S, 0≤x i)
+    (h1 : ∀ i∈S, x i+1/P≤1)
+    (hsep : ∀ i∈S, ∀ j∈S, i≠j → 1/P≤|x i-x j|)
+    (M N : ℕ) (a : ℕ→ℂ) :
+    (∑ c ∈ S, ‖∑ n ∈ Finset.Ioc M (M+N), a n * e ((n:ℝ)*x c)‖^2) ≤
+      50*((N:ℝ)+P)*(∑ n ∈ Finset.Ioc M (M+N), ‖a n‖^2) := by
+  have hn (c : ι) :
+      ‖∑ j ∈ Finset.range N, a (M+1+j) * e (x c*(j:ℝ))‖^2 =
+      ‖∑ n ∈ Finset.Ioc M (M+N), a n * e ((n:ℝ)*x c)‖^2 := by
+    have hs : (∑ n ∈ Finset.Ioc M (M+N), a n*e ((n:ℝ)*x c)) =
+        e (x c*((M+1:ℕ):ℝ))*(∑ j ∈ Finset.range N,a (M+1+j)*e (x c*(j:ℝ))) := by
       rw [←sum_range_shift,Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j _
-      have he : ((M+1+j:ℕ):ℝ)*c.a/c.q = c.val*((M+1:ℕ):ℝ) + c.val*(j:ℝ) := by
-        unfold RatCenter.val
+      have he : ((M+1+j:ℕ):ℝ)*x c = x c*((M+1:ℕ):ℝ) + x c*(j:ℝ) := by
         push_cast
         ring
       rw [he,e_add]
@@ -274,8 +275,22 @@ theorem additive_large_sieve (M N Q : ℕ) (a : ℕ → ℂ) :
   have hmass : (∑ j ∈ Finset.range N, ‖a (M+1+j)‖^2) =
       ∑ n ∈ Finset.Ioc M (M+N), ‖a n‖^2 := by
     exact sum_range_shift M N (fun n => ‖a n‖^2)
-  have hb := range_center_large_sieve N Q (fun j => a (M+1+j))
+  have hb := separated_range_large_sieve S x hP h0 h1 hsep N (fun j => a (M+1+j))
   simp_rw [hn,hmass] at hb
+  exact hb
+
+/-- An effective additive large sieve, uniform in the left endpoint (M). -/
+theorem additive_large_sieve (M N Q : ℕ) (a : ℕ → ℂ) :
+    (∑ q ∈ Finset.Icc 1 Q, ∑ b ∈ coprimeClasses q,
+      ‖∑ n ∈ Finset.Ioc M (M+N), a n * e ((n:ℝ)*b/q)‖^2) ≤
+    50*((N:ℝ)+(Q:ℝ)^2)*(∑ n ∈ Finset.Ioc M (M+N), ‖a n‖^2) := by
+  by_cases hQ : Q=0
+  · subst Q; simp; positivity
+  have hqp : 0<(Q:ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hQ)
+  have hb := separated_large_sieve (centers Q) RatCenter.val (sq_pos_of_pos hqp)
+    (fun _ hc => (reduced_center_bound hc).1) (fun _ hc => (reduced_center_bound hc).2)
+    (fun _ hc _ hd hne => reduced_center_sep hc hd hne) M N a
+  simp only [RatCenter.val, ←mul_div_assoc] at hb
   rwa [sum_over_centers Q (fun q b => ‖∑ n ∈ Finset.Ioc M (M+N), a n*e ((n:ℝ)*b/q)‖^2)] at hb
 
 end FareyGoldbach

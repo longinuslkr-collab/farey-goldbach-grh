@@ -88,14 +88,14 @@ theorem chenRough_primeFactors {N z a : ℕ} (hr : chenRough N z a) (hcop : a.Co
   exact hr q (Finset.mem_range.mpr h) hp
     (fun hqN ↦ Nat.not_coprime_of_dvd_of_dvd hp.one_lt hd hqN hcop) hd
 
-private theorem incident_sum (N z y : ℕ) :
-    (∑ a ∈ chenSifted N z (chenA N), ((chenMediumPrimes z y).filter (· ∣ a)).card) =
-      ∑ q ∈ chenMediumPrimes z y, (chenSifted N z (chenDivisible (chenA N) q)).card := by
+theorem chen_sifted_incident_sum (N z y : ℕ) (A : Finset ℕ) :
+    (∑ a ∈ chenSifted N z A, ((chenMediumPrimes z y).filter (· ∣ a)).card) =
+      ∑ q ∈ chenMediumPrimes z y, (chenSifted N z (chenDivisible A q)).card := by
   classical
   calc
-    _ = ∑ a ∈ chenSifted N z (chenA N), ∑ q ∈ chenMediumPrimes z y,
+    _ = ∑ a ∈ chenSifted N z A, ∑ q ∈ chenMediumPrimes z y,
           if q ∣ a then (1:ℕ) else 0 := by simp
-    _ = ∑ q ∈ chenMediumPrimes z y, ∑ a ∈ chenSifted N z (chenA N),
+    _ = ∑ q ∈ chenMediumPrimes z y, ∑ a ∈ chenSifted N z A,
           if q ∣ a then (1:ℕ) else 0 := Finset.sum_comm
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -136,7 +136,7 @@ private theorem mem_switched_sift {N z y a u v w : ℕ} (haN : a≤N) (hp : (N-a
     have hq' := Finset.mem_range.mp hq
     omega
 
-private theorem two_charges {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
+theorem two_charges {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
     (ha : a ∈ chenSifted N z (chenA N)) :
     2 ≤ 2*(if IsAlmostPrimeTwo a then 1 else 0) +
       ((chenMediumPrimes z y).filter (· ∣ a)).card +
@@ -191,7 +191,7 @@ theorem chen_switching_twice {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
   have hBad : (A.filter (·∈chenBadSet N z y)).card ≤ (chenBadSet N z y).card :=
     Finset.card_le_card (fun _ ha ↦ (Finset.mem_filter.mp ha).2)
   have hRef := reflected_card N z y
-  have hInc := incident_sum N z y
+  have hInc := chen_sifted_incident_sum N z y (chenA N)
   dsimp only [A,B] at *
   omega
 

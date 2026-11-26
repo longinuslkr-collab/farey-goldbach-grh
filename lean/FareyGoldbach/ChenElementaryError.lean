@@ -101,7 +101,7 @@ noncomputable def chenUpperCutoff (N : ℕ) : ℕ := ⌊(N:ℝ)^(1/3:ℝ)⌋₊
 noncomputable def chenElementaryError (N : ℕ) : ℝ :=
   (chenBadSet N (chenLowerCutoff N) (chenUpperCutoff N)).card
 
-private theorem floor_cutoff_cube {N : ℕ} (hN : 2^24≤N) :
+theorem floor_cutoff_cube {N : ℕ} (hN : 2^24≤N) :
     N<(chenUpperCutoff N+1)^3 ∧ 3≤chenUpperCutoff N := by
   let s := (N:ℝ)^(1/3:ℝ)
   have hs : 0≤s := by dsimp [s]; positivity
