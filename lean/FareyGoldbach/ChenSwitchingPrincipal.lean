@@ -75,19 +75,18 @@ theorem chenPair_nonCoprime_card_le (P : Finset (ℕ×ℕ)) {N z d : ℕ}
     _ ≤ ∑ _p∈U, (N:ℝ)/z := Finset.sum_le_sum hcard
     _ = _ := by simp [U]
 
-theorem chenPair_principal_correction (P : Finset (ℕ×ℕ)) {N z D : ℕ}
-    (hN : 1≤N) (hz : 0<z) (hD : D≤N)
+theorem chenPair_principal_correction_for (P : Finset (ℕ×ℕ)) {N z D : ℕ}
+    (hN : 1≤N) (hz : 0<z) (hD : D≤N) (R : Finset ℕ) (hR₀ : R⊆Finset.Ico 1 D)
     (hinj : Set.InjOn (fun x : ℕ×ℕ => x.1*x.2) P)
     (hprod : ∀ x∈P, 0<x.1*x.2 ∧ x.1*x.2≤N)
     (hrough : ∀ x∈P, ∀ p : ℕ, p.Prime → p∣x.1*x.2 → z≤p) :
-    (∑ d ∈ (Finset.Ico 1 D).filter (fun d => d.Coprime N),
+    (∑ d ∈ R,
       ((P.filter fun x => ¬(x.1*x.2).Coprime d).card:ℝ)/(d.totient:ℝ))≤
         4*(chenSwitchLog N)^3*((N:ℝ)/z) := by
-  let R := (Finset.Ico 1 D).filter (fun d => d.Coprime N)
   let L := chenSwitchLog N
   have hL : 0≤L := zero_le_one.trans (one_le_chenSwitchLog hN)
   have hR : R⊆Finset.Icc 1 N := fun d hd => by
-    obtain ⟨h₁,h₂⟩ := Finset.mem_Ico.mp (Finset.mem_filter.mp hd).1
+    obtain ⟨h₁,h₂⟩ := Finset.mem_Ico.mp (hR₀ hd)
     exact Finset.mem_Icc.mpr ⟨h₁,h₂.le.trans hD⟩
   have hf (d : ℕ) (hd : d∈R) : ((P.filter fun x => ¬(x.1*x.2).Coprime d).card:ℝ)≤
       (2*L)*((N:ℝ)/z) := by
@@ -109,5 +108,15 @@ theorem chenPair_principal_correction (P : Finset (ℕ×ℕ)) {N z D : ℕ}
           exact (Finset.sum_le_sum_of_subset_of_nonneg hR (fun _ _ _ => by positivity)).trans
             (chen_sum_inv_totient_le hN)
     _ = _ := by dsimp only [L]; ring
+
+theorem chenPair_principal_correction (P : Finset (ℕ×ℕ)) {N z D : ℕ}
+    (hN : 1≤N) (hz : 0<z) (hD : D≤N)
+    (hinj : Set.InjOn (fun x : ℕ×ℕ => x.1*x.2) P)
+    (hprod : ∀ x∈P, 0<x.1*x.2 ∧ x.1*x.2≤N)
+    (hrough : ∀ x∈P, ∀ p : ℕ, p.Prime → p∣x.1*x.2 → z≤p) :
+    (∑ d ∈ (Finset.Ico 1 D).filter (fun d => d.Coprime N),
+      ((P.filter fun x => ¬(x.1*x.2).Coprime d).card:ℝ)/(d.totient:ℝ))≤
+        4*(chenSwitchLog N)^3*((N:ℝ)/z) :=
+  chenPair_principal_correction_for P hN hz hD _ (Finset.filter_subset ..) hinj hprod hrough
 
 end FareyGoldbach

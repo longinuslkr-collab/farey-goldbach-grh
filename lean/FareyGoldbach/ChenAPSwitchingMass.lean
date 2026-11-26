@@ -62,10 +62,10 @@ theorem chenAP_switching_mass_discrepancy_of_dirichletGRH (hGRH : DirichletGRH) 
   rw [chenAPUnrestrictedB_card_eq_pair_filter,chenUnrestrictedB_card_eq_pairs]
   exact h.trans havg
 
-theorem chenAP_switching_mass_of_dirichletGRH {δ : ℝ} (hδ : 0<δ) (hδ' : δ<1/8)
+theorem chenAP_switching_product_mass_of_dirichletGRH {δ : ℝ} (hδ : 0<δ) (hδ' : δ<1/8)
     (hGRH : DirichletGRH) {ε : ℝ} (hε : 0<ε) :
-    ∀ᶠ N : ℕ in atTop, Even N → ∀ r b₁ b₂ : ℕ, 0<r → (r:ℝ)≤(N:ℝ)^δ →
-      b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+    ∀ᶠ N : ℕ in atTop, ∀ r b₂ : ℕ, 0<r → (r:ℝ)≤(N:ℝ)^δ →
+      b₂.Coprime r →
       ((chenAPUnrestrictedB N r b₂ (chenLowerCutoff N) (chenUpperCutoff N)).card:ℝ)≤
         (chenSwitchIntegral+ε)*chenAPMassScale N r := by
   obtain ⟨K,hK,hdisc⟩ := chenAP_switching_mass_discrepancy_of_dirichletGRH hGRH
@@ -73,7 +73,7 @@ theorem chenAP_switching_mass_of_dirichletGRH {δ : ℝ} (hδ : 0<δ) (hδ' : δ
   have hbudget := chenAP_log_power_absorb (δ:=δ) (β:=7/8) 3 1 (by linarith) hK.le he
   have hza := eventually_rpow_add_one_le_powerLevel hδ.le hδ'
   filter_upwards [chen_switching_mass_of_dirichletGRH hGRH (ε/2) he,chenSwitching_cutoffs_eventually,
-    hza,hbudget,eventually_ge_atTop (2:ℕ)] with N hm hcuts hz hbudget hN _ r b₁ b₂ hr hrN _ hb₂ _
+    hza,hbudget,eventually_ge_atTop (2:ℕ)] with N hm hcuts hz hbudget hN r b₂ hr hrN hb₂
   have hN₁ : (1:ℝ)≤N := Nat.one_le_cast.mpr (by omega)
   have hrN' : r≤N := by
     apply (Nat.cast_le (α:=ℝ)).mp
@@ -93,5 +93,14 @@ theorem chenAP_switching_mass_of_dirichletGRH {δ : ℝ} (hδ : 0<δ) (hδ' : δ
           (ε/2)*chenAPMassScale N r :=
       add_le_add (div_le_div_of_nonneg_right hm hφ) hsmall
     _ = _ := by unfold chenAPMassScale; ring
+
+theorem chenAP_switching_mass_of_dirichletGRH {δ : ℝ} (hδ : 0<δ) (hδ' : δ<1/8)
+    (hGRH : DirichletGRH) {ε : ℝ} (hε : 0<ε) :
+    ∀ᶠ N : ℕ in atTop, Even N → ∀ r b₁ b₂ : ℕ, 0<r → (r:ℝ)≤(N:ℝ)^δ →
+      b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+      ((chenAPUnrestrictedB N r b₂ (chenLowerCutoff N) (chenUpperCutoff N)).card:ℝ)≤
+        (chenSwitchIntegral+ε)*chenAPMassScale N r := by
+  filter_upwards [chenAP_switching_product_mass_of_dirichletGRH hδ hδ' hGRH hε] with N h _ r _ b₂ hr hrN _ hb₂ _
+  exact h r b₂ hr hrN hb₂
 
 end FareyGoldbach

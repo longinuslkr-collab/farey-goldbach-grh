@@ -83,10 +83,10 @@ theorem chen_balanced_mass_unconditional {η : ℝ} (hη : 0<η) (hη' : η<1/6)
   exact (show ((chenBalancedB N z).card:ℝ)≤chenBalancedPrimeMajorant N z by
     simpa [chenAPBalancedB,Nat.mod_one] using h₀).trans h
 
-theorem chen_ap_balanced_mass_of_dirichletGRH {η δ : ℝ} (hη : 0<η) (hη' : η<1/6)
+theorem chen_ap_balanced_product_mass_of_dirichletGRH {η δ : ℝ} (hη : 0<η) (hη' : η<1/6)
     (hδ : 0<δ) (hδ' : δ<1/8) (hGRH : DirichletGRH) {ε : ℝ} (hε : 0<ε) :
-    ∀ᶠ N : ℕ in atTop, Even N → ∀ r b₁ b₂ : ℕ, 0<r → (r:ℝ)≤(N:ℝ)^δ →
-      b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+    ∀ᶠ N : ℕ in atTop, ∀ r b₂ : ℕ, 0<r → (r:ℝ)≤(N:ℝ)^δ →
+      b₂.Coprime r →
       ((chenAPBalancedB N r b₂ (chenPowerLevel (1/2-η) N)).card:ℝ)≤
         (2*Real.log (1/(1-2*η))+ε)*chenAPMassScale N r := by
   obtain ⟨C,hC,hprime⟩ := primeAP_count_of_dirichletGRH hGRH
@@ -96,7 +96,7 @@ theorem chen_ap_balanced_mass_of_dirichletGRH {η δ : ℝ} (hη : 0<η) (hη' :
   have hy := eventually_rpow_add_one_le_powerLevel (a:=δ) (b:=1/2) hδ.le (by linarith)
   have hy₂ := (chenPowerLevel_tendsto_atTop (by norm_num : (0:ℝ)<1/2)).eventually_ge_atTop 2
   filter_upwards [chen_balanced_prime_majorant hη hη' he,hbudget,hz,hy,hy₂,
-    eventually_ge_atTop (2:ℕ)] with N hmain hbudget hz hy hy₂ hN _ r b₁ b₂ hr hrN _ hb _
+    eventually_ge_atTop (2:ℕ)] with N hmain hbudget hz hy hy₂ hN r b₂ hr hrN hb
   let z := chenPowerLevel (1/2-η) N
   let y := chenPowerLevel (1/2) N
   let S := chenBalancedFirstBand N z
@@ -148,5 +148,14 @@ theorem chen_ap_balanced_mass_of_dirichletGRH {η δ : ℝ} (hη : 0<η) (hη' :
              (ε/2)*chenAPMassScale N r :=
              add_le_add (div_le_div_of_nonneg_right hmain hφ) (herror.trans hsmall)
        _ = _ := by unfold chenAPMassScale; ring
+
+theorem chen_ap_balanced_mass_of_dirichletGRH {η δ : ℝ} (hη : 0<η) (hη' : η<1/6)
+    (hδ : 0<δ) (hδ' : δ<1/8) (hGRH : DirichletGRH) {ε : ℝ} (hε : 0<ε) :
+    ∀ᶠ N : ℕ in atTop, Even N → ∀ r b₁ b₂ : ℕ, 0<r → (r:ℝ)≤(N:ℝ)^δ →
+      b₁.Coprime r → b₂.Coprime r → N%r=(b₁+b₂)%r →
+      ((chenAPBalancedB N r b₂ (chenPowerLevel (1/2-η) N)).card:ℝ)≤
+        (2*Real.log (1/(1-2*η))+ε)*chenAPMassScale N r := by
+  filter_upwards [chen_ap_balanced_product_mass_of_dirichletGRH hη hη' hδ hδ' hGRH hε] with N h _ r _ b₂ hr hrN _ hb₂ _
+  exact h r b₂ hr hrN hb₂
 
 end FareyGoldbach

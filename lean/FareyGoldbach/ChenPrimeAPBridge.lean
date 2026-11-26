@@ -37,15 +37,17 @@ private theorem bvPrime_budget {D L l s n ε : ℝ}
     (mul_le_mul_of_nonneg_left h₁ hD) (mul_le_mul_of_nonneg_left h₂ hD)) (by positivity : 0≤2*L^2)
   linarith only [hsig,hsmall,hlarge]
 
-theorem chen_prime_reduced_error_of_primitive_mangoldt (hBV : ChenPrimitiveMangoldtBV)
+theorem bv_prime_classes_of_primitive_mangoldt (hBV : ChenPrimitiveMangoldtBV)
     {θ : ℝ} (hθ : 11/24<θ) (hh : θ<1/2) (ε : ℝ) (hε : 0<ε) :
-    ∀ᶠ N : ℕ in atTop, chenReducedError N (chenPowerLevel θ N) (chenPrimeAPError N) ≤
+    ∀ᶠ N : ℕ in atTop, ∀ (K : ℕ) (a : ℕ→ℕ), (∀ d, 0<d → d.Coprime K → (a d).Coprime d) →
+      chenReducedError K (chenPowerLevel θ N) (fun d => ((N.primesLE.filter fun p => p%d=a d%d).card:ℝ) -
+        (N.primeCounting:ℝ)/(d.totient:ℝ)) ≤
       ε*chenLogScale N := by
   have hβ : θ+1/2<1 := by linarith only [hh]
   have hg := chenSwitching_budget_small hβ (C:=12) (by norm_num) (by positivity : 0<ε/2)
   have hlog := (Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R:=ℝ))).eventually_ge_atTop 2
   filter_upwards [hBV θ hθ hh (ε/72) (by positivity),hg,hlog,eventually_ge_atTop (3:ℕ)] with
-    N hBV' hsmall hlog hN
+    N hBV' hsmall hlog hN K a ha
   change 2≤Real.log (N:ℝ) at hlog
   let D := chenPowerLevel θ N
   let L := chenSwitchLog N
@@ -60,7 +62,7 @@ theorem chen_prime_reduced_error_of_primitive_mangoldt (hBV : ChenPrimitiveMango
   have hlt : l≤L := log_le_chenSwitchLog hn
   have hD : 0≤(D:ℝ) := Nat.cast_nonneg _
   have hB := bvPrime_average_le hlog hn hBV'
-  have hb := bvReducedPrimeError_of_average hn hDp (by positivity) hB
+  have hb := bvReducedPrimeClasses_of_average K a ha hn hDp (by positivity) hB
   have hsum := bvPrime_budget hD hL hl hlt (chenSwitchLog_le_three_log hN) hs hnr.le hε.le
   have hprod : (D:ℝ)*s≤(N:ℝ)^(θ+1/2) := by
     dsimp only [D,s]
@@ -79,5 +81,13 @@ theorem chen_prime_reduced_error_of_primitive_mangoldt (hBV : ChenPrimitiveMango
     _ ≤ ε/2*chenLogScale N + 12*((D:ℝ)*s)*L^3 := hsum
     _ ≤ ε/2*chenLogScale N + ε/2*chenLogScale N := add_le_add_right herr _
     _ = _ := by ring
+
+theorem chen_prime_reduced_error_of_primitive_mangoldt (hBV : ChenPrimitiveMangoldtBV)
+    {θ : ℝ} (hθ : 11/24<θ) (hh : θ<1/2) (ε : ℝ) (hε : 0<ε) :
+    ∀ᶠ N : ℕ in atTop, chenReducedError N (chenPowerLevel θ N) (chenPrimeAPError N) ≤
+      ε*chenLogScale N := by
+  filter_upwards [bv_prime_classes_of_primitive_mangoldt hBV hθ hh ε hε] with N h
+  simpa only [chenReducedError,chenPrimeAPError,chenAPError,chenDivisible_card_eq_progression,
+    chenA_card_eq_primeCounting] using h N (fun _ => N) (fun _ _ hd => hd.symm)
 
 end FareyGoldbach

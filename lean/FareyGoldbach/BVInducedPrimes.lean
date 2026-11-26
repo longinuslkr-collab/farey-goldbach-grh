@@ -69,14 +69,17 @@ private theorem bv_masked_prime_average (N D k : ℕ) (hk : 1≤k) (hkN : k≤N)
   have hL := one_le_chenSwitchLog (hk.trans hkN)
   exact add_le_add_right (bvPrimitiveAverage_const_le D (by positivity : 0≤2*chenSwitchLog N)) _
 
-theorem bvReducedPrimeError_of_average {N D : ℕ} (hN : 1≤N) (hD : D≤N) {B : ℝ}
+/-- The character majorant permits a separate reduced residue for each modulus. -/
+theorem bvReducedPrimeClasses_of_average {N D : ℕ} (K : ℕ) (a : ℕ → ℕ)
+    (ha : ∀ d, 0<d → d.Coprime K → (a d).Coprime d) (hN : 1≤N) (hD : D≤N) {B : ℝ}
     (hB : 0≤B) (havg : bvPrimitiveAverage D (fun _ χ => ‖∑ p∈N.primesLE,χ p‖)≤B) :
-    chenReducedError N D (chenPrimeAPError N) ≤
+    chenReducedError K D (fun d => ((N.primesLE.filter fun p => p%d=a d%d).card:ℝ) -
+      (N.primeCounting:ℝ)/(d.totient:ℝ)) ≤
       (D:ℝ)*(2*chenSwitchLog N)+
         2*(chenSwitchLog N)^2*(B+(D:ℝ)*(2*chenSwitchLog N)) := by
   let L := chenSwitchLog N
   have hL : 1≤L := one_le_chenSwitchLog hN
-  let R := (Ico 1 D).filter (fun d => d.Coprime N)
+  let R := (Ico 1 D).filter (fun d => d.Coprime K)
   have hpc (d : ℕ) (hd : d∈R) :
       (((bvPrimePairs N).filter fun x => ¬(x.1*x.2).Coprime d).card:ℝ)/(d.totient:ℝ) ≤ 2*L := by
     obtain ⟨hd1,hdD⟩ := mem_Ico.mp (mem_filter.mp hd).1
@@ -92,18 +95,18 @@ theorem bvReducedPrimeError_of_average {N D : ℕ} (hN : 1≤N) (hD : D≤N) {B 
     rw [sum_const,nsmul_eq_mul]
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     exact Nat.cast_le.mpr ((card_filter_le ..).trans (by simp [Nat.card_Ico]))
-  let K := B+(D:ℝ)*(2*L)
-  have hK : 0≤K := by dsimp [K]; positivity
+  let bound := B+(D:ℝ)*(2*L)
+  have hK : 0≤bound := by dsimp [bound]; positivity
   have hmass (k : ℕ) (hk : k∈Ico 1 D) :
-      (∑ q∈Ico 2 D, chenMaskedPrimitiveMass (bvPrimePairs N) q k/(q.totient:ℝ))≤K := by
+      (∑ q∈Ico 2 D, chenMaskedPrimitiveMass (bvPrimePairs N) q k/(q.totient:ℝ))≤bound := by
     obtain ⟨hk1,hkD⟩ := mem_Ico.mp hk
     exact (bv_masked_prime_average N D k hk1 (hkD.le.trans hD)).trans (add_le_add_left havg _)
   have htot :
       (∑ k∈Ico 1 D,(1/(k.totient:ℝ))*
-        (∑ q∈Ico 2 D,chenMaskedPrimitiveMass (bvPrimePairs N) q k/(q.totient:ℝ)))≤2*L^2*K := by
-    calc _ ≤ ∑ k∈Ico 1 D,(1/(k.totient:ℝ))*K := sum_le_sum fun k hk =>
+        (∑ q∈Ico 2 D,chenMaskedPrimitiveMass (bvPrimePairs N) q k/(q.totient:ℝ)))≤2*L^2*bound := by
+    calc _ ≤ ∑ k∈Ico 1 D,(1/(k.totient:ℝ))*bound := sum_le_sum fun k hk =>
             mul_le_mul_of_nonneg_left (hmass k hk) (by positivity)
-      _ = (∑ k∈Ico 1 D,1/(k.totient:ℝ))*K := by rw [sum_mul]
+      _ = (∑ k∈Ico 1 D,1/(k.totient:ℝ))*bound := by rw [sum_mul]
       _ ≤ _ := by
         apply mul_le_mul_of_nonneg_right _ hK
         apply le_trans _ (chen_sum_inv_totient_le hN)
@@ -111,16 +114,27 @@ theorem bvReducedPrimeError_of_average {N D : ℕ} (hN : 1≤N) (hD : D≤N) {B 
         intro k hk
         exact mem_Icc.mpr ⟨(mem_Ico.mp hk).1,(mem_Ico.mp hk).2.le.trans hD⟩
   apply le_trans _ (add_le_add hp htot)
-  have h := chenPairAP_sum_le (bvPrimePairs N) N D
-  apply le_trans _ h
-  unfold chenReducedError chenPrimeAPError chenAPError
+  have h := sum_le_sum (s:=R) (fun d hd =>
+    chenPairAP_discrepancy_le (bvPrimePairs N) (mem_Ico.mp (mem_filter.mp hd).1).1
+      (ha d (mem_Ico.mp (mem_filter.mp hd).1).1 (mem_filter.mp hd).2))
+  simp_rw [add_div] at h
+  rw [sum_add_distrib] at h
+  apply le_trans _ (h.trans (add_le_add_right (chenConductorMass_sum_le (bvPrimePairs N) K D) _))
   apply le_of_eq
   apply sum_congr rfl
   intro d _
-  rw [chenDivisible_card_eq_progression,chenA_card_eq_primeCounting,bvPrimePairs,card_map,
-    Nat.primesLE_card_eq_primeCounting,filter_map,card_map]
-  change |((N.primesLE.filter fun p => p%d=N%d).card:ℝ)-_| =
-    |((N.primesLE.filter fun p => 1*p%d=N%d).card:ℝ)-_|
+  rw [bvPrimePairs,card_map,Nat.primesLE_card_eq_primeCounting,filter_map,card_map]
+  change |((N.primesLE.filter fun p => p%d=a d%d).card:ℝ)-_| =
+    |((N.primesLE.filter fun p => 1*p%d=a d%d).card:ℝ)-_|
   simp only [one_mul]
+
+theorem bvReducedPrimeError_of_average {N D : ℕ} (hN : 1≤N) (hD : D≤N) {B : ℝ}
+    (hB : 0≤B) (havg : bvPrimitiveAverage D (fun _ χ => ‖∑ p∈N.primesLE,χ p‖)≤B) :
+    chenReducedError N D (chenPrimeAPError N) ≤
+      (D:ℝ)*(2*chenSwitchLog N)+
+        2*(chenSwitchLog N)^2*(B+(D:ℝ)*(2*chenSwitchLog N)) := by
+  have h := bvReducedPrimeClasses_of_average N (fun _ => N) (fun _ _ hd => hd.symm) hN hD hB havg
+  simpa only [chenReducedError,chenPrimeAPError,chenAPError,chenDivisible_card_eq_progression,
+    chenA_card_eq_primeCounting] using h
 
 end FareyGoldbach

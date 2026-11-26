@@ -63,6 +63,51 @@ private theorem ap_pair_discrepancy (P : Finset (ℕ×ℕ)) {r d b n : ℕ}
 
 /-- Expanding both residue conditions and grouping by primitive conductor
 works for any finite carrier with distinct rough products. -/
+theorem chenAP_pair_error_le_conductors_at {N r b D z K t : ℕ} (hN : 1≤N) (hr : 0<r)
+    (hz : 0<z) (hD : D≤N) (hKr : r∣K) (hKt : t∣K) (hb : b.Coprime r) (P : Finset (ℕ×ℕ)) (err : ℕ→ℝ)
+    (hinj : Set.InjOn (fun x : ℕ×ℕ => x.1*x.2) P)
+    (hprod : ∀ x∈P, 0<x.1*x.2 ∧ x.1*x.2≤N)
+    (hrough : ∀ x∈P, ∀ p : ℕ, p.Prime → p∣x.1*x.2 → z≤p)
+    (herr : ∀ d, let A := P.filter (fun x => (x.1*x.2)%r=b%r)
+      err d = ((A.filter (fun x => (x.1*x.2)%d=t%d)).card:ℝ)-(A.card:ℝ)/(d.totient:ℝ)) :
+    chenReducedError K D err ≤
+      4*(chenSwitchLog N)^3*((N:ℝ)/(z:ℝ)) +
+      (1/(r.totient:ℝ))*∑ a∈r.divisors, ∑ k∈Finset.Ico 1 D, (1/(k.totient:ℝ))*
+        ∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
+          chenMaskedPrimitiveMass P (a*q) ((r/a)*k)/(q.totient:ℝ) := by
+  let S := (Finset.Ico 1 D).filter (fun d => d.Coprime K)
+  let G (d : ℕ) := ((P.filter (fun x => ¬(x.1*x.2).Coprime d)).card:ℝ)/(d.totient:ℝ)
+  let E (a q k : ℕ) := chenMaskedPrimitiveMass P (a*q) ((r/a)*k)
+  let F (d : ℕ) := (∑ a∈r.divisors, ∑ q∈d.divisors.filter (fun q => 1<q), E a q (d/q))/(d.totient:ℝ)
+  let _ : NeZero r := ⟨hr.ne'⟩
+  have hdK {d : ℕ} (hd : d∈S) : d.Coprime K := (Finset.mem_filter.mp hd).2
+  have hS : S ⊆ (Finset.Ico 1 D).filter (fun d => d.Coprime (r*1)) := by
+    intro d hd
+    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hd).1,
+      by simpa only [Nat.mul_one] using (hdK hd).coprime_dvd_right hKr⟩
+  have hG : (∑ d∈S, G d) ≤ 4*(chenSwitchLog N)^3*((N:ℝ)/(z:ℝ)) :=
+    chenPair_principal_correction_for P hN hz hD S (Finset.filter_subset ..) hinj hprod hrough
+  have hF := chenAP_conductor_reindex r 1 D E (fun a q k => chenMaskedPrimitiveMass_nonneg P _ _)
+  have hF' := (Finset.sum_le_sum_of_subset_of_nonneg hS
+    (fun _ _ _ => div_nonneg (Finset.sum_nonneg fun _ _ =>
+      Finset.sum_nonneg fun _ _ => chenMaskedPrimitiveMass_nonneg P _ _) (by positivity))).trans hF
+
+  change (∑ d∈S, |err d|) ≤ _
+  calc
+    _ ≤ ∑ d∈S, (G d + (1/(r.totient:ℝ))*F d) := by
+      apply Finset.sum_le_sum
+      intro d hd
+      have hdp := (Finset.mem_Ico.mp (Finset.mem_filter.mp hd).1).1
+      have hdr := (hdK hd).coprime_dvd_right hKr
+      have hdn := (hdK hd).coprime_dvd_right hKt
+      let _ : NeZero d := ⟨by omega⟩
+      rw [herr d]; exact ap_pair_discrepancy P hb hdn.symm hdr.symm
+
+    _ = (∑ d∈S,G d)+(1/(r.totient:ℝ))*∑ d∈S,F d := by
+      rw [Finset.sum_add_distrib,Finset.mul_sum]
+    _ ≤ _ := add_le_add hG (mul_le_mul_of_nonneg_left hF' (by positivity))
+
+
 theorem chenAP_pair_error_le_conductors {N r b D z : ℕ} (hN : 1≤N) (hr : 0<r)
     (hz : 0<z) (hD : D≤N) (hb : b.Coprime r) (P : Finset (ℕ×ℕ)) (err : ℕ→ℝ)
     (hinj : Set.InjOn (fun x : ℕ×ℕ => x.1*x.2) P)
@@ -74,34 +119,9 @@ theorem chenAP_pair_error_le_conductors {N r b D z : ℕ} (hN : 1≤N) (hr : 0<r
       4*(chenSwitchLog N)^3*((N:ℝ)/(z:ℝ)) +
       (1/(r.totient:ℝ))*∑ a∈r.divisors, ∑ k∈Finset.Ico 1 D, (1/(k.totient:ℝ))*
         ∑ q∈(Finset.Ico 2 D).filter (fun q => a.Coprime q),
-          chenMaskedPrimitiveMass P (a*q) ((r/a)*k)/(q.totient:ℝ) := by
-  let S := (Finset.Ico 1 D).filter (fun d => d.Coprime (r*N))
-  let G (d : ℕ) := ((P.filter (fun x => ¬(x.1*x.2).Coprime d)).card:ℝ)/(d.totient:ℝ)
-  let E (a q k : ℕ) := chenMaskedPrimitiveMass P (a*q) ((r/a)*k)
-  let F (d : ℕ) := (∑ a∈r.divisors, ∑ q∈d.divisors.filter (fun q => 1<q), E a q (d/q))/(d.totient:ℝ)
-  let _ : NeZero r := ⟨hr.ne'⟩
-  have hS : S ⊆ (Finset.Ico 1 D).filter (fun d => d.Coprime N) := by
-    intro d hd
-    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hd).1,
-      (Nat.coprime_mul_iff_right.mp (Finset.mem_filter.mp hd).2).2⟩
-  have hG : (∑ d∈S, G d) ≤ 4*(chenSwitchLog N)^3*((N:ℝ)/(z:ℝ)) :=
-    (Finset.sum_le_sum_of_subset_of_nonneg hS (fun _ _ _ => by dsimp [G]; positivity)).trans
-      (chenPair_principal_correction P hN hz hD hinj hprod hrough)
-  have hF := chenAP_conductor_reindex r N D E (fun a q k => chenMaskedPrimitiveMass_nonneg P _ _)
-  change (∑ d∈S, |err d|) ≤ _
-  calc
-    _ ≤ ∑ d∈S, (G d + (1/(r.totient:ℝ))*F d) := by
-      apply Finset.sum_le_sum
-      intro d hd
-      have hdp := (Finset.mem_Ico.mp (Finset.mem_filter.mp hd).1).1
-      obtain ⟨hdr,hdn⟩ := Nat.coprime_mul_iff_right.mp (Finset.mem_filter.mp hd).2
-      let _ : NeZero d := ⟨by omega⟩
-      rw [herr d]; exact ap_pair_discrepancy P hb hdn.symm hdr.symm
-
-    _ = (∑ d∈S,G d)+(1/(r.totient:ℝ))*∑ d∈S,F d := by
-      rw [Finset.sum_add_distrib,Finset.mul_sum]
-    _ ≤ _ := add_le_add hG (mul_le_mul_of_nonneg_left hF (by positivity))
-
+          chenMaskedPrimitiveMass P (a*q) ((r/a)*k)/(q.totient:ℝ) :=
+  chenAP_pair_error_le_conductors_at hN hr hz hD (Nat.dvd_mul_right r N)
+    (Nat.dvd_mul_left N r) hb P err hinj hprod hrough herr
 
 /-- The principal term is bounded by the unfiltered switched sequence. The
 remaining terms are organized by the two primitive conductors. -/

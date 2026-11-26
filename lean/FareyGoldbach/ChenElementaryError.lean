@@ -75,7 +75,7 @@ private theorem reciprocal_square_tail (z T : ℕ) (hz : 2≤z) :
   · rw [Finset.Ico_eq_empty_of_le (by omega),Finset.sum_empty]
     exact one_div_nonneg.mpr (sub_nonneg.mpr (by exact_mod_cast (show 1≤z by omega)))
 
-private theorem square_quotient_sum_bound (N z : ℕ) (hz : 2≤z) :
+theorem chen_square_quotient_sum_bound (N z : ℕ) (hz : 2≤z) :
     (∑ d ∈ Finset.Ico z (N+1), ((N/d^2:ℕ):ℝ)) ≤ (N:ℝ)/((z:ℝ)-1) := by
   have hterm (d : ℕ) : ((N/d^2:ℕ):ℝ) ≤ (N:ℝ)*(1/(d:ℝ)^2) := by
     have hd : ((N/d^2:ℕ):ℝ) ≤ (N:ℝ)/((d^2:ℕ):ℝ) := Nat.cast_div_le
@@ -92,7 +92,7 @@ theorem chenBadSet_card_bound {N z y : ℕ} (hN : 0<N) (hz : 2≤z) :
     ((chenBadSet N z y).card:ℝ) ≤ 2+(N.primeFactors.card:ℝ)+y+(N:ℝ)/((z:ℝ)-1) := by
   have hc := (Nat.cast_le (α:=ℝ)).mpr (chenBadSet_card_le_sum (z:=z) (y:=y) hN)
   simp only [Nat.cast_add, Nat.cast_ofNat, Nat.cast_sum] at hc
-  exact hc.trans (add_le_add (le_refl (2+(N.primeFactors.card:ℝ)+y)) (square_quotient_sum_bound N z hz))
+  exact hc.trans (add_le_add (le_refl (2+(N.primeFactors.card:ℝ)+y)) (chen_square_quotient_sum_bound N z hz))
 
 /-- The integer endpoints in the switching inequality. -/
 noncomputable def chenLowerCutoff (N : ℕ) : ℕ := ⌊(N:ℝ)^(1/8:ℝ)⌋₊
