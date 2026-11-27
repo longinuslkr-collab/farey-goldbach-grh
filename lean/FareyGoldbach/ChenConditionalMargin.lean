@@ -111,6 +111,36 @@ theorem chen_power_error_eventually_le (ε : ℝ) (hε : 0<ε) :
        _ ≤ _ := by rw [he]; linarith only [hU']
 
 /-- Transfer estimates for the actual three floored sieve sums into a lower bound
+for the number of rough, squarefree Chen representations. -/
+theorem chen_rough_count_lower_of_sieve_terms (U : ℕ→ℝ) {θ : ℝ} (hmargin : 1/20<chenMainMargin θ)
+    (hU : ∀ᶠ N : ℕ in atTop, Even N → (1:ℝ)/2≤U N)
+    (hterms : ∀ ε : ℝ, 0<ε → ∀ᶠ N : ℕ in atTop, Even N →
+      (chenLowerMainCoeff θ-ε)*chenSieveScale U N ≤ chenFloorLowerTerm N ∧
+      chenFloorMediumTerm N ≤ (chenMediumMainCoeff θ+ε)*chenSieveScale U N ∧
+      chenFloorSwitchedTerm N ≤ (chenSwitchedMainCoeff θ+ε)*chenSieveScale U N) :
+    ∀ᶠ N : ℕ in atTop, Even N → (1:ℝ)/100*(N:ℝ)/Real.log (N:ℝ)^2 ≤
+      ((chenRoughRepresentations N (chenLowerCutoff N)).card:ℝ) := by
+  filter_upwards [hU,hterms (1/200) (by norm_num),chen_power_error_eventually_le (1/200) (by norm_num),
+    eventually_ge_atTop (2^24:ℕ)] with N hU hterms hpower hN hEven
+  have hs := chen_switching_inequality_floor_rough_explicit hN
+  change chenFloorLowerTerm N-(1/2)*chenFloorMediumTerm N-(1/2)*chenFloorSwitchedTerm N-
+    (2*(N:ℝ)^(7/8:ℝ)+(N:ℝ)^(1/3:ℝ)) ≤ ((chenRoughRepresentations N (chenLowerCutoff N)).card:ℝ) at hs
+  obtain ⟨hA,hM,hB⟩ := hterms hEven
+  have hu := hU hEven
+  have hp := hpower U hu
+  have hU₀ : 0≤U N := by linarith
+  have hT : 0≤chenSieveScale U N := by unfold chenSieveScale; positivity
+  have hmargin' := mul_le_mul_of_nonneg_right hmargin.le hT
+  unfold chenMainMargin at hmargin'
+  have hcount : (1/50)*chenSieveScale U N ≤ ((chenRoughRepresentations N (chenLowerCutoff N)).card:ℝ) := by
+    linarith only [hs,hA,hM,hB,hp,hmargin',hT]
+  refine le_trans ?_ hcount
+  unfold chenSieveScale
+  rw [←mul_div_assoc]
+  apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+  nlinarith only [mul_le_mul_of_nonneg_right hu (Nat.cast_nonneg (α:=ℝ) N)]
+
+/-- Transfer estimates for the actual three floored sieve sums into a lower bound
 for the number of prime complements with at most two prime factors. -/
 theorem chen_count_lower_of_sieve_terms (U : ℕ→ℝ) {θ : ℝ} (hmargin : 1/20<chenMainMargin θ)
     (hU : ∀ᶠ N : ℕ in atTop, Even N → (1:ℝ)/2≤U N)
@@ -119,24 +149,7 @@ theorem chen_count_lower_of_sieve_terms (U : ℕ→ℝ) {θ : ℝ} (hmargin : 1/
       chenFloorMediumTerm N ≤ (chenMediumMainCoeff θ+ε)*chenSieveScale U N ∧
       chenFloorSwitchedTerm N ≤ (chenSwitchedMainCoeff θ+ε)*chenSieveScale U N) :
     ∀ᶠ N : ℕ in atTop, Even N → (1:ℝ)/100*(N:ℝ)/Real.log (N:ℝ)^2 ≤ (chenCount N:ℝ) := by
-  filter_upwards [hU,hterms (1/200) (by norm_num),chen_power_error_eventually_le (1/200) (by norm_num),
-    eventually_ge_atTop (2^24:ℕ)] with N hU hterms hpower hN hEven
-  have hs := chen_switching_inequality_floor_explicit hN
-  change chenFloorLowerTerm N-(1/2)*chenFloorMediumTerm N-(1/2)*chenFloorSwitchedTerm N-
-    (2*(N:ℝ)^(7/8:ℝ)+(N:ℝ)^(1/3:ℝ)) ≤ (chenCount N:ℝ) at hs
-  obtain ⟨hA,hM,hB⟩ := hterms hEven
-  have hu := hU hEven
-  have hp := hpower U hu
-  have hU₀ : 0≤U N := by linarith
-  have hT : 0≤chenSieveScale U N := by unfold chenSieveScale; positivity
-  have hmargin' := mul_le_mul_of_nonneg_right hmargin.le hT
-  unfold chenMainMargin at hmargin'
-  have hcount : (1/50)*chenSieveScale U N ≤ (chenCount N:ℝ) := by
-    linarith only [hs,hA,hM,hB,hp,hmargin',hT]
-  refine le_trans ?_ hcount
-  unfold chenSieveScale
-  rw [←mul_div_assoc]
-  apply div_le_div_of_nonneg_right _ (sq_nonneg _)
-  nlinarith only [mul_le_mul_of_nonneg_right hu (Nat.cast_nonneg (α:=ℝ) N)]
+  filter_upwards [chen_rough_count_lower_of_sieve_terms U hmargin hU hterms] with N hN hEven
+  exact (hN hEven).trans (Nat.cast_le.mpr (chenRoughRepresentations_card_le_chenCount N (chenLowerCutoff N)))
 
 end FareyGoldbach

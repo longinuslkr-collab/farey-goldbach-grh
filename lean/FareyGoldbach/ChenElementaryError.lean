@@ -189,4 +189,16 @@ theorem chen_switching_inequality_floor_explicit {N : ℕ} (hN : 2^24≤N) :
       (2*(N:ℝ)^(7/8:ℝ)+(N:ℝ)^(1/3:ℝ)) ≤ (chenCount N:ℝ) := by
   exact (sub_le_sub_left (chenElementaryError_le hN) _).trans (chen_switching_inequality_floor hN)
 
+/-- The explicit floored switching bound for rough, squarefree Chen representations. -/
+theorem chen_switching_inequality_floor_rough_explicit {N : ℕ} (hN : 2^24≤N) :
+    let z := chenLowerCutoff N
+    let y := chenUpperCutoff N
+    ((chenSifted N z (chenA N)).card:ℝ) -
+      (1/2:ℝ)*(∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) -
+      (1/2:ℝ)*((chenSifted N y (chenUnrestrictedB N z y)).card:ℝ) -
+      (2*(N:ℝ)^(7/8:ℝ)+(N:ℝ)^(1/3:ℝ)) ≤ ((chenRoughRepresentations N z).card:ℝ) := by
+  obtain ⟨hy, hy3⟩ := floor_cutoff_cube hN
+  exact (sub_le_sub_left (chenElementaryError_le hN) _).trans
+    (chen_switching_inequality_rough_unrestricted hy hy3)
+
 end FareyGoldbach

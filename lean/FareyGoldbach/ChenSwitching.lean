@@ -1,4 +1,5 @@
 import FareyGoldbach.ChenPrimeFactors
+import FareyGoldbach.RoughGoldbachDefinitions
 
 /-! # Chen's finite switching inequality
 
@@ -88,6 +89,35 @@ theorem chenRough_primeFactors {N z a : ℕ} (hr : chenRough N z a) (hcop : a.Co
   exact hr q (Finset.mem_range.mpr h) hp
     (fun hqN ↦ Nat.not_coprime_of_dvd_of_dvd hp.one_lt hd hqN hcop) hd
 
+/-- Rough, squarefree Chen representations indexed by their complement `m`.
+The prime summand is uniquely determined as `N - m`. -/
+noncomputable def chenRoughRepresentations (N z : ℕ) : Finset ℕ :=
+  (chenA N).filter fun m ↦ IsAlmostPrimeTwo m ∧ 1 < m ∧ Squarefree m ∧ m.Coprime N ∧ IsRough z m
+
+theorem mem_chenRoughRepresentations_iff {N z m : ℕ} :
+    m ∈ chenRoughRepresentations N z ↔
+      ∃ p : ℕ, p.Prime ∧ IsAlmostPrimeTwo m ∧ 1 < m ∧ Squarefree m ∧ m.Coprime N ∧
+        IsRough z m ∧ p + m = N := by
+  classical
+  constructor
+  · intro hm
+    obtain ⟨hA, hP, hm₁, hsq, hcop, hr⟩ := Finset.mem_filter.mp hm
+    obtain ⟨hbound, hprime⟩ := Finset.mem_filter.mp hA
+    have hmN : m ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hbound)
+    exact ⟨N - m, hprime, hP, hm₁, hsq, hcop, hr, Nat.sub_add_cancel hmN⟩
+  · rintro ⟨p, hp, hP, hm₁, hsq, hcop, hr, heq⟩
+    have hA : m ∈ chenA N :=
+      Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), by rwa [show N - m = p by omega]⟩
+    exact Finset.mem_filter.mpr ⟨hA, hP, hm₁, hsq, hcop, hr⟩
+
+theorem chenRoughRepresentations_card_le_chenCount (N z : ℕ) :
+    (chenRoughRepresentations N z).card ≤ chenCount N := by
+  classical
+  apply Finset.card_le_card
+  intro m hm
+  obtain ⟨hA, hP, _⟩ := Finset.mem_filter.mp hm
+  exact Finset.mem_filter.mpr ⟨hA, hP⟩
+
 theorem chen_sifted_incident_sum (N z y : ℕ) (A : Finset ℕ) :
     (∑ a ∈ chenSifted N z A, ((chenMediumPrimes z y).filter (· ∣ a)).card) =
       ∑ q ∈ chenMediumPrimes z y, (chenSifted N z (chenDivisible A q)).card := by
@@ -136,15 +166,13 @@ private theorem mem_switched_sift {N z y a u v w : ℕ} (haN : a≤N) (hp : (N-a
     have hq' := Finset.mem_range.mp hq
     omega
 
-theorem two_charges {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
+private theorem two_charges_rough {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
     (ha : a ∈ chenSifted N z (chenA N)) :
-    2 ≤ 2*(if IsAlmostPrimeTwo a then 1 else 0) +
+    2 ≤ 2*(if a ∈ chenRoughRepresentations N z then 1 else 0) +
       ((chenMediumPrimes z y).filter (· ∣ a)).card +
       (if N-a ∈ chenSifted N y (chenB N z y) then 1 else 0) +
       2*(if a ∈ chenBadSet N z y then 1 else 0) := by
   classical
-  by_cases hg : IsAlmostPrimeTwo a
-  · simp only [ite_eq_left hg]; omega
   by_cases hb : a ∈ chenBadSet N z y
   · simp only [ite_eq_left hb]; omega
   have hn : ¬(a<2 ∨ ¬a.Coprime N ∨ ¬Squarefree a ∨ N-a<y) :=
@@ -155,6 +183,11 @@ theorem two_charges {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
   obtain ⟨hN,hp⟩ := Finset.mem_filter.mp hA
   have haN : a≤N := by simpa using Finset.mem_range.mp hN
   have hrf := chenRough_primeFactors hrough hcop
+  by_cases hg : IsAlmostPrimeTwo a
+  · have hgood : a ∈ chenRoughRepresentations N z :=
+      Finset.mem_filter.mpr ⟨hA, hg, by omega, hsq, hcop, hrf⟩
+    simp only [ite_eq_left hgood]
+    omega
   have hmed {q : ℕ} (hq : q∈a.primeFactors) (hs : q<y) :
       q∈(chenMediumPrimes z y).filter (· ∣ a) :=
     Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
@@ -173,21 +206,31 @@ theorem two_charges {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
     have hsw := mem_switched_sift haN hp hpy hcop hu hv hw hzu huy hyv hvw heq
     simp only [ite_eq_left hsw]; omega
 
-/-- The pointwise charges summed over the sifted complements, before division by two. -/
-theorem chen_switching_twice {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
-    2*(chenSifted N z (chenA N)).card ≤ 2*chenCount N +
+theorem two_charges {N z y a : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y)
+    (ha : a ∈ chenSifted N z (chenA N)) :
+    2 ≤ 2*(if IsAlmostPrimeTwo a then 1 else 0) +
+      ((chenMediumPrimes z y).filter (· ∣ a)).card +
+      (if N-a ∈ chenSifted N y (chenB N z y) then 1 else 0) +
+      2*(if a ∈ chenBadSet N z y then 1 else 0) := by
+  classical
+  by_cases hg : IsAlmostPrimeTwo a
+  · simp only [ite_eq_left hg]
+    omega
+  · have hgood : a ∉ chenRoughRepresentations N z := fun hm ↦ hg (Finset.mem_filter.mp hm).2.1
+    simpa only [hg, hgood, ite_false] using two_charges_rough hy hy3 ha
+
+private theorem chen_switching_twice_rough {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
+    2*(chenSifted N z (chenA N)).card ≤ 2*(chenRoughRepresentations N z).card +
       (∑ q ∈ chenMediumPrimes z y, (chenSifted N z (chenDivisible (chenA N) q)).card) +
       (chenSifted N y (chenB N z y)).card + 2*(chenBadSet N z y).card := by
   classical
   let A := chenSifted N z (chenA N)
   let B := chenSifted N y (chenB N z y)
-  have hs := Finset.sum_le_sum (s:=A) (fun a ha ↦ two_charges hy hy3 ha)
+  have hs := Finset.sum_le_sum (s:=A) (fun a ha ↦ two_charges_rough hy hy3 ha)
   simp only [Finset.sum_const, smul_eq_mul, Finset.sum_add_distrib, ← Finset.mul_sum,
     Finset.sum_boole, Nat.cast_id] at hs
-  have hGood : (A.filter (fun a ↦ IsAlmostPrimeTwo a)).card ≤ chenCount N :=
-    Finset.card_le_card (fun a ha ↦
-      Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp (Finset.mem_filter.mp ha).1).1,
-        (Finset.mem_filter.mp ha).2⟩)
+  have hGood : (A.filter (· ∈ chenRoughRepresentations N z)).card ≤ (chenRoughRepresentations N z).card :=
+    Finset.card_le_card (fun _ ha ↦ (Finset.mem_filter.mp ha).2)
   have hBad : (A.filter (·∈chenBadSet N z y)).card ≤ (chenBadSet N z y).card :=
     Finset.card_le_card (fun _ ha ↦ (Finset.mem_filter.mp ha).2)
   have hRef := reflected_card N z y
@@ -195,17 +238,48 @@ theorem chen_switching_twice {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
   dsimp only [A,B] at *
   omega
 
+/-- The pointwise charges summed over the sifted complements, before division by two. -/
+theorem chen_switching_twice {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
+    2*(chenSifted N z (chenA N)).card ≤ 2*chenCount N +
+      (∑ q ∈ chenMediumPrimes z y, (chenSifted N z (chenDivisible (chenA N) q)).card) +
+      (chenSifted N y (chenB N z y)).card + 2*(chenBadSet N z y).card := by
+  have hs := chen_switching_twice_rough (z:=z) hy hy3
+  have hc := chenRoughRepresentations_card_le_chenCount N z
+  omega
+
+private theorem chen_switching_inequality_rough {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
+    ((chenSifted N z (chenA N)).card:ℝ) -
+      (1/2:ℝ)*(∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) -
+      (1/2:ℝ)*((chenSifted N y (chenB N z y)).card:ℝ) - ((chenBadSet N z y).card:ℝ) ≤
+        ((chenRoughRepresentations N z).card:ℝ) := by
+  have h := chen_switching_twice_rough (z:=z) hy hy3
+  have h' : (2:ℝ)*(chenSifted N z (chenA N)).card ≤ 2*((chenRoughRepresentations N z).card:ℝ) +
+      (∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) +
+      (chenSifted N y (chenB N z y)).card + 2*((chenBadSet N z y).card:ℝ) := by exact_mod_cast h
+  linarith
+
 /-- Chen's switching inequality with an explicit finite elementary loss. -/
 theorem chen_switching_inequality {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
     ((chenSifted N z (chenA N)).card:ℝ) -
       (1/2:ℝ)*(∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) -
       (1/2:ℝ)*((chenSifted N y (chenB N z y)).card:ℝ) - ((chenBadSet N z y).card:ℝ) ≤
         (chenCount N:ℝ) := by
-  have h := chen_switching_twice (z:=z) hy hy3
-  have h' : (2:ℝ)*(chenSifted N z (chenA N)).card ≤ 2*(chenCount N:ℝ) +
-      (∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) +
-      (chenSifted N y (chenB N z y)).card + 2*((chenBadSet N z y).card:ℝ) := by exact_mod_cast h
-  linarith
+  exact (chen_switching_inequality_rough hy hy3).trans
+    (Nat.cast_le.mpr (chenRoughRepresentations_card_le_chenCount N z))
+
+/-- Chen's switching inequality for rough representations on the unrestricted switched carrier. -/
+theorem chen_switching_inequality_rough_unrestricted {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
+    ((chenSifted N z (chenA N)).card:ℝ) -
+      (1/2:ℝ)*(∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) -
+      (1/2:ℝ)*((chenSifted N y (chenUnrestrictedB N z y)).card:ℝ) - ((chenBadSet N z y).card:ℝ) ≤
+        ((chenRoughRepresentations N z).card:ℝ) := by
+  have hs : chenSifted N y (chenB N z y) ⊆ chenSifted N y (chenUnrestrictedB N z y) := by
+    intro b hb
+    obtain ⟨hB,hb⟩ := Finset.mem_filter.mp hb
+    exact Finset.mem_filter.mpr ⟨chenB_subset_unrestricted N z y hB,hb⟩
+  have hc : ((chenSifted N y (chenB N z y)).card:ℝ) ≤ (chenSifted N y (chenUnrestrictedB N z y)).card :=
+    Nat.cast_le.mpr (Finset.card_le_card hs)
+  linarith only [hc,chen_switching_inequality_rough (z:=z) hy hy3]
 
 /-- The same inequality on the unrestricted, hence larger, switched carrier. -/
 theorem chen_switching_inequality_unrestricted {N z y : ℕ} (hy : N<(y+1)^3) (hy3 : 3≤y) :
@@ -213,12 +287,7 @@ theorem chen_switching_inequality_unrestricted {N z y : ℕ} (hy : N<(y+1)^3) (h
       (1/2:ℝ)*(∑ q ∈ chenMediumPrimes z y, ((chenSifted N z (chenDivisible (chenA N) q)).card:ℝ)) -
       (1/2:ℝ)*((chenSifted N y (chenUnrestrictedB N z y)).card:ℝ) - ((chenBadSet N z y).card:ℝ) ≤
         (chenCount N:ℝ) := by
-  have hs : chenSifted N y (chenB N z y) ⊆ chenSifted N y (chenUnrestrictedB N z y) := by
-    intro b hb
-    obtain ⟨hB,hb⟩ := Finset.mem_filter.mp hb
-    exact Finset.mem_filter.mpr ⟨chenB_subset_unrestricted N z y hB,hb⟩
-  have hc : ((chenSifted N y (chenB N z y)).card:ℝ) ≤ (chenSifted N y (chenUnrestrictedB N z y)).card :=
-    Nat.cast_le.mpr (Finset.card_le_card hs)
-  linarith only [hc,chen_switching_inequality (z:=z) hy hy3]
+  exact (chen_switching_inequality_rough_unrestricted hy hy3).trans
+    (Nat.cast_le.mpr (chenRoughRepresentations_card_le_chenCount N z))
 
 end FareyGoldbach

@@ -269,6 +269,23 @@ theorem chenSieveTerms_of_distributions_and_comparisons {θ : ℝ} (hθ : 11/24<
     by linarith only [h₂,hMed,hFin₂,he₂,hErr],
     by linarith only [h₃,hSwi,hFin₃,he₃,hErr]⟩
 
+/-- Quantitative conditional assembly for rough Chen representations. The analytic polynomial comparisons
+and the two arithmetic distribution interfaces are needed. -/
+theorem chen_rough_count_lower_of_distributions_and_comparisons
+    (hA : ChenPrimeAPDistribution) (hB : ChenSwitchingDistribution)
+    (hMain : ∀ θ : ℝ, 11/24<θ → θ<1/2 → ∃ U : ℕ→ℝ,
+      (∀ᶠ N : ℕ in atTop, Even N → (1:ℝ)/2≤U N) ∧ ChenRosserMainComparisons θ U) :
+    ∃ c : ℝ, 0<c ∧ ∀ᶠ N : ℕ in atTop, Even N →
+      c*(N:ℝ)/Real.log (N:ℝ)^2 ≤
+        ((chenRoughRepresentations N (chenLowerCutoff N)).card:ℝ) := by
+  obtain ⟨θ,hθ,hm⟩ := chen_margin_near_half
+  have hθlo := hθ.1
+  have hθhi := hθ.2
+  obtain ⟨U,hU,hM⟩ := hMain θ hθlo hθhi
+  refine ⟨1/100,by norm_num,chen_rough_count_lower_of_sieve_terms U (hm θ ⟨le_rfl,hθhi.le⟩) hU ?_⟩
+  exact fun ε hε => chenSieveTerms_of_distributions_and_comparisons hθlo U hU
+    (hA θ hθlo hθhi) (hB θ hθlo hθhi) hM hε
+
 /-- Quantitative conditional assembly. Only the analytic polynomial comparisons
 and the two arithmetic distribution interfaces are needed. -/
 theorem chen_count_lower_of_distributions_and_comparisons
@@ -277,13 +294,10 @@ theorem chen_count_lower_of_distributions_and_comparisons
       (∀ᶠ N : ℕ in atTop, Even N → (1:ℝ)/2≤U N) ∧ ChenRosserMainComparisons θ U) :
     ∃ c : ℝ, 0<c ∧ ∀ᶠ N : ℕ in atTop, Even N →
       c*(N:ℝ)/Real.log (N:ℝ)^2 ≤ (chenCount N:ℝ) := by
-  obtain ⟨θ,hθ,hm⟩ := chen_margin_near_half
-  have hθlo := hθ.1
-  have hθhi := hθ.2
-  obtain ⟨U,hU,hM⟩ := hMain θ hθlo hθhi
-  refine ⟨1/100,by norm_num,chen_count_lower_of_sieve_terms U (hm θ ⟨le_rfl,hθhi.le⟩) hU ?_⟩
-  exact fun ε hε => chenSieveTerms_of_distributions_and_comparisons hθlo U hU
-    (hA θ hθlo hθhi) (hB θ hθlo hθhi) hM hε
+  obtain ⟨c, hc, hcount⟩ := chen_rough_count_lower_of_distributions_and_comparisons hA hB hMain
+  refine ⟨c, hc, ?_⟩
+  filter_upwards [hcount] with N hN hEven
+  exact (hN hEven).trans (Nat.cast_le.mpr (chenRoughRepresentations_card_le_chenCount N (chenLowerCutoff N)))
 
 /-- Chen's representation with the two arithmetic distributions and the
 explicit analytic main-polynomial input. -/
