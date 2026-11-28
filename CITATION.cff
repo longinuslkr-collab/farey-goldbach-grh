@@ -7,8 +7,8 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "2.0.0"
-date-released: "2026-11-28"
+version: "3.0.0"
+date-released: "2026-11-29"
 license: Apache-2.0
 keywords:
   - binary Goldbach problem
@@ -20,7 +20,12 @@ keywords:
   - Lean 4
   - formal verification
   - Kloosterman sums
+  - Kuznetsov formula
+  - truncated divisor sums
   - reflected Chowla correlations
+  - Liouville function
+  - rough integers
+  - Dickman function
 abstract: >-
   Assuming the Generalized Riemann Hypothesis (GRH) for all primitive Dirichlet
   L-functions, we prove a uniform upper bound on the exceptional set E_r(X; b_1, b_2)
@@ -29,5 +34,11 @@ abstract: >-
   Lean 4 / Mathlib v4.36.0 formalization of that result under Dirichlet GRH.
   The route-f release adds two preprints on composite-modulus Möbius-weighted
   trilinear Kloosterman sums and reflected binary Chowla correlations under
-  Dirichlet GRH, with six Lean modules verifying selected algebraic and
-  arithmetic steps and exact parameter inequalities.
+  Dirichlet GRH, with six Lean modules (79 audited declarations). The route-ghi
+  v3.0.0 release adds two further preprints: (i) elementary 6/13 and spectral
+  5/11 trilinear Möbius-Kloosterman bounds and unconditional sharp-cutoff
+  truncated Goldbach correlations up to product cutoff YZ = N^(46/41 - eps),
+  and (ii) self-contained quantitative reflected binary Chowla, prime-Möbius,
+  prime-Liouville, and stretched-exponential rough parity bounds under GRH
+  together with an unconditional fixed-power Dickman negative bias, accompanied
+  by six additional Lean 4.36.0 modules (171 audited public theorems).
