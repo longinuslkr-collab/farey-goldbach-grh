@@ -1,6 +1,5 @@
 # Step 1 Research Report: Literature Novelty Check, Composite Modulus Generalization, and Log-Power Sharpening
 
-**Project directory:** `C:\Users\18388\.gemini\antigravity\scratch\farey-goldbach-grh`  
 **Date:** 2026-11-24
 
 ---
