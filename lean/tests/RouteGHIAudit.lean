@@ -3,6 +3,7 @@ import FareyGoldbach.QuantitativeTarget3A
 import FareyGoldbach.ReflectedPrimeMoebius
 import FareyGoldbach.RoughPrimeParity
 import FareyGoldbach.SpectralFiveElevenths
+import FareyGoldbach.UnconditionalAsymmetricGoldbach
 
 -- G1: Purely elementary 6/13 trilinear Möbius–Kloosterman & 2D unbalanced region (21 theorems)
 #print axioms MobiusKloosterman.balanced_cutoffs
@@ -140,3 +141,49 @@ import FareyGoldbach.SpectralFiveElevenths
 #print axioms SpectralFiveElevenths.common_completion_modulus
 #print axioms SpectralFiveElevenths.zero_frequency_gcd
 #print axioms SpectralFiveElevenths.screen_product
+
+-- I2b: Unconditional sharp-cutoff asymmetric Goldbach & 2D 46/41 spectral envelope (44 public theorems)
+#print axioms UnconditionalAsymmetricGoldbach.cutoff_branches
+#print axioms UnconditionalAsymmetricGoldbach.cutoff_minimax
+#print axioms UnconditionalAsymmetricGoldbach.cutoff_clearance_iff
+#print axioms UnconditionalAsymmetricGoldbach.cutoff_legal
+#print axioms UnconditionalAsymmetricGoldbach.endpoint_eq_max_branches
+#print axioms UnconditionalAsymmetricGoldbach.subblock_contraction
+#print axioms UnconditionalAsymmetricGoldbach.subblock_strict_rows
+#print axioms UnconditionalAsymmetricGoldbach.subblock_scale_and_diagonal
+#print axioms UnconditionalAsymmetricGoldbach.branch_order
+#print axioms UnconditionalAsymmetricGoldbach.branch_formulas_high
+#print axioms UnconditionalAsymmetricGoldbach.branch_formulas_low
+#print axioms UnconditionalAsymmetricGoldbach.branch_one_negative_closure
+#print axioms UnconditionalAsymmetricGoldbach.branch_two_never_binds_low
+#print axioms UnconditionalAsymmetricGoldbach.five_rows_iff_spec
+#print axioms UnconditionalAsymmetricGoldbach.five_rows_high
+#print axioms UnconditionalAsymmetricGoldbach.five_rows_low
+#print axioms UnconditionalAsymmetricGoldbach.spec_margin_positive
+#print axioms UnconditionalAsymmetricGoldbach.uniform_spec_subblocks
+#print axioms UnconditionalAsymmetricGoldbach.spec_subblock_scale_and_diagonal
+#print axioms UnconditionalAsymmetricGoldbach.spectral_upper_iff
+#print axioms UnconditionalAsymmetricGoldbach.spectral_upper_swap_iff
+#print axioms UnconditionalAsymmetricGoldbach.spectral_upper_pieces
+#print axioms UnconditionalAsymmetricGoldbach.spectral_upper_swap_pieces
+#print axioms UnconditionalAsymmetricGoldbach.spectral_union_upper_pieces
+#print axioms UnconditionalAsymmetricGoldbach.elementary_upper_interface
+#print axioms UnconditionalAsymmetricGoldbach.elementary_upper_pieces
+#print axioms UnconditionalAsymmetricGoldbach.oriented_upper_comparison
+#print axioms UnconditionalAsymmetricGoldbach.elementary_inside_spectral_union
+#print axioms UnconditionalAsymmetricGoldbach.spectral_product_bound
+#print axioms UnconditionalAsymmetricGoldbach.elementary_product_bound
+#print axioms UnconditionalAsymmetricGoldbach.spectral_peak_elementary_gap
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_peak
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_symmetric
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_half_bottom
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_half_left
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_density
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_leftmost
+#print axioms UnconditionalAsymmetricGoldbach.spectral_corner_half_half
+#print axioms UnconditionalAsymmetricGoldbach.spectral_branch_pointwise_counterexample
+#print axioms UnconditionalAsymmetricGoldbach.zero_mode_product_identity
+#print axioms UnconditionalAsymmetricGoldbach.zero_mode_split
+#print axioms UnconditionalAsymmetricGoldbach.zero_mode_mass
+#print axioms UnconditionalAsymmetricGoldbach.zero_mode_weighted_tail
+#print axioms UnconditionalAsymmetricGoldbach.zero_mode_head_quotient
