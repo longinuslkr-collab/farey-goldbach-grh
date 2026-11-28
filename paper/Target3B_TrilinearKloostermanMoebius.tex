@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{3em}
 \raggedbottom
@@ -13,7 +13,10 @@
 \newtheorem*{remark}{Remark}
 
 \title[M\"obius-weighted trilinear Kloosterman sums]{M\"obius-weighted trilinear Kloosterman sums at composite moduli and Goldbach remainder rectangles}
-\author{[Author Name]}
+\hypersetup{pdftitle={M\"obius-weighted trilinear Kloosterman sums at composite moduli and Goldbach remainder rectangles}}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
 \subjclass[2020]{Primary 11L05, 11L07; Secondary 11P32, 11F72}
 \keywords{Kloosterman fractions, M\"obius function, reciprocal energy, Goldbach problem, Poisson summation}
 \date{}
@@ -1624,9 +1627,9 @@ and with positive margins in all preliminary errors.
 The accompanying \texttt{route-f} development uses Lean~4.36.0 and
 Mathlib~v4.36.0. The modules below live under \texttt{lean/FareyGoldbach/}.
 The repository's audit file \path{lean/tests/RouteFAudit.lean} uses
-\texttt{\#print axioms} for the named declarations. The reported build
-and warning-as-error checks have zero warnings and zero \texttt{sorry}.
-The named Target~3B results use only the standard axioms
+\texttt{\#print axioms} for the named declarations. This audit passes with
+warnings treated as errors. The 38 named Target~3B declarations have no
+\texttt{sorry} dependencies and use only the standard axioms
 \texttt{propext}, \path{Classical.choice}, and \path{Quot.sound}.
 
 \subsection*{\texttt{Target3BMoebiusSplit}}

@@ -20,7 +20,7 @@
     \DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}%
   }
 \fi
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -43,7 +43,10 @@
 \setlength{\emergencystretch}{2em}
 
 \title[Reflected binary Chowla correlations under Dirichlet GRH]{Reflected Binary Chowla Correlations for All Integers under Dirichlet GRH}
-\author{[Author Name]}
+\hypersetup{pdftitle={Reflected Binary Chowla Correlations for All Integers under Dirichlet GRH}}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
 \subjclass[2020]{11N37, 11N25, 11L05, 11M26}
 \keywords{M\"obius function, reflected Chowla correlation, Dirichlet GRH, Kloosterman sums, Type I and Type II sums}
 
@@ -92,7 +95,7 @@ Uniformly over these choices and real intervals $\mathcal I$,
  \mu(U)\mu(V)\one_{(UV,N)=1}\Typ(U)\Typ(V)W_w(j)\right|
  \ll_{A,K,C_g,w} QL^{-A}.
 \end{equation}
-In particular one may take $A=2K+4$, which gives the bound $O_{K,C_g,w}(NL^{-2K-4})$ on each slice.
+Taking $A=2K+4$ gives $O_{K,C_g,w}(NL^{-2K-4})$ on each slice.
 \end{theorem}
 
 \begin{remark}[Bounded variation and the Goldbach remainder]\label{rem:scope}
@@ -1350,14 +1353,17 @@ Use $J=\lfloor L^\jmath\rfloor$, $H=\lceil L^\varrho/2\rceil$, and $B=L^{A_0}$. 
 Proposition~\ref{prop:major-arcs} and \eqref{eq:minorbound} bound both $|\mathcal M_Y|$ and $|\mathcal N_Y|$ by $O_E(XYL^{-E})$. Consequently $\mathcal R_Y\ll_E XYL^{-E}$. Cauchy--Schwarz in the cofactor bounds the boxed sum by $O_E(XL^{-E/2})$. Even the weaker squared estimate $O_E(R^3Q^2L^{-E})$ suffices, since $X\ll RQ$. There are at most $R$ blocks modulo $r_1$, $O(L^2)$ dyadic boxes, $O(L)$ label scales, at most $L$ typical patterns for large $N$, and an $O(L)$ factor from Perron separation. Together with $R^{3/2}$ from the weaker square estimate, their factor is bounded by $L^{3K+8}$. Thus these contributions, the Type I sums, and the errors in Section~\ref{sec:types} are all $O_{A,K,C_g}(QL^{-S})$ per slice. The $O(QL^{4-C})$ coefficient error can be charged once per pattern, before boxed decomposition. Partial summation as in Section~\ref{sec:types} proves Theorem~\ref{thm:pair}. Summing over the slices and applying \eqref{eq:limsup} completes the proof of Theorem~\ref{thm:main}.
 
 \section{Formal Verification Scope}\label{sec:formal-verification}
+\raggedbottom
+\begingroup
+\raggedright
 
 The accompanying Lean sources comprise three modules. The toolchain is
 Lean~4.36.0, and the Lake project pins Mathlib to \texttt{v4.36.0}.
 Rechecking each source with \verb|lake env lean -DwarningAsError=true|
-produced no Lean warnings or errors. An axiom audit of the 47 public
-theorems yielded only \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. The theorem statements retain their original
-namespaces and identifiers.
+produced no Lean warnings or errors. The repository audit
+\path{lean/tests/RouteFAudit.lean} lists 41 Target~3A declarations.
+They have no \texttt{sorry} dependencies and use only the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 
 \begin{itemize}
 \item \texttt{Target3AFoundation}, in namespace \texttt{Target3A},
@@ -1418,6 +1424,7 @@ whose analytic hypotheses are visible in its type. The physical operator,
 history expansion and its estimates, root counting, character sums,
 and K\'atai reduction are mathematical arguments in the text. The
 three certificates constitute a partial formalization of the argument.
+\par\endgroup
 
 \begin{thebibliography}{99}
 
