@@ -52,3 +52,9 @@ import FareyGoldbach.CompositeTarget3A
 import FareyGoldbach.Target3BMoebiusSplit
 import FareyGoldbach.Target3BKaratsuba
 import FareyGoldbach.Target3BThresholds
+import FareyGoldbach.ElementarySixThirteenths
+import FareyGoldbach.QuantitativeTarget3A
+import FareyGoldbach.ReflectedPrimeMoebius
+import FareyGoldbach.RoughPrimeParity
+import FareyGoldbach.SpectralFiveElevenths
+import FareyGoldbach.UnconditionalAsymmetricGoldbach
