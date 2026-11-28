@@ -1,0 +1,142 @@
+import FareyGoldbach.ElementarySixThirteenths
+import FareyGoldbach.QuantitativeTarget3A
+import FareyGoldbach.ReflectedPrimeMoebius
+import FareyGoldbach.RoughPrimeParity
+import FareyGoldbach.SpectralFiveElevenths
+
+-- G1: Purely elementary 6/13 trilinear Möbius–Kloosterman & 2D unbalanced region (21 theorems)
+#print axioms MobiusKloosterman.balanced_cutoffs
+#print axioms MobiusKloosterman.balanced_typeI
+#print axioms MobiusKloosterman.balanced_factor
+#print axioms MobiusKloosterman.fourth_balanced_eq
+#print axioms MobiusKloosterman.balanced_fourth
+#print axioms MobiusKloosterman.theta_identity
+#print axioms MobiusKloosterman.theta_negative_iff
+#print axioms MobiusKloosterman.barrier_rows
+#print axioms MobiusKloosterman.barrier_admissible
+#print axioms MobiusKloosterman.balanced_meeting
+#print axioms MobiusKloosterman.barrier_swapped
+#print axioms MobiusKloosterman.fourth_negative_iff
+#print axioms MobiusKloosterman.factor_negative_iff
+#print axioms MobiusKloosterman.gcd_split
+#print axioms MobiusKloosterman.lcm_factor
+#print axioms MobiusKloosterman.gcd_factor_modulus
+#print axioms MobiusKloosterman.phase_reduction
+#print axioms MobiusKloosterman.unbalanced_boundary_iff
+#print axioms MobiusKloosterman.unbalanced_coverage_iff
+#print axioms MobiusKloosterman.inverse_reciprocity
+#print axioms MobiusKloosterman.double_truncation
+
+-- G2a: Self-contained quantitative reflected binary Chowla (17 theorems)
+#print axioms QuantitativeTarget3A.direct_equation
+#print axioms QuantitativeTarget3A.determinant_of_direct
+#print axioms QuantitativeTarget3A.direct_cofactor_iff
+#print axioms QuantitativeTarget3A.direct_positive_cofactor_iff
+#print axioms QuantitativeTarget3A.exact_gcd_slice
+#print axioms QuantitativeTarget3A.double_exception_identity
+#print axioms QuantitativeTarget3A.two_class_density
+#print axioms QuantitativeTarget3A.reflected_residues_distinct
+#print axioms QuantitativeTarget3A.reflected_residues_count
+#print axioms QuantitativeTarget3A.parameter_budget
+#print axioms QuantitativeTarget3A.local_moment_identity
+#print axioms QuantitativeTarget3A.local_moment_le_tsum
+#print axioms QuantitativeTarget3A.gcd_prime_power_local_bound
+#print axioms QuantitativeTarget3A.harmonic_gcd_cutoff
+#print axioms QuantitativeTarget3A.conditional_slice_bound
+#print axioms QuantitativeTarget3A.log_loss_absorption
+#print axioms QuantitativeTarget3A.conditional_assembly
+
+-- H1: Self-contained reflected Hardy–Littlewood–Chowla / prime–Möbius (38 public theorems)
+#print axioms ReflectedPrimeMoebius.isRough_one
+#print axioms ReflectedPrimeMoebius.isRough_mul
+#print axioms ReflectedPrimeMoebius.real_cutoff_floor
+#print axioms ReflectedPrimeMoebius.isRough_floor
+#print axioms ReflectedPrimeMoebius.roughMask_apply
+#print axioms ReflectedPrimeMoebius.roughMask_one
+#print axioms ReflectedPrimeMoebius.roughMask_mul
+#print axioms ReflectedPrimeMoebius.roughRestrict_mul
+#print axioms ReflectedPrimeMoebius.roughRestrict_zeta
+#print axioms ReflectedPrimeMoebius.roughRestrict_one
+#print axioms ReflectedPrimeMoebius.roughMoebius_mul_roughMask
+#print axioms ReflectedPrimeMoebius.roughMangoldt_mul_roughMask
+#print axioms ReflectedPrimeMoebius.roughVaughanRing
+#print axioms ReflectedPrimeMoebius.arithAtMost_apply
+#print axioms ReflectedPrimeMoebius.arithAbove_apply
+#print axioms ReflectedPrimeMoebius.roughVaughan
+#print axioms ReflectedPrimeMoebius.largeMangoldtSum_bounds
+#print axioms ReflectedPrimeMoebius.roughTypeIIBeta_convolution
+#print axioms ReflectedPrimeMoebius.roughTypeIIBeta_bounds
+#print axioms ReflectedPrimeMoebius.dvd_of_one_lt_gcd_prime_pow
+#print axioms ReflectedPrimeMoebius.single_end_parameter_budget
+#print axioms ReflectedPrimeMoebius.paddingConstant_nonneg
+#print axioms ReflectedPrimeMoebius.loglog_power_absorption
+#print axioms ReflectedPrimeMoebius.weightedReflectedSum_eq_Ico
+#print axioms ReflectedPrimeMoebius.discrete_abel_norm_bound
+#print axioms ReflectedPrimeMoebius.log_N_ge_one
+#print axioms ReflectedPrimeMoebius.assemblyConstant_nonneg
+#print axioms ReflectedPrimeMoebius.assembled_reflected_prefix_bound
+#print axioms ReflectedPrimeMoebius.conditional_weighted_reflected_bound
+#print axioms ReflectedPrimeMoebius.reflected_log_removal
+#print axioms ReflectedPrimeMoebius.nonprimeMangoldtMass_le
+#print axioms ReflectedPrimeMoebius.primeCounting_normalization
+#print axioms ReflectedPrimeMoebius.conditional_unweighted_reflected_prime_bound
+#print axioms ReflectedPrimeMoebius.norm_le_bvSupNorm
+#print axioms ReflectedPrimeMoebius.gridVariation_le
+#print axioms ReflectedPrimeMoebius.conditional_BV_reflected_bound
+#print axioms ReflectedPrimeMoebius.primeLogCorrection_le
+#print axioms ReflectedPrimeMoebius.conditional_unweighted_reflected_prime_bound_from_prefix
+
+-- I1: Rough reflected prime parity, unrestricted Liouville & fixed-power Dickman bias (28 theorems)
+#print axioms RoughPrimeParity.stretched_exception_gap
+#print axioms RoughPrimeParity.stretched_parameter_budget
+#print axioms RoughPrimeParity.stretched_cutoff_lt_mode_start
+#print axioms RoughPrimeParity.isRough_one
+#print axioms RoughPrimeParity.isRough_at_one
+#print axioms RoughPrimeParity.isRough_mul_label_iff
+#print axioms RoughPrimeParity.isRough_floor
+#print axioms RoughPrimeParity.isRough_on_unit_slice
+#print axioms RoughPrimeParity.coprime_typeI_divisors
+#print axioms RoughPrimeParity.moebius_ne_liouville_iff_rough_prime_square
+#print axioms RoughPrimeParity.abs_moebius_sub_liouville_le_one
+#print axioms RoughPrimeParity.loglog_power_absorption
+#print axioms RoughPrimeParity.assembled_reflected_prefix_bound
+#print axioms RoughPrimeParity.conditional_BV_reflected_bound
+#print axioms RoughPrimeParity.primeLogCorrection_le
+#print axioms RoughPrimeParity.conditional_unweighted_reflected_prime_bound_from_prefix
+#print axioms RoughPrimeParity.stretchScale_eq
+#print axioms RoughPrimeParity.weightedRough_eq_filter
+#print axioms RoughPrimeParity.primeRough_eq_filter
+#print axioms RoughPrimeParity.conditional_stretched_bounds
+#print axioms RoughPrimeParity.conditional_unrestricted_liouville_bounds
+#print axioms RoughPrimeParity.conditional_unrestricted_liouville_bounds_all_epsilon
+#print axioms RoughPrimeParity.rough_prefix_liouville_sub_moebius
+#print axioms RoughPrimeParity.rough_liouville_prefix_estimates_of_moebius
+#print axioms RoughPrimeParity.odd_reflected_prime_power_base
+#print axioms RoughPrimeParity.reflectedBlockPrimes_card
+#print axioms RoughPrimeParity.reflectedBlock_sum_swap
+#print axioms RoughPrimeParity.no_uniform_even_smallness_of_negative_average
+
+-- I2a: Spectral 5/11 trilinear Möbius–Kloosterman & RH sharp-cutoff divisor correlation (23 theorems)
+#print axioms SpectralFiveElevenths.spectral_mono_j
+#print axioms SpectralFiveElevenths.spectral_mono_t
+#print axioms SpectralFiveElevenths.spectral_frequency_padding
+#print axioms SpectralFiveElevenths.endpoint_identity
+#print axioms SpectralFiveElevenths.balanced_endpoint
+#print axioms SpectralFiveElevenths.saving_positive
+#print axioms SpectralFiveElevenths.rectangle_endpoint_shrink
+#print axioms SpectralFiveElevenths.rectangle_spectral
+#print axioms SpectralFiveElevenths.rectangle_cutoff
+#print axioms SpectralFiveElevenths.rectangle_elementary
+#print axioms SpectralFiveElevenths.padded_cutoff
+#print axioms SpectralFiveElevenths.rectangle_elementary_padding
+#print axioms SpectralFiveElevenths.balanced_all_rows
+#print axioms SpectralFiveElevenths.balanced_cutoff
+#print axioms SpectralFiveElevenths.rectangle_strict
+#print axioms SpectralFiveElevenths.six_thirteenths_old_block
+#print axioms SpectralFiveElevenths.five_elevenths_boundary
+#print axioms SpectralFiveElevenths.four_ninths_gap
+#print axioms SpectralFiveElevenths.oldform_inequality
+#print axioms SpectralFiveElevenths.unramified_lcm
+#print axioms SpectralFiveElevenths.common_completion_modulus
+#print axioms SpectralFiveElevenths.zero_frequency_gcd
+#print axioms SpectralFiveElevenths.screen_product
