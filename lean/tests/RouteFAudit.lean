@@ -1,5 +1,6 @@
 import FareyGoldbach.Target3AFoundation
 import FareyGoldbach.Target3AAssembly
+import FareyGoldbach.CompositeTarget3A
 import FareyGoldbach.Target3BMoebiusSplit
 import FareyGoldbach.Target3BKaratsuba
 import FareyGoldbach.Target3BThresholds
@@ -31,6 +32,25 @@ import FareyGoldbach.Target3BThresholds
 #print axioms Target3A.minor_arc_physical_pairing_bound
 #print axioms Target3A.minor_arc_arbitrary_log_saving
 #print axioms Target3A.minor_arc_arbitrary_real_log_saving
+
+-- Target 3A composite-modulus (all integers) lattice, gcd strip, and log budget
+#print axioms CompositeTarget3A.latticeMatrix_det
+#print axioms CompositeTarget3A.latticeMatrix_mulVec_zero
+#print axioms CompositeTarget3A.latticeMatrix_mulVec_one
+#print axioms CompositeTarget3A.exists_lattice_completion
+#print axioms CompositeTarget3A.root_coprime_of_unit
+#print axioms CompositeTarget3A.latticeMatrix_range_of_primitive
+#print axioms CompositeTarget3A.latticeMatrix_range
+#print axioms CompositeTarget3A.latticeMatrix_primitive_in_box
+#print axioms CompositeTarget3A.collinear_trans
+#print axioms CompositeTarget3A.kloosterman_rhs_coprime
+#print axioms CompositeTarget3A.gcd_strip
+#print axioms CompositeTarget3A.minus_cofactor_strip
+#print axioms CompositeTarget3A.gcd_dvd_cofactor
+#print axioms CompositeTarget3A.minus_cofactor_strip_exists
+#print axioms CompositeTarget3A.minus_cofactor_determinant
+#print axioms CompositeTarget3A.minus_cofactor_mod_second_prime
+#print axioms CompositeTarget3A.log_budget
 
 -- Target 3B double-cutoff Möbius split & 9/19 ledger
 #print axioms Target3B.moebius_two_cutoffs

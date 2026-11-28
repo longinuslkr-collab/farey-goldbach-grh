@@ -48,6 +48,7 @@ import FareyGoldbach.TwinChenAPTheoremOfGRH
 import FareyGoldbach.TwinChenTheoremUnconditional
 import FareyGoldbach.Target3AFoundation
 import FareyGoldbach.Target3AAssembly
+import FareyGoldbach.CompositeTarget3A
 import FareyGoldbach.Target3BMoebiusSplit
 import FareyGoldbach.Target3BKaratsuba
 import FareyGoldbach.Target3BThresholds
