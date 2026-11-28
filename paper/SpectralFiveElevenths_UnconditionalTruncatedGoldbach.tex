@@ -1,0 +1,2427 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\ifdefined\XeTeXrevision
+  \IfFileExists{lmroman7-regular.otf}{}{%
+    \DeclareFontFamily{TU}{paperlmr}{}%
+    \DeclareFontShape{TU}{paperlmr}{m}{n}{<->\UnicodeFontFile{lmroman10-regular}{\UnicodeFontTeXLigatures}}{}%
+    \DeclareFontShape{TU}{paperlmr}{m}{it}{<->\UnicodeFontFile{lmroman10-italic}{\UnicodeFontTeXLigatures}}{}%
+    \DeclareFontShape{TU}{paperlmr}{m}{sl}{<->ssub*paperlmr/m/it}{}%
+    \DeclareFontShape{TU}{paperlmr}{m}{sc}{<->\UnicodeFontFile{lmromancaps10-regular}{\UnicodeFontTeXLigatures}}{}%
+    \DeclareFontShape{TU}{paperlmr}{b}{n}{<->\UnicodeFontFile{lmroman10-bold}{\UnicodeFontTeXLigatures}}{}%
+    \DeclareFontShape{TU}{paperlmr}{bx}{n}{<->ssub*paperlmr/b/n}{}%
+    \DeclareFontFamily{TU}{paperlmtt}{}%
+    \DeclareFontShape{TU}{paperlmtt}{m}{n}{<->\UnicodeFontFile{lmmono10-regular}{}}{}%
+    \renewcommand{\rmdefault}{paperlmr}%
+    \renewcommand{\ttdefault}{paperlmtt}%
+    \DeclareMathAlphabet{\mathsf}{OT1}{cmr}{m}{n}%
+    \DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}%
+    \DeclareFontFamily{U}{msa}{}%
+    \DeclareFontFamily{U}{msb}{}%
+    \DeclareFontFamily{U}{euf}{}%
+    \DeclareFontShape{U}{msa}{m}{n}{<->msam10}{}%
+    \DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}%
+    \DeclareFontShape{U}{euf}{m}{n}{<->eufm10}{}%
+  }
+\fi
+\usepackage[hidelinks,pdfusetitle,hypertexnames=false]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title[M\"obius--Kloosterman sums and truncated Goldbach correlations]
+{Elementary \(6/13\) and spectral \(5/11\) bounds for trilinear
+M\"obius--Kloosterman sums and unconditional sharp-cutoff Goldbach correlations}
+\hypersetup{pdftitle={Elementary 6/13 and spectral 5/11 bounds for trilinear
+M\"obius--Kloosterman sums and unconditional sharp-cutoff Goldbach correlations}}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\subjclass[2020]{Primary 11L05, 11P32; Secondary 11F72, 11L07, 11N37}
+\keywords{M\"obius function, Kloosterman sums, Kuznetsov formula, truncated divisor sums, Goldbach correlations}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We obtain an unconditional asymptotic formula for the smoothed
+correlation of two sharply truncated logarithmic M\"obius divisor
+sums at the additive shift \(N\). For cutoffs \(N^a,N^b\), the
+formula holds in the triangle \(a+b>1\), \(5a+2b<4\),
+\(2a+9b<6\), and in its reflection. The supremum of the product
+exponent is \(46/41\). The zero frequency is evaluated using the
+Vinogradov--Korobov bound for the Mertens function. The Riemann
+hypothesis gives a power-saving error. The nonzero-frequency estimate
+comes from a trilinear M\"obius--Kloosterman bound with balanced
+threshold \(5/11\) and from uniform control of all the rectangles
+created by the cutoffs. A joint fourth moment gives the elementary
+\(6/13\) bound and its four-piece asymmetric boundary. We compute
+the obstruction from all ordinary joint even moments. The
+estimates are uniform in the factorization of \(N\).
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Write \(e(z)=\exp(2\pi i z)\), \(e_q(z)=e(z/q)\), and
+\(\widehat f(\xi)=\int_{\mathbb R}f(x)e(-x\xi)\,dx\). The notation
+\(\bar u\) denotes the inverse of \(u\) modulo the modulus in
+the corresponding phase. We use the Kloosterman convention
+\begin{equation}\label{eq:kloosterman}
+ S(m,n;q)=\sum_{y\bmod q}^{*}e_q(m\bar y+ny),
+\end{equation}
+with the single term \(1\) for \(q=1\). All divisor variables are
+positive, and signed frequencies are indicated explicitly.
+The notation \(\asymp\) allows fixed positive comparison constants.
+For \(N\ge2\), all scale exponents are measured to base \(N\).
+
+For \(f_0\in C_c^\infty((0,1))\), extended by zero to \(\mathbb R\),
+define the sharp divisor cutoff and the associated correlation by
+\begin{equation}\label{eq:correlation}
+\begin{split}
+ \Lambda_{\le X}(n)&=-\sum_{\substack{v\mid n\\v\le X}}\mu(v)\log v,\\
+ \mathcal R_{Y,Z}(N)&=\sum_{1\le n<N}
+ f_0(n/N)\Lambda_{\le Y}(n)\Lambda_{\le Z}(N-n).
+\end{split}
+\end{equation}
+The singular series is the prime product
+\begin{equation}\label{eq:singular-series}
+ \mathfrak S(N)=
+ \prod_{\ell\mid N}(1-\ell^{-1})^{-1}
+ \prod_{\ell\nmid N}\left(1-\frac1{(\ell-1)^2}\right).
+\end{equation}
+It vanishes for odd \(N\). For \(T\ge3\) put
+\(\Psi(T)=(\log T)^{3/5}(\log\log T)^{-1/5}\); on \(1\le T<3\)
+put \(\Psi(T)=\Psi(3)\).
+
+For a planar set \(\mathcal D\), let \(\mathcal D^{\rm swap}\) denote
+its image under \((a,b)\mapsto(b,a)\). Define
+\begin{equation}\label{eq:spec-region}
+ \mathcal D_{\rm spec}=\{(a,b)\in\mathbb R^2:
+          a+b>1,\ 5a+2b<4,\ 2a+9b<6\}.
+\end{equation}
+The margin \(\sigma(a,b)>0\) in this triangle is given by
+\eqref{eq:spectral-margin}. For an application in the swapped
+triangle take \(\sigma(b,a)\); if both orientations are available,
+either bound may be used.
+
+\begin{theorem}[Unconditional sharp-cutoff correlation]\label{thm:goldbach}
+Fix \(f_0\in C_c^\infty((0,1))\) and
+\((a_0,b_0)\in\mathcal D_{\rm spec}\cup\mathcal D_{\rm spec}^{\rm swap}\).
+For \(Y=N^{a_0}\) and \(Z=N^{b_0}\), there is a
+\(c_0=c_0(a_0,b_0)>0\) such that
+\[
+ \mathcal R_{Y,Z}(N)
+ =N\widehat f_0(0)\mathfrak S(N)
+   +O_{f_0,a_0,b_0}\bigl(N\exp(-c_0\Psi(N))\bigr).
+\]
+The following three rays give admissible choices of \((a_0,b_0)\).
+\begin{enumerate}
+\item[(i)] \((6/11-\eta,6/11-\eta)\), for \(0<\eta<1/22\).
+\item[(ii)] \((24/41-\eta,22/41-\eta)\), for \(0<\eta<5/82\),
+ with \(YZ=N^{46/41-2\eta}\).
+\item[(iii)] \((3/5-\eta,1/2+\eta)\), for \(0<\eta<3/70\).
+\end{enumerate}
+The supremum of \(a_0+b_0\) in the union is \(46/41\).
+\end{theorem}
+
+\begin{corollary}[Power saving on RH]\label{cor:rh}
+Under the Riemann hypothesis, with the data of
+Theorem~\ref{thm:goldbach} the error is
+\(O_{f_0,a_0,b_0,\varepsilon}(N^{1-\sigma_*+\varepsilon})\), where
+\(\sigma_*=\min\{\sigma(a_0,b_0),a_0/2,b_0/2\}\) in the chosen
+orientation. In particular, for \(a_0=b_0=1-\theta\) and
+\(5/11<\theta\le6/13\), one has \(\sigma_*=(11\theta-5)/8\).
+\end{corollary}
+
+The trilinear estimates concern the following rectangle. Let
+\(1\le P_*\le N\) be an integer, \(d_0\mid N\), and
+\(A=N^a,\ B=N^b,\ H=AB/P_*,\ J=N^j\ge1\).
+With arbitrary bounded coefficients \(\beta_u\) and a smooth weight
+\(\Phi\) supported in a fixed box with positive first two coordinates
+and third coordinate bounded away from zero, set
+\begin{equation}\label{eq:box}
+\begin{split}
+ S_{\rm box}={}&
+ \sum_{\substack{u\asymp A,\,v\asymp B\\
+                 (u,v)=1,\ (u,d_0)=(v,d_0)=1}}
+ \beta_u\mu(v)\sum_{|h|\asymp J}
+ \Phi(u/A,v/B,h/J)e_v(P_*h\bar u).
+\end{split}
+\end{equation}
+The variables \(u,v\) may be further restricted to integer intervals.
+In its reciprocal form the phase uses \(e_u(P_*h\bar v)\)
+with the same coefficients. Reciprocity changes the weight by a
+smooth factor as in \eqref{eq:reciprocity}.
+
+\begin{theorem}[Spectral \(5/11\) and asymmetric trilinear bounds]\label{thm:spectral}
+Let \((a,b)\in\mathcal D_{\rm spec}\), \(P_*=N\), and \(1\le J\le H\).
+For every \(\varepsilon>0\) one has, in either reciprocal form,
+\[
+ |S_{\rm box}|\ll_{\Phi,a,b,\varepsilon}
+   \|\beta\|_\infty AB\,N^{-\sigma(a,b)+\varepsilon}.
+\]
+For \(a=b=1-\theta\) and \(5/11<\theta\le6/13\),
+the saving exponent is \(\sigma(a,b)=(11\theta-5)/8\).
+The same margin governs the retained subrectangles with
+\(P_*=N/d_0\) described in Section~\ref{sec:exponents}.
+\end{theorem}
+
+\begin{theorem}[Elementary \(6/13\) bound and its moment obstruction]\label{thm:elementary}
+Let \(P_*=N\). If \(a=b=x=1-\theta\),
+\(6/13<\theta\le1/2\), and \(1\le J\le H\), then
+\[
+ |S_{\rm box}|\ll_{\Phi,\theta,\varepsilon}
+   \|\beta\|_\infty AB\,N^{-(13\theta-6)/8+\varepsilon}.
+\]
+The estimate uses the split-modulus second moment and a joint fourth
+moment. On \(a,b\in[1/2,1]\) with \(a+b>1\), the exact oriented
+strict-saving region of the elementary rows is
+\(\alpha>2/5,\ \beta>f(\alpha)\), where
+\(\alpha=1-a,\ \beta=1-b\) and
+\begin{equation}\label{eq:intro-elementary-boundary}
+ f(\alpha)=
+ \begin{cases}
+ (3-5\alpha)/2,& 2/5<\alpha\le19/47,\\
+ (7-4\alpha)/11,& 19/47<\alpha\le17/38,\\
+ (6-6\alpha)/7,& 17/38<\alpha\le13/27,\\
+ (8-12\alpha)/5,& 13/27<\alpha\le1/2.
+ \end{cases}
+\end{equation}
+Its union with the swapped region has product-exponent supremum
+\(52/47\). On the common domain
+\([1/2,1]^2\cap\{a+b>1\}\) this union lies in the spectral union.
+The spectral union has a strictly higher upper boundary for
+\(24/47<a<28/47\), and the difference of the two product-exponent
+suprema is \(30/1927\).
+
+At the balanced block \((j,t)=(x/7,3x/7)\), the normalized row
+from the ordinary joint \(2k\)-th moment, for every integer \(k\ge1\),
+is exactly \(x(2-k+(3k-7)_+)/(14k)\), where \(y_+=\max(y,0)\).
+The split-modulus Weil row there is zero. These rows therefore
+give no strict saving on that block.
+\end{theorem}
+
+\begin{proposition}[Spectral branch order and the \(4/9\) gap]\label{prop:branches}
+For real \(p,a,b\), the branch functions \(L_1(p;a,b),L_2(p;a,b)\)
+defined in \eqref{eq:spectral-branches} satisfy the identity
+\[
+ L_2-L_1=(14a+135b-78p)/256 .
+\]
+At the strict interior point \(a=b=51/100,\ p=1\), this
+difference is \(-201/25600\). On the entire closed oriented
+triangle one has \(L_1(1;a,b)\le-27/2624\).
+The spectral row \(E\) of \eqref{eq:five-rows} at the old critical
+block and at the \(4/9\) endpoint block takes the respective values
+\[
+ E(1;7/13,7/13;1/13,3/13)=-3/104,\qquad
+ E(1;5/9,5/9;1/9,5/18)=1/72.
+\]
+In the geometric application with \(N\ge2\), one takes \(p=\log_N P_*\).
+\end{proposition}
+
+The estimates in Theorem~\ref{thm:goldbach}, Corollary~\ref{cor:rh},
+and Theorems~\ref{thm:spectral} and~\ref{thm:elementary} are uniform
+for all positive integers \(N\), including primorials and arbitrary
+prime-power multiplicities. The bounds for
+trilinear sums at \(N=1\) follow by a finite estimate on the support.
+The cutoff correlation at \(N=1\) is an empty sum and
+\(\mathfrak S(1)=0\).
+
+The author's earlier paper \cite{Lin} obtained the balanced thresholds
+\(8/17\) by elementary reciprocal moments and \(7/15\) by a hybrid
+spectral argument. Here reciprocity moves the M\"obius weight onto
+the denominators \(v=dm\). Grouping the short factors by
+\(s=(d,P_*)\) then gives an unramified multiplier \(P=P_*/s\) at
+level \(q=[d_1/s,d_2/s]\), even at composite \(N\). The signed
+frequency difference in the squared sum enters the same-cusp
+Kuznetsov formula, and an exact analysis of the five resulting
+exponent rows gives a common margin over all retained subblocks.
+The zero frequency is treated separately using the unconditional
+Vinogradov--Korobov estimate.
+For related shifted divisor correlations with power-saving errors,
+see Topa\c{c}o\u{g}ullar{\i} \cite{Topacogullari}. For cusp
+normalizations in spectral expansions of Kloosterman sums, see
+K{\i}ral--Young \cite{KYEisenstein}.
+
+Sections~\ref{sec:reduction} and \ref{sec:elementary} prove the
+reciprocity reduction and the elementary bounds.
+Section~\ref{sec:spectral} treats the full Kuznetsov spectrum,
+and Section~\ref{sec:exponents} completes the spectral bounds and
+the region comparison.
+Section~\ref{sec:poisson} proves Theorem~\ref{thm:goldbach} and
+Corollary~\ref{cor:rh}. Section~\ref{sec:lean} describes the
+certificate and its scope.
+
+\section{Reciprocity, sharp cutoffs, and Type I estimates}
+\label{sec:reduction}
+
+\subsection{The reciprocal rectangle}
+
+We work with $N\ge2$. The case $N=1$ is covered by increasing the constants, since the fixed supports then contain only finitely many integer points. Let $1\le P_*\le N$ be an integer and let $d_0\mid N$. In the rectangle \eqref{eq:box} write
+\begin{equation}
+ A=N^a,\quad B=N^b,\quad P_*=N^p,\quad J=N^j,\quad
+ c=a+b-p,\qquad H=AB/P_*.
+ \label{eq:rect-scales}
+\end{equation}
+Here the outer variable $u$ has length $A$ and the M\"obius variable $v$ has length $B$. We allow $J\le HN^\kappa$ with $\kappa\ge0$, and require $J\ge1$. All lengths, integers and any reciprocal scales appearing below are bounded by fixed powers of $N$. We use the standard divisor bound $\tau(n)\ll_\varepsilon n^\varepsilon$: for large primes $\ell$, $e+1\le 2^e\le\ell^{\varepsilon e}$, and for each of the finitely many smaller primes, $(e+1)\ell^{-\varepsilon e}$ is bounded. A fixed product of divisor bounds and logarithms can thus be absorbed by assigning smaller exponents within $N^\varepsilon$.
+
+If $(v,u)=1$, then $v\bar v+u\bar u-1$ is divisible by both $v$ and $u$, where the two inverses are taken modulo $u$ and $v$, respectively. Thus
+\begin{equation}
+ e_u(P_*h\bar v)=e_v(-P_*h\bar u)e(P_*h/(uv)).
+ \label{eq:reciprocity}
+\end{equation}
+The compensating factor on the right, in the scaled variables $(x,y,z)=(u/A,v/B,h/J)$, is $e((P_*J/(AB))z/(xy))$. On fixed positive-ratio boxes for $x,y$ all its derivatives of fixed order are bounded by $O(1)$ when $P_*J\ll AB$, and by $N^{O(\kappa)}$ when $P_*J\ll ABN^\kappa$. Absorb this factor into the smooth weight. We may retain the minus sign in the additive character, or absorb it by replacing $h$ by $-h$.
+
+Split $h$ into its two signs. Fourier inversion in $(\log x,\log y,\log|z|)$ separates the smooth weight. For a compactly supported function in these coordinates, applying $(1-\partial_i^2)^2$ in each coordinate before Fourier transformation bounds the $L^1$ norm of the transform by finitely many seminorms. Substitution of $v=dm$ turns the twist in $v$ into a product of twists in $d$ and $m$ and a constant factor. All have modulus one and may be placed in the respective coefficients. In particular, the twists require no derivative estimates after the separation.
+
+For the sharp condition $v\le L_0$ with integer $L_0$, suppose first that $L_0$ lies in the fixed-ratio box. In $\log(v/B)$, take a smooth step centered at $\log((L_0+1/2)/B)$ of half-width $c_1/B$, with $c_1>0$ small enough so that the transition contains no integer samples. Multiply by a fixed smooth cutoff equal to one on the box. The resulting function $I$ agrees at the integer samples with the sharp condition and satisfies $\|I\|_1+\|I'\|_1\ll1$ and $\|I''\|_1\ll B$. Consequently
+\begin{equation}
+ |\widehat I(\xi)|\ll\min(1,|\xi|^{-1},B|\xi|^{-2}),\qquad
+ \|\widehat I\|_1\ll\log(2B).
+ \label{eq:sharp-separation}
+\end{equation}
+The last bound follows by integration on $|\xi|\le1$, $1<|\xi|\le B$ and $|\xi|>B$. A cutoff outside the box is constant there. An interval restriction is the difference of two steps. In Type II we separate the sharp condition by \eqref{eq:sharp-separation} independently of the original smooth weight. In Type I we keep the interval sharp during completion, so that partial summation acts on a smooth weight with controlled seminorms. A sharp restriction on $u$ can be included directly in its bounded coefficient.
+
+\subsection{Double truncation}
+
+Let $*$ denote Dirichlet convolution, let $\mathbf1(n)=1$, and let $\delta_1$ be the convolution identity. Take $0<r\le b/3$, put $L=N^r$, and write $\mu_{\mathrm{s}}=\mu 1_{n\le L}$, $\mu_{\mathrm{l}}=\mu-\mu_{\mathrm{s}}$. Since $\mu*\mathbf1=\delta_1$,
+\begin{equation}
+ \begin{aligned}
+ \mu_{\mathrm{l}}*\mu_{\mathrm{l}}*\mathbf1
+   &=\mu*\mu*\mathbf1-2\mu*\mu_{\mathrm{s}}*\mathbf1
+       +\mu_{\mathrm{s}}*\mu_{\mathrm{s}}*\mathbf1\\
+   &=\mu-2\mu_{\mathrm{s}}+\mu_{\mathrm{s}}*\mu_{\mathrm{s}}*\mathbf1.
+ \end{aligned}
+ \label{eq:double-truncation}
+\end{equation}
+In our applications $b$ has a fixed positive lower bound, so $B/L$ grows by a fixed power and $2\mu_{\mathrm{s}}$ vanishes on the support, with bounded $N$ absorbed in the constants. Write $d$ for the product of the first two variables of $\mu_{\mathrm{s}}*\mu_{\mathrm{s}}*\mathbf1$. The range $d\le L$ gives Type I, where the coefficient of the long variable $m$ is $1$. For $L<d\le L^2$, the other factor is $m\gg B/L^2\ge L$ up to a fixed ratio. In $\mu_{\mathrm{l}}*(\mu_{\mathrm{l}}*\mathbf1)$ both factors exceed $L$. All resulting coefficients are divisor-bounded.
+
+For each Type II term split at $d=C_1\sqrt B$, with $C_1^2$ at least the upper support constant of $v/B$. If $d>C_1\sqrt B$, exchange the names of the factors and keep the original restriction as a one-variable restriction on the newly named long factor. Dyadic subdivision then gives a short factor of length $D=N^t$ and a long factor of length $M=B/D$, with
+\begin{equation}
+ r\le t\le b/2
+ \label{eq:factor-range}
+\end{equation}
+up to endpoint shifts $O(1/\log N)$. These fixed-ratio shifts can be absorbed into the constants in the estimates. The condition $(dm,d_0)=1$ is exactly the product of the two one-variable conditions $(d,d_0)=(m,d_0)=1$, including for $d,m$ with shared or repeated prime factors.
+
+\subsection{Interval completion}
+
+For a nonzero integer $U$ and a fixed-ratio interval of scale $Y$,
+\begin{equation}
+ \sum_{n\asymp Y}(n,U)\ll Y\tau(|U|),\qquad
+ \sum_{n\asymp Y}\frac{(n,U)}n\ll\tau(|U|).
+ \label{eq:gcd-average}
+\end{equation}
+Indeed, use $(n,U)=\sum_{\ell\mid(n,U)}\varphi(\ell)$, count multiples of $\ell$ up to a fixed multiple of $Y$, and use $\varphi(\ell)\le\ell$. The second estimate follows since $n\asymp Y$. The same bounds hold whenever the interval is nonempty with $Y$ bounded below by a positive constant.
+
+For an integer interval $\mathcal I$ the zero coefficient in completion modulo $q$ contributes $(\#\mathcal I/q)S(U,0;q)$. For a prime power $\ell^e$, the Ramanujan sum is $\ell^e1_{\ell^e\mid U}-\ell^{e-1}1_{\ell^{e-1}\mid U}$, by subtracting multiples of $\ell$ from the full residue system. The Chinese remainder theorem, whose local unit factors preserve the gcd, gives $|S(U,0;q)|\le(q,U)$. The normalized interval coefficient at $0<|k|\le q/2$ is $O(1/|k|)$ by the finite geometric sum. The Weil--Estermann bound \cite{Estermann} gives
+\[
+ |S(U,k;q)|\le \tau(q)\sqrt q\,(q,U,k)^{1/2}.
+\]
+The loss from the last factor is controlled by
+\begin{equation}
+ \sum_{1\le|k|\le q/2}\frac{(q,U,k)^{1/2}}{|k|}
+ \le 2\sum_{\ell\mid q}\ell^{1/2}
+             \sum_{\substack{1\le k\le q/2\\\ell\mid k}}\frac1k
+ \ll\tau(q)\log(2q).
+ \label{eq:completion-gcd}
+\end{equation}
+Thus the nonzero coefficients contribute $O_\varepsilon(q^{1/2+\varepsilon})$. Partial summation in an interval of scale $Y$ multiplies these bounds by the supremum plus the total variation of the smooth weight. The zero contribution is $\ll (Y/q)(q,U)$ times that same norm. The estimates apply on either side of $Y=q$.
+
+In Type I, fix $u,d,h$ with $(u,d)=1$ and apply \eqref{eq:reciprocity} again. The phase in the long variable $m$ becomes $e_u(\mp P_*h\bar d\bar m)$ with a smooth compensating factor having the same scale parameter $P_*J/(AB)$. If there is a restriction $(m,d_0)=1$, use $1_{(m,d_0)=1}=\sum_{\ell\mid (m,d_0)}\mu(\ell)$ and put $m=\ell w$. Each $\ell\mid d_0$ is a unit modulo $u$ by $(u,d_0)=1$. Hence the completed coefficient has gcd $(u,P_*h)$ with the modulus. The scale $Y=B/(d\ell)$ for $w$ satisfies $Y\le B/d$, and its normalized coordinate $w/Y$ equals $m/(B/d)$. The scaled derivatives are therefore unaffected. For a nonempty interval, $\#\mathcal I\ll Y$ uniformly as above.
+
+For each $d,h,\ell$, the zero term summed in $u$ is $\ll N^{\varepsilon+O(\kappa)} B/d$ by \eqref{eq:gcd-average}, since $P_*h\ne0$. After summing $d,h,\ell$ this is $\ll N^{\varepsilon+O(\kappa)}JB$, with the harmonic sum in $d$ absorbed. The nonzero terms contribute $\ll N^{\varepsilon+O(\kappa)}A^{3/2}LJ$ by \eqref{eq:completion-gcd}. Dividing by $AB$ gives the two Type I exponents
+\begin{equation}
+ I_0=j-a,\qquad I_1=j+r+a/2-b.
+ \label{eq:type-I-rows}
+\end{equation}
+
+\section{The elementary bound and the joint fourth moment}
+\label{sec:elementary}
+
+\subsection{Cauchy--Schwarz with the factored modulus}
+
+Consider one Type II block of \eqref{eq:box}. After the separation of Section~\ref{sec:reduction}, absorb the outer coefficient and the one-variable twists in coefficients $\alpha_u,\beta_m,\gamma_d,w_h$. Divide out the norm of the original outer coefficient, with the zero case immediate. The divisor-bounded coefficients cost $N^\varepsilon$ in a fixed number of applications. We take $|w_h|\ll1$.
+
+Before Cauchy--Schwarz, partition the short factor by $s=(d,P_*)$. In a fixed part write $d=sd'$ and $P=P_*/s$. The minimum of the two prime valuations in the gcd shows $(d',P)=1$, since at each prime at least one valuation left after division is zero. Thus for $q=[d'_1,d'_2]$ in the same part,
+\begin{equation}
+ (P,q)=1.
+ \label{eq:sp-coprime}
+\end{equation}
+Whenever $(u,sd'm)=1$, a common inverse representative gives
+\begin{equation}
+ e_{sd'm}(P_*h\bar u)=e_{d'm}(Ph\bar u).
+ \label{eq:sp-phase}
+\end{equation}
+An inverse on the left reduces to an inverse modulo $d'm$, which is the modulus needed on the right. Place $(u,s)=1$ and the restrictions on $u,m$ from $d_0$ in the outer coefficients, and keep $(sd',d_0)=1$ in $\gamma_{sd'}$. With $D_s=D/s$, Cauchy--Schwarz gives, for the part $S_s$,
+\begin{equation}
+ \begin{split}
+ |S_s|^2&\ll N^\varepsilon AM \sum_{u,m} W_A(u/A)W_M(m/M)\\
+ &\quad\times\left|\sum_{\substack{d'\asymp D_s,\ (sd',P_*)=s\\(u,d'm)=1}}
+       \gamma_{sd'}\sum_{|h|\asymp J} w_h e_{d'm}(Ph\bar u)\right|^2.
+ \end{split}
+ \label{eq:sp-cauchy}
+\end{equation}
+Here $W_A,W_M$ are fixed nonnegative smooth envelopes at least one on the original supports. To see this, the first Cauchy--Schwarz factor is $\sum_{u,m}|\alpha_u\beta_m|^2\ll N^\varepsilon AM$. The second is a sum of nonnegative terms, so may be enlarged using the envelopes after all outer restrictions have been removed. For the added terms the phase is defined directly by the right side of \eqref{eq:sp-phase}. This also explains why any sharp cuts absorbed as outer restrictions cause no derivative loss in completion.
+
+For a pair from the squared inner sum put $g=(d'_1,d'_2)$, $d'_1=g\alpha$, $d'_2=g\beta$, where $(\alpha,\beta)=1$. Then
+\begin{equation}
+ q=g\alpha\beta,
+ \qquad [d'_1m,d'_2m]=qm,
+ \qquad \Delta=h_1\beta-h_2\alpha.
+ \label{eq:sp-lcm}
+\end{equation}
+The lcm identity holds prime by prime, since adding $v_\ell(m)$ to each input adds it to their maximum. An integer coprime to both input moduli is coprime to their lcm, and conversely. A common inverse modulo $qm$ therefore reduces to both inverse representatives. Multiplying the first phase numerator by $\beta$ and the second by $\alpha$ shows that the product phase is $e_{qm}(P\Delta\bar u)$, with $\Delta$ signed. These identities allow $m,q,s,d_0$ to have common prime factors.
+
+Write
+\begin{equation}
+ T=D_s/g,quad V_0=JT,quad R=1+J/T,qquad
+ A_\Delta=\sum_{h_1\beta-h_2\alpha=\Delta}w_{h_1}\overline{w_{h_2}}.
+ \label{eq:sp-fibres}
+\end{equation}
+Two points in a fibre differ by an integer multiple of $(\alpha,\beta)$, since $\alpha,\beta$ are coprime. They lie in intervals of length $O(J)$ and $\alpha,\beta\asymp T$, so the fibre has $O(R)$ points. The total number of pairs is $O(J^2)$ and $|\Delta|\ll V_0$. For $\Delta\asymp\pm V$, $V\ge1$, the sum of the squares of the fibre sizes is bounded both by $O(RJ^2)$ and by $O(VR^2)$. Consequently the actual complex coefficients satisfy
+\begin{equation}
+ \|A_V\|_2\ll\min(J\sqrt R,\sqrt V R).
+ \label{eq:sp-fibre-l2}
+\end{equation}
+
+\subsection{The two zero contributions and the Weil bound}
+
+Put $C=qM$ and $K=C/A$. Poisson summation on each residue class modulo $qm$ gives
+\begin{equation}
+ \sum_{(u,qm)=1}W_A(u/A)e_{qm}(P\Delta\bar u)
+ =\frac{A}{qm}\sum_{k\in\mathbb Z}
+       \widehat W_A(kA/(qm))S(P\Delta,k;qm).
+ \label{eq:sp-poisson}
+\end{equation}
+The prefactor $A/(qm)$ is the ratio of the smoothing scale to the progression step. The offset $z$ contributes $e_{qm}(kz)$, and summing over the unit offsets gives $S(P\Delta,k;qm)$. Fix $\chi>0$. Using $|S|\le qm$ and a Schwartz bound of order $L$ for $\widehat W_A$, the tail over $|k|>KN^\chi$ is bounded by
+\begin{equation}
+ O_L\!\left(A(1+K)N^{-(L-1)\chi}\right).
+ \label{eq:sp-poisson-tail}
+\end{equation}
+For each sign of $k$ this follows from a first-term and decreasing-integral bound applied to $(1+|k|/K)^{-L}$. There are only polynomially many indices in the outer sums, so by increasing $L$ the aggregate tail is smaller than any specified negative power. If $KN^\chi<1$, there are no retained nonzero integers $k$.
+
+For $\Delta=0$ use the original sum in $u,m$ prior to \eqref{eq:sp-poisson}. For fixed $g,\alpha,\beta$, the pairs are $(h_1,h_2)=k(\alpha,\beta)$ with $0<|k|\ll J/T$, so there are $O(J/T)$ possibilities. For fixed $g$ there are $O((D_s/g)^2)$ factor pairs, giving
+\begin{equation}
+ \sum_{g\ll D_s}(D_s/g)^2\frac{Jg}{D_s}\ll JD_s\log(2N).
+ \label{eq:sp-delta-diag}
+\end{equation}
+The square bound has $AM$ from Cauchy--Schwarz and $AM$ from the sums in $u,m$. Division by $(AB)^2=(ADM)^2$ therefore gives $N^\varepsilon J/(sD)$. Taking square roots and summing $s\mid P_*$ gives the normalized exponent
+\begin{equation}
+ F_{\mathrm{diag}}=(j-t)/2.
+ \label{eq:sp-diag-row}
+\end{equation}
+
+For $\Delta\ne0$ and $k=0$, the Ramanujan bound and \eqref{eq:gcd-average} give
+\begin{equation}
+ \begin{aligned}
+ \sum_{m\asymp M}\frac{|S(P\Delta,0;qm)|}{qm}
+ &\le \frac{(q,\Delta)}q\sum_{m\asymp M}\frac{(m,P\Delta)}m
+ \ll N^\varepsilon\frac{(q,\Delta)}q .
+ \end{aligned}
+ \label{eq:sp-ram}
+\end{equation}
+The first step uses $(qm,L)\le(q,L)(m,L)$ and \eqref{eq:sp-coprime}. More generally the exact identity $(g,nL)=(g,n)(g/(g,n),L)$ follows by dividing by $(g,n)$ and using coprimality of the reduced factors. Since $(\alpha,\beta)=1$, reduction of $\Delta$ modulo $\alpha$ and $\beta$ gives
+\begin{equation}
+ \frac{(q,\Delta)}q\le
+ \frac{(g,\Delta)}g\frac{(\alpha,h_1)}\alpha\frac{(\beta,h_2)}\beta.
+ \label{eq:sp-gcd-product}
+\end{equation}
+On a dyadic $g$-interval, hold $\alpha,\beta,h_1,h_2$ fixed so that $\Delta$ is fixed and nonzero. The $g$-sum of its gcd ratio costs $N^\varepsilon$ by \eqref{eq:gcd-average}. Holding $h_i\ne0$ fixed then bounds the $\alpha,\beta$ sums in the same way. Including the choices of $h_i$, the sum of \eqref{eq:sp-ram} is $\ll N^\varepsilon J^2$. The prefactor $A$ from Poisson and the cost $AM$ in \eqref{eq:sp-cauchy} yield, after division by $(AB)^2$, the bound $N^\varepsilon J^2/(D^2M)$. Taking square roots, the normalized exponent after divisor summation is
+\begin{equation}
+ F_0=j-t/2-b/2.
+ \label{eq:sp-zero-row}
+\end{equation}
+
+For $\Delta,k\ne0$ let $X_1\asymp KN^\chi$ be the cutoff in $|k|$. In a nonempty range $X_1\ge1$. Divisor grouping gives
+\[
+ \sum_{0<|k|\le X_1}(qm,P\Delta,k)^{1/2}
+ \le 2\sum_{\ell\mid qm}\ell^{1/2}\lfloor X_1/\ell\rfloor
+ \ll X_1\tau(qm).
+\]
+The Weil--Estermann estimate in \eqref{eq:sp-poisson} thus gives $\ll N^{\varepsilon+O(\chi)}\sqrt{qM}$ per fixed $m$ and frequency pair: the factor $A/(qm)$ cancels the length $K$, since $qm\asymp C$. Now $q\asymp D_s^2/g$, and
+\[
+ \sum_g (D_s/g)^2 \sqrt q\ll D_s^3\sum_{g\ge1}g^{-5/2}\ll D_s^3.
+\]
+The square contribution is $\ll N^{\varepsilon+O(\chi)}AM\cdot M^{3/2}J^2D_s^3$. Once divided by $(AB)^2$ this is $\ll N^{\varepsilon+O(\chi)}s^{-3}J^2D M^{1/2}/A$. Taking square roots and summing over $s$ yields the exponent
+\begin{equation}
+ F_{\mathrm W}=j+t/4+b/4-a/2.
+ \label{eq:factor-weil-row}
+\end{equation}
+The $N^{O(\chi)}$ losses may be absorbed into the final $N^\varepsilon$ by choosing $\chi$ sufficiently small. The simultaneous estimate with exponents \eqref{eq:sp-diag-row}, \eqref{eq:sp-zero-row}, and \eqref{eq:factor-weil-row} uses just Cauchy--Schwarz, Poisson summation, and the classical complete-sum bound.
+
+\subsection{The joint moment}
+
+The other elementary bound groups the pair $(h,m)$ before applying a moment to the short factor $d$. Apply \eqref{eq:reciprocity} to return to modulus $u$, and separate the resulting smooth weight and any sharp cut as in Section~\ref{sec:reduction}. For $g_0=(u,P_*)$, put $u=g_0 q_1$ and $P_1=P_*/g_0$, so that $(P_1,q_1)=1$. On this group the phase is $e_{q_1}(P_1h\bar d\bar m)$, with its sign absorbed into $h$. The modulus has length $Q=A/g_0$. Impose $(d,u)=(m,u)=1$ by extending the respective weights by zero. The contribution for a fixed $u$ has a bounded outer coefficient times $\sum_{z\bmod q_1} A_{q_1}(z)r_{q_1}(z)$, where
+\[
+ \begin{aligned}
+ A_{q_1}(z)&=\sum_{d\asymp D}\gamma_d e_{q_1}(P_1z\bar d),\\
+ r_{q_1}(z)&=\sum_{\substack{m\asymp M,\ |h|\asymp J\\
+                            h\bar m\equiv z\bmod q_1}}\beta_m w_h .
+ \end{aligned}
+\]
+All norms on the residue classes are for counting measure. The triangle inequality gives $\|r_{q_1}\|_1\ll N^\varepsilon JM$. Expanding its squared norm requires $h_1m_2\equiv h_2m_1\pmod{q_1}$. Each nonzero product has $O(\tau(|h_im_{3-i}|))$ representations, and for each of the $O(JM)$ possible first products there are $O(1+JM/q_1)$ second products in the same class. Hence
+\begin{equation}
+ \|r_{q_1}\|_2^2\ll N^\varepsilon JM(1+JM/q_1).
+ \label{eq:joint-residue-norm}
+\end{equation}
+
+For a fixed integer $k\ge1$, let $E_{q_1,k}(D)$ count $2k$-tuples of $d_i\asymp D$ coprime to $q_1$ with
+$\bar d_1+\cdots+\bar d_k\equiv\bar d_{k+1}+\cdots+\bar d_{2k}\pmod{q_1}$.
+Orthogonality, using $(P_1,q_1)=1$, gives $\|A_{q_1}\|_{2k}^{2k}\ll N^\varepsilon q_1 E_{q_1,k}(D)$. We need the mean bound
+\begin{equation}
+ \sum_{q_1\asymp Q}E_{q_1,k}(D)
+ \ll_{k,\varepsilon}N^\varepsilon(QD^k+D^{2k}).
+ \label{eq:joint-energy}
+\end{equation}
+We use Karatsuba's least-common-multiple argument, as in \cite{Lin}. If the associated reciprocal relation holds over $\mathbb Q$, set $F=\operatorname{lcm}(d_1,\ldots,d_{2k})$. After multiplication by $F$, a prime dividing $F$ cannot have its maximal valuation attained at just one $d_i$, since otherwise exactly one summand would be a unit at that prime. Thus $F^2\mid\prod_i d_i$, and $F\ll_k D^k$. For each $F$ there are at most $\tau(F)^{2k}$ choices. These rational solutions contribute $O_{k,\varepsilon}(N^\varepsilon QD^k)$. For any remaining tuple, multiplying the congruence by $\prod_i d_i$ gives a nonzero integer of size $O_k(D^{2k-1})$ divisible by $q_1$. Thus only $O_{k,\varepsilon}(N^\varepsilon)$ moduli can occur for each tuple, proving \eqref{eq:joint-energy}. These proofs include $q_1=1$ with its single residue class. A nonempty modulus interval requires $Q\gg1$ up to fixed-ratio constants.
+
+H\"older on the residue classes and interpolation between \eqref{eq:joint-residue-norm} and the $\ell^1$ bound give
+\[
+ \begin{aligned}
+ \left|\sum_z A_{q_1}(z)r_{q_1}(z)\right|
+ &\le \|A_{q_1}\|_{2k}\|r_{q_1}\|_{2k/(2k-1)},\\
+ \|r_{q_1}\|_{2k/(2k-1)}
+ &\le \|r_{q_1}\|_1^{1-1/k}\|r_{q_1}\|_2^{1/k}\\
+ &\ll N^\varepsilon (JM)^{1-1/(2k)}(1+JM/q_1)^{1/(2k)}.
+ \end{aligned}
+\]
+H\"older over $q_1\asymp Q$ in the remaining factor $E_{q_1,k}(D)^{1/(2k)}$ costs $Q^{1-1/(2k)}$. The resulting bound in the group $g_0$ is
+\begin{equation}
+ N^\varepsilon(JM)^{1-1/(2k)}(Q+JM)^{1/(2k)}
+ Q^{1-1/(2k)}(QD^k+D^{2k})^{1/(2k)}.
+ \label{eq:joint-moment-bound}
+\end{equation}
+Each factor is nondecreasing in $Q$, so we can replace $Q$ by $A$ and sum the divisors $g_0\mid P_*$. Divide by $AB=ADM$, substitute $M=N^{b-t}$, and use $1+N^v\asymp N^{v_+}$ for $v_+=\max(v,0)$. The resulting normalized exponent is
+\begin{equation}
+ F_{2k}(a,b;j,t)=\frac{(2k-1)j+a-b-(k-1)t
+              +(b-t+j-a)_++(kt-a)_+}{2k}.
+ \label{eq:elementary-moment-exponent}
+\end{equation}
+In particular,
+\begin{equation}
+ F_4(a,b;j,t)=\frac{3j+a-b-t+(b-t+j-a)_++(2t-a)_+}{4}.
+ \label{eq:elementary-fourth-exponent}
+\end{equation}
+This is the function \texttt{fourth} in the certificate. The proof of the elementary saving uses only $k=2$ here. The general moment formula will give an obstruction for this family of estimates.
+
+\subsection{The balanced threshold and the moment obstruction}
+
+Let $a=b=x=1-\theta$, $p=1$, and $c=2x-1$. Suppose $0\le c\le x/7$. Choose
+\[
+ r=\frac{x-c}{3},\qquad t_0=\frac{x-c}{2},\qquad
+ \mathcal E=\frac{7c-x}{8}.
+\]
+Then $c\le r\le x/3$ and $r\le t_0\le x/2$. Every exponent is nondecreasing in $j$, so we take $j=c$. The Type I maxima are $c-x$ and $(4c-x)/6$. On $r\le t\le t_0$, the first two factored rows attain maxima at $r$, giving $(4c-x)/6$ and $(4c-x)/6+(c-x)/2$, respectively. The Weil row attains its maximum $c+t_0/4-x/4=\mathcal E$ at $t_0$. On $t_0\le t\le x/2$ both positive parts in \eqref{eq:elementary-fourth-exponent} vanish, since $j\le t$ and $2t\le x$. Thus $F_4=(3j-t)/4$, with maximum $(3c-t_0)/4=\mathcal E$, the same value as the Weil row at the junction. The differences $\mathcal E-(c-x)=(7x-c)/8$ and $\mathcal E-(4c-x)/6=(5c+x)/24$ are nonnegative. Since $\mathcal E=(6-13\theta)/8$, it is strictly negative exactly when $\theta>6/13$. This proves the balanced estimate of Theorem~\ref{thm:elementary}. Fixed-ratio endpoint shifts in $t$ change only its constant.
+
+Take $j=x/7$ and $t=3x/7$. The three factored exponents are $-x/7,-4x/7,0$. This is a Type II scale for any $r\le x/3$, and it lies in the frequency interval for every cap $c\ge x/7$. At the same point the normalized $2k$-th moment exponent is
+\begin{equation}
+ F_{2k}(x,x;x/7,3x/7)=\frac{x}{14k}\bigl(2-k+(3k-7)_+\bigr).
+ \label{eq:moment-wall}
+\end{equation}
+The factor in parentheses equals $1$ for $k=1$, $0$ for $k=2$, and $2k-5>0$ for $k\ge3$. Even reversing the roles of the short and long factors in this comparison gives $t=4x/7$, where the Weil row is $x/28$ and the joint moment exponent is $x(3-2k+(4k-7)_+)/(14k)$, again zero for $k=2$ and positive otherwise. This proves the asserted obstruction for the factored Weil and joint moment estimates.
+
+\subsection{The exact oriented elementary region}
+
+Take $p=1$, $(a,b)\in[1/2,1]^2$, and $c=a+b-1\ge0$. We characterize strict negativity using the Type I rows and, at each Type II scale, either all three factored rows or the joint fourth moment. Since all the rows are nondecreasing in $j$, it suffices to examine $j=c$. For $t\le b$, the three factored rows are strictly negative if and only if $c<t<2a-b-4c$: once $c<t$, the row $F_0$ is automatically negative as $t\le b$. Expanding the two positive parts in $4F_4$ into a maximum of four affine expressions gives precisely the four conditions
+\[
+ 4c<a,\qquad 2c<t,\qquad 3c+a-b<t,\qquad t<b-3c.
+\]
+Indeed the four expressions are $3c+a-b-t$, $4c-2t$, $3c-b+t$, and $4c-a$.
+
+Define
+\[
+ \begin{gathered}
+ L=\max(2c,3c+a-b),\qquad U=b-3c,\\
+ W=2a-b-4c,\qquad R=\min(b/3,b-a/2-c).
+ \end{gathered}
+\]
+The Type I requirement $I_1<0$ and the cutoff restriction $r\le b/3$ allow $r$ up to $R$, with a strict inequality at the Type I limit. We may always take $r<R$ by a small perturbation when all required row bounds are strict. The row $I_0=b-1$ is strictly negative whenever $c<R$, since $b=1$ would give $c=a\ge1/2>b/3$. The same holds whenever $L<R$, as $L\ge c$. The exact coverage condition is
+\begin{equation}
+ \begin{aligned}
+ &\bigl(c<R\ \text{and}\ b/2<W\bigr)\quad\text{or}\\
+ &\bigl(4c<a,\ L<b/2<U,\
+    \text{and either }(c<R,\ L<W)\text{ or }L<R\bigr).
+ \end{aligned}
+ \label{eq:elementary-coverage}
+\end{equation}
+To verify necessity, if $b/2$ is covered by the factor estimate, the lower endpoint $r$ must be above $c$ for either estimate. If $b/2$ lies only in the fourth-moment interval, then either $r$ is also in that interval, or the factored interval and fourth-moment interval must overlap. These alternatives give the respective conditions in \eqref{eq:elementary-coverage}. Conversely, in the first case choose $r$ strictly between $c$ and $R$. In the second case with overlap, choose $r$ just above $c$, since $W>L\ge c$ and the two intervals cover through $b/2$. If $L<R$, choose $r$ just above $L$ and use the fourth moment throughout. The intervals are open and $[r,b/2]$ is compact, so a strict saving at a fixed point of the region is uniform over its frequencies and scales. More explicitly, the Type II exponent available at each scale is the minimum of $F_4$ and the maximum of the three factored exponents. This is continuous and strictly negative throughout the compact interval, so its maximum is strictly negative.
+
+Write $\alpha=1-a$ and $\beta=1-b$. In their square $[0,1/2]^2$, $L=3c+a-b$ because $c+a-b=2a-1\ge0$. Expanding \eqref{eq:elementary-coverage} gives the union of three cells with strict inequalities.
+\begin{equation}
+\begin{array}{@{}c|l@{}}
+ \mathrm{A}& 3\alpha+2\beta>2,\quad 5\alpha+2\beta>3,\quad
+              4\alpha+11\beta>7\\[1pt]
+ \mathrm{B}& 3\alpha+4\beta>3,\quad 6\alpha+5\beta>5,\quad
+              8\alpha+3\beta>5,\\
+            & 5\alpha+2\beta>3,\quad 6\alpha+7\beta>6\\[1pt]
+  \mathrm{C}& 3\alpha+4\beta>3,\quad 6\alpha+5\beta>5,\\
+            & 12\alpha+5\beta>8,\quad 11\alpha+4\beta>7 .
+\end{array}
+ \label{eq:elementary-cells}
+\end{equation}
+In cell $\mathrm{B}$, $6\alpha+5\beta>5$ implies $3\alpha+2\beta>2$ since $\beta\le1/2$. In cell $\mathrm{C}$, $L<b/3$ implies $L<b/2$. These are the two redundant constraints omitted when passing from \eqref{eq:elementary-coverage} to \eqref{eq:elementary-cells}.
+
+The cells are empty for $\alpha\le2/5$. Cell $\mathrm{A}$ would require $\beta>(3-5\alpha)/2\ge1/2$, and the other cells would require $\beta>(5-6\alpha)/5>1/2$. For $2/5<\alpha\le1/2$, each cell threshold for $\beta$ is the maximum of a pair of affine functions.
+\[
+ \begin{array}{c|cc|c}
+ &\multicolumn{2}{c|}{\text{terms in the maximum}}&\text{crossing}\\ \hline
+ \mathrm{A}&(3-5\alpha)/2&(7-4\alpha)/11&19/47\\
+ \mathrm{B}&(5-8\alpha)/3&(6-6\alpha)/7&17/38\\
+ \mathrm{C}&(7-11\alpha)/4&(8-12\alpha)/5&3/7 .
+ \end{array}
+\]
+For cell $\mathrm{A}$, $(3-5\alpha)/2\ge(2-3\alpha)/2$. In cell $\mathrm{B}$, $(5-6\alpha)/5$ bounds $(3-3\alpha)/4$ and $(3-5\alpha)/2$ from above. Moreover $(5-8\alpha)/3\ge(5-6\alpha)/5$ for $\alpha\le17/38$, and $(6-6\alpha)/7\ge(5-6\alpha)/5$ for $\alpha\ge17/38$. In cell $\mathrm{C}$, $(8-12\alpha)/5\ge(5-6\alpha)/5\ge(3-3\alpha)/4$.
+
+In the table the first term of each pair is active below its crossing. For $\alpha\le19/47$, the cell $\mathrm{A}$ threshold is no larger than those of $\mathrm{B}$ and $\mathrm{C}$, since their first or second terms exceed it by $(1-\alpha)/6$ and $(1+\alpha)/10$, respectively. For $19/47\le\alpha\le17/38$, those differences become $(34-76\alpha)/33$ and $(53-112\alpha)/55$. For $\alpha\ge17/38$, the threshold in $\mathrm{A}$ exceeds that in $\mathrm{B}$ by $(38\alpha-17)/77$, and the difference between the $\mathrm{C}$ and $\mathrm{B}$ thresholds is $(26-54\alpha)/35$. Thus taking the minimum of the three maxima proves the criterion $\alpha>2/5$ and $\beta>f(\alpha)$ with
+\begin{equation}
+ f(\alpha)=
+ \begin{cases}
+ (3-5\alpha)/2,&\alpha\le19/47,\\
+ (7-4\alpha)/11,&19/47\le\alpha\le17/38,\\
+ (6-6\alpha)/7,&17/38\le\alpha\le13/27,\\
+ (8-12\alpha)/5,&13/27\le\alpha\le1/2.
+ \end{cases}
+ \label{eq:elementary-boundary}
+\end{equation}
+Adjacent formulas agree at each shared endpoint. Here $a,b$ are the outer and M\"obius-modulus exponents, so the oriented upper bound on $b$ is $1-f(1-a)$. Section~\ref{sec:exponents} compares the resulting two orientations with the spectral region and computes their product supremum.
+
+\section{The Kuznetsov estimate for a fixed factor pair}
+\label{sec:spectral}
+
+We work in the grouping \(s=(d,P_*)\) from Section~\ref{sec:elementary}.
+For each fixed pair \(d'_1,d'_2\) in the same group, the modulus in
+\eqref{eq:sp-poisson} is \(qm\), where
+\[
+ P=P_*/s,\qquad q=[d'_1,d'_2],\qquad (P,q)=1.
+\]
+The common inverse gives the signed difference
+\(\Delta=h_1(d'_2/g)-h_2(d'_1/g)\), where \(g=(d'_1,d'_2)\).
+Use the fibre coefficients \(A_\Delta\) of \eqref{eq:sp-fibres} on
+each signed block and their bounds in \eqref{eq:sp-fibre-l2}.
+The two zero cases have been evaluated in
+\eqref{eq:sp-diag-row} and \eqref{eq:sp-zero-row}.
+For \(\Delta k\ne0\), the change of variable \(y\mapsto-y\) in the
+complete sum gives \(S(-m,-n;c)=S(m,n;c)\). Thus each pair of signs
+leads to \(S(Pn,\varsigma k;c)\) with \(n=|\Delta|>0\), \(k>0\), and
+\(\varsigma\in\{+1,-1\}\).
+
+Let \(n\asymp V,\ k\asymp L,\ c\asymp C\) denote fixed proportional
+intervals, where \(V,L\ge1\). Let \(a_n\) be arbitrary and
+\(|b_k|\le 1\). All arithmetic parameters and geometric scales are
+polynomially bounded in \(N\). For a smooth weight \(W\) supported
+in a fixed proportional box, let
+\(M_{15}(W)=\max_{|\alpha|\le15}\|\partial^\alpha W\|_\infty\),
+with derivatives taken in the scaled variables. Write
+\[
+ \mathcal K =
+ \sum_{n,k}a_nb_k\sum_{q\mid c}
+ W(n/V,k/L,c/C)S(Pn,\varsigma k;c).
+\]
+Here and below \(\nu=7/64\). The fixed-pair bound used in
+Section~\ref{sec:exponents}, for \(PVL/C^2\ll N^{\kappa_0+\chi}\)
+with \(\kappa_0+\chi\) sufficiently small in terms of
+\(\varepsilon\), is
+\begin{equation*}
+ |\mathcal K|
+ \ll_\varepsilon M_{15}(W)\,C N^\varepsilon\|a\|_2\sqrt L
+ \left(1+\frac{\sqrt P}{q}\right)^{1/2}
+ \left(1+\frac{VL}{q}\right)^{1/2}
+ \left(1+\frac{C^2}{PVL}\right)^\nu .
+ \tag{Sp.1}\label{eq:sp1}
+\end{equation*}
+The factor \(A/C\) from Poisson is external to \eqref{eq:sp1}.
+The proof keeps the dependence on \(Y=4\pi\sqrt{PVL}/C\).
+The regular spectral contribution costs
+\((1+|\log Y|)(1+Y)^{1+\varepsilon'}M_{15}(W)\), with
+\(0<\varepsilon'<1/2\). On the retained blocks of
+Section~\ref{sec:exponents},
+\[
+ Y^2\ll N^\chi PV_0K/C^2\ll N^{\kappa_0+\chi},
+ \qquad V_0=J D/(sg),\quad K=C/A,\quad C=qM,
+\]
+where \(\kappa_0,\chi>0\) are the enlargement and Poisson tail
+parameters. In this range \(Y,Y^{-1}\le N^{O(1)}\), so the
+logarithmic factor is absorbed in \(N^\varepsilon\).
+The power of \(1+Y\), and any \(N^{O(\kappa_0+\chi)}\) loss in the
+seminorm \(M_{15}(W)\), are also absorbed by choosing \(\kappa_0,\chi\)
+sufficiently small in terms of \(\varepsilon\).
+
+\subsection{Separation of the geometric weight}
+
+In this subsection put \(u=n/V,\ v=k/L,\ w=c/C\) and
+\(\zeta=4\pi\sqrt{Pnk}/c\). Insert fixed smooth cutoffs in \(u,v\)
+which equal \(1\) on the coefficient supports. Define
+\[
+\begin{aligned}
+ F(u,v,z)&=\frac{\sqrt{uv}}{z}\,
+ W\!\left(u,v,\frac{\sqrt{uv}}{z}\right),\\
+ \phi_{\xi,\xi'}(\zeta)&=
+ \int_{\mathbb R^2}F(u,v,\zeta/Y)e(-u\xi-v\xi')\,du\,dv .
+\end{aligned}
+\]
+Here \(z=\zeta/Y=\sqrt{uv}/w\) belongs to a fixed compact subinterval
+of \((0,\infty)\). We extend \(F\) smoothly by zero outside its
+compact support in the positive octant. The substitution gives
+\(F(u,v,\zeta/Y)=(c/C)W(u,v,c/C)\), so Fourier inversion gives
+\begin{equation*}
+\begin{split}
+ \mathcal K={}&C\int_{\mathbb R^2}
+ \sum_{n,k}a_ne(n\xi/V)b_ke(k\xi'/L)\\
+ &\hspace{1em}\times\sum_{q\mid c}\frac{S(Pn,\varsigma k;c)}{c}
+ \phi_{\xi,\xi'}\!\left(\frac{4\pi\sqrt{Pnk}}{c}\right)
+ \,d\xi\,d\xi'.
+\end{split}
+\tag{Sp.2}\label{eq:sp2}
+\end{equation*}
+Fixed-order derivatives of the map
+\((u,v,z)\mapsto(u,v,\sqrt{uv}/z)\) are bounded on this support.
+The chain rule gives a factor \(Y^{-\ell}\) for \(\ell\) derivatives
+in \(\zeta\). Integration by parts in \(u\) and \(v\) therefore gives
+\begin{equation*}
+\begin{split}
+ |\partial_\zeta^\ell\phi_{\xi,\xi'}(\zeta)|
+ \ll_{B_1,\ell}{}&
+ Y^{-\ell}(1+|\xi|)^{-B_1}(1+|\xi'|)^{-B_1}\\
+ &{}\times\max_{|\alpha|\le 2B_1+\ell+4}
+ \|\partial^\alpha W\|_\infty
+\end{split}
+\tag{Sp.3}\label{eq:sp3}
+\end{equation*}
+for every fixed \(B_1,\ell\). Each derivative of a Poisson factor
+\(\widehat W_A(\pm(L/K)v/w)\) introduces at most a factor \(L/K\)
+and one further Schwartz derivative. Since \(v,w\asymp1\), the
+Schwartz bounds leave a factor \(O_{B_2,B_1,\ell}((1+L/K)^{-B_2})\)
+for any fixed \(B_2\). By \eqref{eq:sp-poisson-tail}, the trivial
+bound \(|S(m,n;c)|\le c\) discards \(|k|>KN^\chi\) at the cost of
+a tail smaller than any fixed negative power of \(N\). When \(KN^\chi<1\)
+the retained range contains no nonzero frequency. Otherwise each
+nonempty dyadic block has \(1\le L\ll KN^\chi\), and the
+\(\Delta\)- and \(k\)-blocks each number \(O(\log(2N))\).
+Any fixed power of the block tolerance \(N^\chi\) can be tracked
+as \(N^{O(\chi)}\). The Fourier factors in \eqref{eq:sp2} have
+absolute value \(1\), so they preserve the coefficient norms and
+pointwise bounds. This is the weight separation used in the proof
+of \cite[Corollary 16 in arXiv v3]{Pascadi}.
+
+\subsection{Same-cusp formula and Fourier normalizations}
+
+We use \(\Gamma_0(q)\) with trivial central character, for which
+every cusp is singular. For a cusp \(\mathfrak a=\alpha/c_{\mathfrak a}\)
+in lowest terms choose \(\gamma_{\mathfrak a}\in\mathrm{SL}_2(\mathbb Z)\)
+whose first column is \((\alpha,c_{\mathfrak a})^{\mathsf T}\).
+The scaling matrix and width are
+\[
+ \sigma_{\mathfrak a}
+ =\gamma_{\mathfrak a}
+ \begin{pmatrix}\sqrt{w_{\mathfrak a}}&0\\
+                 0&1/\sqrt{w_{\mathfrak a}}\end{pmatrix},
+ \qquad w_{\mathfrak a}=\frac{q}{(q,c_{\mathfrak a}^2)} .
+\]
+Indeed the lower-left entry of the conjugate of
+\(\bigl(\begin{smallmatrix}1&h\\0&1\end{smallmatrix}\bigr)\)
+by \(\gamma_{\mathfrak a}\) is \(-c_{\mathfrak a}^2h\); the width is
+the least positive translation for which this entry is divisible
+by \(q\). We take \(\sigma_\infty=I\) at both ends of the trace
+formula. The positive lower-left entries then run through
+\(q\mathbb Z_{>0}\), and the diagonal entries of a determinant-one
+matrix are inverse modulo its lower-left entry. The resulting
+geometric sums are the classical complete sums, and the cusp
+parameter in the large sieve is \(\mu(\infty)=1/q\).
+
+Let \(\Gamma_{\mathfrak a}\) be the stabilizer of \(\mathfrak a\).
+For \(\Re z_0>1\) define
+\begin{equation*}
+\begin{split}
+ E_{\mathfrak a}(z;z_0)
+ &=\sum_{\gamma\in\Gamma_{\mathfrak a}\backslash\Gamma_0(q)}
+  \operatorname{Im}(\sigma_{\mathfrak a}^{-1}\gamma z)^{z_0},\\
+ \varphi_{\mathfrak a\mathfrak b}(n;z_0)
+ &=\sum_{c>0}c^{-2z_0}
+     \sum_{d\bmod c}^{(\mathfrak a,\mathfrak b)}e(nd/c).
+\end{split}
+\tag{Sp.4}\label{eq:sp4}
+\end{equation*}
+The second sum uses bottom rows of
+\(\sigma_{\mathfrak a}^{-1}\Gamma_0(q)\sigma_{\mathfrak b}\) with
+positive \(c\), each class of \(d\) modulo \(c\) taken once.
+Grouping right translations gives
+\[
+ c^{-2z_0}y^{z_0}
+ \sum_{\ell\in\mathbb Z}
+  \bigl((x+d/c+\ell)^2+y^2\bigr)^{-z_0}
+\]
+for such a bottom row. The constant term at \(\mathfrak b\) is
+\[
+ \mathbf 1_{\mathfrak a=\mathfrak b}y^{z_0}
+ +\frac{\sqrt\pi\,\Gamma(z_0-1/2)}{\Gamma(z_0)}
+   \varphi_{\mathfrak a\mathfrak b}(0;z_0)y^{1-z_0}.
+\]
+For \(n\ne0\) the coefficient of
+\(y^{1/2}K_{z_0-1/2}(2\pi|n|y)e(nx)\) is
+\begin{equation*}
+ \frac{2\pi^{z_0}}{\Gamma(z_0)}|n|^{z_0-1/2}
+ \varphi_{\mathfrak a\mathfrak b}(n;z_0).
+ \tag{Sp.5}\label{eq:sp5}
+\end{equation*}
+To obtain both coefficients, insert the Gamma integral for
+\((x^2+y^2)^{-z_0}\) and integrate first in \(x\) against \(e(-nx)\).
+The Gaussian integral contributes
+\(\sqrt{\pi/t}\exp(-\pi^2n^2/t)\) at the Gamma variable \(t\).
+The remaining integrals are the Gamma integral when \(n=0\) and
+the \(K\)-Bessel integral when \(n\ne0\). Meromorphic continuation
+then gives the coefficients on \(z_0=1/2+i\tau\).
+See \cite[\S\S 3.2--3.3, (3.7), (3.13), and (3.16) in arXiv v3]{Pascadi}.
+
+Write \(\rho^{\rm BHM}\) for the coefficients of \cite[\S 2.1]{BHM}.
+With \(\psi_F(n)\) the classical holomorphic coefficient of \(e(nz)\),
+use the normalizations
+\begin{equation*}
+\begin{aligned}
+ R_F(n)&=\sqrt{|n|}\rho_F^{\rm BHM}(n)
+   &&\text{(Maass)},\\
+ R_F(n)&=
+  \left(\frac{(\kappa-1)!}{(4\pi)^{\kappa-1}}\right)^{1/2}
+  n^{-(\kappa-1)/2}\psi_F(n)
+   &&\text{(holomorphic, \(n>0\))},\\
+ R_{\mathfrak a}(n,\tau)&=
+  \frac{\sqrt{|n|}}{\sqrt{\cosh(\pi\tau)}}\,
+  \rho_{\mathfrak a}^{\rm BHM}(n,\tau)
+   &&\text{(Eisenstein)} .
+\end{aligned}
+\tag{Sp.6}\label{eq:sp6}
+\end{equation*}
+In the holomorphic expansion
+\(\psi_F(n)=n^{\kappa/2}\rho_F^{\rm BHM}(n)\).
+In weight zero the identity
+\[
+ W_{0,i\tau}(4\pi|n|y)
+ =2\sqrt{|n|y}K_{i\tau}(2\pi|n|y)
+\]
+makes the Maass \(R_F(n)\) half the coefficient in
+\cite[(3.15) in arXiv v3]{Pascadi}. By \eqref{eq:sp5} the
+Eisenstein coefficient is
+\[
+ R_{\mathfrak a}(n,\tau)
+ =\frac{\pi^{1/2+i\tau}}{\Gamma(1/2+i\tau)\sqrt{\cosh(\pi\tau)}}\,
+   |n|^{i\tau}\varphi_{\mathfrak a\infty}(n;1/2+i\tau).
+\]
+The prefactor has absolute value \(1\), by
+\(|\Gamma(1/2+i\tau)|^2=\pi/\cosh(\pi\tau)\).
+The quadratic forms in the normalizations of
+\cite{BHM,Pascadi} thus agree up to fixed constants or a common
+unit phase. The holomorphic coefficients in \eqref{eq:sp6}
+already include the factorial weight of the large sieve.
+
+Define \(B_+=\widetilde\phi\) and \(B_-=\check\phi\), using
+the weight-zero transforms of \cite[(2.10)]{BHM}
+\[
+\begin{aligned}
+ \dot\phi(\kappa)
+  &=i^\kappa\int_0^\infty J_{\kappa-1}(y)\phi(y)\frac{dy}{y},\\
+ \widetilde\phi(\tau)
+  &=\frac{i}{2\sinh(\pi\tau)}
+    \int_0^\infty\bigl(J_{2i\tau}(y)-J_{-2i\tau}(y)\bigr)
+          \phi(y)\frac{dy}{y},\\
+ \check\phi(\tau)
+  &=\frac{2}{\pi}\cosh(\pi\tau)
+    \int_0^\infty K_{2i\tau}(y)\phi(y)\frac{dy}{y}.
+\end{aligned}
+\]
+At \(\tau=0\) the middle expression is given by its continuous
+limit. In terms of \eqref{eq:sp6}, the two inverse same-cusp
+formulas \cite[(2.11)--(2.12)]{BHM} read, for \(m,n>0\),
+\begin{equation*}
+\begin{split}
+ &\sum_{q\mid c}\frac{S(m,\varsigma n;c)}{c}
+      \phi\!\left(\frac{4\pi\sqrt{mn}}c\right)\\
+ &\quad=\frac{\mathbf1_{\varsigma=+1}}{\pi}
+     \sum_{\kappa\in 2\mathbb Z_{>0}}\dot\phi(\kappa)
+       \sum_{F\in\mathcal B_\kappa(q)}
+          \overline{R_F(m)}R_F(n)\\
+ &\qquad+4\pi\sum_{F\in\mathcal B_{\rm Maass}(q)}
+     \frac{B_\varsigma(\tau_F)}{\cosh(\pi\tau_F)}
+          \overline{R_F(m)}R_F(\varsigma n)\\
+ &\qquad+\int_{\mathbb R} B_\varsigma(\tau)
+      \sum_{\mathfrak a}\overline{R_{\mathfrak a}(m,\tau)}
+          R_{\mathfrak a}(\varsigma n,\tau)\,d\tau .
+\end{split}
+\tag{Sp.7}\label{eq:sp7}
+\end{equation*}
+Here \(\mathcal B_\kappa(q)\) and \(\mathcal B_{\rm Maass}(q)\) are
+orthonormal bases for the holomorphic and Maass cusp spectra,
+respectively. In this inversion the spectrum is the entire
+right-hand side. The alternative convention with an explicit
+Kronecker term supports it on \(m=n\), which is excluded on the
+retained spectral blocks since \(P|\Delta|/(KN^\chi)\) grows
+by a fixed power of \(N\), as shown in Section~\ref{sec:exponents}.
+The constant function contributes zero at both nonzero Fourier
+indices. For Maass cusp forms choose the basis to diagonalize
+reflection, so \(R_F(-n)=\epsilon_F R_F(n)\) with
+\(|\epsilon_F|=1\). In the estimates this phase can be removed
+after taking the absolute value for each \(F\).
+
+\subsection{Bessel transforms with five derivatives}
+
+By \eqref{eq:sp3} the test function \(\phi=\phi_{\xi,\xi'}\)
+is supported on \([c_1Y,c_2Y]\), where \(0<c_1<c_2\) are fixed.
+Set \(T_*=|\tau|\) for the regular Maass and continuous spectra
+and \(T_*=\kappa\) for the holomorphic spectrum. In the
+normalizations of \eqref{eq:sp7}, the estimate of
+\cite[Lemma 1(a), pp.~706--707]{BHM} takes the following
+finite-derivative form for any \(A_1\ge0\)
+\begin{equation*}
+\begin{split}
+ |\mathcal B_\phi|
+ &\ll_{A_1,c_1,c_2}
+ M_{\phi,A_1}\frac{1+|\log Y|}{1+Y}
+        \left(\frac{1+Y}{1+T_*}\right)^{A_1},\\
+ M_{\phi,A_1}
+ &=\max_{0\le\ell\le1+2\lceil A_1/2\rceil}
+    Y^\ell\|\phi^{(\ell)}\|_\infty .
+\end{split}
+\tag{Sp.8}\label{eq:sp8}
+\end{equation*}
+Here \(\mathcal B_\phi\) is any of the three transforms in
+\eqref{eq:sp7}. We give the finite-derivative proof to retain
+uniformity in the turning range.
+
+For \(\Re w\ge0\) the trivial estimate and one integration by
+parts give
+\[
+ \left|\int_0^\infty\phi(y)e^{-wy}\frac{dy}{y}\right|
+ \ll M_{\phi,0}\min\{1,(Y|w|)^{-1}\},
+\]
+where the bound at \(w=0\) uses \(1\). In the integral
+representation of the integer-order \(J_{\kappa-1}\), apply this
+bound with \(w=\pm i\sin v\), \(v\in[-\pi,\pi]\).
+For the positive Maass kernel, the Bessel connection formulas give
+\[
+ \frac{i(J_{2i\tau}(y)-J_{-2i\tau}(y))}{2\sinh(\pi\tau)}
+   =\frac{K_{2i\tau}(iy)+K_{2i\tau}(-iy)}{\pi}.
+\]
+The right side uses boundary values from the right half-plane.
+The \(K\)-integral has \(w=\pm i\cosh v\) in this limit.
+For the negative kernel, use evenness in \(\tau\) to assume
+\(\tau\ge0\). In
+\[
+ K_{2i\tau}(y)=\frac12\int_{\mathbb R}
+       \exp(-y\cosh v+2i\tau v)\,dv
+\]
+shift to \(v+i\pi/2\). This gives \(w=i\sinh v\) and the factor
+\(\cosh(\pi\tau)e^{-\pi\tau}\le1\) in the normalized transform.
+The shift may first be made to height \(\alpha<\pi/2\), where
+the vertical sides vanish. After integrating against
+\(\phi(y)\,dy/y\), the bound for the inner integral is integrable
+in \(v\). In particular,
+\(|\cosh(v+i\alpha)|\ge|\sinh v|\) and
+\(|\delta\pm i|\,\cosh v\ge\cosh v\) for \(\delta\ge0\).
+Dominated convergence justifies both boundary limits.
+The elementary integrals of
+\(\min\{1,(Y|\sin v|)^{-1}\}\),
+\(\min\{1,(Y\cosh v)^{-1}\}\), and
+\(\min\{1,(Y|\sinh v|)^{-1}\}\) are
+\(O((1+|\log Y|)/(1+Y))\). For \(Y\ge1\), separate the
+neighborhoods of the simple zeros at scale \(Y^{-1}\) and
+integrate the reciprocal bounds on their complements. For
+\(0<Y<1\), the two hyperbolic integrals use a central interval of
+length \(O(1+|\log Y|)\) and exponential tails, while the
+trigonometric integral is bounded. This proves the case \(A_1=0\),
+including \(\kappa=2\) and \(\tau=0\). The integral identities
+used here are \cite[(10.9.2), (10.27.4), (10.27.6), and (10.32.9)]{DLMF}.
+
+For higher decay, write \(\mathcal D_y=y\partial_y\).
+The Bessel equation gives the following operator and eigenvalue
+on the three kernels
+\[
+\begin{array}{c|c|c}
+ &\text{operator}&\text{eigenvalue}\\ \hline
+ \text{holomorphic} &\mathcal D_y^2+y^2&(\kappa-1)^2\\
+ \text{positive Maass}&\mathcal D_y^2+y^2&-4\tau^2\\
+ \text{negative Maass}&\mathcal D_y^2-y^2&-4\tau^2 .
+\end{array}
+\]
+For \(T_*>1\) apply the corresponding operator
+\(\lceil A_1/2\rceil\) times to the kernel and transfer the
+operators to \(\phi\) by integration by parts in \(dy/y\).
+There are no boundary terms by compact support. If
+\(m=\lceil A_1/2\rceil\), this introduces \(O_m(T_*^{-2m})\)
+since \(\kappa-1\ge\kappa/2\). The first scaled seminorm of the
+new test function is at most
+\(O_m((1+Y)^{2m}M_{\phi,A_1})\). Indeed each application adds
+two Euler derivatives or a power \(y^2\), and the final first
+derivative adds at most one further derivative of \(\phi\).
+Comparison with the case \(A_1=0\) proves \eqref{eq:sp8},
+using \(2m\ge A_1\) where \(1+T_*\ge1+Y\). When \(T_*\le1\)
+the \(A_1=0\) bound suffices up to a constant depending on \(A_1\).
+In particular \(A_1=4\) requires only five scaled derivatives.
+With \(B_1=3\), \eqref{eq:sp3} uses at most fifteen derivatives
+of \(W\) to control \(M_\phi=M_{\phi,4}\) and gives integrable
+decay in both Fourier variables.
+
+For the exceptional Maass spectrum, \(\tau=ir\) with
+\(0<r\le\nu\) by \cite[Appendix 2]{KS}. We have
+\begin{equation*}
+\begin{split}
+ |B_\varsigma(ir)|
+ &\ll M_\phi(1+|\log Y|)(1+Y^{-2r})\\
+ &\ll M_\phi(1+|\log Y|)
+        \left(1+\frac{C^2}{PVL}\right)^\nu .
+\end{split}
+\tag{Sp.9}\label{eq:sp9}
+\end{equation*}
+The logarithm permits a constant uniform as \(r\) tends to zero.
+For \(y\le1\), split
+\[
+ K_{2r}(y)=\int_0^\infty e^{-y\cosh u}\cosh(2ru)\,du
+\]
+at \(u=\log(2/y)\). The first range contributes
+\(O((1+|\log y|)y^{-2r})\), and in the second the variable
+\(v=u-\log(2/y)\) gives an integrable bound proportional to
+\(\exp(2\nu v-e^v)\). For the positive transform,
+\(|\sin(\pi r)|\asymp r\), so use the mean value theorem in the
+order of \(J_\alpha\). In the expansion
+\[
+ J_\alpha(y)=\sum_{j\ge0}
+       \frac{(-1)^j(y/2)^{2j+\alpha}}{j!\,\Gamma(j+1+\alpha)}
+\]
+the termwise order derivative is bounded by
+\(O(y^{-2r}(1+|\log y|))\) for \(|\alpha|\le2r\).
+The \(j=0\) Gamma arguments lie in a fixed positive compact
+interval. For \(j\ge1\), the factorial denominators give a
+uniformly summable majorant even after the factor
+\(1+\log(j+1)\) from the logarithmic derivative of Gamma.
+For \(y\ge1\), the \(K\)-integral is uniformly bounded.
+For \(J_\alpha\) use Schläfli's representation
+\[
+ J_\alpha(y)=\frac1\pi\int_0^\pi\cos(\alpha u-y\sin u)\,du
+   -\frac{\sin(\pi\alpha)}{\pi}
+       \int_0^\infty e^{-\alpha u-y\sinh u}\,du .
+\]
+Both order derivatives are uniformly bounded, the latter
+by the integrability of \((1+u)\exp(2\nu u-\sinh u)\).
+Integration over \(y\asymp Y\) proves the first bound in
+\eqref{eq:sp9}, and \(r\le\nu\) gives the second.
+See \cite[(10.2.2), (10.9.6), and (10.32.9)]{DLMF} for the
+series and integrals.
+
+Fix \(C_0\ge 2(1+c_2)\) and put \(T_0=C_0(1+Y)\).
+Use \eqref{eq:sp8} with \(A_1=0\) throughout \(T_*\le T_0\).
+For \(T_*>T_0\) use it with \(A_1=4\) on the intervals
+\(T<T_*\le2T\), \(T=2^jT_0\), \(j\ge0\).
+This covers the turning range directly and avoids applying
+\cite[(3.21) in arXiv v3]{Pascadi} over its full printed range
+\(|r|\ge1\). The density estimates below show that after
+the arithmetic factors are extracted, each product of two
+large-sieve square roots costs \(O(Q_*^{2+\varepsilon'})\)
+at spectral cutoff \(Q_*\), where \(0<\varepsilon'<1/2\)
+absorbs the small spectral-parameter powers. Take \(Q_*=T_0\)
+on the first block and \(Q_*=2T\) on each later block.
+The total scale factor is at most
+\[
+\begin{split}
+ &\frac{M_\phi(1+|\log Y|)}{1+Y}
+   \left(T_0^{2+\varepsilon'}
+   +(1+Y)^4\sum_{j\ge0}(2^jT_0)^{-2+\varepsilon'}\right)\\
+ &\qquad\ll M_\phi(1+|\log Y|)(1+Y)^{1+\varepsilon'} .
+\end{split}
+\]
+The estimate preceding \eqref{eq:sp1} then absorbs this scale
+factor after the integrable Fourier decay in \(M_\phi\) is
+used in \eqref{eq:sp2}.
+
+\subsection{Maass newforms and the two large-sieve factors}
+
+Let \(q_0\mid q\) be the primitive level of a Maass newform \(F\).
+The normalized Hecke operators, with trivial nebentypus, give
+\begin{equation*}
+\begin{split}
+ \lambda_F(m)R_F(n)
+ &=\sum_{r\mid(m,n)}\chi_{0,q_0}(r)R_F(mn/r^2),\\
+ R_F(n)&=R_F(1)\lambda_F(n) \qquad(n>0).
+\end{split}
+\tag{Sp.10}\label{eq:sp10}
+\end{equation*}
+Here \(\chi_{0,q_0}\) is the principal character modulo \(q_0\).
+For a newform the first identity holds at all positive indices.
+For a general Hecke eigenform the unramified version holds for
+\((m,q_0)=1\). The same normalized identity holds for holomorphic
+newforms. The principal character accounts for ramification.
+At prime level \(\ell\) it yields
+\(\lambda_F(\ell)^2=\lambda_F(\ell^2)\).
+See \cite[(2.2), (2.7), and (2.8)]{BHM}.
+
+Since \((P,q_0)=1\), Möbius inversion gives
+\begin{equation*}
+ R_F(Pn)
+ =\sum_{r\mid(P,n)}\mu(r)\lambda_F(P/r)R_F(n/r).
+ \tag{Sp.11}\label{eq:sp11}
+\end{equation*}
+Apply \eqref{eq:sp10} to each summand.
+Every \(d\mid(P/r,n/r)\) is coprime to \(q_0\).
+At \(h=rd\), the coefficient of \(R_F(Pn/h^2)\) is
+\(\sum_{r\mid h}\mu(r)\), which is \(1\) at \(h=1\) and \(0\)
+elsewhere. This permits arbitrary common divisors of \(P\) and \(n\).
+
+Fix \(r\mid P\) and write \(A_l=a_{rl}\), with the Fourier phases
+of \eqref{eq:sp2} included in \(A_l,b_k\). For trivial
+central character \(\lambda_F(l)\) is real. After taking the
+absolute value for each \(F\), conjugation of the corresponding
+coefficient sequence gives the same estimates. The two instances
+of \(R_F(1)\) contribute \(|R_F(1)|^2\). The remaining product
+\(\lambda_F(l)\lambda_F(k)\) is a single Hecke polynomial with
+coefficients
+\begin{equation*}
+ d_h=\sum_{\substack{e\ge1\\(e,q_0)=1}}
+       \sum_{l'k'=h}A_{el'}b_{ek'} .
+ \tag{Sp.12}\label{eq:sp12}
+\end{equation*}
+It is supported on \(1\le h\ll VL/r\).
+For fixed \(e\) there are at most \(\tau(h)\) pairs with
+\(l'k'=h\). Cauchy--Schwarz for each \(h\) bounds the
+\(\ell^2\)-norm of that \(e\)-summand by
+\(N^\varepsilon\|A_{e\cdot}\|_2\|b_{e\cdot}\|_2\).
+Minkowski's inequality and Cauchy--Schwarz therefore give
+\begin{equation*}
+\begin{split}
+ \|d\|_2
+ &\ll_\varepsilon N^\varepsilon
+        \sum_e\|A_{e\cdot}\|_2\|b_{e\cdot}\|_2\\
+ &\ll_\varepsilon N^\varepsilon
+        \left(\sum_l\tau(l)|A_l|^2\right)^{1/2}
+        \left(\sum_k\tau(k)|b_k|^2\right)^{1/2}
+ \ll_\varepsilon N^\varepsilon\|a\|_2\sqrt L .
+\end{split}
+\tag{Sp.13}\label{eq:sp13}
+\end{equation*}
+This divisor estimate applies for all \(l,k\), including when
+they share a prime factor.
+
+In a regular Maass layer let \(Q_*\ge1\) be its cutoff and
+write \(w_F=|R_F(1)|^2/\cosh(\pi\tau_F)\). After Hecke
+extraction, Cauchy--Schwarz gives
+\begin{equation*}
+ \left(\sum_Fw_F|\lambda_F(P/r)|^2\right)^{1/2}
+ \left(\sum_Fw_F\left|\sum_h d_h\lambda_F(h)\right|^2\right)^{1/2}.
+ \tag{Sp.14}\label{eq:sp14}
+\end{equation*}
+The first square is the Fourier coefficient square sum at the
+single index \(P/r\). Pascadi's Lemma G, with
+\(\mu(\infty)=1/q_0\) and \((P/r,q_0)=1\), bounds it by
+\[
+ O_\varepsilon\!\left(
+   N^\varepsilon Q_*^\varepsilon(Q_*^2+\sqrt P/q_0)\right).
+\]
+The second square is a Fourier coefficient large sieve.
+The large sieve of Deshouillers--Iwaniec in the form of
+Pascadi's Lemma H and \eqref{eq:sp10} bound it by
+\[
+ O_\varepsilon\!\left(N^\varepsilon
+        (Q_*^2+VL/q_0)\|d\|_2^2\right).
+\]
+For this claim, split \(1\le h\ll VL/r\) into dyadic intervals,
+apply the large sieve to each, and apply the triangle inequality
+in the spectral square norm. Cauchy--Schwarz over the intervals
+costs \(O((\log(2N))^{1/2})\) in the norm, absorbed in
+\(N^\varepsilon\). Both large-sieve bounds apply to the
+newform subset by embedding its nonnegative square sums into
+the full spectrum at level \(q_0\). The exceptional Maass
+layer uses (3.28) of Lemma G with its weight parameter \(X=1\),
+and Lemma H, which includes exceptional forms. Thus it has
+\(Q_*=1\) and the bounded factor
+\(\cosh(\pi\tau_F)^{-1}\), together with \eqref{eq:sp9}.
+In the regular layers extract \(Q_*^2\) from each large-sieve
+square before the summation in \eqref{eq:sp8}.
+The \(r\)-sum has at most \(\tau(P)\) terms.
+See \cite[Theorem 2]{DI} and
+\cite[Lemmas G and H in arXiv v3, Lemmas 3.8 and 3.9 in the journal version]{Pascadi}.
+
+\subsection{Maass oldforms and holomorphic forms}
+
+Write
+\[
+ I(q)=[\Gamma_0(1):\Gamma_0(q)]
+     =q\prod_{\ell\mid q}(1+1/\ell),
+\]
+where the product is over primes. A form of norm \(1\) at
+level \(q_0\) has squared norm \(I(q)/I(q_0)\) on lifting to
+level \(q\). After multiplying by \((I(q_0)/I(q))^{1/2}\),
+the orthonormal oldforms are linear combinations of
+dilations by \(u\mid q/q_0\) with coefficients
+\(O_\varepsilon(q^\varepsilon)\).
+For a dilation the coefficient is \(\sqrt u\,R_F(n/u)\)
+if \(u\mid n\) and zero otherwise. In the Maass expansion
+this follows from the square-root factor in \(F(uz)\).
+For weight \(\kappa\), the dilation \(u^{\kappa/2}F(uz)\)
+and the factor \(n^{-(\kappa-1)/2}\) in \eqref{eq:sp6}
+give the same square root. The numbers of basis elements per
+oldspace and of dilations are bounded by divisor powers.
+See \cite[\S 3.5, pp.~247--248, (3.29)--(3.30)]{KY}
+and \cite[\S 6]{BM}.
+
+For the two dilations \(u,v\mid q/q_0\) in a spectral term,
+the product of normalization factors is bounded by
+\(N^\varepsilon(q_0/q)\sqrt{uv}\), since
+\(I(q_0)/I(q)\le q_0/q\).
+As \((P,q)=1\), \(u\mid Pn\) is equivalent to \(u\mid n\).
+After dividing the two indices by \(u,v\), respectively,
+use \eqref{eq:sp11}. The combined polynomial now has
+support \(h\ll VL/(uvr)\). The first sequence has norm at
+most \(\|a\|_2\), and the second has norm \(O(\sqrt{L/v})\).
+only \(O(L/v)\) sample points remain in its support on a
+nonempty block. Equation \eqref{eq:sp13} applies to these
+subsequences. The oldform basis coefficients can depend
+on the newform \(F\); bound them by their uniform maximum
+after taking the absolute value of each summand, so the
+combined sequence used in the large sieve is independent
+of \(F\).
+
+After extracting the spectral cutoff factors, the squared
+arithmetic multiplier relative to \(\|a\|_2^2L\) is at most
+\[
+ \frac{q_0^2u}{q^2}
+      \left(1+\frac{\sqrt P}{q_0}\right)
+      \left(1+\frac{VL}{uvq_0}\right).
+\]
+The four terms satisfy
+\begin{equation*}
+\begin{aligned}
+ \frac{q_0^2u}{q^2}&\le1,&
+ \frac{q_0u\sqrt P}{q^2}&\le\frac{\sqrt P}{q},\\
+ \frac{q_0VL}{vq^2}&\le\frac{VL}{q},&
+ \frac{\sqrt P\,VL}{vq^2}&\le\frac{\sqrt P\,VL}{q^2}.
+\end{aligned}
+\tag{Sp.15}\label{eq:sp15}
+\end{equation*}
+This yields \((1+\sqrt P/q)(1+VL/q)\), including the
+case \(q_0=q\). There are only divisor many \(q_0\) and
+dilation pairs. For the exceptional spectrum the Bessel
+factor of \eqref{eq:sp9} depends on the indices of the
+original geometric sum, before either dilation.
+
+In the positive-sign formula the even-weight holomorphic
+spectrum is treated with \(w_F^{\rm hol}=|R_F(1)|^2\).
+For \(\kappa\le Q_*\), the holomorphic branches of
+Pascadi's Lemmas G and H give, respectively,
+\[
+\begin{split}
+ \sum_{\kappa\le Q_*}\sum_F |R_F(P/r)|^2
+ &\ll_\varepsilon N^\varepsilon Q_*^\varepsilon
+              (Q_*^2+\sqrt P/q_0),\\
+ \sum_{\kappa\le Q_*}\sum_F\left|\sum_h d_hR_F(h)\right|^2
+ &\ll_\varepsilon N^\varepsilon
+              (Q_*^2+VL/(uvq_0))\|d\|_2^2 .
+\end{split}
+\]
+The factorial weight is already included in \eqref{eq:sp6}.
+The two squared norms can be restricted to any subspectrum.
+For newforms take \(u=v=1\); with dilations the bound
+\(\|d\|_2\ll_\varepsilon N^\varepsilon\|a\|_2\sqrt{L/v}\)
+again gives \eqref{eq:sp15}. The regular Bessel bound
+\eqref{eq:sp8} sums the even-weight layers.
+
+\subsection{Continuous spectrum}
+
+The continuous term in \eqref{eq:sp7} can be expressed in
+a Plancherel-isometric Hecke basis. In \cite[\S 2.1.1]{BHM}
+this is indexed by characters modulo \(q\) with
+\(\chi_1\chi_2=\chi_{0,q}\), and orthonormal bases of the
+corresponding induced representations. The Plancherel
+measure remains \(d\tau/(4\pi)\) in the spectral expansion.
+For trivial central character the indexing is equivalently
+by \((\chi,M_1)\), where \(\chi\) is primitive of conductor
+\(c_\chi\) and \(c_\chi^2\mid M_1\mid q\).
+See \cite[(2.1) and the discussion following (2.12)]{BHM}
+and \cite[\S 3.1]{BK}.
+
+On a fibre with fixed \(\tau^2\), let \(U\) be the unitary
+matrix for the change of basis. The pairing \(X^*Y\)
+of the two Fourier coefficient vectors becomes
+\((UX)^*(UY)=X^*Y\), including with a negative index in \(Y\).
+The same identity preserves the norm squares of linear
+combinations occurring in the large sieve. The Bessel weights
+and spectral cutoff are even in the parameter, so either
+\(\tau\) or \(-\tau\) can label the fibre.
+For \((h,q)=1\) its Hecke eigenvalues are
+\[
+ \lambda_\tau(h)=\sum_{ab=h}\chi_1(a)\chi_2(b)(a/b)^{i\tau},
+ \qquad |\lambda_\tau(h)|\le\tau(h),
+\]
+where \(\tau(h)\) on the right denotes the divisor function.
+The unramified Hecke relation at \(P\) gives \eqref{eq:sp11}
+for signed coefficients. Extract \(\lambda_\tau(P/r)\)
+pointwise at divisor cost and apply the continuous
+branch of Lemma H to the two remaining sequences, of
+lengths at most \(V/r\) and \(L\) and norms at most
+\(\|a\|_2\) and \(O(\sqrt L)\).
+The negative-index version follows by reflection
+\(z\mapsto-\overline z\), an isometry of the continuous
+spectrum that permutes the cusps and preserves \(\tau^2\).
+After extracting the \(Q_*\)-factors, the density cost is at
+most
+\[
+ \left(1+\frac Vq\right)^{1/2}\left(1+\frac Lq\right)^{1/2}
+ \le
+ \left(1+\frac{\sqrt P}q\right)^{1/2}
+ \left(1+\frac{VL}q\right)^{1/2}.
+\]
+Squaring and expanding proves this by \(V+L\le 1+VL\)
+and \(\sqrt P\ge1\). The continuous parameters are real, so
+\eqref{eq:sp8} supplies all the spectral weights here.
+This completes the bounds for all parts of \eqref{eq:sp7}.
+Substitute them into \eqref{eq:sp2}, use the two Fourier
+integrals of \eqref{eq:sp3}, and allocate the finitely many
+divisor, dyadic and seminorm losses among smaller choices of
+\(\varepsilon,\kappa_0,\chi\). This proves \eqref{eq:sp1}.
+
+\section{Exponent accounting and the spectral region}
+\label{sec:exponents}
+
+\subsection{Summation over the factor pairs}
+
+Retain the notation \(D=N^t\), \(M=B/D\), \(H=AB/P_*\),
+\(P=P_*/s\), and \(T=D/(sg)\) for a Type II block. For a fixed
+factor pair set
+\[
+ q\asymp\frac{D^2}{s^2g},\qquad C=qM,\qquad K=\frac CA,\qquad
+ V_0=JT,\qquad R=1+\frac JT .
+\]
+The signed nonzero differences are supported on \(|\Delta|\ll V_0\).
+The coefficient vector on either sign of a dyadic block of magnitude
+\(V\ge1\) has norm at most \(\min(J\sqrt R,\sqrt V R)\), up to a
+fixed constant. The inner Poisson truncation at \(|k|\ll KN^\chi\)
+retains only blocks with \(1\le K'\ll KN^\chi\). The Bessel scale
+required in \eqref{eq:sp1} is controlled by
+\begin{equation}
+ \frac{PVK'}{C^2}\ll N^\chi\frac{PV_0K}{C^2}
+ \asymp N^\chi\frac{P_*J}{AB}
+ \ll N^{\kappa+\chi}.
+ \label{eq:bessel-scale-application}
+\end{equation}
+Here \(j=\log_N J\le c+\kappa\), with \(c=a+b-p=\log_N H\).
+The weight on the moduli in \eqref{eq:sp1} includes the Poisson
+transform and the smooth envelope of the long factor. On writing
+the Poisson factor as \((A/C)(C/(qm))\), its second factor belongs
+to this smooth weight. The normalized derivative bounds follow
+from Schwartz decay of the Poisson transform. We take \(\kappa,\chi\)
+arbitrarily small and retain their possible costs as
+\(N^{O(\kappa+\chi)}\).
+
+For fixed \(V\), the product of the three factors involving \(K'\)
+in \eqref{eq:sp1} is increasing in \(K'>0\). Indeed, the product of
+the square root of \(K'\) and the exceptional factor is
+\[
+ (K')^{1/2-\nu}\left(K'+\frac{C^2}{PV}\right)^\nu,\qquad
+ \nu=\frac7{64}<\frac12,
+\]
+and the remaining factor is \((1+VK'/q)^{1/2}\).
+Replacing \(K'\) by \(KN^\chi\) and then estimating at \(K\) costs
+at most \(N^\chi\), up to fixed scale constants. Each square root
+can grow by at most \(N^{\chi/2}\), and the exceptional factor
+decreases.
+
+Put \(U_1=CA/P\asymp HT\). Bound the factor \(\sqrt{1+VK/q}\)
+by \(1+\sqrt{VK/q}\). For the first term, the two available norm
+bounds meet at \(V_*=J^2/R\le V_0\). After multiplication by
+\((1+U_1/V)^\nu\), the branch proportional to
+\(V^{1/2-\nu}(V+U_1)^\nu\) increases and the branch with constant
+norm bound decreases. Thus the maximum over positive real \(V\),
+also a valid bound when \(V_*<1\), is at most
+\begin{equation}
+ J\sqrt R(1+U_1/V_*)^\nu
+ \ll J\sqrt R(1+H/J)^\nu(1+T/J)^\nu,
+ \label{eq:spectral-first-maximum}
+\end{equation}
+since \(U_1/V_*\asymp (H/J)(1+T/J)\).
+For the term with \(\sqrt{VK/q}\), use the norm bound
+\(J\sqrt R\). The remaining dependence
+\(V^{1/2}(1+U_1/V)^\nu\) is increasing. Taking \(V\ll V_0\)
+gives
+\begin{equation}
+ J\sqrt R(1+U_1/V)^\nu \sqrt{VK/q}
+ \ll J\sqrt R(1+H/J)^\nu \sqrt{V_0K/q}.
+ \label{eq:spectral-second-maximum}
+\end{equation}
+Here \(V_0K/q=JB/(Asg)\). Equations \eqref{eq:spectral-first-maximum} and
+\eqref{eq:spectral-second-maximum} cover every signed block.
+Summing them in \eqref{eq:sp1} gives, before inserting \(A/C\),
+the following bound for the nonzero-frequency contribution of
+one factor pair.
+\begin{multline}
+ N^{\varepsilon+O(\kappa+\chi)}
+ CJ\sqrt{KR}\left(1+\frac{\sqrt P}{q}\right)^{1/2}
+ (1+H/J)^\nu\\
+ {}\times\left((1+T/J)^\nu+\sqrt{\frac{JB}{Asg}}\right).
+ \label{eq:spectral-pair-bound}
+\end{multline}
+
+The cutoff chosen below ensures \(J\ll D\). In that range,
+\begin{align}
+ KR&\asymp \frac{BD}{A}
+    \left(\frac1{s^2g}+\frac{J}{sD}\right)
+    \ll\frac{BD}{A}, \notag\\
+ \left(1+\frac{\sqrt P}{q}\right)^{1/2}
+ &\ll s^{3/4}\sqrt g
+       \left(1+\frac{\sqrt{P_*}}{D^2}\right)^{1/2}.
+ \label{eq:spectral-values-to-pairs}
+\end{align}
+The second inequality uses \(s,g\ge1\) and
+\(\sqrt P/q\asymp s^{3/2}g\sqrt{P_*}/D^2\).
+In the last parentheses of \eqref{eq:spectral-pair-bound}, use
+\(T\le D\) and \(sg\ge1\). The number of pairs with a given \(g\)
+is \(O((D/(sg))^2)\) whenever there are such pairs. Consequently
+\[
+ \sum_{g\ge1}\frac{(D/s)^2}{g^2}\,s^{3/4}\sqrt g
+ \ll D^2s^{-5/4}.
+\]
+Multiply by the Poisson factor \(A/C\), the Cauchy--Schwarz cost
+\(AM\), and the preceding factor-pair bound, and divide by
+\((AB)^2\). Since \(AM\cdot A\cdot D^2/(AB)^2=D/B\), the
+contribution to the normalized square for fixed \(s\) is bounded by
+\begin{multline}
+ N^{\varepsilon+O(\kappa+\chi)}s^{-5/4}
+ \frac{JD^{3/2}}{\sqrt{AB}}
+ \left(1+\frac{\sqrt{P_*}}{D^2}\right)^{1/2}
+ (1+H/J)^\nu\\
+ {}\times\left((1+D/J)^\nu+\sqrt{JB/A}\right).
+ \label{eq:spectral-square}
+\end{multline}
+After taking square roots use the triangle inequality over
+\(s\mid P_*\). In particular,
+\begin{equation}
+ \sum_{s\mid P_*}s^{-5/8}
+ \le\prod_{\ell\mid P_*}(1-\ell^{-5/8})^{-1}
+ \ll_\varepsilon N^\varepsilon.
+ \label{eq:primorial-s-sum}
+\end{equation}
+Above a fixed prime threshold, depending only on \(\varepsilon\),
+each factor is at most \(\ell^\varepsilon\), and the product of
+the smaller-prime factors is bounded. This proves uniformity for
+primorial \(P_*\) and for arbitrary prime-power multiplicities.
+
+For \(z_+=\max(z,0)\), the square root of
+\eqref{eq:spectral-square} yields the exponent \(E\) below.
+Combining with \eqref{eq:type-I-rows}, \eqref{eq:sp-diag-row}
+and \eqref{eq:sp-zero-row}, we obtain the five exponents
+\begin{equation}
+\begin{gathered}
+\begin{aligned}
+ I_0&=j-a,& I_1&=j+r+a/2-b,\\
+ F_{\rm diag}&=(j-t)/2,& F_0&=j-t/2-b/2,
+\end{aligned}\\[2pt]
+\begin{aligned}
+ E(p;a,b;j,t)
+   &=\frac j2+\frac{3t-a-b}{4}
+     +\frac{(p/2-2t)_+}{4}
+     +\frac{\nu(c-j)_+}{2}\\[-2pt]
+   &\quad+\max\left\{\frac{\nu(t-j)_+}{2},\frac{j+b-a}{4}\right\}.
+\end{aligned}
+\end{gathered}
+\label{eq:five-rows}
+\end{equation}
+The bound for \eqref{eq:box}, divided by
+\(\|\beta\|_\infty AB\), is the sum of the contributions
+\(N^{I_0},N^{I_1},N^{F_{\rm diag}},N^{F_0},N^E\), times
+\(N^{\varepsilon+O(\kappa+\chi)}\). The Type II terms range over
+the retained short-factor scales \(r\le t\le b/2\). The divisor
+and logarithmic losses include the number of dyadic blocks.
+Exponent shifts of \(O(1/\log N)\) from fixed-ratio supports have
+bounded multiplicative effect in these piecewise affine formulas.
+
+\subsection{The minimax cutoff and the directed polygon}
+
+Put
+\begin{equation}
+ R_B=\frac b3,\qquad R_A=\frac{p-2a+b}{3},\qquad
+ r=r_{\rm opt}(p;a,b)=\min(R_B,R_A).
+ \label{eq:optimal-cutoff}
+\end{equation}
+At \(j=c\), the competing terms \(I_1(c,R)\) and
+\(F_{\rm diag}(c,R)\) have difference
+\[
+ I_1(c,R)-F_{\rm diag}(c,R)
+ =\frac{3R-(p-2a+b)}2.
+\]
+The first increases with \(R\) and the second decreases with \(R\).
+Their maximum over the two rows is therefore minimized, subject
+to \(R\le b/3\), by taking the intersection \(R_A\) capped at
+\(R_B\). This gives \(R_B\) for \(a\le p/2\) and \(R_A\) for
+\(a\ge p/2\). When \(0<c<r\), this choice also satisfies the
+strict lower constraint on the cutoff. At \(j=c,t=r\) the
+remaining zero-mode row is
+\(F_0(c,r)=F_{\rm diag}(c,r)+(c-b)/2\).
+
+For fixed \(p,a,b\), the exponent \(E\) is increasing in \(j\)
+and \(t\). If \(j\) increases by \(u\ge0\), the initial term
+increases by \(u/2\), and each of the two possibly decreasing
+terms loses at most \(\nu u/2\). The total increase is at least
+\((1/2-\nu)u\) and at most \(3u/4\), with the upper bound arising
+from the second entry in the maximum. If \(t\) increases by
+\(u\), the base term increases by \(3u/4\), the density term
+decreases by at most \(u/2\), and the remaining terms are
+nondecreasing. In particular, when \(c\le b/2\) the corner
+\(j=c,t=b/2\) has exponent \(\max(L_1,L_2)\), where
+\begin{equation}
+\begin{aligned}
+ L_1(p;a,b)&=\frac a4+\frac{5b}8-\frac p2
+       +\frac{(p/2-b)_+}{4}+\frac{\nu}{2}(p-a-b/2),\\
+ L_2(p;a,b)&=\frac a4+\frac{9b}8-\frac{3p}4
+       +\frac{(p/2-b)_+}{4}.
+\end{aligned}
+\label{eq:spectral-branches}
+\end{equation}
+The formula for \(E\) is defined on the whole real \(j\)-axis.
+Thus for \(0\le j\le c+\kappa\), \(t\le b/2\) we have
+\(E\le\max(L_1,L_2)+3\kappa/4\) even when
+\(-\kappa\le c<0\).
+
+Take \(p=1\) and assume \(a+b>1\). For the five rows to be
+strictly negative on \(0\le j\le c,\ r\le t\le b/2\)
+with \(0<r\le b/3\) and \(r\ge c\), one needs \(r>c\)
+from the diagonal row at \(j=c,t=r\).
+For \eqref{eq:optimal-cutoff}, \(r\le R_A\) then gives
+\(5a+2b<4\). More generally, any legal cutoff \(R\) must
+satisfy \(R>c\) from that row and \(R<1-3a/2\) from \(I_1\),
+giving the same inequality. At \(j=c,t=b/2\),
+\(L_2<0\) requires \(2a+9b<6\), since its density term is
+nonnegative and the corner is independent of the short cutoff.
+
+Conversely, suppose \((a,b)\in\mathcal D_{\rm spec}\).
+Inserting \(b>1-a\) or \(a>1-b\) into the other two
+half-plane inequalities shows \(3/7<a<2/3\) and
+\(1/3<b<4/7\).
+Now \(R_A-c=(4-5a-2b)/3>0\). For \(a\ge1/2\) the inequality
+\(5a+2b<4\) gives \(3a+2b<3\), so \(R_B>c\).
+For \(a\le1/2\) the inequality \(a+2b/3<1/2+8/21<1\)
+gives the same conclusion. Hence \(0<c<r\le b/3\).
+The four elementary rows have their maximum at \(j=c\), with
+\(t=r\) for the two Type II rows, and there satisfy
+\begin{equation}
+ \begin{gathered}
+ I_0=b-1<0,\qquad
+ I_1\le -(r-c)/2=F_{\rm diag},\\
+ F_0=F_{\rm diag}+(a-1)/2 .
+ \end{gathered}
+ \label{eq:other-four-corner-rows}
+\end{equation}
+The inequality for \(I_1\) is \(3r\le1-2a+b\).
+
+The density change across \(b=1/2\) gives the exact values
+\begin{equation}
+ \begin{array}{c|cc}
+  &L_1(1;a,b)&L_2(1;a,b)\\ \hline
+ b\ge1/2 &(50a+153b-114)/256 &(2a+9b-6)/8\\
+ b\le1/2 &(50a+89b-82)/256 &(2a+7b-5)/8 .
+ \end{array}
+ \label{eq:density-branches-at-one}
+\end{equation}
+On the closed domain with \(b\ge1/2\), the identity
+\[
+ 50a+153b=\frac{144}{41}(5a+2b)+\frac{665}{41}(2a+9b)
+\]
+yields \(L_1\le-27/2624\). In the part with \(b\le1/2\),
+\(50a+89b=10(5a+2b)+69b\le40+69/2\), giving
+\(L_1\le-15/512\). In this latter part,
+\[
+ 2a+7b\le(8+31b)/5\le47/10,\qquad
+ 2a+9b\le(8+41b)/5\le57/10.
+\]
+Thus \(L_2\le-3/80\) there, and \(2a+9b<6\) follows from
+the other restrictions there. Both zero lines
+\(50a+89b=82\) and \(2a+7b=5\) lie outside that part of
+the closure. Its two oblique boundaries,
+\(5a+2b=4\) and \(a+b=1\), meet at \((2/3,1/3)\).
+For \(b\ge1/2\), the second branch is strictly negative
+precisely on the required side of \(2a+9b=6\).
+These calculations prove the exact feasible region of the five
+rows under the stated cutoff constraints.
+
+\subsection{Branch order, diagnostic values and the symmetric threshold}
+
+Subtraction of \eqref{eq:spectral-branches} gives
+\begin{equation}
+ L_2-L_1=\frac{14a+135b-78p}{256}.
+ \label{eq:spectral-branch-order}
+\end{equation}
+For \(p=1,\ b\le1/2,\ 5a+2b\le4\), the numerator before the
+subtraction of \(78\) is at most
+\(56/5+(647/5)b\le759/10\), so \(L_1>L_2\).
+On the closed part of the polygon with \(a,b\ge1/2\),
+the two typical signs already occur at its vertices.
+The equality line crosses that quadrilateral at
+\((1/2,71/135)\) and \((384/647,334/647)\), by
+intersecting \(14a+135b=78\) with \(a=1/2\) and \(5a+2b=4\).
+The strict interior point \(a=b=51/100\) gives
+\(L_2-L_1=-201/25600\).
+
+For reference, the values at the vertices, diagonal boundary
+and the two half-coordinate cuts are as follows, with \(p=1\).
+\[
+ \begin{array}{c|rrrr}
+ (a,b)&c&r&L_1&L_2\\ \hline
+ (24/41,22/41)&5/41&5/41&-27/2624&0\\
+ (6/11,6/11)&1/11&5/33&-9/704&0\\
+ (3/5,1/2)&1/10&1/10&-15/512&-3/80\\
+ (1/2,5/9)&1/18&5/27&-1/64&0\\
+ (2/3,1/3)&0&0&-19/256&-1/6\\
+ (3/7,4/7)&0&4/21&-9/448&0\\
+ (1/2,1/2)&0&1/6&-25/512&-1/16
+ \end{array}
+\]
+In the balanced range set \(a=b=x=1-\theta\) with
+\(5/11<\theta\le6/13\). Then \(r=\theta/3\),
+\(c=2x-1\) and the density term vanishes at \(t=x/2\).
+The branch difference there is
+\[
+ \frac{2x-1}{4}-\frac{\nu}{2}(1-3x/2).
+\]
+It equals \(29/3328\) at \(x=7/13\) and increases with
+slope \(1/2+3\nu/4\). Hence for \(7/13\le x<6/11\),
+\begin{equation}
+ E(1;x,x;2x-1,x/2)=L_2(1;x,x)
+       =\frac{11x-6}{8}=\frac{5-11\theta}{8}.
+ \label{eq:balanced-exponent}
+\end{equation}
+At \(j=2x-1,t=r\), the density positive part is \(1/2-2r\),
+and the final maximum takes \(j/4\). Indeed \(j/4\ge1/52\),
+whereas \(\nu(r-j)_+/2\le\nu/26\). Substitution gives
+\(E(1;x,x;2x-1,r)=(9-22\theta)/24\), below
+\eqref{eq:balanced-exponent} by \((6-11\theta)/24\).
+In \eqref{eq:other-four-corner-rows}, \(I_1\) and
+\(F_{\rm diag}\) both equal \((3-7\theta)/6\), which is below
+\eqref{eq:balanced-exponent} by \((3-5\theta)/24>0\).
+The other two values, \(I_0=-\theta\) and
+\(F_0=(3-10\theta)/6\), are smaller still. Thus the power
+saving is \((11\theta-5)/8\), including the Type II piece
+\(N^r<d\le N^{2r}\) of the double truncation.
+
+For the former \(6/13\) critical block \(x=7/13,\ j=1/13,\
+t=3/13\), the base part of \(E\) is \(-3/52\), the
+density term is \(1/104\), and the exceptional \(H/J\)
+term vanishes. The last maximum is \(1/52\), since
+\(7/832<1/52\). For \(\theta=4/9\), take \(x=5/9\),
+\(j=1/9\), \(t=5/18\). The base part is \(-1/72\), the
+density and exceptional \(H/J\) terms vanish, and the last
+maximum is \(1/36\), since \(\nu/12<1/36\). In total,
+\begin{equation}
+ E(1;7/13,7/13;1/13,3/13)=-3/104,\qquad
+ E(1;5/9,5/9;1/9,5/18)=1/72 .
+ \label{eq:diagnostic-blocks}
+\end{equation}
+The first exponent is \(-3/56\) in base \(X=N^{7/13}\).
+The second exhibits a loss of \(N^{1/36}\) at the squared
+level and therefore requires a further saving strictly larger
+than this factor to produce a strict power saving by the same
+row analysis. The branch identity, closed-domain bound and
+these evaluations prove Proposition~\ref{prop:branches}.
+
+\subsection{The two orientations and comparison with the elementary region}
+
+The three directed boundary lines meet at
+\[
+ (3/7,4/7),\qquad (24/41,22/41),\qquad (2/3,1/3).
+\]
+On their closed triangle,
+\[
+ a+b=\frac7{41}(5a+2b)+\frac3{41}(2a+9b)
+ \le\frac{46}{41},
+\]
+with equality only at \((24/41,22/41)\). Reducing both
+coordinates by a sufficiently small positive amount gives
+interior points approaching this vertex.
+For \(a\ge b\) and \(a+b>1\), the swap inequality
+\(2b+9a<6\) implies \(2a+9b<6\) and
+\(5a+2b=9a+2b-4a<4\), since \(a>1/2\).
+Thus in testing the union one may put the larger coordinate
+on the outer-variable side.
+
+In terms of the upper boundaries
+\[
+ \begin{aligned}
+ U(a)&=\min\{(4-5a)/2,(6-2a)/9\},\\
+ U^{\rm swap}(a)&=\min\{(4-2a)/5,(6-9a)/2\},
+ \end{aligned}
+\]
+the union is \(1-a<b<\max\{U(a),U^{\rm swap}(a)\}\),
+with \(1/3<a<2/3\) as its nonempty range in the first
+coordinate. The two minima switch at \(24/41\) and
+\(22/41\), respectively. The upper curves meet at \(a=6/11\).
+Taking the larger gives the four consecutive expressions
+\[
+ (4-2a)/5,\quad (6-9a)/2,\quad
+ (6-2a)/9,\quad (4-5a)/2,
+\]
+with breakpoints \(22/41,\ 6/11,\ 24/41\).
+
+On \([1/2,1]^2\) use \(\alpha=1-a,\ \beta=1-b\) in
+\eqref{eq:elementary-boundary}. The directed elementary
+condition becomes \(a<3/5,\ b<E_{\rm elem}(a)\), within
+the common domain and \(a+b>1\).
+Here are the differences along the directed spectral boundary.
+\[
+ \begin{array}{c|c|c}
+ a&E_{\rm elem}(a)&U(a)-E_{\rm elem}(a)\\ \hline
+ {}[28/47,3/5)&(4-5a)/2&0\\
+ {}[21/38,28/47)&(8-4a)/11&
+  \min\{(28-47a)/22,(14a-6)/99\}\\
+ {}[14/27,21/38)&(7-6a)/7&(40a-21)/63\\
+ {}[1/2,14/27)&(9-12a)/5&(98a-51)/45
+ \end{array}
+\]
+The second difference is positive, the third changes sign
+at \(21/40\), and the fourth is negative. These differences
+give the directed comparison by intersecting the intervening
+bands with \([1/2,1]^2\) and \(a+b>1\).
+For \(a\ge21/40\) the directed spectral upper bound is at
+least the elementary upper bound. For \(a<21/40\), compare
+with \(U^{\rm swap}(a)=(4-2a)/5\). Its differences from
+the third and fourth elementary pieces are \((16a-7)/35>0\)
+and \(2a-1\ge0\), respectively. Exchanging the coordinates
+proves the inclusion of the elementary union in the spectral
+union.
+
+On the closed interval \([1/2,3/5]\) the elementary curve is
+continuous and strictly decreasing, with endpoint values
+\(3/5\) and \(1/2\). Its inverse gives the swapped upper
+boundary. The two curves cross at \(a=7/13\), by the above
+four affine formulas and their inverses. From left to right
+the maximum of the two has pieces
+\begin{gather*}
+ (4-2a)/5,\quad (8-11a)/4,\quad (7-7a)/6,\\
+ (7-6a)/7,\quad (8-4a)/11,\quad (4-5a)/2,
+\end{gather*}
+with breakpoints \(24/47\), \(10/19\), \(7/13\), \(21/38\),
+and \(28/47\).
+Subtract these pieces from their spectral counterparts between
+the ordered breakpoints \(24/47\), \(10/19\), \(22/41\),
+\(7/13\), \(6/11\), \(21/38\), \(24/41\), and \(28/47\).
+The consecutive differences are
+\[
+ \begin{gathered}
+ \frac{47a-24}{20},\quad \frac{23a-11}{30},\quad
+ \frac{11-20a}{6},\quad \frac{28-51a}{14},\\
+ \frac{40a-21}{63},\quad \frac{14a-6}{99},\quad
+ \frac{28-47a}{22}.
+ \end{gathered}
+\]
+They give a strictly higher spectral upper boundary for
+\(24/47<a<28/47\). The two upper boundaries agree on the
+complementary intervals in \([1/2,3/5]\).
+The slopes of \(a+E_{\rm elem}(a)\), in the descending order
+of the displayed table, are \(-3/2,7/11,1/7,-7/5\).
+The maximum on the closure is \(52/47\) at
+\((28/47,24/47)\), and the swapped supremum is the same.
+At \((24/41,22/41)\) the second coordinate exceeds the
+directed elementary boundary by \(10/451\), and the first
+exceeds the corresponding swapped boundary by \(13/287\).
+The difference of the two product suprema is
+\(46/41-52/47=30/1927\). It follows in particular that
+reducing both coordinates of the spectral peak by
+\(0<\eta<15/1927\) leaves their sum above the elementary
+supremum and puts the point in the open spectral region.
+
+\subsection{Uniform contraction on rectangular sub-blocks}
+
+Fix a parent \((a_0,b_0)\in\mathcal D_{\rm spec}\). Define
+\begin{equation}
+\begin{split}
+ c_0&=a_0+b_0-1,\qquad r_0=r_{\rm opt}(1;a_0,b_0),\\
+ \sigma(a_0,b_0)
+   &=\min\left\{\frac{r_0-c_0}{2},\,1-b_0,\,
+       -\max\{L_1(1;a_0,b_0),L_2(1;a_0,b_0)\}\right\}>0 .
+\end{split}
+\label{eq:spectral-margin}
+\end{equation}
+By \eqref{eq:other-four-corner-rows} and
+\eqref{eq:spectral-branches} this is a common negative
+margin for the five parent rows. Every sub-block of interest
+has parameters
+\begin{equation}
+ \begin{gathered}
+ a=a_0-\lambda-\delta,\qquad b=b_0-\eta-\delta,\qquad
+ p=1-\delta,\\
+ c=c_0-\lambda-\eta-\delta,\qquad
+ \lambda,\eta,\delta\ge0 .
+ \end{gathered}
+ \label{eq:subblock-scales}
+\end{equation}
+The two candidate cutoffs \(R=R_B,R_A\) give the
+following changes from parent to sub-block at \(j=c,t=R\).
+\begin{equation}
+ \renewcommand{\arraystretch}{1.22}
+ \begin{array}{c|cc}
+  &R_B=b/3&R_A=(p-2a+b)/3\\ \hline
+ R-c&\lambda+2\eta/3+2\delta/3&5\lambda/3+2\eta/3+\delta\\
+ I_1(c,R)&-3\lambda/2-\eta/3-5\delta/6&
+   -5\lambda/6-\eta/3-\delta/2\\
+ F_{\rm diag}(c,R)&-\lambda/2-\eta/3-\delta/3&
+   -5\lambda/6-\eta/3-\delta/2\\
+ F_0(c,R)&-\lambda-\eta/3-\delta/3&
+   -4\lambda/3-\eta/3-\delta/2
+ \end{array}
+ \label{eq:subblock-table}
+\end{equation}
+The actual \(r-c\) and \(I_1(c,r)\) take the minimum
+of the respective candidate values. The actual
+\(F_{\rm diag}(c,r)\) and \(F_0(c,r)\) take the maximum
+of their values. Each desired monotonicity holds across the
+switch at \(a=p/2\). The change in \(I_0(c)=b-p\) is
+\(-\eta\).
+
+For the spectral branches one has
+\[
+ (p/2-b)_+\le(1/2-b_0)_++\eta+\delta/2 .
+\]
+This follows from \((x+h)_+\le x_++h\) for \(h\ge0\),
+so it applies across \(b=p/2\). With \(\Delta_{\rm par}\)
+denoting the difference from the parent values, direct
+substitution gives
+\begin{equation}
+ \begin{aligned}
+ \Delta_{\rm par}L_1
+  &\le -\frac{25}{128}\lambda-\frac{89}{256}\eta
+          -\frac{57}{256}\delta,\\
+ \Delta_{\rm par}L_2
+  &\le -\frac{\lambda}4-\frac{7\eta}8-\frac{\delta}2.
+ \end{aligned}
+ \label{eq:branch-contraction}
+\end{equation}
+For example, in \(L_1\) the changes outside the density term
+are \((-1/4+\nu/2)\lambda+(-5/8+\nu/4)\eta
++(-3/8+\nu/4)\delta\). Adding \(\eta/4+\delta/8\)
+from the density term yields the first bound.
+
+For \(0\le j\le c+\kappa\) and
+\(0\le\kappa\le\sigma(a_0,b_0)/2\), the clearance from
+\eqref{eq:subblock-table} gives
+\[
+ r-j\ge r_0-c_0-\kappa\ge \sigma(a_0,b_0).
+\]
+Thus \(0<r\), \(c<r\le b/3<b/2\), and \(J\ll D\).
+At each \(r\le t\le b/2\), the increments above the sub-block
+corner bounds for \(I_0,I_1,F_{\rm diag},F_0,E\) are at most
+\(\kappa,\kappa,\kappa/2,\kappa,3\kappa/4\), respectively.
+All five exponents are consequently at most
+\(-\sigma(a_0,b_0)+\kappa\), including the blocks with
+\(-\kappa\le c<0\). A block with \(c+\kappa<0\) has no
+admissible \(j\ge0\).
+
+For completeness the symmetric argument also admits the direct
+choice \(\widetilde r=(b-c_+)/3\), which equals \(\theta/3\)
+at the balanced parent. For its sub-blocks with \(j\ge0\)
+and \(j\le c+\kappa\), one has
+\[
+ (p-a)/3-\kappa/3\le\widetilde r\le(p-a)/3,\qquad
+ \widetilde r\le b/3 .
+\]
+Indeed, \(b-c=p-a\) and \(c\ge-\kappa\). Since
+\((p-a)/3-c\ge(7\theta-3)/3\ge2/33\), one obtains
+\(\widetilde r-j\ge2/33-4\kappa/3\) and
+\(\widetilde r\ge\theta/3-\kappa/3\).
+At this cutoff the four elementary rows admit the following
+upper bounds. The second column records the change after
+removing the term involving \(\kappa\).
+\[
+ \begin{array}{c|c|c}
+  &\text{Upper bound}&\text{Change from the parent}\\ \hline
+ I_0&b-p+\kappa&-\eta\\
+ I_1&(7a-4p)/6+\kappa&-(7\lambda+3\delta)/6\\
+ F_{\rm diag}&(4a+3b-4p)/6+2\kappa/3&
+        -(4\lambda+3\eta+3\delta)/6\\
+ F_0&(7a+3b-7p)/6+7\kappa/6&
+        -(7\lambda+3\eta+3\delta)/6
+ \end{array}
+\]
+These follow by substituting \(j\le c+\kappa\) in
+\eqref{eq:five-rows}, with \(t\ge\widetilde r\) for the
+last two. At the spectral corner \(b/2-c=p-a-b/2>0\)
+because \(p-a\ge\theta>x/2\) and \(b\le x\).
+By \eqref{eq:balanced-exponent} and \eqref{eq:branch-contraction},
+the balanced sub-blocks also satisfy the sharper spectral bound
+\[
+ E(p;a,b;j,t)\le -\frac{11\theta-5}{8}
+    -\frac{25}{128}\lambda-\frac{89}{256}\eta
+    -\frac{57}{256}\delta+\frac{3\kappa}4 .
+\]
+
+Suppose, as in the outer Poisson application, that
+\(\lambda+\eta+\delta\le c_0+\zeta\). Then
+\[
+ a\ge1-b_0-\zeta,\qquad b\ge1-a_0-\zeta,\qquad
+ p\ge2-a_0-b_0-\zeta.
+\]
+Each is bounded below by a fixed positive number for small
+\(\zeta\). In versions of the trace formula with an explicit
+Kronecker term the two retained indices are distinct. Indeed,
+\(P=P_*/s\gg P_*/D\) and \(K\ll BD/A\); for a retained
+\(\Delta\ne0,\ k\ne0\) this gives
+\begin{align*}
+ \log_N\frac{P|\Delta|}{|k|}
+  &\ge p+a-b-2t-\chi-O(1/\log N)\\
+  &\ge 2-3b_0-\zeta-\chi-O(1/\log N).
+\end{align*}
+For the last step use \(t\le b/2\) and
+\(p+a-2b=1+a_0-2b_0-\lambda+2\eta\).
+As \(b_0<4/7\), one has \(2-3b_0>2/7\). This shows
+the indices are unequal for sufficiently small \(\zeta,\chi\)
+and large \(N\). All scales, frequency lengths and their
+needed reciprocals lie in fixed polynomial ranges.
+
+Given the final \(\varepsilon\), first choose
+\(\kappa,\chi,\zeta\) small enough to absorb the row
+increments and the losses \(N^{O(\kappa+\chi)}\), and
+then apportion the rest of \(\varepsilon\) to the finitely
+many Fourier, dyadic and divisor estimates. Their sum
+gives the uniform bound
+\begin{equation}
+ |S_{\rm box}|\ll_{\Phi,a_0,b_0,\varepsilon}
+  \|\beta\|_\infty AB\,N^{-\sigma(a_0,b_0)+\varepsilon}.
+ \label{eq:subblock}
+\end{equation}
+Taking \(\lambda=\eta=\delta=0\) proves the directed
+trilinear bound in Theorem~\ref{thm:spectral}, with the
+symmetric value given by \eqref{eq:balanced-exponent}.
+The reciprocity identity also gives the bound for the
+original placement of the M\"obius weight. After reversing
+the sign of \(h\), the compensating phase is absorbed
+in the smooth weight, with normalized derivatives controlled
+by \(P_*J/(AB)\ll N^\kappa\).
+
+\section{Outer Poisson summation and the zero frequency}\label{sec:poisson}
+
+\subsection{The outer Poisson formula}
+
+We first take \((a_0,b_0)\in\mathcal D_{\rm spec}\). In the divisor
+expansion of \eqref{eq:correlation}, let \(v\le Z\) divide \(N-n\)
+and \(w\le Y\) divide \(n\). This choice puts the \(Y\)-variable
+on the outside after reciprocity. Write \(F(x)=f_0(1-x)\) and
+\(d_0=(v,w)\). The congruences are compatible precisely when
+\(d_0\mid N\). In that case put \(v=d_0v'\), \(w=d_0w'\),
+and \(P_*=N/d_0\). The substitution \(N-n=vu\) gives
+\(u\equiv P_*\overline{v'}\pmod{w'}\). The support of \(F\)
+permits summation over all integers in this class. Poisson
+summation gives
+\begin{equation}\tag{P}\label{eq:outer-poisson}
+\begin{split}
+ &\sum_{u\equiv P_*\overline{v'}\bmod w'}F(v'u/P_*)\\
+ &\qquad=\frac{P_*}{v'w'}
+ \sum_{h\in\mathbb Z}
+    \widehat F\!\left(\frac{P_*h}{v'w'}\right)
+             e_{w'}(P_*h\overline{v'}).
+\end{split}
+\end{equation}
+Here and below the phase for modulus \(1\) is \(1\).
+The frequency zero gives \(\widehat F(0)=\widehat f_0(0)\).
+For \(h\ne0\), reciprocity gives
+\[
+ e_{w'}(P_*h\overline{v'})
+ =e_{v'}(-P_*h\overline{w'})\,e(P_*h/(v'w')).
+\]
+Only squarefree \(d_0\) contribute. For such \(d_0\) the exact
+identity
+\[
+ \mu(d_0v')\mu(d_0w')=\mu(v')\mu(w')\,
+ \mathbf 1_{(v',d_0)=1}\mathbf 1_{(w',d_0)=1}
+\]
+follows from multiplicativity and \(\mu(d_0)^2=1\). Thus \(w'\)
+is the outer variable with coefficient \(\mu(w')\), and \(v'\) is
+the M\"obius denominator. The two masks are precisely the ones
+allowed in \eqref{eq:box}, including when \((d_0,P_*)>1\).
+
+Choose a fixed smooth cutoff \(\chi\) on \((0,\infty)\) which
+equals \(1\) on \((0,1]\) and \(0\) on \([2,\infty)\).
+For \(0<u\le X\) we have the pointwise identity
+\[
+ 1=\sum_{i\ge0}
+   \{\chi(2^iu/X)-\chi(2^{i+1}u/X)\}.
+\]
+Apply this to \(v,w\), keeping the two exact integer cutoffs.
+Only \(O(\log(2N))\) scales on either side meet the positive
+integers. Write the unreduced scales of \(w,v\) as
+\(N^{a_0-\lambda},N^{b_0-\eta}\), respectively, with
+\(\lambda,\eta\ge0\), and set \(d_0=N^\delta\).
+The reduced scales \(A=N^a,B=N^b\) and multiplier \(P_*=N^p\)
+are then
+\[
+ a=a_0-\lambda-\delta,\qquad
+ b=b_0-\eta-\delta,\qquad p=1-\delta.
+\]
+The frequency scale is \(H=AB/P_*=N^c\), where
+\(c=a_0+b_0-1-\lambda-\eta-\delta\).
+
+Fix a small \(\zeta>0\). On each such box, the Schwartz bound
+for \(\widehat F\) and a sum--integral comparison give
+\begin{equation}\tag{P-tail}\label{eq:outer-tail}
+ \sum_{\substack{h\ne0\\ |h|>HN^\zeta}}
+ (1+|h|/H)^{-L}
+ \ll_L (1+H)N^{-(L-1)\zeta}
+ \qquad (L>1).
+\end{equation}
+Indeed, put \(m=\max(1,\lfloor HN^\zeta\rfloor+1)\).
+The positive tail is bounded by its first term at \(m\) plus
+the integral from \(m\) to infinity. In both cases \(HN^\zeta\ge1\)
+and \(HN^\zeta<1\), one has \(m/H\ge N^\zeta\).
+The first term is \(O(N^{-L\zeta})\), and the integral is
+\(O_L(HN^{-(L-1)\zeta})\). Fixed scale constants affect only
+the implied constant. The outer counts and prefactors are
+bounded by fixed powers of \(N\), so any desired negative
+power for the total tail follows by increasing \(L\).
+
+Insert a smooth frequency cutoff equal to \(1\) on
+\(|h|\le HN^\zeta\) and supported on \(|h|\le 2HN^\zeta\).
+Separate signs and decompose the retained frequencies into smooth
+dyadic intervals of scale \(J=N^j\ge1\). A nonempty block requires
+\(1\ll HN^\zeta\), and then
+\[
+ j\le c+\zeta+O(1/\log N),\qquad
+ \lambda+\eta+\delta\le a_0+b_0-1+\zeta+O(1/\log N).
+\]
+We take \(\zeta\) smaller than the margins used in
+Section~\ref{sec:exponents} and absorb these fixed-ratio offsets.
+The case of small negative \(c\) is included in that section.
+
+In the normalized coordinates
+\(x_1=w'/A,\ x_2=v'/B,\ z=h/J\), after removal of \(P_* /(AB)\),
+the weight from Poisson summation and reciprocity is
+\[
+ (x_1x_2)^{-1}\widehat F(U)e(U),\qquad
+ U=\frac{P_*Jz}{ABx_1x_2}.
+\]
+Every fixed normalized derivative of this expression is uniformly
+bounded, since \(x_1,x_2,|z|\) are bounded away from zero and
+each real function \(U^i\widehat F^{(k)}(U)\) is bounded.
+The derivatives of \(e(U)\) increase only the number of powers
+of \(U\) in this argument. The frequency cutoff has uniformly
+bounded normalized derivatives since \(J/(HN^\zeta)\ll1\).
+The normalized factors
+\(\log(d_0v')/\log(2N)\) and \(\log(d_0w')/\log(2N)\) have the
+same boundedness property. A change \(h\mapsto-h\) gives the
+phase convention of \eqref{eq:box}. The outer sharp interval is
+included in \(\beta_u\). The sharp interval on the M\"obius side
+is handled by integer completion in Type I and logarithmic
+Fourier separation in Type II, as in Section~\ref{sec:reduction}.
+
+Apply the uniform subblock bound with margin \(\sigma(a_0,b_0)\)
+and multiply back by \(P_* /(AB)\) and the two logarithms.
+Each block contributes
+\(O_{f_0,a_0,b_0}(P_*N^{-\sigma(a_0,b_0)+\varepsilon_1+O(\zeta)}
+(\log(2N))^2)\), with the dependence on the loss parameters
+understood. There are \(O(\log^3(2N))\) blocks for each \(d_0\mid N\).
+Since \(P_*\le N\) and
+\(\tau(N)\ll_{\varepsilon_2}N^{\varepsilon_2}\), choose
+\(\zeta,\varepsilon_1,\varepsilon_2\) sufficiently small for the
+given \(\varepsilon\), then take \(L\) sufficiently large in
+\eqref{eq:outer-tail}. The nonzero-frequency total is
+\begin{equation}\tag{NF}\label{eq:nonzero-frequency}
+ O_{f_0,a_0,b_0,\varepsilon}
+       \bigl(N^{1-\sigma(a_0,b_0)+\varepsilon}\bigr).
+\end{equation}
+Swapping \(Y,Z\) replaces \(f_0(x)\) by \(f_0(1-x)\) and
+preserves its integral. This proves \eqref{eq:nonzero-frequency}
+in the swapped orientation with the margin for that orientation.
+
+\subsection{An absolutely convergent convolution}
+
+The zero frequency in \eqref{eq:outer-poisson} is exactly
+\(N\widehat f_0(0)\mathcal C(Y,Z;N)\), where
+\[
+ \mathcal C(Y,Z;N)
+ =\sum_{\substack{v\le Y,\ w\le Z\\ (v,w)\mid N}}
+   \frac{\mu(v)\mu(w)(v,w)}{vw}\log v\log w .
+\]
+Here the two cutoff sides can be labeled in either order.
+The two-variable Dirichlet series for the coefficients without
+the logarithms converges absolutely when \(\Re s,\Re t>0\).
+At a prime \(\ell\), put \(X_\ell=\ell^{-1-s}\) and
+\(Y_\ell=\ell^{-1-t}\). The local factor is
+\(1-X_\ell-Y_\ell+\ell\mathbf 1_{\ell\mid N}X_\ell Y_\ell\).
+Extract \(\zeta(1+s)^{-1}\zeta(1+t)^{-1}\). The residual factor is
+\[
+ 1+\frac{(\ell\mathbf 1_{\ell\mid N}-1)X_\ell Y_\ell}
+            {(1-X_\ell)(1-Y_\ell)}.
+\]
+Write \(G_N(s,t)=\sum_{d,e\ge1}g_N(d,e)d^{-s}e^{-t}\) for the
+residual series. At \((d,e)=(\ell^i,\ell^j)\), its local
+coefficient is \(1\) if \(i=j=0\), \(0\) if precisely one
+exponent is positive, and
+\((\ell\mathbf 1_{\ell\mid N}-1)\ell^{-i-j}\) if \(i,j\ge1\).
+The coefficient identity from this factorization gives the finite
+cutoff convolution
+\begin{equation}\tag{C}\label{eq:zero-convolution}
+\begin{split}
+ \mathcal C(Y,Z;N)
+   &=\sum_{d,e\ge1}g_N(d,e)L_Y(d)L_Z(e),\\
+ L_X(d)&=\sum_{n\le X/d}\frac{\mu(n)\log(dn)}{n}.
+\end{split}
+\end{equation}
+When \(d>X\), the inner sum is empty. In a nonempty sum,
+\(\log(dn)\le\log X\), so
+\(\sup_{d\ge1}|L_X(d)|\ll(1+\log X)^2\) for \(X\ge1\).
+
+For \(0<\rho<1/2\), the local coefficient formula gives
+\begin{equation}\tag{G9}\label{eq:zero-weighted-mass}
+\begin{split}
+ \sum_{d,e\ge1}|g_N(d,e)|(de)^{1/2-\rho}
+ &=\prod_\ell\left(
+ 1+\frac{|\ell\mathbf 1_{\ell\mid N}-1|\ell^{-1-2\rho}}
+              {(1-\ell^{-1/2-\rho})^2}\right)\\
+ &\ll_{\rho,\varepsilon}N^\varepsilon.
+\end{split}
+\end{equation}
+The increments at primes not dividing \(N\) are summable. At
+primes dividing \(N\), they are \(O_\rho(\ell^{-2\rho})\), and
+the corresponding factor is at most \(\ell^\varepsilon\) for
+sufficiently large \(\ell\). The bounded primes contribute a
+constant. Without weights the local absolute mass is
+\(1+|\ell\mathbf 1_{\ell\mid N}-1|/(\ell-1)^2\), giving the
+stronger estimate
+\begin{equation}\tag{G10}\label{eq:zero-mass}
+ \sum_{d,e\ge1}|g_N(d,e)|
+ \le C\prod_{\ell\mid N}(1-\ell^{-1})^{-1}
+ \le C(\omega(N)+1)\ll 1+\log N.
+\end{equation}
+Here \(C=\prod_\ell(1+1/(\ell-1)^2)<\infty\), and \(\omega(N)\)
+counts distinct prime divisors. Ordering them as \(\ell_1<\cdots<
+\ell_{\omega(N)}\) gives \(\ell_i\ge i+1\) and hence
+\(\prod_{i\le\omega(N)}(1-\ell_i^{-1})^{-1}
+\le\prod_{i\le\omega(N)}(i+1)/i=\omega(N)+1\).
+Also \(2^{\omega(N)}\le N\).
+
+\subsection{Vinogradov--Korobov evaluation}
+
+Use the unconditional bound
+\(M(T)=\sum_{n\le T}\mu(n)\ll T\exp(-c\Psi(T))\) for some \(c>0\).
+Lee--Leong \cite[Theorem~1.1, equation~(11)]{LeeLeong} give the
+bound with an extra factor \(\log T\), which is absorbed by
+decreasing \(c\). Ford \cite[Theorem~5]{Ford} gives a zero-free
+region with the corresponding exponents.
+Partial summation for \(\mu(n)/n\) and \(\mu(n)\log n/n\)
+bounds the two tails by the boundary term and integral
+\[
+ (1+\log T)e^{-c\Psi(T)},\qquad
+ \int_T^\infty (1+\log x)e^{-c\Psi(x)}\,\frac{dx}{x}.
+\]
+With \(u=\log x\), the exponent \(u^{3/5}(\log u)^{-1/5}\) is
+eventually increasing and at least \(\sqrt u\). Half the
+exponential therefore contributes a factor \(e^{-(c/2)\Psi(T)}\),
+and the integral of the other half times \(1+u\) is bounded.
+The boundary term admits the same estimate with a decreased
+constant. These bounds apply uniformly to the tails for
+\(\mu(n)n^{-s}\) and \(\mu(n)(\log n)n^{-s}\), \(1\le s\le2\).
+Taking \(s\downarrow1\) in \(1/\zeta(s)\) and in its negative
+derivative is justified by this uniform convergence. The simple
+pole of \(\zeta\) at \(1\) has residue \(1\), so
+\begin{equation}\tag{VK}\label{eq:vk-logs}
+\begin{split}
+ \sum_{n\le T}\frac{\mu(n)}n&=O(e^{-c_1\Psi(T)}),\\
+ \sum_{n\le T}\frac{\mu(n)\log n}{n}&=-1+O(e^{-c_1\Psi(T)})
+\end{split}
+\end{equation}
+for some \(c_1>0\).
+
+We subtract \(\sum_{d,e}g_N(d,e)=G_N(0,0)\) from
+\eqref{eq:zero-convolution} using the identity
+\begin{equation}\tag{Split}\label{eq:zero-split}
+ L_Y(d)L_Z(e)-1=(L_Y(d)+1)L_Z(e)-(L_Z(e)+1).
+\end{equation}
+For the first term, split at \(d=\sqrt Y\). In the head,
+\(N^{a_0/2}\le Y/d\le N^{a_0}\). For large \(N\),
+\(\log(Y/d)\ge (a_0/2)\log N\) and
+\(\log\log(Y/d)\le 2\log\log N\). Thus
+\(\Psi(Y/d)\gg_{a_0}\Psi(N)\) uniformly there. Since
+\(\log(dn)=\log d+\log n\), \eqref{eq:vk-logs} implies
+\[
+ \big|L_Y(d)+1\big|
+ \ll (1+\log d)e^{-c_1\Psi(Y/d)}
+ \ll_{a_0}(1+\log N)e^{-c_2(a_0)\Psi(N)} .
+\]
+Multiply by \(\sup_e|L_Z(e)|\) and \eqref{eq:zero-mass}.
+Every fixed logarithmic power is absorbed by decreasing the
+exponential constant, because \(\log\log N=o(\Psi(N))\).
+In the tail, \eqref{eq:zero-weighted-mass} gives
+\[
+ \sum_{\substack{d>\sqrt Y\\e\ge1}}|g_N(d,e)|
+ \ll_{\rho,\varepsilon}Y^{-(1/2-\rho)/2}N^\varepsilon .
+\]
+The \(L\)-factors cost fixed logarithmic powers. With \(\rho=1/4\)
+and \(0<\varepsilon<\min(a_0,b_0)/16\) this tail saves a
+fixed power of \(N\). For the second term in
+\eqref{eq:zero-split}, split at \(e=\sqrt Z\).
+In the head \(\Psi(Z/e)\gg_{b_0}\Psi(N)\), so
+\eqref{eq:vk-logs} and \eqref{eq:zero-mass} give an error
+\(O_{b_0}(e^{-c_3(b_0)\Psi(N)})\) after absorbing logarithms.
+The remaining \(g_N\)-mass is
+\(O_\varepsilon(Z^{-1/8}N^\varepsilon)\) by
+\eqref{eq:zero-weighted-mass}, again with only logarithmic factors
+from \(L_Z(e)+1\).
+Consequently
+\[
+ \mathcal C(Y,Z;N)=G_N(0,0)+
+ O_{a_0,b_0}\!\left(e^{-c_0\Psi(N)}\right)
+\]
+for some \(c_0=c_0(a_0,b_0)>0\).
+
+By absolute convergence,
+\[
+ G_N(0,0)=\prod_\ell\left(
+   1+\frac{\ell\mathbf 1_{\ell\mid N}-1}{(\ell-1)^2}\right)
+ =\mathfrak S(N).
+\]
+If \(N\) is odd, the factor at \(2\) is zero and its local
+absolute mass is \(2\). The head and tail estimates apply to
+this case directly. In \eqref{eq:nonzero-frequency}, take
+\(\varepsilon<\sigma(a_0,b_0)/2\). Since \(\Psi(N)=o(\log N)\),
+the resulting power saving is absorbed by the zero-frequency
+error. This proves the asymptotic formula in
+Theorem~\ref{thm:goldbach}.
+
+\subsection{The power-saving error on RH}
+
+On RH, Littlewood's estimate gives
+\(M(T)\ll_\rho T^{1/2+\rho/2}\) for \(0<\rho<1/2\).
+See \cite[\S 1, equation~(1)]{Soundararajan} and
+\cite[Theorem~14.25(C)]{Titchmarsh}.
+The preceding partial summation now bounds both errors in
+\eqref{eq:vk-logs} by \(O_\rho(T^{-1/2+\rho})\).
+Indeed, the integral is bounded by a constant times
+\(\int_T^\infty (1+\log x)x^{-3/2+\rho/2}\,dx\), and
+\(1+\log T\ll_\rho T^{\rho/2}\) absorbs the logarithm in both
+boundary term and integral. The limiting constants are still
+\(0,-1\). Thus
+\[
+ |L_Y(d)+1|\ll_\rho
+ (1+\log d)Y^{-1/2+\rho}d^{1/2-\rho}\qquad(d\ge1).
+\]
+This follows from the two estimates for \(Y/d\ge3\), by a finite
+bound for \(1\le Y/d<3\), and from \(L_Y(d)=0\) for \(d>Y\).
+The same bound holds with \(Z,e\) in place of \(Y,d\).
+Since
+\((1+\log d)d^{1/2-\rho}\ll_\rho d^{1/2-\rho/2}\),
+\eqref{eq:zero-split} and \eqref{eq:zero-weighted-mass} with
+parameter \(\rho/2\) yield
+\[
+ |\mathcal C(Y,Z;N)-G_N(0,0)|
+ \ll_{\rho,\varepsilon_1}N^{\varepsilon_1}
+ \bigl[(1+\log Z)^2Y^{-1/2+\rho}+Z^{-1/2+\rho}\bigr].
+\]
+For a given \(\varepsilon>0\), take
+\(\rho\max(a_0,b_0)<\varepsilon/3\), then
+\(\varepsilon_1=\varepsilon/3\), and use the rest for logarithms.
+Combining with \eqref{eq:nonzero-frequency} proves
+Corollary~\ref{cor:rh}.
+
+\subsection{The three cutoff rays}
+
+At \((6/11-\eta,6/11-\eta)\), the left sides of the three
+conditions in \eqref{eq:spec-region} are
+\(12/11-2\eta,\ 42/11-7\eta,\ 6-11\eta\). This verifies
+admissibility for \(0<\eta<1/22\).
+At \((24/41-\eta,22/41-\eta)\), the corresponding values
+are \(46/41-2\eta,\ 4-7\eta,\ 6-11\eta\), giving the full
+stated range \(0<\eta<5/82\). In particular, \(\eta=\varepsilon/2\)
+gives \(YZ=N^{46/41-\varepsilon}\) for \(0<\varepsilon<5/41\).
+At \((3/5-\eta,1/2+\eta)\) the values are
+\(11/10,\ 4-3\eta,\ 57/10+7\eta\), which are admissible for
+\(0<\eta<3/70\).
+
+For sufficiently small \(\eta>0\), the margin
+\eqref{eq:spectral-margin} at these three points is, respectively,
+\(11\eta/8,\ 7\eta/6,\ \eta/2\). Indeed, the binding row on the
+first ray is \(-L_2=11\eta/8\). On the second, the two vanishing
+margins are \((r-c)/2=7\eta/6\) and \(-L_2=11\eta/8\).
+On the third, the binding margin is \((r-c)/2=\eta/2\).
+The other margins stay positive at the corresponding endpoint,
+as do \(a_0/2\) and \(b_0/2\). Thus these are also the RH saving
+exponents near the three respective endpoints.
+
+\section{Scope of the Lean 4.36.0 certificates}\label{sec:lean}
+
+The three companion modules contain \(88\) public theorems
+and four private auxiliary lemmas. The following table records
+the declarations and the portions of the argument they cover.
+
+\begin{center}
+\small
+\newcommand{\scopeentry}[1]{\parbox[t]{\linewidth}{\raggedright #1}}
+\begin{tabular}{@{}p{.44\linewidth}r p{.41\linewidth}@{}}
+\hline
+Module and namespace & Public & Verified statements\\
+\hline
+\scopeentry{\texttt{ElementarySixThirteenths.lean}\\
+\texttt{MobiusKloosterman}}
+ & 21 & \scopeentry{Inverse reciprocity, convolution truncation,
+ common moduli, phase reduction, elementary exponent rows,
+ balanced cutoffs, fourth-moment obstruction, and the
+ asymmetric coverage criterion.}\\[3pt]
+\scopeentry{\texttt{SpectralFiveElevenths.lean}\\
+\texttt{SpectralFiveElevenths}}
+ & 23 & \scopeentry{Same-gcd unramifiedness, completion and mask
+ identities, the oldform density inequality, spectral
+ exponent monotonicity, balanced and rectangular bounds
+ for the rows, and the rational diagnostic values.}\\[3pt]
+\scopeentry{\texttt{UnconditionalAsymmetric\allowbreak Goldbach.lean}\\
+\texttt{UnconditionalAsymmetric\allowbreak Goldbach}}
+ & 44 & \scopeentry{Cutoff minimax, the exact feasible region and branch
+ order, subblock contraction and diagonal exclusion,
+ boundary comparison and product extrema, and finite
+ identities and inequalities for the zero-mode convolution.}\\
+\noalign{\vskip 3pt}
+\hline
+\end{tabular}
+\end{center}
+
+The exponent statements are formalized over \(\mathbb Q\).
+The inequalities over \(\mathbb R\) used here are proved by
+the same piecewise-affine computations in
+Sections~\ref{sec:elementary} and \ref{sec:exponents}.
+The zero-mode declarations concern the product identity,
+the error split, finite mass and weighted tails, and the
+head-quotient inequality. The infinite Euler products and
+the estimates for \(M(T)\) are treated in
+Section~\ref{sec:poisson}.
+
+The audit reports the transitive axiom dependencies of
+each listed public theorem. For the three modules above, every list
+is a subset of
+\(\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}\).
+The four private lemmas are checked when their modules are compiled.
+The public spectral exponent bounds use \texttt{pp\_mono},
+\texttt{pp\_increase}, and \texttt{max\_increase} from
+\texttt{Spectral\allowbreak FiveElevenths.lean}. The public five-row criterion
+uses \texttt{branchMax\_eq} from
+\texttt{UnconditionalAsymmetric\allowbreak Goldbach.lean}.
+
+The analytic inputs are the Weil--Estermann bound, same-cusp
+Kuznetsov inversion, the spectral estimates of Deshouillers--Iwaniec
+and Pascadi, the K{\i}ral--Young oldform basis, and the
+Kim--Sarnak bound. The zero-frequency argument uses the
+Vinogradov--Korobov estimate and, on RH, the Littlewood--Mertens
+bound. The paper supplies the moment counting,
+Bessel estimates, Poisson summation arguments, and passage
+from the arithmetic and exponent identities to the analytic
+theorems.
+
+The audit uses the \texttt{route-ghi} branch of the companion
+repository. The commit is \texttt{9caea5024290237bf6c756c28f52f0d164461557}.
+From its \texttt{lean} directory, with the imports of the
+audit script built against the pinned Mathlib version, run
+\begin{verbatim}
+lake env lean --version
+lake env lean -DwarningAsError=true --trust=0 \
+  tests/RouteGHIAudit.lean
+\end{verbatim}
+The script also audits declarations in other modules.
+The counts above concern the three namespaces in the table.
+
+\begin{thebibliography}{99}
+
+\bibitem{BHM}
+V. Blomer, G. Harcos, and P. Michel,
+\emph{Bounds for modular \(L\)-functions in the level aspect},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{40} (2007), no.~5,
+697--740. \href{https://doi.org/10.1016/j.ansens.2007.05.003}{DOI}.
+
+\bibitem{BK}
+V. Blomer and R. Khan,
+\emph{Twisted moments of \(L\)-functions and spectral reciprocity},
+Duke Math. J. \textbf{168} (2019), no.~6, 1109--1177.
+\href{https://doi.org/10.1215/00127094-2018-0060}{DOI}.
+
+\bibitem{BM}
+V. Blomer and D. Mili\'cevi\'c,
+\emph{The second moment of twisted modular \(L\)-functions},
+Geom. Funct. Anal. \textbf{25} (2015), no.~2, 453--516.
+\href{https://doi.org/10.1007/s00039-015-0318-7}{DOI}.
+
+\bibitem{DI}
+J.-M. Deshouillers and H. Iwaniec,
+\emph{Kloosterman sums and Fourier coefficients of cusp forms},
+Invent. Math. \textbf{70} (1982), no.~2, 219--288.
+\href{https://doi.org/10.1007/BF01390728}{DOI}.
+
+\bibitem{DLMF}
+F. W. J. Olver et al. (eds.),
+\emph{NIST Digital Library of Mathematical Functions}, Chapter 10,
+Bessel Functions, National Institute of Standards and Technology.
+\href{https://dlmf.nist.gov/10}{Online edition}.
+
+\bibitem{Estermann}
+T. Estermann,
+\emph{On Kloosterman's sum},
+Mathematika \textbf{8} (1961), no.~1, 83--86.
+\href{https://doi.org/10.1112/S0025579300002187}{DOI}.
+
+\bibitem{Ford}
+K. Ford,
+\emph{Zero-free regions for the Riemann zeta function},
+in \emph{Number Theory for the Millennium, II} (Urbana, IL, 2000),
+A K Peters, Natick, MA, 2002, 25--56.
+Preprint posted in 2019, \href{https://arxiv.org/abs/1910.08205v5}{arXiv:1910.08205v5}.
+
+\bibitem{KS}
+H. H. Kim,
+\emph{Functoriality for the exterior square of \(\mathrm{GL}_4\)
+and the symmetric fourth of \(\mathrm{GL}_2\)},
+with Appendix 1 by D. Ramakrishnan and Appendix 2 by H. H. Kim
+and P. Sarnak, J. Amer. Math. Soc. \textbf{16} (2003), no.~1,
+139--183. \href{https://doi.org/10.1090/S0894-0347-02-00410-1}{DOI}.
+
+\bibitem{KYEisenstein}
+E. M. K{\i}ral and M. P. Young,
+\emph{Kloosterman sums and Fourier coefficients of Eisenstein series},
+Ramanujan J. \textbf{49} (2019), no.~2, 391--409.
+\href{https://doi.org/10.1007/s11139-018-0031-x}{DOI}.
+
+\bibitem{KY}
+E. M. K{\i}ral and M. P. Young,
+\emph{The fifth moment of modular \(L\)-functions},
+J. Eur. Math. Soc. \textbf{23} (2021), no.~1, 237--314.
+\href{https://doi.org/10.4171/JEMS/1011}{DOI}.
+
+\bibitem{LeeLeong}
+E. S. Lee and N. Leong,
+\emph{New explicit bounds for Mertens function and the reciprocal
+of the Riemann zeta-function},
+\href{https://arxiv.org/abs/2208.06141v5}{arXiv:2208.06141v5},
+2022, revised 2026.
+
+\bibitem{Lin}
+KenRui Lin,
+\emph{M\"obius-weighted trilinear Kloosterman sums at composite
+moduli and Goldbach remainder rectangles},
+manuscript, 2026.
+
+\bibitem{Pascadi}
+A. Pascadi,
+\emph{Large sieve inequalities for exceptional Maass forms
+and the greatest prime factor of \(n^2+1\)},
+Forum Math. Pi \textbf{14} (2026), e8, 1--54.
+\href{https://doi.org/10.1017/fmp.2026.10025}{DOI}.
+Preprint posted in 2024 and revised in 2025 and 2026,
+\href{https://arxiv.org/abs/2404.04239v3}{arXiv:2404.04239v3}.
+
+\bibitem{Soundararajan}
+K. Soundararajan,
+\emph{Partial sums of the M\"obius function},
+J. Reine Angew. Math. \textbf{631} (2009), 141--152.
+\href{https://doi.org/10.1515/CRELLE.2009.044}{DOI}.
+
+\bibitem{Titchmarsh}
+E. C. Titchmarsh,
+\emph{The Theory of the Riemann Zeta-function},
+2nd ed., revised by D. R. Heath-Brown,
+Clarendon Press, Oxford, 1986.
+
+\bibitem{Topacogullari}
+B. Topa\c{c}o\u{g}ullar{\i},
+\emph{The shifted convolution of divisor functions},
+Q. J. Math. \textbf{67} (2016), no.~2, 331--363.
+\href{https://doi.org/10.1093/qjmath/haw010}{DOI}.
+
+\end{thebibliography}
+\end{document}

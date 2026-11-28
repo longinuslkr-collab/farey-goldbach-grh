@@ -6,9 +6,41 @@
 
 **Author:** KenRui Lin (Independent Researcher, Guangzhou, China — `longinuslkr@gmail.com`)
 
-This repository contains a Lean 4 / Mathlib formalization and an accompanying manuscript on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH. The `route-f` release adds two preprints and Lean certificates for selected algebraic, arithmetic, and parameter-budget steps in their proofs.
+This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, and reflected Möbius/prime/Liouville correlations. The `route-ghi` (`v3.0.0`) release extends `route-f` (`v2.0.0`) with two further preprints and six additional Lean 4.36.0 modules (171 audited public theorems under `--trust=0`).
 
-## Route F Preprints
+## Route GHI Preprints (`v3.0.0`)
+
+1. **Elementary $6/13$ and spectral $5/11$ bounds for trilinear Möbius–Kloosterman sums and unconditional sharp-cutoff Goldbach correlations** ([PDF](paper/SpectralFiveElevenths_UnconditionalTruncatedGoldbach.pdf), [TeX](paper/SpectralFiveElevenths_UnconditionalTruncatedGoldbach.tex), 38 pages). Improves the balanced composite-modulus trilinear threshold from $8/17$ and $7/15$ to $6/13$ purely elementarily (factored-modulus Cauchy–Schwarz and joint fourth moment, with an exact four-segment unbalanced boundary and all-even-moment obstruction) and to $5/11$ via the full same-cusp Kuznetsov trace formula (with BHM Lemma 1(a) / five-derivative Bessel bounds, unramified Hecke merging, oldform reduction, and continuous spectrum). Generalizing the Type I cutoff to $r(p,a,b)=\min(b/3,(p-2a+b)/3)$ determines the exact oriented spectral triangle $\mathcal D_{\mathrm{spec}}=\{a+b>1,\; 5a+2b<4,\; 2a+9b<6\}$ (subsuming both elementary regions on $[1/2,1]^2$ with peak product $YZ=N^{46/41-\varepsilon}$ at $(24/41,22/41)$) and yields an **unconditional** sharp-cutoff truncated Goldbach asymptotic $\mathcal R_{Y,Z}(N)=N\widehat f_0(0)\mathfrak S(N)+O(N\exp(-c_0(\log N)^{3/5}(\log\log N)^{-1/5}))$ throughout $\mathcal D_{\mathrm{spec}}\cup\mathcal D_{\mathrm{spec}}^{\mathrm{swap}}$ (including symmetric $Y=Z=N^{6/11-\eta}$, peak $Y=N^{24/41-\eta}, Z=N^{22/41-\eta}$, and corner $Y=N^{3/5-\eta}, Z=N^{1/2+\eta}$), together with an RH power-saving refinement.
+2. **Quantitative Reflected Binary Chowla, Prime–Möbius Correlations, and Rough Parity** ([PDF](paper/QuantitativeReflectedChowla_RoughPrimeParity.pdf), [TeX](paper/QuantitativeReflectedChowla_RoughPrimeParity.tex), 43 pages). Under Dirichlet GRH, gives a self-contained proof of $|C_N(w)|\ll_\varepsilon \|w\|_{\mathrm{BV}} N(\log N)^{-1+\varepsilon}$ uniformly for all integers $N\ge 3$ (eliminating external Kátai–BSZ and preprint inputs), together with uniform prime–Möbius and prime–Liouville bounds $|\sum_{p<N} f(N-p)|\ll_\varepsilon \pi(N)(\log N)^{-1/2+\varepsilon}$ ($f\in\{\mu,\lambda\}$) and stretched-exponential rough parity cancellation for $y=\exp((\log N)^{\alpha_0})$ ($0<\alpha_0<1/2$), handling primorial density inflation $D_N(y)\asymp (\log\log N)/\log y$. Unconditionally, establishes a strictly negative dyadic sum of order $-\frac32\rho_{\mathrm D}(1/\delta-1)X^2/(\log X)^2$ at every fixed power cutoff $y=N^\delta$ ($0<\delta<1$), ruling out uniform relative cancellation on even integers, and quantifies the zero-hit mass and $\theta\in[1/2,1)$ history-moment barriers.
+
+### Route GHI Formal Verification Scope (171 Audited Public Theorems)
+
+All six Route GHI modules are imported by [FareyGoldbach.lean](lean/FareyGoldbach.lean) alongside the original formalization and Route F modules.
+
+| Module | Audited public theorems | Kernel-checked content |
+| :--- | ---: | :--- |
+| [ElementarySixThirteenths](lean/FareyGoldbach/ElementarySixThirteenths.lean) | 21 | Inverse reciprocity, double truncation, common moduli, phase reduction, elementary $6/13$ rows, fourth-moment obstruction, and exact four-segment unbalanced coverage. |
+| [SpectralFiveElevenths](lean/FareyGoldbach/SpectralFiveElevenths.lean) | 23 | Same-gcd unramifiedness, completion/mask identities, oldform density inequality, spectral exponent monotonicity, $5/11$ bounds, and $-3/104$ / $+1/72$ diagnostics (+ 3 private helpers). |
+| [UnconditionalAsymmetricGoldbach](lean/FareyGoldbach/UnconditionalAsymmetricGoldbach.lean) | 44 | Cutoff minimax, exact feasible triangle $\mathcal D_{\mathrm{spec}}$, branch order and $51/100$ counterexample, uniform sub-block contraction, $46/41$ vs $52/47$ comparison, and finite zero-mode convolution split/tail inequalities (+ 1 private helper). |
+| [QuantitativeTarget3A](lean/FareyGoldbach/QuantitativeTarget3A.lean) | 17 | Direct determinant equation, exact gcd slice, dual residue exclusions, prime-power exponential moment, log budgets, and conditional slice assembly. |
+| [ReflectedPrimeMoebius](lean/FareyGoldbach/ReflectedPrimeMoebius.lean) | 38 | Rough masks and four-term rough Vaughan identity, convolution bounds, prime-power gcd lemma, parameter budgets, discrete Abel summation, BV and prime unweighting, and conditional assembly (+ 10 private helpers). |
+| [RoughPrimeParity](lean/FareyGoldbach/RoughPrimeParity.lean) | 28 | Stretched-exponential cutoffs, unit/label roughness, coprime Type I divisors, square-supported Liouville transfer, conditional rough/unrestricted assembly, finite dyadic swap, and negative normalized limit implication. |
+
+[RouteGHIAudit.lean](lean/tests/RouteGHIAudit.lean) checks the transitive axiom dependencies of all **171** public theorems (88 for Paper 3; 83 for Paper 4) with `-DwarningAsError=true --trust=0`; every entry reports a subset of `propext`, `Classical.choice`, and `Quot.sound` (zero `sorryAx`, zero custom axioms). The manuscripts supply the analytic inputs (Weil–Estermann, Kuznetsov, Deshouillers–Iwaniec/Pascadi spectral large sieve, Kıral–Young oldforms, Kim–Sarnak, Vinogradov–Korobov, GRH $L$-function inverses, Kloosterman/history-operator estimates, and Lachand–Tenenbaum/PNT).
+
+```powershell
+cd lean
+$env:LEAN_NUM_THREADS="3"
+lake build FareyGoldbach
+lake env lean -DwarningAsError=true --trust=0 tests/RouteGHIAudit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteFAudit.lean
+```
+
+See [ROUTE_GHI_SUMMARY.md](notes/ROUTE_GHI_SUMMARY.md) for the summary and links to the Chinese derivation notes.
+
+---
+
+## Route F Preprints (`v2.0.0`)
 
 1. **Möbius-weighted trilinear Kloosterman sums at composite moduli and Goldbach remainder rectangles** ([PDF](paper/Target3B_TrilinearKloostermanMoebius.pdf), [TeX](paper/Target3B_TrilinearKloostermanMoebius.tex)). Gives uniform unconditional trilinear estimates at composite moduli, with balanced thresholds $8/17$ by the elementary argument and $7/15$ using Pascadi's spectral estimate. The paper identifies a parameter obstruction at $7/15$, gives an unbalanced feasible region, and uses RH to obtain power savings for smooth and sharp right-end Goldbach remainder rectangles.
 2. **Reflected Binary Chowla Correlations for All Integers under Dirichlet GRH** ([PDF](paper/Target3A_ReflectedChowlaAllIntegers.pdf), [TeX](paper/Target3A_ReflectedChowlaAllIntegers.tex)). For each fixed bounded-variation weight, the paper derives an $o(N)$ reflected Möbius correlation along all positive integers under Dirichlet GRH, using analytic estimates from [Lichtman, arXiv:2611.28392v1](https://arxiv.org/abs/2611.28392v1). It gives a counterexample for general bounded Borel weights and states the remaining limits for the intermediate Goldbach scales.
@@ -138,11 +170,13 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 tectonic main.tex
 ```
 
-The two route-f preprints use inline bibliographies. From `paper/`, compile them with:
+The Route F and Route GHI preprints use inline bibliographies. From `paper/`, compile them with:
 
 ```bash
 tectonic Target3B_TrilinearKloostermanMoebius.tex
 tectonic Target3A_ReflectedChowlaAllIntegers.tex
+tectonic SpectralFiveElevenths_UnconditionalTruncatedGoldbach.tex
+tectonic QuantitativeReflectedChowla_RoughPrimeParity.tex
 ```
 
 ---
