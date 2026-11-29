@@ -6,7 +6,37 @@
 
 **Author:** KenRui Lin (Independent Researcher, Guangzhou, China — `longinuslkr@gmail.com`)
 
-This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, and reflected Möbius/prime/Liouville correlations. The `route-ghi` (`v3.0.0`) release extends `route-f` (`v2.0.0`) with two further preprints and six additional Lean 4.36.0 modules (171 audited public theorems under `--trust=0`).
+This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, and reflected Möbius/prime/Liouville correlations. The `route-j` (`v4.0.0`) release extends `route-ghi` (`v3.0.0`) and `route-f` (`v2.0.0`) with two further preprints and two additional Lean 4.36.0 modules (**161** audited public theorems under `--trust=0`, bringing the cumulative audited extension suite to **411** declarations).
+
+## Route J Preprints (`v4.0.0`)
+
+1. **The spectral $4/9$ threshold for unconditional sharp-cutoff Goldbach correlations** ([PDF](paper/SpectralFourNinths_UnconditionalTruncatedGoldbach.pdf), [TeX](paper/SpectralFourNinths_UnconditionalTruncatedGoldbach.tex), 33 pages). Advances the unconditional sharp-cutoff truncated Goldbach balanced threshold from $5/11$ ($Y=Z=N^{6/11-\eta}$) to **$4/9$** ($Y=Z=N^{5/9-\eta}$, product $YZ=N^{10/9-2\eta}$) for every fixed $0<\eta<5/9$, with explicit nonzero-frequency saving $O_{f_0,\eta,\varepsilon}(N^{1-9\eta/8+\varepsilon})$ on $0<\eta\le 1/99$ (and the full RH error bound $O_{f_0,\eta,\varepsilon}(N^{1-9\eta/8+\varepsilon})$). A forward Kuznetsov/Petersson trace formula on the inverted spectral square, followed by double $k$-ladder Poisson summation, stationary-phase bounds, and a non-unit gcd average at large primitive level $q_0>2X_1$, closes all ten exponent variables across the open quadrilateral $\mathcal D_{\mathrm{new}}=\{a+b>1,\; 5a+2b<4,\; 4a+5b<5,\; 2a+7b<5\}$ and its reflection, filling the central V-notch around $(6/11,6/11)$.
+2. **Sharp Möbius Boxes and Localized Rough-Prime Parity under GRH** ([PDF](paper/MidscaleSharpBox_LocalizedRoughParity_GRH.pdf), [TeX](paper/MidscaleSharpBox_LocalizedRoughParity_GRH.tex), 36 pages). Under Dirichlet GRH, establishes five main results: (i) a sharp-cutoff Möbius divisor box Fourier bound $\|\widehat F_U\|_\infty\ll_\varepsilon X^{b(\gamma)+\varepsilon}$ with $b(\gamma)=\max\{(1+\gamma)/2,\min(1-\gamma,3/4)\}$ ($b(1/3)=2/3$, sharp up to $X^\varepsilon$ on $1/3\le\gamma\le 1$ including an unconditional lower bound at $\gamma=1$, with uniform $X^{1/2+\eta}$ short-window bounds for $1\le U\le X^{5/11}$ and $X^{1/3+\eta}$ at $U=X^{1/3}$); (ii) pointwise ternary rough-prime parity with a short prime $P\ge L^{C(A)}$ past the $\exp(\sqrt L)$ barrier across $y\le\exp(L^\alpha)$ and $y\le N^{c/\log L}$, exact Dickman transition limits ($u\log u/\log L\to\infty$), fixed-power Dickman main terms at $y=N^\delta$ ($0<\delta<1$), and pure power saving $N^{-\theta/32}$ at $y=1, P=N^\theta$; (iii) binary fixed-power rough parity asymptotics $P_f(N,N^\delta)=-\rho_{\mathrm D}(1/\delta-1)\mathfrak S_2(N)N/(\log N)^2+o_\delta(X/(\log X)^2)$ ($0<\delta<1/2$, $f\in\{\mu,\lambda\}$) for all but $o_\delta(H)$ even integers in every short window $[X,X+H]$ with $H/(\log X)^6\to\infty$; (iv) joint arithmetic-progression and short-interval localization of reflected prime and Möbius correlations for $Nr/H\le L^B$; and (v) an unconditional shared-cofactor diagonalization criterion $\min(3Y,H/q_0)<r_0/(r_0,q_0)$ together with two explicit sharpness counterexamples.
+
+### Route J Formal Verification Scope (161 Audited Public Theorems)
+
+Both Route J modules are imported by [FareyGoldbach.lean](lean/FareyGoldbach.lean) alongside the original formalization, Route F, and Route GHI modules.
+
+| Module | Audited public theorems | Frozen `route-j` commit | Kernel-checked content |
+| :--- | ---: | :--- | :--- |
+| [SpectralFourNinths](lean/FareyGoldbach/SpectralFourNinths.lean) | 54 | [`2dd75ea`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/2dd75eae42fb554075d28968a247b7ccf1054b9a) | Double-Poisson congruences and shifted phase identities over $\mathbb Z$, ten-variable bounds and spectral corner evaluations over $\mathbb R$, parent margins, sub-block contraction, balanced $-9\eta/8$ saving, directed and symmetric added regions, and balanced `IsLUB = 5/9` / `IsGLB = 4/9` bounds (+ 19 private helpers). |
+| [MidscaleLocalizedParity](lean/FareyGoldbach/MidscaleLocalizedParity.lean) | 107 | [`827caf6`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/827caf6a6b130c1376203894da7a84c50a0ab822) | Box exponent bounds, finite Parseval and convolution energy, $\gamma=1$ lower bound, circle orthogonality, Bonferroni/Dickman/unsifted limit budgets, Farey cells, real-window counting and short-window exceptional-set limits, joint AP/interval congruence and BV localization, effective-step divisibility, localized raw square, labeled edge-chain propagation, and two counterexamples (+ 15 private helpers). |
+
+[RouteJ49Audit.lean](lean/tests/RouteJ49Audit.lean) (54 public theorems) and [RouteJ5Audit.lean](lean/tests/RouteJ5Audit.lean) (107 public theorems) verify the transitive axiom dependencies of all **161** Route J public theorems with `-DwarningAsError=true --trust=0`; every reported set is a subset of `propext`, `Classical.choice`, and `Quot.sound` (zero `sorryAx`, zero custom axioms).
+
+```powershell
+cd lean
+$env:LEAN_NUM_THREADS="3"
+lake build FareyGoldbach
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ49Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ5Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteGHIAudit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteFAudit.lean
+```
+
+See [ROUTE_J_SUMMARY.md](notes/ROUTE_J_SUMMARY.md) for the Route J summary and links to the proof drafts.
+
+---
 
 ## Route GHI Preprints (`v3.0.0`)
 
@@ -170,13 +200,15 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 tectonic main.tex
 ```
 
-The Route F and Route GHI preprints use inline bibliographies. From `paper/`, compile them with:
+The Route F, Route GHI, and Route J preprints use inline bibliographies. From `paper/`, compile them with:
 
 ```bash
 tectonic Target3B_TrilinearKloostermanMoebius.tex
 tectonic Target3A_ReflectedChowlaAllIntegers.tex
 tectonic SpectralFiveElevenths_UnconditionalTruncatedGoldbach.tex
 tectonic QuantitativeReflectedChowla_RoughPrimeParity.tex
+tectonic SpectralFourNinths_UnconditionalTruncatedGoldbach.tex
+tectonic MidscaleSharpBox_LocalizedRoughParity_GRH.tex
 ```
 
 ---

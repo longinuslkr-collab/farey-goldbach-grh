@@ -7,13 +7,15 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "3.0.0"
+version: "4.0.0"
 date-released: "2026-11-29"
 license: Apache-2.0
 keywords:
   - binary Goldbach problem
+  - ternary Goldbach problem
   - exceptional set
   - arithmetic progressions
+  - short intervals
   - Generalized Riemann Hypothesis
   - Hardy-Littlewood circle method
   - smoothed explicit formula
@@ -21,6 +23,7 @@ keywords:
   - formal verification
   - Kloosterman sums
   - Kuznetsov formula
+  - Petersson trace formula
   - truncated divisor sums
   - reflected Chowla correlations
   - Liouville function
@@ -41,4 +44,15 @@ abstract: >-
   and (ii) self-contained quantitative reflected binary Chowla, prime-Möbius,
   prime-Liouville, and stretched-exponential rough parity bounds under GRH
   together with an unconditional fixed-power Dickman negative bias, accompanied
-  by six additional Lean 4.36.0 modules (171 audited public theorems).
+  by six additional Lean 4.36.0 modules (171 audited public theorems). The
+  route-j v4.0.0 release adds two further preprints and two Lean 4.36.0 modules
+  (161 audited public theorems): (i) an unconditional sharp-cutoff truncated
+  Goldbach asymptotic advancing the balanced threshold from 5/11 to 4/9
+  (Y = Z = N^(5/9 - eta), nonzero-frequency saving N^(1 - 9*eta/8 + eps) for
+  0 < eta <= 1/99, 54 audited public theorems), and (ii) GRH sharp-cutoff
+  Möbius divisor box bounds (exponent 2/3 at X^(1/3)), pointwise ternary
+  rough-prime parity past the exp(sqrt(log N)) barrier, polylogarithmic
+  short-window (H/(log X)^6 -> infinity) almost-all even fixed-power rough
+  parity asymptotics, joint arithmetic-progression and short-interval
+  localization, and an unconditional shared-cofactor diagonalization criterion
+  with sharpness counterexamples (107 audited public theorems).
