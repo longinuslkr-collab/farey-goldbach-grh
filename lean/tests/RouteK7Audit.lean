@@ -1,0 +1,48 @@
+import FareyGoldbach.AsymmetricGoldbach
+
+/-! # Axiom audit for the Paper 7 declarations exported by this module. -/
+
+#print axioms FareyGoldbach.AsymmetricGoldbach.arc_disjoint
+#print axioms FareyGoldbach.AsymmetricGoldbach.dirichlet_minor_rep
+#print axioms FareyGoldbach.AsymmetricGoldbach.balance_proxy_lower
+#print axioms FareyGoldbach.AsymmetricGoldbach.balance_short_budget
+#print axioms FareyGoldbach.AsymmetricGoldbach.global_budget_bound
+#print axioms FareyGoldbach.AsymmetricGoldbach.global_budget_vanishes
+#print axioms FareyGoldbach.AsymmetricGoldbach.bracket_rCut
+#print axioms FareyGoldbach.AsymmetricGoldbach.interp_rCut
+#print axioms FareyGoldbach.AsymmetricGoldbach.uniform_exception_grid
+#print axioms FareyGoldbach.AsymmetricGoldbach.geometric_grid_cover
+#print axioms FareyGoldbach.AsymmetricGoldbach.geometric_grid_budget_sum
+#print axioms FareyGoldbach.AsymmetricGoldbach.tolerance_of_budget
+#print axioms FareyGoldbach.AsymmetricGoldbach.fixed_existence_of_budget
+#print axioms FareyGoldbach.AsymmetricGoldbach.ramanujan_eq_divisor_sum
+#print axioms FareyGoldbach.AsymmetricGoldbach.ramanujan_shift_units_sum
+#print axioms FareyGoldbach.AsymmetricGoldbach.series_abs_summable
+#print axioms FareyGoldbach.AsymmetricGoldbach.series_euler_even
+#print axioms FareyGoldbach.AsymmetricGoldbach.ternary_series_pos_of_odd
+#print axioms FareyGoldbach.AsymmetricGoldbach.geometric_model_coeff
+#print axioms FareyGoldbach.AsymmetricGoldbach.completed_ramanujan_model
+#print axioms FareyGoldbach.AsymmetricGoldbach.completed_model_tail
+#print axioms FareyGoldbach.AsymmetricGoldbach.phase_union
+#print axioms FareyGoldbach.AsymmetricGoldbach.prime_gap_obstruction
+#print axioms FareyGoldbach.AsymmetricGoldbach.prime_gap_obstruction_real
+#print axioms FareyGoldbach.AsymmetricGoldbach.consecutive_prime_gaps_of_eventual_windows
+#print axioms FareyGoldbach.AsymmetricGoldbach.classical_density_margin
+#print axioms FareyGoldbach.AsymmetricGoldbach.ternary_outer_cs
+#print axioms FareyGoldbach.AsymmetricGoldbach.ternary_series_residue_main
+#print axioms FareyGoldbach.AsymmetricGoldbach.ternary_prime_residue_decomposition
+#print axioms FareyGoldbach.AsymmetricGoldbach.additive_large_sieve_input
+#print axioms FareyGoldbach.AsymmetricGoldbach.series_window_tail
+#print axioms FareyGoldbach.AsymmetricGoldbach.series_window_l2_tail
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem1_tolerance_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem1_fixed_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem3_classical
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem1_global_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem2_projection_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem2_transport_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.theorem2_power_phase_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.ternary_projected_variance
+#print axioms FareyGoldbach.AsymmetricGoldbach.ternary_series_prime_average
+#print axioms FareyGoldbach.AsymmetricGoldbach.corollary2_ternary_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.corollary2_ternary_dyadic_of_grh
+#print axioms FareyGoldbach.AsymmetricGoldbach.corollary2_ternary_large_cutoff_exists_of_grh
