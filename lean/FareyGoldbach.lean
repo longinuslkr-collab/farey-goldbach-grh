@@ -59,3 +59,4 @@ import FareyGoldbach.RoughPrimeParity
 import FareyGoldbach.SpectralFiveElevenths
 import FareyGoldbach.UnconditionalAsymmetricGoldbach
 import FareyGoldbach.SpectralFourNinths
+import FareyGoldbach.MidscaleLocalizedParity
