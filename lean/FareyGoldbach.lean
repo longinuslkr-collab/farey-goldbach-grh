@@ -66,3 +66,4 @@ import FareyGoldbach.SpectralNineEighths
 import FareyGoldbach.DirichletRatios
 import FareyGoldbach.MoebiusTwistedMoment
 import FareyGoldbach.OneSidedPrimeMarking
+import FareyGoldbach.Spectral3422
