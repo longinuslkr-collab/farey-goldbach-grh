@@ -1,0 +1,2437 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\ifdefined\XeTeXrevision
+  \DeclareFontFamily{TU}{paperlmtt}{}
+  \DeclareFontShape{TU}{paperlmtt}{m}{n}
+    {<->\UnicodeFontFile{lmmono10-regular}{}}{}
+  \renewcommand{\ttdefault}{paperlmtt}
+\fi
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdftitle={Sharp Mobius Boxes and Localized Rough-Prime Parity under GRH},
+  pdfauthor={KenRui Lin},pdfdisplaydoctitle=true}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title[Sharp M\"obius boxes and rough-prime parity]
+ {Sharp M\"obius Boxes and Localized Rough-Prime Parity under GRH}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\subjclass[2020]{Primary 11L07, 11N37, 11P32. Secondary 11N25, 11M26}
+\keywords{M\"obius function, Liouville function, Dirichlet GRH, rough integers,
+Dickman function, short intervals}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Assuming the generalized Riemann hypothesis for Dirichlet \(L\)-functions,
+we bound the Fourier norm of a sharp M\"obius divisor box and obtain
+short-window exceptional-set estimates for its additive convolutions.
+The exponent at the split \(X^{1/3}\) is \(2/3\), and the bound is sharp
+up to \(X^\varepsilon\) for split exponents in \([1/3,1]\).
+For a ternary reflection with one short prime variable, we prove
+logarithmic power savings on subpower rough scales and identify
+Dickman main terms at fixed powers and in the transition range.
+A binary analogue holds for almost every even integer in each interval
+of length \(H\) with \(H/(\log X)^6\to\infty\).
+We also localize reflected prime and M\"obius correlations jointly in
+an interval and a residue class. An unconditional divisibility
+criterion gives diagonalization for pairs with a common cofactor.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+The reflected prime and M\"obius estimates in \cite{Lin4} give
+logarithmic savings and a fixed-power rough bias in a dyadic average.
+Here a short prime variable permits a pointwise ternary estimate.
+The local mean square of the long prime sum controls the part of a
+rational arc where a narrow expansion of the rough sum is unavailable.
+On the narrow arcs, a sieve expansion applies at subpower scales, and
+the principal character gives a signed Dickman term at fixed powers.
+In the binary problem, a Farey dissection and short-window projection
+give the corresponding local exceptional-set bound. The joint
+localization result uses the determinant estimate of \cite{Lin4}
+with a progression character and sharp product endpoints.
+
+Write \(e(t)=\exp(2\pi it)\) and give
+\(\mathbb T=\mathbb R/\mathbb Z\) Haar measure of total mass one.
+We use \(\widehat F(\alpha)=\sum_nF(n)e(\alpha n)\), with the
+\(L^2\) interpretation where appropriate, and write
+\(*_{\mathrm{add}}\) for convolution on \(\mathbb Z\).
+Intervals meet the integers according to the indicated endpoint
+convention, and interval lengths are real lengths. The functions
+\(\mu,\lambda\) have value one at one and are extended by zero to
+nonpositive integers. For positive integers let
+\(R_y(n)=\mathbf1_{P^-(n)>y}\), with \(P^-(1)=\infty\).
+The pointwise bounded-variation norm is the supremum norm plus
+the total variation. We use \(p\) for prime indices, \(\pi(x)\)
+for the prime-counting function and \(\Lambda\) for the von Mangoldt
+function. Subscripts indicate dependence of constants. Finite
+initial ranges are absorbed by enlarging constants. Dirichlet GRH
+includes RH, the case of modulus one.
+
+For the Ramanujan sum \(c_q(N)=\sum_{(h,q)=1}e(hN/q)\), where
+\(h\) runs through residues modulo \(q\), put
+\begin{equation}\label{p5:singular-series}
+\begin{split}
+ \mathfrak S_k(N)
+ &=\sum_{q\ge1}\frac{\mu(q)^k c_q(N)}{\varphi(q)^k}\\
+ &=\prod_p\left(1+\frac{(-1)^k c_p(N)}{(p-1)^k}\right),
+ \qquad k=2,3.
+\end{split}
+\end{equation}
+Here \(c_p(N)=p-1\) if \(p\mid N\), and \(c_p(N)=-1\) otherwise.
+For each \(N\ge1\) these series converge absolutely by multiplicativity
+and the summability of the absolute deviations at \(p\nmid N\).
+The factor at two makes \(\mathfrak S_2(N)=0\) for odd \(N\) and
+\(\mathfrak S_3(N)=0\) for even \(N\). In the respective admissible
+parities there is an absolute positive lower bound, by bounding each
+factor at \(p>2\) below by \(1-(p-1)^{-2}\).
+The Dickman function \(\rho_{\mathrm D}\) equals one on \([0,1]\),
+satisfies \(u\rho_{\mathrm D}'(u)=-\rho_{\mathrm D}(u-1)\) for
+\(u>1\), and is extended by zero for \(u<0\).
+
+\begin{theorem}[Sharp-cutoff M\"obius boxes and short windows]
+\label{thm:box}
+Let \(X\ge3\), \(1\le U,A\le X\), and \(UA=X\). For intervals
+\(I_U\subseteq[U,2U]\) and \(I_A\subseteq[A,2A]\), set
+\[
+ F_U(n)=\sum_{ua=n}\mathbf 1_{I_U}(u)\mathbf 1_{I_A}(a)\mu(a)\log a.
+\]
+Assume Dirichlet GRH. For every \(\varepsilon>0\),
+\[
+ \|\widehat F_U\|_\infty
+ \ll_\varepsilon X^\varepsilon
+      \min\{A+U\sqrt A,\ U\sqrt A+X^{3/4}\}.
+\]
+Writing \(U=X^\gamma\), the exponent is
+\[
+ b(\gamma)=\max\{(1+\gamma)/2,\ \min(1-\gamma,3/4)\}.
+\]
+For each fixed \(0<\gamma<1\) and \(\delta>0\), a uniform bound
+\(\|\widehat F_U\|_\infty=O(X^{(1+\gamma)/2-\delta})\) contradicts RH.
+Thus \(b(\gamma)\) admits no fixed power improvement on
+\(1/3\le\gamma<1\). At \(\gamma=1\) an explicit lower bound
+excludes \(O(X^{1-\delta})\) unconditionally.
+
+Suppose that for every \(\varepsilon>0\),
+\(\sum_n|G_1(n)|^2\le K_{G_1}(\varepsilon)X^{1+\varepsilon}\).
+Then
+\[
+ \sum_{N'}|(F_U*_{\mathrm{add}}G_1)(N')|^2
+ \ll_{\varepsilon,K_{G_1}(\varepsilon/2)}
+ X^{1+2b(\gamma)+\varepsilon}.
+\]
+Put \(\ell(\gamma)=2b(\gamma)-1
+=\max\{\gamma,\min(1-2\gamma,1/2)\}\).
+For \(d=\lambda_{\mathrm{win}}-\ell(\gamma)>0\), in any window of
+length \(X^{\lambda_{\mathrm{win}}}\) there are at most
+\[
+ O_{d,K_{G_1}(d/8)}\bigl(X^{\lambda_{\mathrm{win}}-d/2}\bigr)
+\]
+integers \(N'\) for which
+\(\big|(F_U*_{\mathrm{add}}G_1)(N')\big|>X^{1-d/8}\).
+For any \(\eta>0\), one may take \(\lambda_{\mathrm{win}}=1/3+\eta\)
+when \(U=X^{1/3}\), and \(\lambda_{\mathrm{win}}=1/2+\eta\)
+uniformly for \(1\le U\le X^{5/11}\).
+The norm hypothesis applies to \(\Lambda\) and its truncations on a
+range of positive integers contained in \([1,O(X)]\).
+\end{theorem}
+
+\begin{theorem}[Ternary rough-prime parity]\label{thm:ternary}
+Assume Dirichlet GRH. For \(f\in\{\mu,\lambda\}\), put
+\[
+T_f(N;P,y)=
+\sum_{\substack{p_1+p_2+a=N\\p_1\le P,\ a\ge1}} f(a)R_y(a),
+\qquad 2\le P\le N,\qquad L=\log N .
+\]
+\begin{enumerate}
+\item[\textup{(a)}] For every \(A>0\) there is a \(C=C(A)\) with
+the following property. For any fixed \(0<\alpha<1\) or \(c>0\), in
+the ranges \(1\le y\le \exp(L^\alpha)\) or \(1\le y\le N^{c/\log L}\),
+respectively, we have
+\[
+T_f(N;P,y)\ll_{A,\alpha,c}\pi(P)\pi(N)L^{-A}
+\qquad (L^C\le P\le N).
+\]
+The estimate is uniform in the parity of \(N\). Both
+\(P=\exp(L^\beta)\), with \(0<\beta<1\) fixed, and \(P=N^\theta\),
+with \(0<\theta<1\) fixed, satisfy the lower bound on \(P\).
+There is an absolute \(C_1\) such that, for \(L^{C_1}\le P\le N\)
+and any \(1<y=N^{o(1)}\),
+\[
+T_f(N;P,y)=o\bigl(\pi(P)\pi(N)/\log y\bigr).
+\]
+For \(1<y\le N\), write \(u=L/\log y\). The Dickman coefficient
+\(\rho_{\mathrm D}(u-1)\) is \(L^{-\omega(1)}\) if and only if
+\(u\log u/\log L\to\infty\). For fixed \(M_0\) there is a
+\(C_2=C_2(M_0)\) such that on any sequence with \(u\to\infty\),
+\(u\log u\le M_0\log L\), and \(P\ge L^{C_2}\), we have
+\[
+T_f(N;P,y)=
+-\rho_{\mathrm D}(u-1)\mathfrak S_3(N)
+ \frac{\sum_{p\le P}(N-p)}{L^2}
+ +o\left(\rho_{\mathrm D}(u-1)\frac{\pi(P)N}{L^2}\right).
+\]
+In particular this is a relative asymptotic on odd \(N\).
+
+\item[\textup{(b)}] For fixed \(0<\delta<1\) and
+\(L^{C_0}\le P\le N\), where \(C_0\) is a sufficiently large
+absolute constant,
+\[
+T_f(N;P,N^\delta)=
+-\rho_{\mathrm D}(1/\delta-1)\mathfrak S_3(N)
+ \frac{\sum_{p\le P}(N-p)}{L^2}
+ +o_\delta\left(\frac{\pi(P)N}{L^2}\right).
+\]
+If \(P=o(N)\), one may replace \(\sum_{p\le P}(N-p)\) by
+\(\pi(P)N\). The main term is strictly negative for odd \(N\)
+and vanishes for even \(N\). If \(1/2\le\delta<1\), the Dickman
+coefficient is \(1\) and every admissible \(a>1\) is prime.
+\end{enumerate}
+At \(y=1\) and \(P=N^\theta\) with fixed \(0<\theta<1\), we have
+\[
+T_f(N;P,1)\ll_\theta\pi(P)\pi(N)N^{-\theta/32}.
+\]
+\end{theorem}
+
+\begin{theorem}[Fixed-power rough parity in short windows]\label{thm:even}
+Assume Dirichlet GRH. Fix \(0<\delta<1/2\) and
+\(f\in\{\mu,\lambda\}\), and write \(L_X=\log X\). Define
+\[
+ P_f(N,y)=\sum_{p<N}R_y(N-p)f(N-p).
+\]
+For every family of windows \([X,X+H]\) with \(1\leq H\leq X\) and
+\(H/L_X^6\to\infty\) as \(X\to\infty\), all but \(o_\delta(H)\) even
+integers \(N\) in the window satisfy, uniformly,
+\begin{equation}\label{p5even:main}
+ P_f(N,N^\delta)
+ =-\rho_{\mathrm D}(1/\delta-1)\,\mathfrak S_2(N)
+       \frac{N}{(\log N)^2}
+   +o_\delta\!\left(\frac{X}{L_X^2}\right).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Joint progression and interval localization]\label{thm:local}
+Assume Dirichlet GRH. Let \(B>0\) be fixed, let \(N\ge3\), and put
+\(L=\log N\). Let \(I\subseteq[1,N]\) be an interval of length \(H>0\),
+let \(r\ge1\) be an integer with \(Nr/H\le L^B\), and let \(a\) be
+any residue class modulo \(r\). Set \(J=I\cap[1,N)\). For a pointwise
+weight \(w\) on the integers of \(J\), write \(V_w\) for its supremum
+norm plus its total variation. Define
+\[
+ D_{N,r,a}(y)=
+ \mathbf1_{\{p\nmid N-a\ \text{for every prime }p\mid r,\ p\le y\}}
+ \prod_{\substack{p\le y\\p\nmid Nr}}
+       \left(1-\frac1{p-1}\right).
+\]
+Take either \(y=1\), \(\alpha_0=0\), \(\kappa=1/2\), or
+\(y=\exp(L^{\alpha_0})\), \(0<\alpha_0<1/2\), \(\kappa=1/2-\alpha_0\).
+For \((a,r)=1\), \(f\in\{\mu,\lambda\}\), \(0<\varepsilon<\kappa\),
+and every fixed \(S>0\),
+\begin{equation*}\tag{L.1}\label{p5:local-prime}
+\begin{split}
+ &\left|\sum_{\substack{n\in J\\ n\equiv a\pmod r}}
+       \Lambda(n)f(N-n)R_y(N-n)w(n)\right|\!\\
+ &\qquad\ll_{B,\alpha_0,\varepsilon,S}V_w
+       \left(\frac H{\varphi(r)}D_{N,r,a}(y)L^{-\kappa+\varepsilon}
+                 +HL^{-S}\right).
+\end{split}
+\end{equation*}
+With the prime indicator in place of \(\Lambda\), the right-hand
+side is divided by \(L\). For \((a,r)>1\), the prime and von Mangoldt
+sums are bounded in absolute value by \(V_w\) and \(V_w L\),
+respectively, and both vanish if \((a,r)\) has two distinct prime
+divisors. If \((a,r)=1\) and \(D_{N,r,a}(y)=0\), the rough sums vanish
+or are supported only on powers of \(2\).
+
+In the rough case,
+\(D_{N,r,a}(y)\ll_B(1+\log L)/\log y\).
+On primorials \(N=\prod_{p\le t}p\), as \(t\to\infty\), if the
+indicator in \(D_{N,r,a}(y)\) is one, then
+\[
+ D_{N,r,a}(y)=(1+o_{B,\alpha_0}(1))\frac{\log L}{\log y}.
+\]
+The prime sum admits any fixed logarithmic saving less than \(\kappa\)
+relative to \(H/(\varphi(r)L\log y)\).
+
+For every \(\varepsilon>0\), in every residue class,
+\begin{equation*}\tag{L.2}\label{p5:local-chowla}
+ \left|\sum_{\substack{n\in J\\ n\equiv a\pmod r}}
+    \mu(n)\mu(N-n)w(n)\right|
+ \ll_{B,\varepsilon}V_w\frac Hr L^{-1+\varepsilon}.
+\end{equation*}
+The sum in \eqref{p5:local-chowla} vanishes if a prime square divides
+\((N,a,r)\).
+\end{theorem}
+
+\begin{theorem}[Shared-cofactor diagonalization]\label{thm:diagonal}
+Let \(Y\ge0\), let \(q_0,r_0\) be positive integers, and suppose
+\(A_1,A_2\in[Y,4Y]\cap\mathbb Z\) and \(x_i+A_iq_0=N\) for
+\(i=1,2\). Suppose \(x_1,x_2\) are in an interval of length \(H\) and
+in the same residue class modulo \(r_0\). Put
+\[
+ r_{\mathrm{eff}}=\frac{r_0}{(r_0,q_0)},\qquad
+ M=\min(3Y,H/q_0).
+\]
+Then \(A_1-A_2\in r_{\mathrm{eff}}\mathbb Z\) and
+\(|A_1-A_2|\le M\). If \(M<r_{\mathrm{eff}}\), then \(A_1=A_2\) and
+\(x_1=x_2\). In particular, either \(H<q_0\) or
+\(r_{\mathrm{eff}}>3Y\) suffices on its own.
+
+If \(N>1\), \(Y>0\), \(L=\log N\), and \(N-x_i\ge N/L^T\) for
+fixed \(T\), then \(4HYL^T/N<1\) suffices. For any fixed
+\(\theta_0<1\), it holds eventually when \(H=N^{\theta_0}\) and
+\(Y=N^{o(1)}\). These assertions are unconditional. The examples in
+Section~\ref{sec:diagonal} exhibit the obstruction from the gcd in the
+effective step and the need for a common label at an intermediate
+vertex when iterating the conclusion.
+\end{theorem}
+
+\subsection{Sharp character-sum inputs}
+
+We use the reciprocal Dirichlet \(L\)-function bound, the
+truncated Perron formula, and the prime-character estimate of
+\cite[Lemmas~2.1--2.2 and (2.5)]{Lin4}. The following form allows
+arbitrary residue classes, imaginary twists, and real endpoints.
+
+\begin{lemma}\label{lem:sharp-twists}
+Assume Dirichlet GRH. Fix \(K>0\). Uniformly for \(Z\ge3\),
+\(1\le M\le2Z\), \(q,|t|+3\le Z^K\), and \(\chi\bmod q\), one has
+\begin{equation}\label{p5:twist}
+ \sup_{x\le2M}\left|\sum_{n\le x}f(n)\chi(n)n^{it}\right|
+ \ll_{\varepsilon,K} M^{1/2}Z^\varepsilon,
+ \qquad f\in\{\mu,\lambda\}.
+\end{equation}
+The same estimate holds for interval sums in \([1,2M]\) on any
+single residue class \(c\bmod q\), with the twist \(n^{it}\).
+A pointwise bounded-variation weight costs its norm, and a
+\(\log n\) weight costs at most \(O(\log(2Z))\).
+For \(N\ge3\), \(L=\log N\), \(m\le N^K\), and \((c,m)=1\), one also has
+\begin{equation}\label{p5:ap-prime}
+ \sum_{\substack{n\in J\\ n\equiv c\pmod m}}\Lambda(n)
+ =\frac{|J|}{\varphi(m)}+O_K(N^{3/4}L^{C_K}),
+\end{equation}
+where \(C_K\) is fixed and \(J\subseteq[1,N]\) is any real interval of
+length \(|J|\).
+\end{lemma}
+
+\begin{proof}
+The Dirichlet series of \(f(n)\chi(n)\) is \(1/L(s,\chi)\) for
+\(f=\mu\), and \(L(2s,\chi^2)/L(s,\chi)\) for \(f=\lambda\).
+On \(\Re s\ge1/2+\eta\) both are holomorphic under GRH, with the
+reciprocal continued by zero at the pole of a principal character.
+In the Liouville case the numerator is bounded by \(\zeta(1+2\eta)\).
+For the twist, replace \(s\) by \(s-it\).
+
+The sum vanishes when \(x<1\). Otherwise choose a half-integer
+\(x'\) with the same included integers as \(x\).
+Use truncated Perron at height \(Z^6\) on
+\(\Re s=1+1/\log(2x')\), and shift to \(\Re s=1/2+\eta\).
+The finitely many small endpoints where the starting line exceeds
+\(2\) are handled directly. The reciprocal bound of
+\cite[Lemma~2.1]{Lin4}
+applies on the remaining rectangle with exponent bound
+\(\max(K,8)+2\) for the modulus and shifted height. For any fixed
+\(\nu>0\) it gives a vertical integral
+\(O_{K,\eta,\nu}((x')^{1/2+\eta}Z^\nu\log Z)\) and horizontal
+integrals \(O_{K,\eta,\nu}(x'Z^{\nu-6})\). The Perron truncation
+error is \(O(x'\log(2x')Z^{-6})\). Since \(x'\ll M\ll Z\), taking
+\(\eta,\nu<\min(1/8,\varepsilon/8)\) proves \eqref{p5:twist}.
+
+For a residue class \(c\bmod q\), let \(d=(c,q)\), write \(n=dv\),
+and use \(v\equiv c/d\pmod{q/d}\), a unit class. A nonsquarefree \(d\)
+gives zero in the M\"obius case. Otherwise
+\(\mu(dv)=\mu(d)\mu(v)\mathbf 1_{(v,d)=1}\).
+For \(\lambda\) use complete multiplicativity.
+Expand the unit class by character orthogonality, whose coefficients
+have absolute sum \(1\). For \(\mu\) multiply each character by the
+principal character modulo \(d\), so the resulting modulus divides
+\(q\). For modulus \(1\) use the one-element unit group. The factor
+\(d^{it}\) has modulus \(1\), and \eqref{p5:twist} applies to the
+prefixes of the scaled interval. Taking differences and using
+discrete Abel summation gives the interval and weight assertions.
+For \eqref{p5:ap-prime}, the prime-character estimate of
+\cite[Lemma~2.2]{Lin4}
+and unit-class orthogonality give the main term from the
+principal character. The difference between the two endpoint main
+terms is \(|J|/\varphi(m)\) up to \(O(1)\) from rounding.
+\end{proof}
+
+\section{Sharp-cutoff M\"obius boxes}\label{sec:sharp-box}
+
+\subsection{Geometric sums and residue classes}
+
+Write \(G(v)=\sum_{u\in I_U}e(uv)\), so that
+\(\widehat F_U(\alpha)=\sum_{a\in I_A}\mu(a)\log a\,G(\alpha a)\).
+An empty integer interval \(I_U\) gives zero. Otherwise, let \(m\) be
+its first integer and \(k\) its number of integers. Both are \(O(U)\).
+The geometric-sum identity \(G(v)=e(mv)(1-e(kv))/(1-e(v))\)
+and its derivative give
+\begin{equation}\label{p5:box-geometric}
+ |G(v)|\ll\min(U,\|v\|^{-1}),\qquad
+ |G'(v)|\ll\min(U^2,U/\|v\|+\|v\|^{-2}),
+\end{equation}
+where \(\|v\|\) is the distance to the nearest integer and
+\(1/0=\infty\). The bounds \(O(U)\) and \(O(U^2)\) follow by summing
+termwise. Integrating the first derivative bound on
+\(\|v\|\le1/U\) and the second on its complement gives
+\(\int_{\mathbb T}|G'(v)|\,dv\ll U\log(2U)\).
+
+Take \(Q=\lceil A\rceil\) in Dirichlet approximation and write
+\(\alpha=h/q+\beta\) with \((h,q)=1\), \(q\le Q\), and
+\(|\beta|\le1/(qQ)\). On any block of at most \(q\) consecutive
+integers, the rational parts of \(\alpha a\) give distinct grid
+points spaced by \(1/q\). The drift from \(\beta a\) relative to its
+value at the block start is at most \(1/q\). Each arc of length
+\(1/q\) therefore contains \(O(1)\) of the points. Summing by grid
+distance from zero gives
+\[
+ \sum_{a\ \mathrm{in\ the\ block}}
+      \min(U,\|\alpha a\|^{-1})\ll U+q\log(2q).
+\]
+If \(q>U\), the \(O(1+A/q)\) blocks in \(I_A\) give
+\(O(A\log(2X))\) before the \(\log a\) weight. The weight costs at
+most one further logarithm.
+
+If \(q\le U\), split by \(a\bmod q\).
+Lemma~\ref{lem:sharp-twists} bounds all interval prefixes of
+\(\mu(a)\log a\) in every class by
+\(O_\varepsilon(\sqrt A X^\varepsilon)\), with the logarithm
+absorbed into \(\varepsilon\). Let \(t_-,t_+\) be the endpoints of
+\(I_A\). The sum over \(j\bmod q\) of
+\(\big|G(hj/q+\beta t_-)\big|\) is \(O(U+q\log(2q))\) by the
+translated grid estimate. For the Abel variation, the arcs
+from \(hj/q+\beta t_-\) to \(hj/q+\beta t_+\) have disjoint
+interiors since their lengths are at most \(1/q\). The sum of
+their variations is at most \(\int_{\mathbb T}|G'|\).
+It is zero when \(\beta=0\).
+Thus for \(q\le U\) the bound is
+\(O_\varepsilon(U\sqrt A X^\varepsilon)\).
+The two cases prove \(\|\widehat F_U\|_\infty
+\ll_\varepsilon X^\varepsilon(A+U\sqrt A)\), with exponent
+\(\max(1-\gamma,(1+\gamma)/2)\).
+
+\subsection{Character Parseval and Mellin inversion}
+
+Independently choose the Dirichlet approximation with
+\(Q=\lfloor\sqrt X\rfloor\), so \(q\le\sqrt X\) and
+\(B_1=|\beta|X\ll\sqrt X/q\).
+Fix \(\eta_1\in C_c^\infty((1/2,5))\) equal to \(1\) on \([1,4]\).
+Put \(\Phi(v)=\eta_1(e^v)e(\beta X e^v)\) and
+\[
+ W(t)=\frac{1}{2\pi}\int_{\mathbb R}\Phi(v)e^{-itv}\,dv.
+\]
+Ordinary Fourier inversion gives, at every pair in the sharp box,
+\[
+ e(\beta ua)=\int_{\mathbb R}W(t)(u/U)^{it}(a/A)^{it}\,dt.
+\]
+Plancherel gives \(\|W\|_2\ll1\). For fixed \(0<\omega<1/4\) set
+\(T=(1+B_1)X^\omega\). For \(|t|>T\), integration by parts \(j\)
+times gives \(|W(t)|\ll_j(1+B_1)^j|t|^{-j}\).
+Taking \(j>1+12/\omega\) yields
+\(\int_{|t|>T}|W(t)|\,dt\ll_\omega X^{-10}\).
+The tail in the expression for \(\widehat F_U\) contributes
+\(O_\omega(X^{-9}\log(2X))\), and \(qT\ll X^{1/2+\omega}\).
+
+Group the \(a\)-sum by \(d=(a,q)\), writing \(a=db\) and \(q'=q/d\).
+Only squarefree \(d\) contribute. Then \((b,q')=1\) and
+\(\mu(db)=\mu(d)\mu(b)\mathbf 1_{(b,d)=1}\).
+For \(j\bmod q'\) put
+\[
+ G_j(t)=\sum_{u\in I_U}(u/U)^{it}e(huj/q'),\qquad
+ C_\chi(t)=\frac{1}{\varphi(q')}\sum_{j\bmod q'}^{*}
+                       G_j(t)\overline{\chi(j)}.
+\]
+The star denotes the unit classes. Character Fourier expansion gives
+\(G_j(t)=\sum_\chi C_\chi(t)\chi(j)\) on these classes, and Parseval
+and Cauchy--Schwarz give
+\[
+ \sum_\chi|C_\chi(t)|\le
+ \bigg(\sum_{j\bmod q'}^{*}|G_j(t)|^2\bigg)^{1/2}.
+\]
+The corresponding \(b\)-sum is
+\[
+ \mu(d)\sum_{db\in I_A}\mu(b)\mathbf 1_{(b,d)=1}\chi(b)
+                         \log(db)\bigl(b/(A/d)\bigr)^{it}.
+\]
+The additional principal character modulo \(d\) gives modulus at
+most \(q\). As \(|t|\le T\ll X^2\), the shifted Perron estimate
+\eqref{p5:twist} and Abel summation bound this by
+\(O_\varepsilon(\sqrt{A/d}\,X^\varepsilon)\).
+If \(1/2\le A/d<1\), direct estimation of the finitely many terms
+gives the same bound. If \(A/d<1/2\), the sum is empty.
+The character expansion includes the case \(q'=1\).
+
+Additive orthogonality over all \(j\bmod q'\) gives
+\begin{equation}\label{p5:box-mean}
+ \int_{-T}^{T}\sum_{j\bmod q'}|G_j(t)|^2\,dt
+ \ll q'UT+U^2\log(2U).
+\end{equation}
+Indeed, \((h,q')=1\), so the expansion requires \(q'\mid u-v\).
+The diagonal contributes \(2Tq'\#(I_U\cap\mathbb Z)\).
+For \(u\ne v\) the integral has modulus at most
+\(2/|\log(u/v)|\ll U/|u-v|\). There are \(O(U)\) pairs for each
+nonzero difference \(q'k\). Summing \(1/|k|\), with the outer
+orthogonality factor \(q'\), gives the second term.
+By Cauchy--Schwarz in \(t\) using \(\|W\|_2\ll1\) and
+\eqref{p5:box-mean}, the contribution for a single \(d\) is
+\[
+ \ll_\varepsilon X^\varepsilon\sqrt{A/d}\,
+       \bigl(\sqrt{q'UT}+U\sqrt{\log(2U)}\bigr).
+\]
+Now \(q'\le q\), \(qT\ll X^{1/2+\omega}\), and \(UA=X\).
+Summing over the \(\tau(q)\ll_\varepsilon X^\varepsilon\) divisors
+and choosing \(\omega\) and the intermediate losses sufficiently
+small gives
+\(\|\widehat F_U\|_\infty
+\ll_\varepsilon X^\varepsilon(U\sqrt A+X^{3/4})\).
+Taking the smaller of the two bounds proves the asserted
+\(b(\gamma)\).
+
+At \(U=X^{1/3}\), this gives \(b(1/3)=2/3\). For comparison,
+applying the Baker--Harman \(A^{3/4+\varepsilon}\) exponential-sum
+bound \cite{BakerHarman} separately for each \(u\) and inserting
+\(\log a\) by Abel summation gives \(X^{5/6+\varepsilon}\)
+at this scale.
+
+\subsection{Sharpness and exceptional sets}
+
+Suppose first that \(0<\gamma<1\) is fixed and a bound with exponent
+\((1+\gamma)/2-\delta\) holds uniformly for some \(\delta>0\).
+By decreasing \(\delta\) we may assume
+\(0<\delta<(1-\gamma)/4\). A proposed bound with an arbitrarily
+small additional \(\varepsilon\) is reduced to this case by
+taking \(\varepsilon<\delta/2\).
+Take \(\alpha=0\), \(I_U=[U,2U]\), and \(I_A=(A,2A]\).
+Since \(\#(I_U\cap\mathbb Z)\gg U\) and \(A=X^{1-\gamma}\), it follows
+for all real \(A\ge2\) that
+\[
+ \sum_{A<a\le2A}\mu(a)\log a
+ =O\bigl(A^{1/2-\delta/(1-\gamma)}\bigr).
+\]
+Summing dyadically gives the same bound for weighted prefixes, as
+the exponent is positive. Abel summation with \(1/\log a\) and the
+term \(a=1\) give \(M(t)=\sum_{n\le t}\mu(n)
+=O(t^{1/2-\delta/(1-\gamma)})\). The integral
+\[
+ \mathcal M(s)=s\int_1^\infty M(t)t^{-1-s}\,dt
+\]
+is holomorphic on \(\Re s>1/2-\delta/(1-\gamma)\) and equals
+\(1/\zeta(s)\) on \(\Re s>1\). Hence
+\(\zeta(s)\mathcal M(s)=1\) throughout that half-plane with the
+point \(s=1\) removed, by the identity theorem. Under RH an existing
+nontrivial zero has real part \(1/2\), where the product would
+then be zero. This argument uses \(0<\gamma<1\).
+At \(\gamma=1\), choose \(I_U=[X,2X]\) and \(I_A=(1,2]\), with
+\(U=X\), \(A=1\). At \(\alpha=0\) the single \(a=2\) gives
+\[
+ |\widehat F_U(0)|=(\log 2)\#([X,2X]\cap\mathbb Z)\gg X.
+\]
+This unconditional estimate excludes a uniform \(O(X^{1-\delta})\)
+bound at the endpoint for every \(\delta>0\).
+
+For the convolution, Plancherel gives
+\[
+ \|F_U*_{\mathrm{add}}G_1\|_2^2
+ \le\|\widehat F_U\|_\infty^2\|G_1\|_2^2.
+\]
+First apply it to a finitely supported \(G_1\), then take the
+\(\ell^2\)-limit of truncations. Since \(F_U\) has finite support,
+the limiting convolution agrees pointwise with the finite sum.
+The box coefficients are bounded by \(\tau(n)\log(2n)\) and
+supported on \(n\le4X\). Thus
+\(\|F_U\|_2^2\ll X\log^5(2X)\) by \(\tau^2\le\tau_4\) and
+\(\sum_{n\le V}\tau_4(n)\le V(1+\log V)^3\), obtained by summing
+over three divisor variables. On their restricted ranges,
+\(\Lambda\) and input cutoffs of \(\Lambda\) are bounded pointwise by
+\(\log(2n)\). For the divisor cutoff
+\(\Lambda_{\le Y}(n)=-\sum_{d\mid n,\,d\le Y}\mu(d)\log d\)
+the bound \(\tau(n)\log(2n)\) gives the same norm hypothesis
+uniformly in \(Y\).
+
+In the Fourier bound take loss \(d/16\), and in the squared norm
+of \(G_1\) take loss \(d/8\). The squared convolution norm is
+then \(O_{d,K_{G_1}(d/8)}(X^{1+2b(\gamma)+d/4})\).
+Dividing by \(X^{2-d/4}\) bounds the total number of integers
+exceeding the stated threshold by
+\(O_{d,K_{G_1}(d/8)}(X^{\ell(\gamma)+d/2})\).
+This implies the bound in every window, since
+\(\ell(\gamma)+d/2=\lambda_{\mathrm{win}}-d/2\).
+Explicitly,
+\[
+ (b(\gamma),\ell(\gamma))=
+ \begin{cases}
+ (3/4,1/2),&0\le\gamma\le1/4,\\
+ (1-\gamma,1-2\gamma),&1/4\le\gamma\le1/3,\\
+ ((1+\gamma)/2,\gamma),&1/3\le\gamma\le1 .
+ \end{cases}
+\]
+Thus \(\ell(1/3)=1/3\), and \(\ell(\gamma)\le1/2\) throughout
+\(0\le\gamma\le5/11\), in fact throughout \(0\le\gamma\le1/2\).
+The same counting argument on the latter range with losses
+\(\eta/16\) and \(\eta/8\) gives the uniform threshold
+\(X^{1-\eta/8}\) and bound
+\(O_{\eta,K_{G_1}(\eta/8)}(X^{1/2+\eta/2})\) for windows of
+length \(X^{1/2+\eta}\).
+Each tuple \(U,I_U,I_A,G_1\) has its own exceptional set.
+For at most \((\log X)^C\) specified tuples with a common fixed
+positive margin and a common norm bound, a union bound absorbs the
+logarithmic factor into half the power saving.
+
+In contrast, every prescribed integer \(N_0'\) can be exceptional
+for some \(G_1\) satisfying the norm bound. Take the full box
+at \(\gamma=1/3\). For large \(X\), the two factor intervals are
+disjoint. Products of a prime \(u\) from the first and a prime
+\(a\) from the second are distinct and have only that factorization
+in the box, contributing coefficients \(-\log a\).
+The prime number theorem therefore gives \(\|F_U\|_2^2\gg X\).
+With
+\[
+ G_1(k)=\sqrt X\,
+     \frac{\overline{F_U(N_0'-k)}}{\|F_U\|_2}
+\]
+one has \(\|G_1\|_2^2=X\) and
+\((F_U*_{\mathrm{add}}G_1)(N_0')=\sqrt X\,\|F_U\|_2\gg X\).
+
+\section{A local mean square at rational points}\label{sec:rational-moment}
+
+For \(f\in\{\mu,\lambda\}\), let
+\(
+S_f(N,\alpha)=\sum_{1\le n\le N} f(n)e(n\alpha).
+\)
+We will prove, under Dirichlet GRH, that for every \(\varepsilon>0\),
+integers \(N\ge3\), \(q\ge1\), \(h\), and real \(H\ge1\),
+\begin{equation*}\tag{3.1}\label{p5:rational-L2}
+\int_{-1/(2H)}^{1/(2H)}|S_f(N,h/q+\beta)|^2\,d\beta
+\ll_\varepsilon q^4N^{1+\varepsilon}/H.
+\end{equation*}
+The integral is over the indicated real interval, and the implied
+constant is uniform in \(f\).
+
+\subsection{The rationally twisted Dirichlet series}
+Put \(c(n)=f(n)e(hn/q)\) and \(D(s)=\sum_{n\ge1}c(n)n^{-s}\) for
+\(\Re s>1\). In a class \(b\bmod q\), let \(d=(b,q)\), with
+\((0,q)=q\). On writing \(n=dm\), the class
+\(m\equiv b/d\bmod q/d\) is reduced. We use the single character
+modulo \(1\). For \(\mu\), the class contributes zero if \(d\)
+has a square factor. Otherwise
+\(\mu(dm)=\mu(d)\mu(m)\mathbf 1_{(m,d)=1}\), and the extra
+coprimality is imposed by the principal character modulo \(d\).
+For \(\lambda\) use complete multiplicativity. The character
+coefficients for a reduced class have total absolute mass \(1\), and
+the moduli of the resulting characters divide \(q\). With the factor
+\(e(hb/q)f(d)d^{-s}\) taken out, the character series are respectively
+\[
+\frac{1}{L(s,\chi)},\qquad \frac{L(2s,\chi^2)}{L(s,\chi)}.
+\]
+For the latter identity the Euler factor is
+\((1+\chi(p)p^{-s})^{-1}
+=(1-\chi(p)p^{-s})/(1-\chi(p)^2p^{-2s})\).
+The numerator is bounded in \(\Re s\ge1/2+\eta\) by
+\(\zeta(1+2\eta)\). The pole of a principal \(L\)-function at \(1\)
+gives a zero of its reciprocal. The series continue holomorphically
+to \(\Re s>1/2\) under GRH.
+
+Apply the inverse \(L\)-function bound of \cite{Lin4} at scale
+\(\lceil\max(q,3+|t|)\rceil\) and with polynomial exponent \(1\).
+Summing over at most \(q\) classes and using \(d^{-\sigma}\le1\)
+gives, for \(1/2+\eta\le\sigma\le2\) and \(\nu>0\),
+\begin{equation*}\tag{3.2}\label{p5:rational-dirichlet}
+|D(\sigma+it)|\ll_{\eta,\nu} q^{1+\nu}(3+|t|)^\nu .
+\end{equation*}
+
+\subsection{Perron and Mellin--Plancherel}
+Write \(A(x)=\sum_{1\le n\le x}c(n)\), taking \(A(x)=0\) for
+\(0<x<1\). We have, for any \(\kappa>0\),
+\begin{equation*}\tag{3.3}\label{p5:rational-prefix}
+|A(x)|\ll_\kappa q^2(1+x)^{1/2+\kappa}.
+\end{equation*}
+Indeed, for \(x\ge1\) apply the sharp Perron formula of \cite{Lin4}
+at \(x_0=\lfloor x\rfloor+1/2\), on the line
+\(c_0=1+1/\log(2x_0)<2\) and at height \(T_0=(2x_0)^6\).
+The truncation error is \(O(x_0\log(2x_0)/T_0)\). Moving the
+line to \(\sigma_0=1/2+\eta_0\), \eqref{p5:rational-dirichlet}
+gives a vertical integral
+\[
+O_{\eta_0,\nu_0}\left(q^{1+\nu_0}x_0^{\sigma_0}
+                      T_0^{\nu_0}\log(2T_0)\right)
+\]
+and a combined horizontal contribution
+\(O_{\eta_0,\nu_0}(q^{1+\nu_0}x_0T_0^{-1+\nu_0})\).
+Taking \(0<\eta_0,\nu_0<\min(1/16,\kappa/20)\) proves
+\eqref{p5:rational-prefix}.
+
+Fix \(0<\kappa<\eta<1/4\) and \(\sigma=1/2+\eta\). By
+\eqref{p5:rational-prefix}, \(x^{-\sigma}A(x)\) belongs to
+\(L^1(dx/x)\cap L^2(dx/x)\). Termwise integration for \(\Re s>1\)
+gives
+\[
+\int_0^\infty A(x)x^{-s}\,\frac{dx}{x}=\frac{D(s)}s .
+\]
+Absolute convergence and holomorphy continue the identity to
+\(\Re s>1/2+\kappa\). Thus in the variable \(\log x\), the Mellin
+transform on this line is \(D(\sigma+it)/(\sigma+it)\), with
+inverse normalization \(1/(2\pi)\).
+
+For \(M\ge H\) put \(T=M/H\). Split this transform at \(|t|=T\)
+and multiply the two inverse transforms by \(x^\sigma\), obtaining
+\(A_{\mathrm{lo}}\) and \(A_{\mathrm{hi}}\). Their sum agrees
+with \(A\) almost everywhere. Differentiating the
+absolutely convergent low-frequency integral gives
+\[
+A_{\mathrm{lo}}'(x)=\frac{1}{2\pi}
+   \int_{|t|\le T}D(\sigma+it)x^{\sigma+it-1}\,dt .
+\]
+Since its increment is the integral of this derivative over
+\([x,x+H]\), Cauchy--Schwarz and Mellin--Plancherel give
+\begin{align*}
+\int_M^{2M}|A_{\mathrm{lo}}(x+H)-A_{\mathrm{lo}}(x)|^2\,dx
+&\le H^2\int_M^{3M}|A_{\mathrm{lo}}'(x)|^2\,dx \\
+&\ll H^2M^{2\sigma-1}\int_{|t|\le T}|D(\sigma+it)|^2\,dt.
+\end{align*}
+For the high frequencies one can bound each endpoint separately,
+since both arguments lie in \([M,3M]\). This gives
+\[
+\int_M^{2M}|A_{\mathrm{hi}}(x+H)-A_{\mathrm{hi}}(x)|^2\,dx
+\ll M^{2\sigma+1}
+\int_{|t|>T}\left|\frac{D(\sigma+it)}{\sigma+it}\right|^2dt .
+\]
+For \(0<\nu<1/4\), \eqref{p5:rational-dirichlet} bounds the two
+right-hand sides, respectively, by
+\[
+O_{\eta,\nu}\left(q^4H^2 M^{2\sigma-1}T^{1+2\nu}\right),
+\qquad
+O_{\eta,\nu}\left(q^4M^{2\sigma+1}T^{-1+2\nu}\right).
+\]
+Both are \(O_{\eta,\nu}(q^4H^{1-2\nu}M^{2\sigma+2\nu})\).
+
+\subsection{The finite interval}
+Suppose first that \(1\le H\le N\). Define
+\[
+B_N(x)=\sum_{\substack{x<n\le x+H\\1\le n\le N}} c(n).
+\]
+The support lies in \([-H,N]\). On \([-H,H]\cup[N-H,N]\)
+apply \eqref{p5:rational-prefix} to the two truncated prefixes.
+Their integrated squared contribution is
+\(O_\kappa(q^4 H N^{1+2\kappa})\), counting the overlap once.
+On \([H,N-H]\) we have \(B_N(x)=A(x+H)-A(x)\).
+Cover this interval by the dyadic intervals \([M,2M]\) with
+\(M=2^jH\le N\). Since \(H\ge1\), summing the previous estimate
+and taking \(2\eta+2\nu\le\varepsilon\) and \(2\kappa\le\varepsilon\)
+gives
+\[
+\int_{\mathbb R}|B_N(x)|^2\,dx\ll_\varepsilon q^4HN^{1+\varepsilon}.
+\]
+Up to a null set, \(B_N\) is the convolution of
+\(\sum_{n\le N}c(n)\delta_n\) with \(\mathbf 1_{[-H,0]}\). The
+absolute value of the transform of this interval kernel is
+\(|\sin(\pi H\beta)/(\pi\beta)|\), with value \(H\) at \(0\).
+It is at least \(2H/\pi\) for \(|\beta|\le1/(2H)\).
+Plancherel on \(\mathbb R\) now gives \eqref{p5:rational-L2}.
+For \(H>N\), Abel summation of the prefixes
+\eqref{p5:rational-prefix} costs at most
+\(1+2\pi N|\beta|=O(1)\) on the interval. Integration gives
+\eqref{p5:rational-L2} in this case as well.
+
+\section{Ternary rough-prime parity}\label{sec:ternary-proof}
+
+\subsection{The prime kernel on wide arcs}\label{sec:wide-arcs}
+Write \(L=\log N\), \(C_q=\mu(q)/\varphi(q)\), and
+\begin{align*}
+S_Z(\alpha)&=\sum_{p\le Z}e(p\alpha),&
+V_Z(\eta)&=\sum_{2\le n\le Z}\frac{e(n\eta)}{\log n},\\
+F_y(\alpha)&=\sum_{1\le a\le N} f(a)R_y(a)e(a\alpha).
+\end{align*}
+The prime kernels \(S_Z\) are unweighted. Fourier orthogonality
+gives the exact identity
+\begin{equation*}\tag{P1.1}\label{p5:ternary-integral}
+T_f(N;P,y)=
+\int_{\mathbb T} S_P(\alpha)S_N(\alpha)F_y(\alpha)e(-N\alpha)\,d\alpha .
+\end{equation*}
+The wide-arc reduction uses only \(|f(a)R_y(a)|\le1\).
+
+Suppose \(q\) is at most a fixed power of \(L\), \((h,q)=1\),
+and \(N^{-1}\le\xi\le 1/(8q^2)\). Under GRH,
+\begin{equation*}\tag{P1.2}\label{p5:sharp-prime-L2}
+\int_{-\xi}^{\xi}|S_N(h/q+\eta)-C_qV_N(\eta)|^2\,d\eta
+\ll N\xi q^6L^6.
+\end{equation*}
+To prove this, set
+\begin{align*}
+V_\infty(\eta)&=\sum_{n\ge1}e^{-n/N}e(n\eta),\\
+B_\chi(\eta)&=\sum_{n\ge1}\Lambda(n)\chi(n)e^{-n/N}e(n\eta)
+-\mathbf1_{\chi=\chi_0}V_\infty(\eta).
+\end{align*}
+The geometric series and its Laurent expansion give
+\(V_\infty(\eta)=(N^{-1}-2\pi i\eta)^{-1}+O(1)\)
+for \(|\eta|\le1/2\). Languasco and Perelli
+\cite[\S5, (25)]{LanguascoPerelli96} give, for \(q\le R\le N\),
+\[
+\int_{|\eta|\le 1/(qR)}|B_\chi(\eta)|^2\,d\eta
+\ll \frac{NL^2}{qR}.
+\]
+Taking \(R=\lfloor 1/(q\nu)\rfloor\) therefore gives
+\(\int_{|\eta|\le\nu}|B_\chi(\eta)|^2\,d\eta\ll N\nu L^2\)
+for \(1/N\le\nu\le\min(1/2,q^{-2})\).
+This estimate applies to the exponentially weighted sum.
+The direct use of Gallagher's lemma at a sharp endpoint requires
+the two boundary intervals described in \cite[\S5]{LanguascoPerelli96}.
+
+Use the kernel \(K_N(\eta)=\sum_{2\le n\le N}e^{n/N}e(n\eta)/\log n\).
+The circle convolution \(B_\chi*K_N\) equals
+\(\sum_{2\le n\le N}(\Lambda(n)\chi(n)-\mathbf1_{\chi=\chi_0})
+ e(n\eta)/\log n\).
+The supremum and total variation of \(e^{t/N}/\log t\)
+on \([2,N]\) are \(O(1)\). Abel summation gives
+\[
+|K_N(\eta)|\ll \min(N,\|\eta\|^{-1}),
+\qquad \|K_N\|_1\ll L,
+\]
+where \(\|\cdot\|\) is distance to the nearest integer.
+The convolution of the part of \(B_\chi\) on \(\|t\|\le2\xi\)
+has integrated square \(O(N\xi L^4)\) by Young's inequality.
+On the dyadic bands \(r<\|t\|\le\nu_r\) with
+\(\nu_r=\min(2r,(2q^2)^{-1})\) and \(r\ge2\xi\), one has
+\(|K_N(\eta-t)|\ll r^{-1}\) for \(|\eta|\le\xi\).
+Every radius \(2\xi\) and \(\nu_r\) used here belongs to
+\([1/N,\min(1/2,q^{-2})]\). The local bound and Cauchy--Schwarz
+give \(\int_{\|t\|\le\nu_r}|B_\chi(t)|\,dt\ll\sqrt N\,rL\).
+There are \(O(L)\) bands, each costing \(O(\sqrt N L)\) pointwise.
+On the remaining set, \(|K_N(\eta-t)|\ll q^2\), and full-circle
+Parseval gives \(\|B_\chi\|_2\ll\sqrt N L\). Thus the integrated
+square of the sharp error for a single character is
+\(O(N\xi q^4L^4)\).
+
+In the character expansion of \(e(hn/q)\) on the units, the
+principal coefficient is \(C_q\), and the sum of absolute
+coefficients is at most \(q\). Removing prime powers of exponent
+at least two costs \(O(\sqrt N L)\) pointwise. The nonunit primes
+divide \(q\) and cost \(O(L)\). These bounds prove
+\eqref{p5:sharp-prime-L2}.
+
+\subsection{Square-root estimates for character prime sums}
+For a character \(\chi\bmod q\), put \(\delta_\chi=\mathbf1_{\chi=\chi_0}\).
+Uniformly for \(q\ge1\) and real \(x\ge2\), GRH gives
+\begin{equation*}\tag{P1.2a}\label{p5:prime-prefix}
+\sum_{p\le x}\chi(p)=
+\delta_\chi\sum_{2\le n\le x}\frac1{\log n}
++O\left(\sqrt x\,\log^2(2qx)\right).
+\end{equation*}
+We use the truncated formulas of Kandhil, Languasco, and Moree
+\cite[\S2, Lemmas~1--2 and (26)--(27)]{KandhilLanguascoMoree}.
+For a primitive character, at height \(Z=x\), the main term in
+the von Mangoldt sum is \(\delta_\chi x\). The zero term is
+\[
+-\sum_{|\gamma|\le x}\frac{x^{1/2+i\gamma}}{1/2+i\gamma},
+\]
+with truncation error \(O(\log^2(2qx))\). A half-weight endpoint
+convention costs at most \(\log x\) to restore the full endpoint.
+There are \(O(\log(2q(j+2)))\) zeros, with multiplicity, at heights
+\(j\le|\gamma|<j+1\). Hence
+\(\sum_{|\gamma|\le x}(1+|\gamma|)^{-1}\ll\log^2(2qx)\).
+Inducing a character modulo \(q\) changes the von Mangoldt sum
+only at Euler factors \(p\mid q\), at a cost
+\(O(\omega(q)\log x)\). This includes principal characters
+induced from modulus \(1\).
+
+Removal of higher prime powers costs \(O(\sqrt x\log x)\).
+Abel summation with \(1/\log t\) then yields the main term
+\(\delta_\chi\int_2^x dt/\log t+O(1)\). By monotonicity the
+integral can be replaced by the discrete sum in
+\eqref{p5:prime-prefix}. Differences of prefixes give the same
+square-root accuracy for prime intervals.
+
+\subsection{Reduction to narrow arcs}
+\begin{lemma}\label{lem:wide-narrow}
+Given \(M>0\), choose \(B,K,C\) in that order and put
+\[
+Q=\lfloor L^B\rfloor,\qquad H_0=P/Q,\qquad
+R=\lfloor H_0\rfloor,\qquad W=L^K.
+\]
+If \(L^C\le P\le N\), set
+\[
+\xi_0=1/R,\qquad \xi_1=\min(\xi_0,W/N),\qquad W_1=N\xi_1 .
+\]
+Then
+\begin{equation*}\tag{P1.3}\label{p5:wide-narrow}
+\begin{aligned}
+T_f(N;P,y)
+={}&\sum_{q\le Q}\sum_{h\bmod q}^{*} C_q e(-Nh/q)\\
+&\quad{}\times\int_{-\xi_1}^{\xi_1}
+S_P(h/q+\eta)V_N(\eta)F_y(h/q+\eta)e(-N\eta)\,d\eta\\
+&+O_M(\pi(P)N L^{-M}).
+\end{aligned}
+\end{equation*}
+One may replace \(S_P(h/q+\eta)\) in this formula by
+\(C_qV_P(\eta)\) at the same error cost. The star denotes reduced
+residue classes, including the single class modulo \(1\).
+\end{lemma}
+
+\begin{proof}
+Take \(C>3B+3\). The wide arcs of radius \(\xi_0\) are disjoint
+because distinct reduced centers are separated by at least \(Q^{-2}\).
+They satisfy \(1/N\le\xi_0\le 1/(8q^2)\) for every \(q\le Q\)
+once \(N\) is sufficiently large. On the complement, Dirichlet
+approximation gives \(Q<q\le R\) and
+\(\lvert\alpha-h/q\rvert\le1/(qR)\le q^{-2}\).
+The Vaughan decomposition proved in
+Section~\ref{sec:unsifted-power} gives
+\[
+|S_P(\alpha)|\ll P L^4(Q^{-1/2}+P^{-1/10}).
+\]
+Indeed, the type I bound is \(O((P/q+P^{2/5}+q)L^4)\).
+Each dyadic type II box costs
+\(O(PL^{3/2}(q^{-1/2}+(q/P)^{1/2}+P^{-1/10}))\).
+Since \(q/P\le1/Q\), removal of prime powers and Abel summation
+give the displayed estimate. Parseval bounds the minor-arc
+contribution by
+\(O(PL^4(Q^{-1/2}+P^{-1/10})\sqrt{\pi(N)N})\).
+
+The wide-arc mean-square bound \eqref{p5:sharp-prime-L2},
+summed over the disjoint arcs using \(\sum_{q\le Q}q^7\ll Q^8\), is
+\[
+ \sum_{q,h}\int_{-\xi_0}^{\xi_0}
+       |S_N(h/q+\eta)-C_qV_N(\eta)|^2\,d\eta
+ \ll NQ^8L^6/R .
+\]
+Cauchy--Schwarz with
+\(\|F_y\|_2\le\sqrt N\) and \(\|S_P\|_\infty\le\pi(P)\)
+gives an error \(O(\pi(P)NQ^4L^3/\sqrt R)\) on replacing \(S_N\)
+by \(C_qV_N\).
+Also,
+\(|V_N(\eta)|\ll\min(N,\|\eta\|^{-1})\)
+by Abel summation. If \(\xi_1<\xi_0\), the integrated square of
+\(V_N\) on \(W/N\le|\eta|\le\xi_0\) is \(O(N/W)\).
+Cauchy--Schwarz at each of the \(O(Q^2)\) centers gives an
+error \(O(\pi(P)NQ^2/\sqrt W)\). When \(\xi_1=\xi_0\) this
+error is absent.
+
+Finally, expand the rational additive character on the units,
+use \eqref{p5:prime-prefix}, and apply Abel summation with
+\(e(n\eta)\). The nonunit primes divide \(q\).
+The prefix error for \(t\le P\) is \(O(\sqrt P L^2)\) for each
+character and the principal coefficient is \(C_q\). Thus
+\[
+S_P(h/q+\eta)=C_qV_P(\eta)
+ +O\bigl(q\sqrt P L^2(1+P|\eta|)\bigr).
+\]
+On the narrow arcs \(P|\eta|\le W\).
+As \(\|V_N\|_1\ll L\) and \(\|F_y\|_\infty\le N\),
+the substitution costs \(O(N\sqrt P Q^3 L^3(1+W))\).
+First take \(B>4(M+10)\), then \(K>4B+2M+10\), and finally
+increase \(C\) so each error is \(O_M(\pi(P)N L^{-M})\).
+We also have \(W_1\ge\min(W,Q)\).
+\end{proof}
+
+\subsection{Blockwise Bonferroni expansion}\label{sec:ternary-bonferroni}
+For \(2\le y<N\), let \(D=N^{1/4}\) and
+\(s=\log D/\log y\). We use the expansion with \(s\ge8\).
+Split the primes up to \(y\) into blocks
+\[
+\mathcal P_j=\{p:y^{2^{-(j+1)}}<p\le y^{2^{-j}}\},
+\qquad 0\le j<J,
+\]
+where \(J\) is the least integer for which \(y^{2^{-J}}<2\).
+By Mertens' estimate, the reciprocal sum in each block is
+bounded by an absolute constant \(C_*\). The last block has
+bounded size. Let \(k\) be the largest even integer at most
+\(s/4\), and let \(m_j(n)\) count the primes of \(\mathcal P_j\)
+dividing \(n\). Set
+\[
+B_j^+(n)=\sum_{\ell=0}^k(-1)^\ell\binom{m_j(n)}{\ell},
+\quad E_j(n)=\binom{m_j(n)}{k+1},
+\quad I_j(n)=\mathbf1_{m_j(n)=0}.
+\]
+The Bonferroni inequalities give \(0\le I_j\le B_j^+\) and
+\(B_j^+-I_j\le E_j\). Telescoping the product yields
+\begin{equation*}\tag{P1.4}\label{p5:bonferroni}
+0\le \prod_jB_j^+(n)-R_y(n)
+\le\sum_{j<J}E_j(n)\prod_{i\ne j}B_i^+(n).
+\end{equation*}
+In the expansions every squarefree divisor \(d\) satisfies
+\begin{equation*}\tag{P1.5}\label{p5:bonferroni-support}
+\log d\le (k+1)\log y\sum_{j<J}2^{-j}
+\le 2(k+1)\log y\le \log D.
+\end{equation*}
+The divisor determines its prime set in each block, so every
+coefficient in each product has absolute value at most \(1\).
+Summing a product on the right of \eqref{p5:bonferroni}
+using \(\lfloor N/d\rfloor=N/d+O(1)\) costs \(O(D)\).
+The main term divided by \(N\) is the expectation in the
+independent model in which \(p\) is selected with probability
+\(1/p\). Each block has
+\(\mathbb E E_j\le C_*^{k+1}/(k+1)!\) and
+\(\mathbb E B_j^+\le1+\mathbb E E_j\).
+Writing \(\varepsilon_k=(e C_* /(k+1))^{k+1}\) gives
+\begin{equation*}\tag{P1.6}\label{p5:bonferroni-error}
+\sum_{n\le N}\bigl|\prod_j B_j^+(n)-R_y(n)\bigr|
+\ll NJ\varepsilon_k\exp(J\varepsilon_k)+JD.
+\end{equation*}
+If \(s\gg\log L\), then \(J=O(1+\log L)\) and the first term
+is \(O(N\exp(-c_*s\log s))\) for an absolute \(c_*>0\).
+The starting threshold may depend on the constant in \(s\gg\log L\).
+
+For each divisor \(d\le D\) write \(a=dm\). Use complete
+multiplicativity for \(\lambda\), and use
+\(\mu(dm)=\mu(d)\mu(m)\mathbf1_{(m,d)=1}\) for \(\mu\).
+For each class of \(m\bmod q\), extract its gcd with \(q\)
+to pass to a reduced class. The additional coprimality with
+\(d\) and the coprimality from the gcd extraction in the
+Möbius case are imposed by principal characters. All moduli
+are \(N^{O(1)}\), so \eqref{p5:twist} and Abel summation give
+\[
+\left|\sum_{\substack{a\le N\\d\mid a}}
+ f(a)e\bigl(a(h/q+\eta)\bigr)\right|
+\ll_\varepsilon q(1+W)N^\varepsilon\sqrt{N/d}
+\qquad (|\eta|\le\xi_1).
+\]
+Summing over \(d\le D\) costs \(O(\sqrt D)\). With
+\eqref{p5:bonferroni-error}, this gives
+\begin{equation*}\tag{P1.7}\label{p5:narrow-sift}
+|F_y(h/q+\eta)|\ll_\varepsilon
+q(1+W)N^{5/8+\varepsilon}
++N e^{-c_*s\log s}+JD
+\qquad(s\gg\log L).
+\end{equation*}
+For \(1\le y<2\), the coefficient \(R_y\) is identically one
+on the positive integers, and the narrow-arc estimate with
+\(d=1\) suffices, including at polylogarithmic \(P\).
+
+For \(y\le\exp(L^\alpha)\), with \(0<\alpha<1\) fixed, one has
+\(s\ge L^{1-\alpha}/4\). For \(y\le N^{c/\log L}\), with \(c>0\)
+fixed, one has \(s\ge(\log L)/(4c)\). In either case
+\eqref{p5:narrow-sift} is \(O(NL^{-M})\) for every fixed \(M\).
+Using \(\|V_N\|_1\ll L\) and the polylogarithmic number of
+centers in \eqref{p5:wide-narrow} proves the logarithmic
+savings in part~\textup{(a)}. The corresponding binary result
+in \cite{Lin4} requires \(y=\exp(L^{\alpha_0})\) with
+\(0<\alpha_0<1/2\). The ternary range includes
+\(y=\exp(\sqrt L)\) and the larger fixed stretched-exponential
+scales.
+
+\subsection{Grouping by the largest prime factor}\label{sec:rough-characters}
+\begin{lemma}\label{lem:largest-prime}
+Let \(y\ge2\), \(t\ge2\), and let \(\chi\bmod q\) be nonprincipal.
+Under Dirichlet GRH, for \(f=\mu,\lambda,1\),
+\begin{equation*}\tag{P1.8}\label{p5:rough-character}
+\left|\sum_{a\le t}f(a)R_y(a)\chi(a)\right|
+\ll 1+\frac{t}{\sqrt y}\log^2(2qt).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write \(a>1\) uniquely as \(mp\), where \(p=P^+(a)>y\) and
+\(m\le t/y\), with the convention \(P^+(1)=1\).
+The allowed primes satisfy \(p\ge P^+(m)\). For \(\mu\), one
+can impose \(p>P^+(m)\) since equality contributes zero.
+For each rough \(m\), the remaining primes form an interval
+ending at \(t/m\) and \(f(mp)=f(m)f(p)\) on that interval.
+The endpoint difference from \eqref{p5:prime-prefix} is
+\(O(\sqrt{t/m}\log^2(2qt))\).
+Sum over \(m\le t/y\) and include \(a=1\).
+\end{proof}
+
+Suppose \(2\le y\le N\), \(q\le Q\), \(q<y\), and \((h,q)=1\).
+Every rough \(a\) is a unit modulo \(q\). Apply character
+orthogonality, \eqref{p5:rough-character} for prefixes \(t\le N\),
+and Abel summation. For \(|\eta|\le\xi_1\), this gives
+\begin{equation*}\tag{P1.9}\label{p5:rough-main-character}
+F_y(h/q+\eta)=C_qF_y(\eta)
++O\left(q(1+W)\left(1+\frac{N}{\sqrt y}\right)L^2\right).
+\end{equation*}
+The \(1\) in the error accounts for \(a=1\) in each
+nonprincipal prefix. For \(\exp(L^{3/5})\le y\le N\), this
+error in the integral \eqref{p5:wide-narrow} costs less than
+any fixed logarithmic power of the main scale
+\(\pi(P)N\). Here \(Q<y\) eventually, \(Q\) and \(W\) are
+polylogarithmic, and \(\|V_P\|_\infty\ll\pi(P)\),
+\(\|V_N\|_1\ll L\).
+
+Since \(\sum_q\varphi(q)|C_q|^3<\infty\), extending the
+three-factor model on the narrow arcs to the full circle
+costs \(O(\pi(P)N/\sqrt{W_1})\).
+For this estimate use the \(L^2\) tail of \(V_N\), Parseval
+for \(F_y\), and the supremum bound on \(V_P\).
+The sum over \(q\le Q\) has coefficient \(c_q(-N)=c_q(N)\).
+Because \(|c_q(N)|\le\varphi(q)\) and
+\(\varphi(q)\gg_\varepsilon q^{1-\varepsilon}\), its completion
+to \(\mathfrak S_3(N)\) costs a relative factor
+\(O_\varepsilon(Q^{-1+\varepsilon})\) on the scale \(\pi(P)N\).
+We obtain, with the exponents of Lemma~\ref{lem:wide-narrow}
+chosen for any fixed \(M>0\),
+\begin{equation*}\tag{P1.10}\label{p5:ternary-convolution}
+\begin{aligned}
+T_f(N;P,y)
+={}&\mathfrak S_3(N)\sum_{2\le m\le P}\frac1{\log m}
+  \sum_{\substack{n+a=N-m\\ n\ge2,\ a\ge1}}
+      \frac{f(a)R_y(a)}{\log n}\\
+&+O_M(\pi(P)N L^{-M}),
+\qquad \exp(L^{3/5})\le y\le N .
+\end{aligned}
+\end{equation*}
+Full-circle orthogonality gives the discrete convolution.
+The equation \(n+a=N-m\) implements the upper endpoints.
+
+\subsection{The Dickman main term}\label{sec:ternary-dickman}
+Put
+\[
+M_f(t;y)=\sum_{1\le a\le t} f(a)R_y(a),
+\qquad u_t=\frac{\log t}{\log y},\qquad u=\frac{L}{\log y}.
+\]
+The Dickman equation implies
+\(v\rho_{\mathrm D}(v)=\int_{v-1}^v\rho_{\mathrm D}(w)\,dw\) for
+\(v\ge1\). The integral identity precludes a first zero at any
+finite \(v\), so \(\rho_{\mathrm D}(v)>0\) for \(v\ge0\).
+
+Let \(z=N/L^{J_0}\), with \(J_0>2\) a fixed constant that may
+be increased. For \(z\le t\le N\) and
+\(\exp(L^{3/5})\le y\le z/2\), Lachand and Tenenbaum's
+formula \cite[(1.4)]{LachandTenenbaum15} gives
+\begin{equation*}\tag{P1.11}\label{p5:rough-abundance}
+\begin{aligned}
+M_f(t;y)
+={}&-\frac{t}{\log t}\rho_{\mathrm D}(u_t-1)\\
+&+O\left(
+\frac{t\rho_{\mathrm D}(u_t-1)\log(u_t+1)}
+     {\log t\,\log y}
++\frac{y}{\log y}+\frac Ny\right).
+\end{aligned}
+\end{equation*}
+The lower cutoff in their formula may be taken to be
+\(\exp((\log t)^{2/5+\kappa})\), for example with
+\(\kappa=1/10\). Their main term \(t\rho_{\mathrm D}'(u_t)/\log y\)
+has the stated form by the delay equation. For the passage from
+Möbius to Liouville, the functions differ only on rough
+nonsquarefree integers, of which there are at most
+\(N\sum_{p>y}p^{-2}\ll N/y\).
+
+Take first \(y=N^\delta\) for fixed \(0<\delta<1\).
+Uniformly for \(z\le t\le N\), \eqref{p5:rough-abundance} gives
+\begin{equation*}\tag{P1.12}\label{p5:fixed-rough-prefix}
+M_f(t;y)=-d_\delta t/L+o_\delta(N/L),
+\qquad d_\delta=\rho_{\mathrm D}(1/\delta-1).
+\end{equation*}
+In the inner sum of \eqref{p5:ternary-convolution}, write
+\(v=N-m\) and keep \(a,n\ge z\). Removing \(a<z\) or \(n<z\)
+costs \(O(z)\) by the boundedness of the weight. If \(v<2z\),
+the full sum is \(O(z)\). Otherwise the supremum plus total
+variation of \(1/\log(v-a)\) on the retained interval is
+\(O(1/L)\). Discrete Abel summation with
+\eqref{p5:fixed-rough-prefix} thus gives an error
+\(o_\delta(N/L^2)\). The linear part assigns each retained
+integer weight \(-d_\delta/L\).
+There are \(v+O(z+1)\) such integers and
+\(1/\log n=1/L+O(J_0\log L/L^2)\) there. Rounding a real
+endpoint costs \(O(1)\) and is included in the error.
+Uniformly for \(m\le P\), we obtain
+\begin{equation*}\tag{P1.13}\label{p5:fixed-convolution-inner}
+\sum_{\substack{n+a=N-m\\n\ge2,\ a\ge1}}
+\frac{f(a)R_y(a)}{\log n}
+=-d_\delta\frac{N-m}{L^2}+o_\delta(N/L^2).
+\end{equation*}
+By \eqref{p5:prime-prefix} with modulus \(1\) and Abel
+summation against \(N-m\),
+\[
+\sum_{2\le m\le P}\frac{N-m}{\log m}
+=\sum_{p\le P}(N-p)+O(N\sqrt P L^2).
+\]
+The error relative to \(\pi(P)N\) is \(O_M(L^{-M})\) on
+increasing the lower exponent for \(P\). Also
+\(\sum_{2\le m\le P}1/\log m\ll\pi(P)\).
+Substitution into \eqref{p5:ternary-convolution} now yields
+\begin{equation*}\tag{P1.14}\label{p5:fixed-ternary-main}
+T_f(N;P,N^\delta)=
+-d_\delta\mathfrak S_3(N)\frac{\sum_{p\le P}(N-p)}{L^2}
++o_\delta\left(\frac{\pi(P)N}{L^2}\right).
+\end{equation*}
+When \(P=o(N)\), the prime sum is \((1+o(1))\pi(P)N\).
+For \(P\) comparable to \(N\), the sum remains as displayed.
+Absolute convergence gives
+\[
+\mathfrak S_3(N)=
+\prod_{p\mid N}\bigl(1-(p-1)^{-2}\bigr)
+\prod_{p\nmid N}\bigl(1+(p-1)^{-3}\bigr).
+\]
+The factor at \(2\) is zero for even \(N\) and is \(2\)
+for odd \(N\). The other factors have a product bounded below
+by a positive absolute constant. This proves the asserted
+sign for the fixed-power main term.
+
+If \(1/2\le\delta<1\), each \(N^\delta\)-rough \(a\) with
+\(1<a\le N\) is prime, so \(d_\delta=1\) and there is the exact
+identity
+\begin{equation*}\tag{P1.15}\label{p5:pure-prime-boundary}
+\begin{aligned}
+T_f(N;P,N^\delta)
+={}&-\#\{p_1+p_2+p_3=N:p_1\le P,\ p_3>N^\delta\}\\
+&+\#\{p_1+p_2=N-1:p_1\le P\}.
+\end{aligned}
+\end{equation*}
+The last term is at most \(\pi(P)\). For \(P=\exp(L^\beta)\) or
+\(P=N^\theta\), with the fixed exponents of Theorem~\ref{thm:ternary},
+we have \(P=o(N)\). For fixed \(1/2\le\delta<1\), the identity
+\(d_\delta=1\) and \eqref{p5:fixed-ternary-main}--\eqref{p5:pure-prime-boundary}
+give the count with \(p_3>N^\delta\) as
+\[
+\mathfrak S_3(N)\frac{\pi(P)N}{L^2}
+   +o_\delta\bigl(\pi(P)N/L^2\bigr).
+\]
+Dropping \(p_3>N^\delta\) adds at most
+\(\pi(P)\pi(N^\delta)=o(\pi(P)N/L^2)\) triples. The two long primes
+cannot both exceed \(N/2\). If both are at most \(N/2\), each is at
+least \(N/2-p_1\), giving \(O(\pi(P)P)=o(\pi(P)N/L^2)\) triples.
+Exchanging the long primes splits the remainder equally between two
+disjoint orientations, one prime in \((N/2,N]\) and the other in
+\((0,N/2]\). Taking \(\delta=1/2\) in the full count, each contributes
+\(\frac12\mathfrak S_3(N)\pi(P)N/L^2+o(\pi(P)N/L^2)\).
+For even \(N\), a prime triple contains \(2\), so the full count is
+\(O(\pi(N)+\pi(P))=o(\pi(P)N/L^2)\).
+
+For odd \(N\), compare the GRH estimate stated in \cite[Theorem~2.6]{Harm},
+\(\mathcal R(N,Y,U)\asymp\mathfrak S_3(N)UY/(\log U\log Y\,L)\),
+for the prime count with long intervals \((Y,2Y]\) and
+\((N-2Y,N-Y]\) and short prime at most \(U\), in the range
+\[
+\sqrt N\,L^{2+\varepsilon}\le Y\le N/2,\qquad
+L^{4+\varepsilon}\le U\le Y/L^\varepsilon .
+\]
+The preprint also states that restricting the short prime to
+\((U,2U]\) gives an asymptotic. The two lengths above satisfy the
+stated range at \(Y=N/2\), \(U=P\). This is the pure-prime overlap for
+\(1/2\le\delta<1\). For \(0<\delta<1/2\),
+\eqref{p5:fixed-ternary-main} includes the contribution of
+signed rough composites. Part~\textup{(a)} also treats uniform
+sifted estimates and a variable Dickman coefficient.
+
+\subsection{The variable cutoff and the relative limit}
+Now let \(u\to\infty\), so \(y=N^{o(1)}\).
+For \(1<y<2\) we use the \(d=1\) bound of
+Section~\ref{sec:ternary-bonferroni}.
+The Dickman integral identity and monotonicity give
+\[
+\log\rho_{\mathrm D}(v)=-v\log v+O(v\log\log v)
+\qquad (v\to\infty).
+\]
+For the upper bound, iterate
+\(\rho_{\mathrm D}(v)\le\rho_{\mathrm D}(v-1)/v\).
+For the lower bound retain the leftmost subinterval of length
+\(\varepsilon=1/\log v\) in the integral, and iterate
+\(\rho_{\mathrm D}(t)\ge
+\varepsilon\rho_{\mathrm D}(t-1+\varepsilon)/t\)
+with step \(1-\varepsilon\) down to \(t\le1\).
+Writing \(d_y=\rho_{\mathrm D}(u-1)\), it follows that
+\begin{equation*}\tag{P1.16}\label{p5:dickman-threshold}
+d_y=L^{-\omega(1)}
+\quad\Longleftrightarrow\quad
+\frac{u\log u}{\log L}\longrightarrow\infty .
+\end{equation*}
+If \(u\) stays bounded on a subsequence, positivity gives a
+positive lower bound for \(d_y\) there, so the criterion holds
+for general sequences with \(1<y\le N\) as well.
+
+For \(y\le\exp(L^{3/5})\), the blockwise expansion gives
+arbitrary logarithmic savings. For \(y\ge\exp(L^{3/5})\),
+one has \(u_t/u=1+O_{J_0}(\log L/L)\) on \(z\le t\le N\).
+If \(u\log u/\log L\to\infty\), \eqref{p5:rough-abundance}
+is \(O(NL^{-M})\) for every fixed \(M\). Taking \(J_0\)
+sufficiently large for the discarded endpoints, the Abel
+argument above and \eqref{p5:ternary-convolution} give
+\(T_f\ll_M\pi(P)N L^{-M}\) under the corresponding
+polylogarithmic length hypothesis.
+
+Consider instead any subsequence with \(u\to\infty\)
+and \(u\log u\le M_0\log L\). Eventually
+\(d_y\ge L^{-2M_0}\) and \(u=O_{M_0}(\log L)\), so
+\(y\ge\exp(L^{3/5})\). For relative error control, two
+applications of the integral identity to the left half of
+its integration interval give
+\(\rho_{\mathrm D}(v)\ge\rho_{\mathrm D}(v-1)/(4v(v-1/2))\)
+for \(v\ge2\). Thus
+\(|(\log\rho_{\mathrm D})'(v)|\ll 1+v\).
+As \(|u_t-u|=O_{J_0}(u\log L/L)\) on \(z\le t\le N\),
+\(\rho_{\mathrm D}(u_t-1)=(1+o(1))d_y\) uniformly.
+In \eqref{p5:rough-abundance} each of \(y/\log y\) and \(N/y\)
+is smaller than \(d_y N/L\) by any fixed logarithmic power.
+Consequently \(M_f(t;y)=-d_y t/L+o(d_y N/L)\).
+Choose \(J_0,M>2M_0+4\) and apply
+\eqref{p5:ternary-convolution} and the same Abel calculation.
+This gives \eqref{p5:fixed-ternary-main} with \(d_y\) in place
+of \(d_\delta\) and error \(o(d_y\pi(P)N/L^2)\).
+For odd \(N\), positivity of the singular series and the uniform
+bound \(\sum_{p\le P}(N-p)\gg\pi(P)N\) make this a relative
+asymptotic. The latter bound follows by retaining \(p\le P/2\)
+and applying the prime number theorem. The lower bound for
+\(d_y\) then excludes arbitrary logarithmic savings on such
+odd subsequences. The required bounds \(P\ge L^{C(M)}\) hold
+for both \(P=\exp(L^\beta)\) and \(P=N^\theta\).
+
+Finally, for arbitrary \(u\to\infty\), if \(y\ge\exp(L^{3/5})\)
+then \(u_t\to\infty\) uniformly on \([z,N]\).
+Equation \eqref{p5:rough-abundance} gives \(M_f(t;y)=o(N/L)\).
+The convolution and Abel step yield
+\(T_f=o(\pi(P)N/L^2)\) with a fixed absolute lower exponent
+for \(P\). The blockwise estimate gives this conclusion when
+\(2\le y<\exp(L^{3/5})\), and the narrow-arc \(d=1\)
+estimate gives it when \(1<y<2\). Since \(\log y=o(L)\) and
+\(\pi(N)\sim N/L\), this proves
+\(T_f=o(\pi(P)\pi(N)/\log y)\) throughout the subpower range,
+uniformly in the parity of \(N\).
+
+\subsection{A power saving without sifting}\label{sec:unsifted-power}
+Let \(0<\theta<1\) be fixed and \(P=N^\theta\). First choose
+\begin{equation*}\tag{4.1}\label{p5:initial-parameters}
+Q_0=P^{1/16},\qquad H=\frac P{4Q_0},\qquad R=\lceil2H\rceil.
+\end{equation*}
+We may take \(N\) sufficiently large that \(H\ge1\), \(Q_0\ge2\),
+and \(R\le P/Q_0\). The finitely many smaller values are
+absorbed by the trivial bound, and the sum is empty if \(\pi(P)=0\).
+Let \(\mathfrak M\) be the union of the arcs of radius \(1/(2H)\)
+around all reduced \(h/q\) with \(1\le q\le Q_0\), and write
+\(\mathfrak m=\mathbb T\setminus\mathfrak M\).
+For \(\alpha\in\mathfrak m\), Dirichlet approximation gives
+\begin{equation*}\tag{4.2}\label{p5:minor-approximation}
+Q_0<q\le R,\qquad
+|\alpha-h/q|\le\frac1{qR}\le\frac1{q^2},\qquad (h,q)=1.
+\end{equation*}
+Indeed, \(R\ge2H\), so an approximant with \(q\le Q_0\)
+would place \(\alpha\) in \(\mathfrak M\).
+
+\subsubsection*{The short prime sum on the minor arcs}
+Suppose \(q\ge2\), \(|\alpha-h/q|\le q^{-2}\), and \((h,q)=1\).
+For any block of at most \(\lfloor q/2\rfloor\) consecutive
+integers, the points \(\alpha d\) are \(1/(2q)\)-separated
+on the circle. For any nonzero index difference in such a
+block, the grid spacing is at least \(1/q\), while the
+perturbation is at most \(1/(2q)\).
+Group the points by distance to the nearest integer.
+The closest \(O(1)\) points require the trivial bound \(V\),
+and the others give a harmonic sum. For \(D,V>0\), this yields
+\begin{equation*}\tag{4.3}\label{p5:rational-spacing}
+\sum_{1\le d\le D}\min(V,\|\alpha d\|^{-1})
+\ll (D/q+1)\bigl(V+q\log(2q)\bigr),
+\end{equation*}
+with the convention \(1/0=+\infty\).
+For \(1\le d\le q/2\), the same perturbation argument
+keeps each point at distance at least \(1/(2q)\) from the
+integers. The sum of the reciprocals alone over this
+initial range is \(O(q\log(2q))\).
+A geometric sum over an integer interval with at most \(V\)
+points is \(O(\min(V,\|t\|^{-1}))\) at frequency \(t\).
+
+Set \(U_0=V_0=\lfloor P^{1/5}\rfloor\). In the next identity,
+\(*\) denotes Dirichlet convolution, \(1\) the constant function,
+and subscripts indicate truncation. From
+\(\log=\Lambda*1\) and \(\mu*1=\mathbf1_{\{1\}}\), Vaughan's
+identity takes the form
+\begin{equation*}\tag{4.4}\label{p5:vaughan}
+\Lambda=\mu_{\le U_0}*\log-\mu_{\le U_0}*\Lambda_{\le V_0}*1
+       +\Lambda_{\le V_0}+\mu_{>U_0}*\Lambda_{>V_0}*1 .
+\end{equation*}
+To see this, expand \(\mu*\Lambda*1\), first retaining
+\(\mu_{\le U_0}*\log\), and use
+\(\mu_{>U_0}*1=\mathbf1_{\{1\}}-\mu_{\le U_0}*1\)
+in the term with \(\Lambda_{\le V_0}\).
+
+We estimate \(\sum_{n\le x}\Lambda(n)e(n\alpha)\) uniformly
+for real \(2\le x\le P\). The first two terms of
+\eqref{p5:vaughan} have an outer factor \(m\le Z=U_0V_0\)
+with coefficients bounded by \(1+\log m\), since
+\(\sum_{d\mid m}\Lambda(d)=\log m\).
+The inner sum on \(n\le x/m\) is geometric or has weight
+\(\log n\), which costs \(O(L)\) by Abel summation.
+For \(m\le q/2\) use the initial-range estimate following
+\eqref{p5:rational-spacing}. Partition \(m>q/2\) into dyadic
+blocks \((M,2M]\); a nonempty block has \(M\ge q/4\).
+The choice \(D=2M,\ V=P/M\) in \eqref{p5:rational-spacing}
+bounds each block by
+\(O(P/q+(M+q)\log(2q))\) before coefficient weights.
+The first two terms together are therefore
+\(O((P/q+Z+q)L^4)\). The third term is bounded by \(V_0L\).
+
+For the last term, write the outer coefficients as \(\mu(m)\)
+for \(m>U_0\) and the inner coefficients as
+\(b(n)=\sum_{d\mid n,\ d>V_0}\Lambda(d)\) for \(n>V_0\), so
+\(0\le b(n)\le\log n\). On a nonempty dyadic box
+\((M,2M]\times(K,2K]\) with \(mn\le x\), we have \(MK\le P\)
+and \(M,K\ll P^{4/5}\). Apply Cauchy--Schwarz in \(m\) and
+expand the square in \(n_1,n_2\). For each pair the admissible
+\(m\)'s form an interval. There are \(O(K)\) pairs for any
+specified difference \(n_1-n_2\), including zero.
+If \(T_{M,K}\) is the sum in the box, \eqref{p5:rational-spacing}
+gives
+\begin{align*}
+|T_{M,K}|^2
+&\ll MK L^2\left(M+\sum_{1\le d\le2K}
+                 \min(M,\|\alpha d\|^{-1})\right)\\
+&\ll MK L^3(M+MK/q+K+q).
+\end{align*}
+Under \eqref{p5:minor-approximation}, the square root of this
+bound is \(O(PL^{3/2}(Q_0^{-1/2}+P^{-1/10}))\).
+Summing over \(O(L^2)\) boxes and combining the preceding
+bounds gives, with \eqref{p5:initial-parameters},
+\[
+\left|\sum_{n\le x}\Lambda(n)e(n\alpha)\right|
+\ll P Q_0^{-1/2}L^4 .
+\]
+The total weight of higher prime powers is \(O(\sqrt P L)\)
+since each base \(p\le\sqrt P\) contributes at most \(\log P\)
+from its powers. Removing them and using Abel summation with
+\(1/\log t\), of bounded total variation on \([2,P]\), gives
+\begin{equation*}\tag{4.5}\label{p5:short-prime-minor}
+\sup_{\alpha\in\mathfrak m}|S_P(\alpha)|\ll P Q_0^{-1/2}L^4.
+\end{equation*}
+
+\subsubsection*{The ternary integral}
+For \(y=1\), \eqref{p5:ternary-integral} becomes
+\begin{equation*}\tag{4.6}\label{p5:unsifted-integral}
+\sum_{\substack{p_1+p_2+a=N\\p_1\le P,\ a\ge1}} f(a)
+=\int_{\mathbb T}S_P(\alpha)S_N(\alpha)S_f(N,\alpha)
+                 e(-N\alpha)\,d\alpha .
+\end{equation*}
+Each prime is counted with weight \(1\), including \(2\).
+The \(a=1\) term uses \(f(1)=1\).
+Terms at \(p_2=N\) or \(a=N\) vanish by orthogonality.
+Parseval gives \(\|S_N\|_2^2=\pi(N)\) and
+\(\|S_f(N,\cdot)\|_2^2\le N\).
+Thus the minor arcs cost
+\(O(PQ_0^{-1/2}L^4\sqrt{\pi(N)N})\).
+The prime-counting bound \(\pi(x)\asymp x/\log x\) for
+\(x\ge2\) gives a relative error
+\(O_\theta(N^{-\theta/32}L^6)\) on the scale
+\(\pi(P)\pi(N)\).
+
+On the major arcs use \(|S_P|\le\pi(P)\), the full-circle
+\(L^2\) norm of \(S_N\), and the local mean square
+\eqref{p5:rational-L2} of \(S_f\). The sum over all arcs
+is an upper bound even if they overlap. With at most \(q\)
+centers per denominator and \(\sum_{q\le Q_0}q^5\ll Q_0^6\),
+the contribution is
+\[
+\ll_\varepsilon \pi(P)\sqrt{\pi(N)}
+  \left(\frac{Q_0^6 N^{1+\varepsilon}}{H}\right)^{1/2}.
+\]
+Dividing by \(\pi(P)\pi(N)\) gives
+\(O_\varepsilon(L^{1/2}N^{\varepsilon/2}\sqrt{Q_0^6/H})\).
+Here \(Q_0^6/H=4P^{-9/16}\), and \(\varepsilon=\theta/16\)
+gives \(O_\theta(N^{-\theta/4}L^{1/2})\).
+Together with the minor arcs this yields any fixed logarithmic
+saving. A pointwise Davenport bound for Möbius in
+\eqref{p5:unsifted-integral}, followed by full-circle \(L^2\)
+bounds for the two prime sums, costs
+\(N/\sqrt{\pi(P)\pi(N)}\) on the same relative scale.
+The local estimate \eqref{p5:rational-L2} retains the factor
+\(H^{-1/2}\) on the major arcs.
+
+Finally, take \(Q_0=P^{1/12}\), keeping
+\(H=P/(4Q_0)\) and \(R=\lceil2H\rceil\).
+The estimates above give the minor-arc relative error
+\(O_\theta(P^{-1/24}L^6)\).
+On the major arcs, \(Q_0^6/H=4P^{-5/12}\) and
+\(\varepsilon=\theta/16\) give
+\(O_\theta(P^{-17/96}L^{1/2})\).
+Both are \(O_\theta(P^{-1/32})\), proving the explicit
+unsifted bound in Theorem~\ref{thm:ternary}.
+
+\section{Fixed-power rough parity in short windows}
+\label{sec:even}
+
+We prove Theorem~\ref{thm:even}. Throughout this section, put \(L=\log X\)
+and fix \(0<\delta<1/2\).
+
+\subsection{Subdivision and the rough sequence}
+
+If \(2L^7<H\leq X\), subdivide \([X,X+H)\) into
+\(\lceil H/L^7\rceil\) half-open windows of equal length. Their lengths
+\(H'\) lie between \(L^7/2\) and \(L^7\), and their left endpoints \(X'\)
+lie between \(X\) and \(2X\). Uniformly over these windows,
+\[
+ \frac{H'}{(\log X')^6}\gg L,\qquad
+ \frac{X'}{(\log X')^2}\asymp\frac{X}{L^2}.
+\]
+The exceptional proportions and the normalized errors below tend to zero
+uniformly over the subwindows. Their estimates therefore give the result
+in the original window, with at most one further exception at the right
+endpoint. We may thus suppose \(H\leq 2L^7\).
+
+Set \(y=X^\delta\). The mean value theorem gives
+\[
+ (X+H)^\delta-X^\delta\ll_\delta HX^{\delta-1}=o(1).
+\]
+Passing from \(y\) to \(N^\delta\) can cross at most one prime \(\ell\).
+Only those terms with \(\ell\mid N-p\) can change, so the change in the
+unweighted sum for any \(N\) is \(O(X^{1-\delta})=o(X/L^2)\).
+
+For \(b=R_y f\) or \(b=R_y\), define
+\[
+ B_b(t)=\sum_{1\leq n\leq t}b(n),\qquad
+ G_b(\alpha)=\sum_{n\geq1}b(n)e^{-n/X}e(n\alpha).
+\]
+Both sequences satisfy
+\[
+ \|G_b\|_2^2\ll_\delta X/L,\qquad
+ |B_b(N-1)|\ll_\delta X/L.
+\]
+Indeed, for \(t\geq y\) group the rough integers \(n>1\) by their
+largest prime factor \(p>y\), writing \(n=mp\). Dropping the restriction
+that \(p\) is largest and using \(\pi(t/m)\ll (t/m)/\log y\) gives
+\[
+ \sum_{n\leq t}R_y(n)
+ \ll 1+\frac{t}{\log y}
+       \sum_{\substack{m\leq t/y\\P^-(m)>y}}\frac1m
+ \ll 1+\frac{t\log(2t)}{(\log y)^2}.
+\]
+The last inequality follows by bounding the reciprocal sum by the
+Euler product over \(y<p\leq t\) and applying Mertens' theorem.
+For \(1\leq t<y\) the count is \(1\). Since \(|b(n)|^2\leq R_y(n)\),
+the same estimates at \(X,2X,4X,\ldots\), with the exponential weight
+and Parseval, give the bound on \(\|G_b\|_2^2\). The bound on
+\(|B_b(N-1)|\) follows directly since \(N\leq 2X\).
+
+\subsection{The prime error on Farey cells}
+
+Let \(Q=\max(4,\lfloor\sqrt H\rfloor)\). In the Farey dissection of
+order \(Q\), let \(\mathcal I(q,a)\) be the cell centered at a reduced
+fraction \(a/q\), with endpoints the mediants of \(a/q\) and its two
+neighbors. Its radii lie between \((2qQ)^{-1}\) and \((qQ)^{-1}\).
+In particular, an interval of length \(\asymp H^{-1}\) meets \(O(1)\)
+cells. Write
+\[
+ S_X(\alpha)=\sum_{n\geq1}\Lambda(n)e^{-n/X}e(n\alpha),\qquad
+ V_X(\beta)=\sum_{n\geq1}e^{-n/X}e(n\beta).
+\]
+On \(\alpha=a/q+\beta\in\mathcal I(q,a)\), put
+\[
+ M(\alpha)=\frac{\mu(q)}{\varphi(q)}V_X(\beta),\qquad
+ E(\alpha)=S_X(\alpha)-M(\alpha).
+\]
+With \(z=X^{-1}-2\pi i\beta\), the geometric series gives
+\(V_X(\beta)=(e^z-1)^{-1}=z^{-1}+O(1)\) uniformly on the cells.
+The character expansion of \(e(ar/q)\) on the units modulo \(q\) has
+coefficients
+\[
+ A_\chi(a,q)=\frac{1}{\varphi(q)}
+      \sum_{r\bmod q}^{*}e(ar/q)\overline{\chi(r)}.
+\]
+Character Parseval gives \(\sum_\chi|A_\chi(a,q)|^2=1\), and the
+principal coefficient is \(\mu(q)/\varphi(q)\). The terms in \(S_X\)
+on nonunits are prime powers with base dividing \(q\), and their
+total contribution is \(O(L\log(2q))\).
+
+We use Languasco--Perelli~\cite[\S5, equation~(25)]{LanguascoPerelli96}
+on the enclosing arc \(|\beta|\leq 1/(qQ)\). This estimate treats the
+exponentially weighted prime sum under GRH, with \(q\leq Q\leq X\).
+The discussion in their \S5 explains the endpoint terms that arise
+in the sharp-cutoff approach of Kaczorowski, Perelli and
+Pintz~\cite{KaczorowskiPerelliPintz}. Applied to each character, with
+Cauchy--Schwarz over the above coefficients, the estimate gives
+\begin{equation*}\tag{5.1a}\label{p5even:cell-mean}
+ \int_{\mathcal I(q,a)}|E(\alpha)|^2\,d\alpha
+ \ll \frac{\varphi(q)XL^2}{qQ}.
+\end{equation*}
+The squared norm of the error from the nonunits and replacing
+\(z^{-1}\) by \(V_X\) is \(O(L^2\log^2(2q)/(qQ))\).
+This is absorbed in \eqref{p5even:cell-mean}. We weight both sums
+exponentially so their convolution coefficient carries the factor
+\(e^{-N/X}\).
+
+For each \(N\in[X,X+H]\), define
+\[
+ \mathcal E_b(N)=e^{N/X}\int_{\mathbb T}
+          E(\alpha)G_b(\alpha)e(-N\alpha)\,d\alpha.
+\]
+Partition \(\mathbb T\) into equal intervals \(I_j\) of length
+\(\asymp H^{-1}\). By \eqref{p5even:cell-mean} and \(\varphi(q)\leq q\),
+each satisfies \(\int_{I_j}|E|^2\ll XL^2/Q\).
+Let \(D(\alpha)=\sum_{N\in[X,X+H]}d_Ne(-N\alpha)\).
+On each \(I_j\), the supremum of \(|D|^2\) is at most its average plus
+the integral of \(\big|(|D|^2)'\big|\). Shifting away the lowest
+frequency preserves \(|D|^2\) and leaves frequencies of size \(O(H)\).
+Parseval and Cauchy--Schwarz after the shift give
+\[
+ \sum_j\sup_{I_j}|D|^2
+ \ll H\|D\|_2^2+\int_{\mathbb T}\big|(|D|^2)'\big|
+ \ll H\sum_N|d_N|^2.
+\]
+Use \(\ell^2\) duality for \((\mathcal E_b(N))_N\), absorbing the bounded
+factor \(e^{N/X}\) into \(d_N\). Cauchy--Schwarz in the integral yields
+\begin{equation*}\tag{5.1}\label{p5even:window-mean}
+ \sum_{N\in[X,X+H]}|\mathcal E_b(N)|^2
+ \ll \|G_b\|_2^2\,\frac{XL^2}{Q}\,H
+ \ll_\delta X^2\sqrt H\,L,
+\end{equation*}
+where \(Q\asymp\sqrt H\) and we have used
+\(\|G_b\|_2^2\ll_\delta X/L\).
+
+\subsection{The main term on the central arcs}
+
+Set
+\[
+ \mathfrak S_2(N;Q)=
+   \sum_{q\leq Q}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2},
+ \qquad
+ \mathcal R_b(N)=\sum_{n<N}\Lambda(n)b(N-n).
+\]
+Take \(W=L^{12}\). Each cell contains its central arc
+\(|\beta|\leq W/X\) since \(Q^2W=o(X)\). The bound
+\(|V_X(\beta)|\ll\min(X,|\beta|^{-1})\) shows that the total squared norm
+of \(M\) on the discarded portions is
+\[
+ \ll\frac{X}{W}\sum_{q\leq Q}\frac{\mu(q)^2}{\varphi(q)}
+ \ll\frac{X\log(2Q)}{W}.
+\]
+Here and below we use \(\sum_{q\leq Q}\varphi(q)^{-1}\ll\log(2Q)\),
+proved in the next subsection. By Cauchy--Schwarz and the norm bound
+on \(G_b\), the discarded portions contribute
+\(O_\delta(X\sqrt{\log(2Q)/(WL)})\) pointwise.
+
+On the central arcs \(q\leq Q<y\), so \(b(n)\ne0\) implies
+\((n,q)=1\). Grouping by the largest prime factor as above and using
+the square-root prime character bound \eqref{p5:prime-prefix} gives,
+for every nonprincipal \(\chi\bmod q\) and \(t\geq1\),
+\begin{equation*}\tag{5.2}\label{p5even:rough-character}
+ \begin{split}
+ \left|\sum_{n\leq t}b(n)\chi(n)\right|
+ &\ll 1+\sum_{m\leq t/y}\sqrt{t/m}\,\log^2(2qt)\\
+ &\ll 1+\frac{t}{\sqrt y}\log^2(2qt).
+ \end{split}
+\end{equation*}
+Indeed, for each \(m\) the largest prime factor \(p\) varies over an
+interval inside \(y<p\leq t/m\). For the signed sequence, the sign
+is \(-f(m)\) when \(p\nmid m\). For \(\lambda\) this relation also holds
+when \(p\mid m\). For \(\mu\), the only possible repeated largest
+prime for a given \(m\) is \(p=P^+(m)\), and it can be removed by
+choosing an open lower endpoint at \(P^+(m)\).
+
+Truncate the exponentially weighted sum at \(XL^2\), with a tail
+smaller than any fixed inverse power of \(X\). Abel summation of
+\eqref{p5even:rough-character} against \(e^{-n/X}e(n\beta)\) shows
+that, for \(|\beta|\leq W/X\), each nonprincipal twist is
+\(O(Xy^{-1/2}L^{O(1)})\). The character coefficients have absolute
+sum at most \(\sqrt{\varphi(q)}\). Thus the principal term of
+\(G_b(a/q+\beta)\) equals \(\mu(q)G_b(\beta)/\varphi(q)\).
+Since \(Q,W\) are bounded by fixed powers of \(L\) and
+\(\int_{|\beta|\leq W/X}|V_X(\beta)|\,d\beta\ll\log(2W)\), the
+nonprincipal terms multiplied by \(M\) contribute a total of
+\(O(Xy^{-1/2}L^{O(1)})\) to the integrals over the central arcs.
+
+The common integral has integrand \(V_X(\beta)G_b(\beta)e(-N\beta)\).
+Completing it to \(\mathbb T\) incurs an error of size
+\[
+ \ll_\delta \frac{X}{\sqrt{WL}}\sum_{q\leq Q}
+                       \frac{\mu(q)^2}{\varphi(q)}.
+\]
+The completed convolution coefficient equals \(e^{-N/X}B_b(N-1)\).
+Summing over the reduced fractions uses \(c_q(-N)=c_q(N)\).
+Together the bounds give
+\begin{equation*}\tag{5.3}\label{p5even:decomposition}
+ \mathcal R_b(N)
+ =\mathfrak S_2(N;Q)B_b(N-1)+\mathcal E_b(N)+O_\delta(XL^{-3}).
+\end{equation*}
+This decomposition and \eqref{p5even:window-mean} hold for both choices
+of \(b\).
+
+\subsection{The singular series averaged over the window}
+
+For squarefree \(q\), put \(d=(q,N)\) and \(q=dk\).
+Multiplicativity of the Ramanujan sum gives \(|c_q(N)|=\varphi(d)\).
+Consequently,
+\[
+ \left|\mathfrak S_2(N)-\mathfrak S_2(N;Q)\right|
+ \leq \sum_{d\mid N}\frac{\mu(d)^2}{\varphi(d)}
+             \sum_{k>Q/d}\frac1{\varphi(k)^2}.
+\]
+The bound on the complete inner sum below also proves absolute
+convergence for each \(N\).
+
+Write \(F(t)=\sum_{k>t}\varphi(k)^{-2}\) for \(t\geq0\).
+The identity \((k/\varphi(k))^2=\sum_{d\mid k}g(d)\) defines a
+nonnegative multiplicative function \(g\) supported on squarefree
+integers, with \(g(p)=(1-1/p)^{-2}-1=O(1/p)\). Thus
+\[
+ \sum_{k\leq V}(k/\varphi(k))^2
+ \leq V\sum_{d\geq1}g(d)/d\ll V.
+\]
+Dyadic summation gives \(F(t)\ll(1+t)^{-1}\). Applying the same
+argument to \(k/\varphi(k)\leq (k/\varphi(k))^2\) yields
+\(\sum_{d\leq V}\varphi(d)^{-1}\ll\log(2V)\) and
+\(\sum_{d>V}(d\varphi(d))^{-1}\ll V^{-1}\) for \(V\geq1\).
+
+There are at most \(H/d+1\) multiples of \(d\) in \([X,X+H]\), with
+\(d\leq 2X\). The \(1/d\) contribution to the average tail over
+\(d\leq Q\) is
+\[
+ \sum_{d\leq Q}\frac{\mu(d)^2 F(Q/d)}{d\varphi(d)}
+ \ll \frac1Q\sum_{d\leq Q}\frac1{\varphi(d)}
+ \ll \frac{\log(2Q)}{Q}.
+\]
+The \(1/d\) contribution for \(d>Q\) is \(O(1/Q)\), since
+\(F(Q/d)\ll1\). That same bound on \(F\) makes the \(1/H\) contribution
+\(O(L/H)\). We obtain
+\begin{equation*}\tag{5.4}\label{p5even:series-tail}
+ \frac1H\sum_{N\in[X,X+H]}
+       |\mathfrak S_2(N)-\mathfrak S_2(N;Q)|
+ \ll \frac{\log(2Q)}{Q}+\frac LH .
+\end{equation*}
+The Euler product gives
+\[
+ \mathfrak S_2(N)=
+ \begin{cases}
+ \displaystyle
+  2\prod_{p>2}\bigl(1-(p-1)^{-2}\bigr)
+       \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2},
+            & 2\mid N,\\[3pt]
+  0,        & 2\nmid N .
+ \end{cases}
+\]
+It is uniformly bounded below by a positive constant on even
+integers, and \(\mathfrak S_2(N)\ll\log\log(3N)\) for all \(N\).
+For the upper bound, split the prime divisors of \(N\) at
+\(\log(3N)\). Apply Mertens' theorem to the small-prime product and
+bound the sum of the reciprocals of the large prime divisors using
+\(\sum_{p\mid N}\log p\leq\log N\).
+
+\subsection{The exceptional set and the unweighted main term}
+
+By \eqref{p5even:window-mean}, the number of \(N\) for which
+\(|\mathcal E_b(N)|>\eta X/L\) is
+\(O_\delta(\eta^{-2}\sqrt H\,L^3)\).
+Choose \(\eta=(L^3/\sqrt H)^{1/4}\), which tends to zero when
+\(H/L^6\to\infty\). The union of the two exceptional sets for \(b\)
+has size \(o_\delta(H)\). By \eqref{p5even:series-tail} we can also
+discard \(o(H)\) integers to ensure the singular-series tail is \(o(1)\),
+using the square root of the right-hand bound in
+\eqref{p5even:series-tail} as a threshold. Since
+\(|B_b(N-1)|\ll_\delta X/L\), on the remaining integers
+\eqref{p5even:decomposition} becomes
+\begin{equation*}\tag{5.5}\label{p5even:asymptotic-weighted}
+ \mathcal R_b(N)=\mathfrak S_2(N)B_b(N-1)+o_\delta(X/L)
+\end{equation*}
+uniformly.
+
+For \(b=R_y f\), let \(x=N-1\) and \(u=\log x/\log y\). The range of
+Lachand--Tenenbaum~\cite[Theorem~1.1, equation~(1.3)]{LachandTenenbaum15}
+contains \(y=X^\delta\) for these \(x\) and all large \(X\), since
+\(\exp((\log x)^{2/5+\varepsilon})\leq y\leq x/2\) for any fixed
+\(0<\varepsilon<3/5\). Their equation~(1.4) is the specialization to
+Möbius. The relevant Dirichlet series for the signed functions are
+\(1/\zeta(s)\) and \(\zeta(2s)/\zeta(s)\), and the corresponding
+series for their absolute values are \(\zeta(s)/\zeta(2s)\) and
+\(\zeta(s)\). The factors multiplying \(\zeta(s)^{-1}\) and
+\(\zeta(s)\), respectively, have absolutely convergent Euler products
+on \(\Re s>1/2\). Thus the cited theorem gives
+\[
+ B_{R_y f}(N-1)
+ =\frac{x\rho_{\mathrm D}'(u)+y}{\log y}
+  +O\!\left(
+       \frac{x|\rho_{\mathrm D}'(u)|\log(u+1)}{(\log y)^2}
+      \right).
+\]
+Use \(u\rho_{\mathrm D}'(u)=-\rho_{\mathrm D}(u-1)\),
+\(u=1/\delta+O_\delta(H/(XL)+1/(XL))\), and the local Lipschitz
+continuity of \(\rho_{\mathrm D}\). This gives
+\[
+ B_{R_y f}(N-1)
+ =-\rho_{\mathrm D}(1/\delta-1)\frac{N}{\log N}
+   +O_\delta(X/L^2).
+\]
+Multiplication by \(\mathfrak S_2(N)\ll\log\log(3N)\) preserves
+an error \(o_\delta(X/L)\).
+
+Deleting the prime powers of exponent at least two from
+\(\mathcal R_b(N)\) costs \(O(\sqrt X L^2)\). For \(p\leq X/L^4\),
+both the unweighted sum and the weighted sum divided by \(\log N\)
+are \(O(X/L^4)\). For the other \(p<N\), one has
+\[
+ \left|\frac1{\log p}-\frac1{\log N}\right|
+ \ll\frac{\log L}{L^2}.
+\]
+At the common good points in \eqref{p5even:asymptotic-weighted}, the
+unsigned estimate gives
+\(\mathcal R_{R_y}(N)\ll_\delta X\log L/L\). As \(|R_y f|\leq R_y\),
+replacing \(1/\log p\) by \(1/\log N\) in the rest of the sum costs
+\(O_\delta(X(\log L)^2/L^3)=o(X/L^2)\). We obtain
+\eqref{p5even:main} with \(P_f(N,y)\) on the left. Restoring
+\(y=N^\delta\) and reassembling the subwindows proves the theorem.
+\qed
+
+Theorem~1.4 of Paper~4~\cite{Lin4} gives an unconditional negative
+Dickman bias for the aggregate over a dyadic interval.
+Theorem~\ref{thm:even} gives a pointwise main term with the singular
+series factor for almost all even integers in each of the stated
+windows, under Dirichlet GRH. The logarithmic length threshold
+comes from the prime-side mean square \eqref{p5even:window-mean}
+and the bound on \(\|G_b\|_2^2\).
+
+\section{Joint localization}\label{sec:local}
+
+We prove Theorem~\ref{thm:local} with the original length \(H\) as an
+upper bound for every subinterval \(J'\subseteq J\). The scale hypothesis
+gives \(r\le L^B\) and \(H/\varphi(r)\ge H/r\ge NL^{-B}\).
+For \((a,r)>1\), any prime power in the class must have its base prime
+dividing \((a,r)\). If there are two distinct such divisors there are no
+prime powers. Otherwise the total von Mangoldt weight of the possible
+powers is at most \(L\), and at most one is prime. We take \((a,r)=1\)
+in the prime argument below and include all classes in the integer
+argument. Modulo \(1\) the unit group consists of a single element.
+
+\subsection{The determinant estimate with localization}
+
+Use the notation of \cite[Proposition~2.5]{Lin4}. For a target precision
+\(S_0>0\), put \(D_*=B+S_0+6\). We can take \(S_0=2\) for the binary
+M\"obius sum. Two extensions of that proposition are needed. Allow box
+products \(X_b=MB_0\) in the range \(Q/(4L^{D_*})\le X_b\le Q\), and
+take the first coefficient to be
+\[
+ \alpha_m=\mu(m)R_z(m)\mathbf1_{(m,N)=1}m^{it_0}\chi_*(m)w_m(m),
+\]
+where \(\chi_*\) is modulo \(\ell\), \(1\le\ell\le L^B\),
+\(|t_0|\le N^K\), and \(\|w_m\|_{\mathrm{BV}}\ll1\). The second
+coefficient \(\beta_n\) keeps the original \(O(L^C)\) bound and unit
+support. A label \(A\) takes one prime from each of \(k\) separated
+active blocks. Write \(\eta_Y\) for the dyadic partition weight
+supported on \([Y,4Y]\), and put
+\(\mathcal V=\prod_i\sum_{p\in\mathcal P_i}p^{-1}\asymp_k1\).
+With these extensions the determinant estimate reads
+\begin{equation}\label{p5:localized-determinant}
+ \mathcal R_Y=\mathcal V^{-2}\sum_{q_0\in\mathbb Z}
+ \left|\sum_{mn+Aq_0=Q}\eta_Y(A)\alpha_m\beta_n\right|^2
+ \ll_{B,S_0,E,K}X_bY L^{-E}.
+\end{equation}
+The dependence on the remaining fixed parameters is as in the
+original proposition.
+
+The major-arc character energy uses the coefficient bounds and
+\(X_b\le Q\). There are \(O(1)\) box products per class modulo
+\(Qq_\parallel\ge Q\). The prime sums over labels give the
+nonexceptional character savings with the same label coefficients.
+For an exceptional character the modulus in the rough shift of
+\cite[Lemma~2.4]{Lin4} is at most \(NB_{\mathrm{arc}}^2\ell<N^2\)
+for large \(N\), where \(B_{\mathrm{arc}}=L^{A_0}\) is the major-arc
+parameter. The additional frequency keeps the height polynomial
+in \(N\). The rough shift gives any fixed logarithmic saving, and
+the continuous kernel retains its derivative bounds by \(X_b/Q\le1\).
+
+The minor-arc argument uses the absolute coefficient bounds, box
+support, unit support modulo \(Q\), and the \(z\)-rough support of the
+first coefficient. The estimates for shared labels, root counts, and
+the lattice graph use \(X_b=N^{1-o(1)}\) and both box sides at least a
+fixed positive power of \(N\). In the root change of variables, let
+\(D_{\mathrm{aux}}\) be the dyadic size of the auxiliary prime product.
+The shorter-side normalization still has
+\[
+ u_0=\frac Q{xy}\ll\frac Q{D_{\mathrm{aux}}Y X_b}
+       \ll\frac{L^{D_*}}{D_{\mathrm{aux}}Y}=o(1).
+\]
+The two coordinate branches therefore retain bounded slopes.
+The path boundary derivative budget needs only \(N^{o(1)}\), so the
+configuration budget and the one-step, return-step, and spectral
+interpolation bounds in \cite[Section~2]{Lin4} have their original
+exponents. This proves \eqref{p5:localized-determinant}; the box
+Cauchy--Schwarz inequality in the same proof then gives
+\(O_{B,E,K}(\sqrt{QX_b}L^{-E/2})\) per box, scale, and phase.
+
+For a constraint \(mn\equiv b\pmod\ell\) with \(\ell\le L^B<z\),
+the first factor \(m\) is a unit modulo \(\ell\).
+Split the second factor into classes \(n\equiv c\pmod\ell\).
+The branch is empty unless \(g=(c,\ell)=(b,\ell)\). Otherwise
+\[
+ mn\equiv b\pmod\ell
+ \quad\Longleftrightarrow\quad
+ m\equiv (b/g)(c/g)^{-1}\pmod{\ell/g}.
+\]
+The condition modulo \(1\) is automatic. Character orthogonality on the
+right has coefficient absolute mass one, and the class of \(n\) is
+put into \(\beta_n\). Thus the progression costs at most \(\ell\le L^B\).
+Independently, separate the product interval with the two half-integer
+Perron endpoints of \cite[Section~4.3, (4.11)]{Lin4}, using real part
+\(c_0=L^{-1}\) and height \(N^4\). The pointwise error at integer
+products is \(O(N^{-3})\) and the absolute integral of the separating
+weight is \(O(L)\). The same construction applies to a reflected
+interval.
+
+\subsection{Local sieves}
+
+Clip both arguments to \(n,N-n\ge N/L^{D_*}\). This costs
+\(O(NL^{-D_*}+1)\) for the integer sum and
+\(O(NL^{1-D_*}+L)\) for the von Mangoldt sum. Relative to \(H/r\) and
+\(H/\varphi(r)\), respectively, both costs have at least two extra
+powers of \(L\) to spare at the required accuracy. In the prime-power
+sum remove bases \(p\mid N\) and \(p\le z\) at costs
+\(O(L\omega(N))=O(L^2)\) and \(O(Lz)\), respectively.
+
+Fix \(k\) and \(0<\alpha<\beta<1/2\). Form
+\[
+ \begin{gathered}
+ b_0=\left\lfloor\frac{(\beta-\alpha)\log L}{\log2}\right\rfloor,
+ \qquad h_j=2^{j-1}L^\alpha,\\
+ \mathcal P_j^0=\{e^{h_j}<p\le e^{2h_j}:p\nmid Nr\}
+ \quad(1\le j\le b_0).
+ \end{gathered}
+\]
+The active positions among the first \(3k\) hits are
+\(1,4,\ldots,3k-2\), as in \cite[Sections~3.2 and~4.2]{Lin4}.
+Removing the primes
+dividing \(Nr\) from a block changes its reciprocal mass by at most
+\(O_B(Le^{-h_j})\). For either of the single-end event probabilities
+\(1/p\) and \(1/(p-1)\), the block miss product is
+\(1/2+O_{B,D}(L^{-D})\) for every fixed \(D\).
+Let \(T(v)\) be the indicator of at least \(3k\) block hits, and put
+\(E(v)=1-T(v)\). For large \(N\), \(b_0\ge3k\) and
+\(L^B<e^{L^\alpha}\).
+
+On the prime unit support, with \(V=N-n\), a prime \(p\le y\)
+dividing both \(r\) and \(N-a\) makes the rough sum zero. The other
+events to exclude are \(n\equiv N\pmod p\) for \(p\nmid Nr\) from
+the initial rough range or the specified blocks. For a product \(d\)
+of distinct primes in these events, the Chinese remainder theorem and
+\eqref{p5:ap-prime} give
+\[
+ \sum_{\substack{n\in J'\\n\equiv a\pmod r\,,\ n\equiv N\pmod d}}
+     \Lambda(n)
+ =\frac{|J'|}{\varphi(r)\varphi(d)}+O_B(N^{3/4}L^{O(1)}).
+\]
+Endpoints cost at most \(O(L)\). In the upper sieve the restriction
+\((n,N)=1\) can be dropped from this nonnegative count. For the
+two-sided integer sieve, \(0,N\pmod p\) are distinct as \(p\nmid Nr\).
+The corresponding count is
+\((|J'|/r)2^{\omega(d)}/d+O(2^{\omega(d)})\).
+
+The event probabilities \(1/(p-1)\) and \(2/p\) have sum
+\(S_{\mathrm{ev}}=O_B(\log L)\). Adjacent Bonferroni orders
+\(s,s+1\asymp C_D\log L\) give product-model truncation error at most
+\(S_{\mathrm{ev}}^{s+1}/(s+1)!\ll_D L^{-D}\) by
+\(m!\ge(m/e)^m\). All orders and moduli used have at most
+\(O_D(\log L)\) primes of size at most \(\exp(L^\beta)\), so there
+are \(N^{o(1)}\) terms and the moduli are \(N^{o(1)}\).
+The total counting errors are
+\[
+ N^{3/4+o(1)}+O_D((H/\varphi(r))L^{-D})
+ \quad\text{and}\quad
+ N^{o(1)}+O_D((H/r)L^{-D}),
+\]
+respectively. We take \(\alpha>\alpha_0\) below, so the rough and active
+ranges are disjoint.
+
+The initial product is precisely \(D_{N,r,a}(y)\).
+If a progression factor forces it to zero then the rough sum is zero.
+The remaining way it can vanish is \(2\le y\), \(2\nmid Nr\).
+More generally, when \(N\) is odd and \(y\ge2\), only powers of
+\(2\) can contribute to the rough von Mangoldt sum. Their total weight
+is \(O(L)\), and only \(2\) can contribute to the prime sum.
+For even \(N\), the full odd-prime product is \(\asymp1/\log y\)
+by Mertens' estimates. Removing the factors for \(3\le p\le L\)
+dividing \(Nr\) costs an inverse product \(O(\log(2L))\).
+There are \(O_B(L/\log L)\) larger divisors, each with a logarithmic
+factor \(O(1/L)\). This gives the asserted uniform upper bound on
+the density. In the rough branch on the primorial \(N=\prod_{p\le t}p\),
+\(L\sim t\), \(y\ge t\) eventually, and removing the extra factors
+for \(p\mid r\), \(p>t\), changes the product by \(1+O_B(1/t)\).
+With the indicator equal to one, the Mertens ratio gives
+\[
+ D_{N,r,a}(y)=(1+o_{B,\alpha_0}(1))\frac{\log L}{\log y}.
+\]
+If \(p^2\mid(N-a,r)\), the reflected M\"obius factor is identically
+zero on the progression.
+
+When \(E(V)=1\), its hits lie in an allowable set of size \(3k-1\).
+Sieve the remaining blocks at the reflected endpoint and sum over the
+allowable sets. The exceptional prime-power mass is
+\begin{equation}\label{p5:local-exception-prime}
+ \ll \frac H{\varphi(r)}D_{N,r,a}(y)2^{-b_0}
+          (1+\log L)^{3k-1}+O_{B,D}((H/\varphi(r))L^{-D}).
+\end{equation}
+If \(E(n)E(V)=1\), choose one allowable set at each endpoint.
+There are at least \(b_0-2(3k-1)\) blocks where both ends miss.
+Using \(1-2/p\le(1-1/p)^2\), the exceptional integer mass is
+\begin{equation}\label{p5:local-exception-double}
+ \ll (H/r)2^{-2b_0}(1+\log L)^{6k-2}
+       +O_{B,D}((H/r)L^{-D}).
+\end{equation}
+The Bonferroni precision in these two bounds absorbs the number of
+allowable sets.
+
+\subsection{Type I and Type II on the typical set}
+
+Write \(*\) for Dirichlet convolution in this subsection.
+Let \(\nu=\mu R_z\), \(\Lambda_z=\Lambda R_z\) and
+\(\ell_z(n)=R_z(n)\log n\). The identities
+\(\nu*R_z=\delta_1\) and \(\Lambda_z*R_z=\ell_z\) give the rough
+Vaughan decomposition of \cite[Section~4.2, (4.5)]{Lin4}, with
+\(u=v=N^{1/50}\),
+\begin{equation}\label{p5:local-vaughan}
+\begin{split}
+ \Lambda_z={}&(\Lambda_z)_{\le v}+\nu_{\le u}*\ell_z
+      -(\nu_{\le u}*(\Lambda_z)_{\le v})*R_z\\
+     &+\nu_{>u}*((\Lambda_z)_{>v}*R_z).
+\end{split}
+\end{equation}
+For a Chowla slice of total \(Q\), put \(W=Q^{1/100}\),
+\(a_0=\nu_{\le W^2}\), \(b'_0=\nu_{>W^2}\), and
+\(f_z(s)=\mu(s)\mathbf1_{P^+(s)\le z}\mathbf1_{s\le W}\), with
+\(P^+(1)=1\). Uniqueness of the smooth--rough factorization makes
+\(\nu*f_z\) the restriction of \(\mu\) to integers whose
+\(z\)-smooth part is at most \(W\). From
+\((a_0+b'_0)*(a_0+b'_0)*R_z=\nu\) and
+\((a_0+b'_0)*R_z=\delta_1\) we get
+\begin{equation}\label{p5:local-chowla-conv}
+ \nu*f_z=2a_0*f_z-(a_0*a_0*f_z)*R_z+b'_0*(b'_0*R_z*f_z).
+\end{equation}
+The direct supports \(n\le N^{1/50}\) and \(U\le Q^{3/100}\)
+are outside the clipped ranges. For \(z=\exp(L^\zeta)\), Rankin
+with \(h=1/\log z\) bounds the smooth-part omission by
+\[
+ QW^{-h}\prod_{p\le z}(1-p^{-1+h})^{-1}
+ \ll QL^{O(1)}\exp(-cL^{1-\zeta}).
+\]
+Here each smooth divisor \(s>W\) has at most \(Q/s\) multiples and
+\(p^h\le e\). In the prime case, express \(R_y(V)\) on the unit support
+as avoidance of the primes \(p\le y\), \(p\nmid N\). Retain this
+description when relaxing the unit mask on the rough variable in
+Type~I. Retain the reflected mask \((V,g)=1\) on a Chowla slice.
+A point added by relaxing the unit mask has a prime \(p>z\) dividing
+both the rough variable and \(N\). For a fixed small factor \(d\)
+there are at most \(Q/(dp)+1\) such points. The weighted cost is
+\(O((Q/z+Q^\kappa)L^{O(1)})\), with \(Q=N,\ \kappa=1/25\)
+for prime sums and \(\kappa=1/20\) for Chowla in this paragraph.
+
+Expand the required block hits in each pattern into at most \(2^{3k}\)
+signed exclusion products. In both Type I sieves take
+\(s\asymp C_S\log L\). The boundary reciprocal divisor sum is at most
+\((\sum_{p\le z}p^{-1})^{s+1}/(s+1)!\), and the retained reciprocal
+sum is at most \(\prod_{p\le z}(1+1/p)=L^{O(1)}\).
+First truncate the rough-side sieve with the true bounded reflected
+weight. Then truncate the reflected sieve with the rough-side
+condition \(d_0\mid h\) retained. For a reflected divisor
+\(d_V\mid Q-dh\) all its primes avoid \(N\), hence avoid \(Q\).
+The simultaneous condition forces \((dd_0,d_V)=1\). Writing
+\(h=d_0t\), the count is at most \(Q/(dd_0d_V)+1\).
+All sieve divisors are at most \(Z=z^{s+1}=N^{o(1)}\).
+Multiplying the main counts by the boundary reciprocal mass, and
+allowing rounding error \(O(Q^\kappa Z^2L^{O(1)})\), gives
+\(O_{B,S}(QL^{-S})\) at each stage. These absolute errors can be
+paid on the full interval with extra fixed precision to absorb the
+local scale loss.
+
+The rough divisor modulus \(dd_0\), the reflected modulus \(d_V\),
+and, in Chowla, a possible divisor \(e\mid g\) from \((V,g)=1\)
+give a single class or an empty class. The appended progression
+increases the least common multiple of the moduli by at most \(L^B\).
+Use the arbitrary-class form of \eqref{p5:twist} for \(\mu\) or
+\(\lambda\). Take prefix differences for the interval and use Abel
+summation at cost \(O(L)\) for the \(\log h\) weight.
+The prime base divisor satisfies \(d\le N^{1/25}\), so the
+weighted term count is at most \(N^{1/25+o(1)}\). For Chowla,
+the small modulus parameter satisfies \(q_{\mathrm I}\le Q^{1/20}\).
+The sieve divisors and \(g^{O(1)}\) contribute \(Q^{o(1)}\) since
+\(Q=N^{1-o(1)}\), so the term count is \(Q^{1/20+o(1)}\).
+With \(\xi=1/10\) in the bounds \(N^{1/2+\xi}\) and \(Q^{1/2+\xi}\),
+respectively, the sums cost \(N^{16/25+o(1)}\) and
+\(Q^{13/20+o(1)}\). Each pattern therefore has Type I error
+\(O_{B,S}(NL^{-S})\) or \(O_{B,S}(QL^{-S})\), respectively, for
+every fixed \(S\).
+
+Use the Type II box sides at least \(N^{1/50}\) in the prime case
+and at least \(N^{1/200}\) in the Chowla case, as in \cite{Lin4}.
+For each active prime \(p\), fixing the rough factor \(m\) makes
+\(p^2\mid Q-mn\) one class on the second side. Since \(p^2\ll B_0\),
+the total cost of removing active squares is
+\(O(X_bL^{2C}\sum_{p\ \mathrm{active}}p^{-2})\), a full-box bound.
+On the remaining set let \(\phi^-\) be the pattern indicator with
+the active hit requirements omitted and define
+\[
+ c(q)=\frac{f(q)\phi^-(q)D(q)}
+            {\prod_i(1+\omega_{\mathcal P_i}(q))},
+ \qquad
+ D(q)=
+ \begin{cases}
+   R_y(q),&\text{prime sum},\\
+   \mathbf1_{(q,g)=1},&\text{Chowla slice, } f=\mu .
+ \end{cases}
+\]
+On removing the active label \(A\mid V=Q-mn\), the masks \(\phi^-\)
+and \(D\) are preserved and \(f(V)=(-1)^kf(V/A)\).
+For an admissible \(A\) the denominator at \(V/A\) is the number
+\(\prod_i\omega_{\mathcal P_i}(V)\) of possible labels. Thus the
+signed pattern weight is \((-1)^k\sum_{A\mid V}c(V/A)\).
+Both sides vanish if an active block misses. If square points are
+restored in the expansion, then
+\(1+\omega_{\mathcal P_i}(V/A)\ge\omega_{\mathcal P_i}(V)\), so
+its absolute value is still at most one and the same error bound
+applies.
+
+For Type II, separate the progression and window as above.
+The boxes, label scales, patterns, and integral cost \(O(L^5)\),
+with up to \(L^B\) progression branches. In
+\eqref{p5:localized-determinant} use \(E=2(S+B+10)\).
+We can take \(C=2\) in the prime case. In the Chowla case truncate
+the second coefficient at \(L^C\), with \(C=S+B+12\), at cost
+\(O(QL^{4-C})\) by \(|\mathcal B(n)|\le\tau(n)\) and
+\(\sum_{n\le Q}\tau(n)^2/n\ll L^4\).
+Altogether the typical part is \(O_{B,S}(QL^{-S})\) per slice,
+and \(Q=N\) for the prime case.
+
+In the notation of the determinant proposition the internal
+precisions may be fixed in the following order:
+\[
+\begin{split}
+ E_0&=E+4C+10,\quad G=E_0+5,\quad A_0=\lceil G+\beta+5\rceil,
+ \quad k=\lceil 2(G+4)/\jmath\rceil,\\
+ c_*&=2k+3A_0+10,\qquad C_0=2(c_*+E_0+5).
+\end{split}
+\]
+Use \(J_{\mathrm{hist}}=\lfloor L^\jmath\rfloor\) samples and
+\(H_{\mathrm{hist}}=\lceil L^\varrho/2\rceil\) steps.
+These choices give \(\jmath k/2>G+3\), \(A_0\ge G+\beta+4\),
+\(G>E_0+3\), and \(C_0/2>c_*+E_0+3\). After fixing \(k\) take
+the sieve precisions and then let \(N\) be large enough for
+\(b_0\ge3k\).
+
+\subsection{Prime sums}
+
+Set \(\alpha_0=0\) in the unsifted case. For
+\(0<\varepsilon<1/2-\alpha_0\), put
+\[
+\begin{split}
+ e_0&=\min(\varepsilon/4,1/10),\qquad
+ \alpha=\alpha_0+e_0/4,\qquad \jmath=e_0/4,\\
+ \beta&=1/2-e_0,\qquad \varrho=1/2-e_0/2,\qquad
+ \zeta=(1+\beta)/2,\qquad z=\exp(L^\zeta).
+\end{split}
+\]
+Then \(0<\alpha<\beta<\zeta<1\), and the gaps are
+\[
+ \varrho-(\beta+\jmath)=e_0/4,\qquad
+ 1-(\varrho+\beta+\jmath)=5e_0/4,\qquad
+ \beta-\alpha=1/2-\alpha_0-5e_0/4 .
+\]
+In \eqref{p5:local-exception-prime},
+\(2^{-b_0}\le2L^{-(\beta-\alpha)}\), and fixed powers of \(\log L\)
+are absorbed by the strictly positive gap
+\(\varepsilon-5e_0/4\). Take \(S\ge B+S_0+6\) internally and
+the exceptional sieve precision at least \(S+2\).
+The exceptional bound, typical error, and clipping loss give
+\eqref{p5:local-prime} with the target precision \(S_0\).
+For the rough relative bound the factor \(\log(2L)\) in the density
+is absorbed by the same strict gap.
+
+The rough Liouville result also follows from the rough M\"obius
+result. The discrepancy on rough support requires a square divisor
+\(p^2\) with \(p>y\). Its weighted size is at most
+\[
+ L\sum_{y<p\le\sqrt N}(N/p^2+1)\ll L(N/y+\sqrt N),
+\]
+which saves every fixed power of \(L\) against \(H/\varphi(r)\).
+The higher prime powers have total von Mangoldt weight
+\(O(\sqrt N L^2)\). In the clipped interval the decreasing weight
+\(1/\log n\) has supremum plus variation \(O_{B,S_0}(L^{-1})\).
+Finite Abel summation divides the von Mangoldt bound by \(L\),
+including for complex pointwise weights. Direct counting bounds
+the discarded prime terms by \(O(NL^{-D_*}+1)\|w\|_\infty\).
+For bounded initial \(N\), enlarge the constants in the stated
+inequalities.
+
+\subsection{Binary M\"obius sums}
+
+For the exact slices of \cite[Section~3.1]{Lin4}, take
+\(t=1/\log L\) and \(G=\exp(D_*(\log L)^2)\). For large \(N\),
+the Chinese remainder theorem gives
+\[
+ \frac1N\sum_{n\bmod N}(n,N)^t
+ =\prod_{p^\nu\parallel N}
+  \left(1+(1-p^{-t})\sum_{j=1}^\nu p^{-(1-t)j}\right)\ll1 .
+\]
+For \(p\le L^2\) use \(p^t\le e^2\) and
+\(\sum_{p\le L^2}(\log p)/p\ll\log L\). For larger \(p\) use
+\(\omega(N)\le L/\log 2\). The number of \(n\) with \((n,N)>G\)
+is \(O(NL^{-D_*})\), also as an absolute error on the progression.
+For a retained slice let \(g=(n,N)\), \(Q=N/g\),
+\(n=gU\), and \(N-n=gV\). A nonsquarefree \(g\) gives zero.
+For squarefree \(g\) the product is
+\[
+ \mu(U)\mu(V)\mathbf1_{(UV,N)=1},\qquad U+V=Q.
+\]
+This identity holds also if \((g,Q)>1\). With \(d=(g,r)\) the
+slice is empty unless \(d\mid a\). Otherwise its progression becomes
+\(U\equiv (a/d)(g/d)^{-1}\pmod{r/d}\). Exchanging \(U,V\) reflects
+the interval and replaces the class by \(Q\) minus that class.
+Block hits are preserved through slicing since their primes avoid
+\(N\). Decompose
+\[
+ 1=T(V)+E(V)T(U)+E(V)E(U).
+\]
+The third term is paid once by \eqref{p5:local-exception-double} in the
+original variables. In the second exchange \(U,V\); the atypical
+mask on the other endpoint goes into the small factor in Type I
+and the second factor in Type II, since the first factor is
+\(z\)-rough. Expand \((V,g)=1\) by \(\sum_{e\mid(V,g)}\mu(e)\)
+in Type I and keep it in the exterior coefficient of Type II.
+Active labels are coprime to \(g\).
+The clipped conditions \(U,V\ge Q/L^{D_*}\) and
+\(Q=N^{1-o(1)}\) ensure the required box range.
+
+Use the prime-case parameter choice with \(\alpha_0=0\).
+Then \(2(\beta-\alpha)=1-5e_0/2\), with
+\(\varepsilon-5e_0/2>0\) after taking \(\varepsilon\) small if
+necessary. Equation \eqref{p5:local-exception-double} is thus
+\(O_{B,\varepsilon}((H/r)L^{-1+\varepsilon})\).
+The sum of all typical slice errors is
+\[
+ \ll_{B,S}\sum_{\substack{g\mid N\\ g\le G}}(N/g)L^{-S}
+ \ll_{B,S}NL^{-S}(1+\log G).
+\]
+Take \(S\ge B+6\). If \(p^2\mid(N,a,r)\), every summand already
+has a vanishing M\"obius factor.
+
+Finally, if \(n_1<\cdots<n_m\) are the integer points of \(J\) and
+\(C_j\) is the unweighted prefix sum, then
+\[
+ \sum_{j=1}^m(C_j-C_{j-1})w(n_j)
+ =C_mw(n_m)+\sum_{j<m}C_j\bigl(w(n_j)-w(n_{j+1})\bigr).
+\]
+The absolute value is bounded by \(V_w\sup_j|C_j|\). The
+subinterval bounds above make this valid for any specified endpoint
+convention and any complex pointwise values, including for the
+weight combined with \(1/\log n\) in the prime sum.
+
+\section{The shared-cofactor diagonal}\label{sec:diagonal}
+
+Write \(a=A_1\), \(b=A_2\). The equations with a common cofactor give
+\begin{equation}\label{p5:direct-det}
+ x_1-x_2=(b-a)q_0,\qquad bx_1-ax_2=N(b-a).
+\end{equation}
+For coprime positive \(a,b\), the second identity implies
+\(b(N-x_1)=a(N-x_2)\), hence \(a\mid N-x_1\) and \(b\mid N-x_2\).
+The quotients coincide, are unique, and are positive if \(x_1<N\).
+When the labels share prime factors, we start from the two identities
+with the stipulated common cofactor.
+
+The interval and label support give
+\(q_0|a-b|\le H\) and \(|a-b|\le3Y\). The congruence gives
+\(r_0\mid q_0(a-b)\). Dividing by \(g=(r_0,q_0)\) and cancelling
+\(q_0/g\) modulo \(r_0/g\) gives \(r_{\mathrm{eff}}\mid a-b\).
+In particular, unequal labels require
+\begin{equation}\label{p5:diagonal-necessary}
+ r_{\mathrm{eff}}\le3Y,\qquad
+ \operatorname{lcm}(r_0,q_0)=q_0r_{\mathrm{eff}}\le H.
+\end{equation}
+A closed interval of length exactly \(q_0r_{\mathrm{eff}}\) can
+contain both endpoints. The strict inequality in Theorem~\ref{thm:diagonal}
+excludes this case and also covers \(Y=0\), when the label support is
+\(\{0\}\).
+
+If the common class is \(c\pmod{r_0}\), then \(g\mid N-c\), so
+\(r_0/(r_0,N-c)\) divides \(r_{\mathrm{eff}}\). This class-dependent
+step can also be used in the sufficient condition. If a label is a
+unit modulo \(r_0\), then \((r_0,N-c)=(r_0,q_0)\). This is the
+effective step when active primes dividing the progression modulus
+are removed. For a reduced reflected class the effective step is
+\(r_0\).
+
+Under the clipping condition, \(A_i>0\) and
+\(q_0=(N-x_i)/A_i\ge N/(4YL^T)\). Therefore \(4HYL^T/N<1\)
+implies \(H<q_0\). For \(H=N^{\theta_0}\) and \(Y=N^{o(1)}\),
+the left side tends to zero. If the clipping is instead
+\(N-x_i\ge c_0N\) for a fixed \(c_0>0\), the corresponding
+sufficient inequality is \(4HY/(c_0N)<1\).
+
+\subsection{The progression step}
+
+Set \(N=1024\), \(H=32\), \(Y=3\), \(q_0=13\), \(a=3\), and
+\(b=5\). The products \(x_1=985=197\cdot5\) and
+\(x_2=959=137\cdot7\) lie in \([958,990]\), are units modulo
+\(1024\), and are both \(23\bmod 26\). They have the stipulated
+common cofactor. Here \(HY/N=3/32<1\) and \(26>3Y\), but
+\(r_{\mathrm{eff}}=2\), \(H/q_0>2\), and \(|a-b|=2\).
+Thus the two displayed numerical bounds involving \(HY/N\) and the
+progression step \(26\), even together, allow unequal labels.
+
+\subsection{The square and paths}
+
+Fix a window and a residue class. Let \(W_A(x)\) be the combined box
+weight of all factorizations of \(x\), multiplied by the label
+weight. If every admissible positive cofactor satisfies
+\(\min(3Y,H/q)<r_{\mathrm{eff}}\), the expansion of the raw square gives
+\begin{equation}\label{p5:diagonal-square}
+ \sum_{q>0}\left|\sum_A W_A(N-Aq)\right|^2
+   =\sum_{q>0}\sum_A |W_A(N-Aq)|^2 .
+\end{equation}
+Different factorizations of a single product remain combined in
+\(W_A\). In a finite labeled edge chain allowing self-loops and
+repeated vertices, the two labels agree on each localized raw edge
+satisfying the diagonal condition. They are constant along the
+chain if consecutive edges share a label at their common vertex.
+
+Take \(N=1024\), \(Y=3\), \(r_0=1\), and the window \([979,980]\).
+The two self-loops at product vertex \(979\) have equal labels \(3,3\)
+and cofactor \(15\), and equal labels \(5,5\) and cofactor \(9\),
+respectively. Indeed \(979+3\cdot15=979+5\cdot9=1024\), and
+\(1/15,1/9<1\), the effective step. A label shared by the two loops
+would have to equal both \(3\) and \(5\).
+
+In the branch of \cite[Proposition~2.5]{Lin4} obtained by removing
+shared active primes, the two labels are coprime. Equal labels greater
+than one have already been removed there, so the directly localized
+raw off-diagonal support is empty under the strict threshold. The
+minor-arc kernel \(K_{\mathrm{min}}=K_{\mathrm{raw}}-K_{\mathrm{maj}}\)
+can have values away from the raw equation, and the history operator
+of \cite{Lin4} allows intermediate products outside the window.
+Thus \eqref{p5:diagonal-square} applies to the raw square and the path
+argument applies under the stated edgewise restrictions.
+
+\appendix
+\section{Lean 4.36.0 certificate}\label{sec:lean}
+
+This paper's Lean 4.36.0 certificate (Mathlib v4.36.0) is frozen on
+the public \href{https://github.com/longinuslkr-collab/farey-goldbach-grh}
+{GitHub} branch \texttt{route-j} at the commit below. The
+\href{https://doi.org/10.5281/zenodo.24630114}{Zenodo concept DOI}
+currently resolves to \href{https://doi.org/10.5281/zenodo.24635784}
+{software record~24635784} (\texttt{v3.0.0-route-ghi}). The next public release
+will update it to the version containing this certificate.
+\begin{quote}\small
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/827caf6a6b130c1376203894da7a84c50a0ab822}{\texttt{827caf6a6b130c1376203894da7a84c50a0ab822}}
+\end{quote}
+The module file and namespace are, respectively,
+\begin{quote}\small
+\nolinkurl{lean/FareyGoldbach/MidscaleLocalizedParity.lean}\\
+\texttt{MidscaleLocalizedParity}
+\end{quote}
+
+The module contains 107 public theorems, grouped as follows.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\hline
+\noalign{\vskip 3pt}
+Result & Certificate scope & Theorems\\
+\noalign{\vskip 3pt}
+\hline
+\noalign{\vskip 3pt}
+Theorem~\ref{thm:box} & Box exponents, Fourier energy, and endpoint & 33\\
+Theorem~\ref{thm:ternary} & Ternary identities and error budgets & 21\\
+Theorem~\ref{thm:even} & Farey cells and window assembly & 23\\
+Theorem~\ref{thm:local} & Interval and residue localization & 16\\
+Theorem~\ref{thm:diagonal} & Shared cofactor, paths, and counterexamples & 14\\
+\noalign{\vskip 3pt}
+\hline
+\noalign{\vskip 3pt}
+Total & & 107\\
+\noalign{\vskip 3pt}
+\hline
+\end{tabular}
+\end{center}
+
+Compilation checks the 15 private auxiliary lemmas.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\nolinkurl{conj_e} & \nolinkurl{intervalIntegral_mode}\\
+\nolinkurl{ternary_character_integral} & \nolinkurl{sum_triple_coefficient}\\
+\nolinkurl{parity_sign_one} & \nolinkurl{parity_sign_prime}\\
+\nolinkurl{roughCoeff_half_power} & \nolinkurl{card_pairs_remainder_one}\\
+\nolinkurl{divide_by_transition_coefficient} & \nolinkurl{unsifted_major_relative_budget}\\
+\nolinkurl{localAP_mem} & \nolinkurl{dvd_of_residue}\\
+\nolinkurl{local_norm_le_bv} & \nolinkurl{norm_roughCoeff_le_one}\\
+\nolinkurl{mangoldt_dvd_prime_power} &
+\end{tabular}
+\end{center}
+
+The checked results include the box exponent comparisons and finite
+Parseval and convolution identities, circle orthogonality in interval
+integrals and the ternary coefficient count, Bonferroni, Dickman
+transition, and unsifted limit budgets, real-window counting and
+exceptional-set limits, Farey width and squarefree Ramanujan
+identities, and finite congruence, support, and bounded-variation
+arguments. They also include effective-step divisibility, the
+localized raw square, path propagation with shared labels, and the
+two explicit counterexamples. The inequalities and limits that
+consume analytic estimates take those estimates as explicit
+hypotheses on the data used. The analytic inputs are supplied by
+the text and references. They include the Dirichlet GRH character
+estimates, contour shifts, prime exponential-sum and local
+mean-square estimates, signed sifted means, and the analytic
+determinant and history-operator estimates used for localization.
+
+From the \texttt{lean/} directory, run
+{\footnotesize
+\begin{verbatim}
+lake env lean --version
+lake build +FareyGoldbach.MidscaleLocalizedParity:olean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ5Audit.lean
+\end{verbatim}
+}
+The last command reports the transitive axiom dependencies of each
+listed public theorem. Each reported set is a subset of
+\[
+ \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+\]
+
+\begin{thebibliography}{7}
+\raggedright
+
+\bibitem{BakerHarman}
+R. C. Baker and G. Harman,
+\emph{Exponential sums formed with the M\"obius function},
+J. London Math. Soc. (2) \textbf{43} (1991), no.~2, 193--198.
+\href{https://doi.org/10.1112/jlms/s2-43.2.193}{doi:10.1112/jlms/s2-43.2.193}.
+
+\bibitem{Harm}
+M. Harm, \emph{On the Goldbach problem with restricted primes},
+preprint, 2026. \href{https://arxiv.org/abs/2605.19566v1}{arXiv:2605.19566v1}.
+
+\bibitem{KaczorowskiPerelliPintz}
+J. Kaczorowski, A. Perelli, and J. Pintz,
+\emph{A note on the exceptional set for Goldbach's problem in short intervals},
+Monatsh. Math. \textbf{116} (1993), no.~3--4, 275--282,
+\href{https://doi.org/10.1007/BF01301533}{doi:10.1007/BF01301533}.
+Corrigendum, Monatsh. Math. \textbf{119} (1995), no.~3, 215--216,
+\href{https://doi.org/10.1007/BF01293671}{doi:10.1007/BF01293671}.
+
+\bibitem{KandhilLanguascoMoree}
+N. Kandhil, A. Languasco, and P. Moree,
+\emph{Pair correlation of zeros of Dirichlet \(L\)-functions: a possible
+path towards the conjectures of Chowla, Elliott--Halberstam and Montgomery},
+Math. Ann. \textbf{394} (2026), Paper No.~43.
+\href{https://doi.org/10.1007/s00208-026-03383-y}{doi:10.1007/s00208-026-03383-y}.
+
+\bibitem{LachandTenenbaum15}
+A. Lachand and G. Tenenbaum,
+\emph{Note sur les valeurs moyennes cribl\'ees de certaines fonctions arithm\'etiques},
+Q. J. Math. \textbf{66} (2015), no.~1, 245--250.
+\href{https://doi.org/10.1093/qmath/hau026}{doi:10.1093/qmath/hau026}.
+
+\bibitem{LanguascoPerelli96}
+A. Languasco and A. Perelli,
+\emph{A pair correlation hypothesis and the exceptional set in Goldbach's problem},
+Mathematika \textbf{43} (1996), no.~2, 349--361.
+\href{https://doi.org/10.1112/S0025579300011827}{doi:10.1112/S0025579300011827}.
+
+\bibitem{Lin4}
+KenRui Lin,
+\emph{Quantitative Reflected Binary Chowla, Prime--M\"obius Correlations,
+and Rough Parity},
+version \texttt{v3.0.0-route-ghi}, November 29, 2026.
+\url{https://doi.org/10.5281/zenodo.24635814}.
+
+\end{thebibliography}
+\end{document}
