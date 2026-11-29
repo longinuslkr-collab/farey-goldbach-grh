@@ -6,7 +6,45 @@
 
 **Author:** KenRui Lin (Independent Researcher, Guangzhou, China — `longinuslkr@gmail.com`)
 
-This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, reflected Möbius/prime/Liouville correlations, parity-resolved Dirichlet $L$-function ratios and single-piece Möbius twisted second moments at prime moduli, and one-sided prime marking for binary Goldbach. The `route-l` (`v6.0.0`) release extends `route-k` (`v5.0.0`), `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with three further preprints and three additional Lean 4.36.0 modules (**73** newly audited public theorems under `--trust=0`, bringing the cumulative audited extension suite to **875** public theorems / **980** declarations across 10 audit files).
+This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, reflected Möbius/prime/Liouville correlations, parity-resolved Dirichlet $L$-function ratios and single-piece Möbius twisted second moments at prime moduli, one-sided prime marking for binary Goldbach, and mod-$p^2$ seesaw short-support contraction at $N=2p$. The `route-m` (`v7.0.0`) release extends `route-l` (`v6.0.0`), `route-k` (`v5.0.0`), `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with two further preprints and two additional Lean 4.36.0 modules (**352** newly audited explicit public theorems under `--trust=0`, pushing the cumulative audited extension suite past 1,000 to **1,227** explicit public theorems / **1,392** audited public declarations across 12 audit files).
+
+## Route M Preprints (`v7.0.0`)
+
+1. **Beyond the nine-eighths threshold for unconditional sharp-cutoff truncated Goldbach correlations** ([PDF](paper/Spectral3422_UnconditionalTruncatedGoldbach.pdf), [TeX](paper/Spectral3422_UnconditionalTruncatedGoldbach.tex), 25 pages). Unconditionally advances the maximum sharp-cutoff truncated Goldbach cutoff-product exponent $a+b$ past Paper 9's $9/8$ barrier to **$3422/3037 \approx 1.12677 = 9/8 + 43/24296$** across $\mathcal{D}_{3422/3037}=\{a+b>1,\; b<6/11,\; 5a+2b<4,\; 264a+713b<542\}$ (vertices $(5/11,6/11)$, $(421/726,6/11)$, $(1768/3037,1654/3037)$, $(2/3,1/3)$, LP certificate $a+b=\frac{449}{3037}(5a+2b)+\frac{3}{3037}(264a+713b)$, outer two-wall ceiling $62/55$). Replaces the low-level geometric length row with Paper 6's complete inverse spectral old-density row, splits the high-level integer-lift guard at $\ell_0=1/200$ via the corrected lift bound $R_O\le 3\ell+7a+9b-9p-S-V_d-\Delta_k\le -5089/607400$, establishes an exhaustive case-routing partition across all equality boundaries, and introduces a parent-dependent weight-2 switch $h_*\in(h_-,h_+)$ yielding uniform nonzero-frequency power saving $O_{f_0,\eta,\varepsilon}(N^{1-\eta+\varepsilon})$ (and the same full error under RH) along the entire contracted frontier $P_1P_2$.
+2. **Short-Support Seesaw Contraction Modulo $p^2$, Global Theta-Period Extraction, and a Sharp $p^1$ Inversion Obstruction at $N=2p$** ([PDF](paper/ModP2SeesawContraction_Prime.pdf), [TeX](paper/ModP2SeesawContraction_Prime.tex), 15 pages). For any odd prime $p$, $m=p^2$, and $N=p\nu$ ($\nu\in\mathbb{F}_p^\times$), proves that the finite-ring seesaw slot operator $T=C^*\mathcal{F}C$ splits orthogonally into a high-digit block $T_{\rm hi}$ equal to $p^{-1}$ times an explicit unitary permutation (singular value $p^{-1}$, inverse singular value $p$) and a zero-digit block $T_0$ controlled by Katz Theorem 4.1.1 ($\beta_{p,\nu}\le 2p^{-1/2}$), yielding $\|P_{I_2}TP_{I_1}\|\le p^{-1}+2\sqrt{L(I_1)L(I_2)}\,p^{-3/2}$ ($p^{-1}+2p^{-3/2}$ on odd short support $I_{\rm odd}$ and an elementary $3/p$ bound). Establishes the exact high-frequency mass identity ($1-1/p$ on $I_{\rm odd}$, with $p=5$ the unique deviation for full short-support $\Lambda(M)\Lambda(2p-M)$) and norm-preserving primitive root-unipotent projections $C^*U_bC=\phi^{-1}\Pi_{\rm hi}$ (plus exact $1/\phi, 1/(p-1)$ eigenvalues at $v_p(b)=1$), lifts both the arithmetic Goldbach form $\langle v,a\rangle$ and Weyl pairing $\langle v,T_o a\rangle$ into zero-tail global adelic theta periods at $N=2p$, and proves a sharp $p^1$ arbitrary-input inversion obstruction isolating the centered discrepancy $G(2p)-2p\mathfrak{S}(2p)=\Delta_p+\langle v,T_o a\rangle$ ($|\langle v,T_o a\rangle|=O(\log p)$).
+
+### Route M Formal Verification Scope (352 Explicit Public Theorems / 412 Audited Declarations)
+
+Both Route M modules are imported by [FareyGoldbach.lean](lean/FareyGoldbach.lean) (`lake build +FareyGoldbach:olean`: 19,366 jobs, exit code 0) alongside all earlier formalizations.
+
+| Module | Explicit public theorems | Frozen `route-m` commit | Kernel-checked content |
+| :--- | ---: | :--- | :--- |
+| [Spectral3422](lean/FareyGoldbach/Spectral3422.lean) | 123 | [`2477b81`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/2477b81280d0fa387aeb0ed6701ac3285de12b2c) | 4-vertex geometry, 6-vertex directed union, symmetric increment, LP bound `3422/3037`, `+43/24296`, `62/55` outer ceiling, and `IsLUB` (`42`), ten-variable ledger, low-level & high-level small-lift `-5089/607400` replacements, `5/88` non-unit margins, and `7/11` spacing (`36`), 17-row four-vertex table and exhaustive Proposition 5.1 routing with all equalities (`12`), and corner contraction, parent-dependent weight-2 switch, inward `P_1P_2` strip `-4\eta`, and padding absorption (`33`) (+ 20 private helpers; 456 total theorem constants audited). |
+| [ModP2Seesaw](lean/FareyGoldbach/ModP2Seesaw.lean) | 229 | [`2b23fad`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/2b23fad611bada81b75d9f22dc1bdf92f706e7b8) | End-to-end concrete finite-ring seesaw operator `T = C^* F C`: unit-slot orthonormality, double Kloosterman kernel, mod-$p^2$ stationary phase and root lift, orthogonal block split `T = T_hi + T_0`, `(p-1)^2`-dim high-digit `p^{-1}` scaled unitary & `p` two-sided inverse, square-class even convolution, short-support compression from explicit `KatzEvenKloostermanBound` alone & unconditional elementary `3/p` bound, high-frequency mass identity & `p=5` criterion, concrete primitive root-unipotent `C^* U_b C = \phi^{-1}\Pi_{\rm hi}`, norm-preserving direct sum & pairing, `v_p(b)=1` eigenvalues `1/\phi, 1/(p-1)`, and sharp rank-nullity inversion lower bound & high-frequency exact inversion (+ 56 private helpers; 289 audited public theorem declarations). |
+
+[RouteM13Audit.lean](lean/tests/RouteM13Audit.lean) (123 explicit public / 456 theorem constants) and [RouteM14Audit.lean](lean/tests/RouteM14Audit.lean) (229 explicit public / 289 audited public theorem declarations + 24 explicit `#print axioms`) verify the transitive axiom dependencies of all Route M theorems with `-DwarningAsError=true --trust=0`; every reported set is a subset of `propext`, `Classical.choice`, and `Quot.sound` (zero `sorryAx`, zero custom axioms).
+
+```powershell
+cd lean
+$env:LEAN_NUM_THREADS="3"
+lake build FareyGoldbach
+lake env lean -DwarningAsError=true --trust=0 tests/RouteM13Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteM14Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteL10Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteL11Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteL12Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK7Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK8Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK9Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ49Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ5Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteGHIAudit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteFAudit.lean
+```
+
+See [ROUTE_M_SUMMARY.md](notes/ROUTE_M_SUMMARY.md) for the Route M summary and links to the proof drafts.
+
+---
 
 ## Route L Preprints (`v6.0.0`)
 
@@ -273,7 +311,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 tectonic main.tex
 ```
 
-The Route F, Route GHI, Route J, Route K, and Route L preprints use inline bibliographies. From `paper/`, compile them with:
+The Route F, Route GHI, Route J, Route K, Route L, and Route M preprints use inline bibliographies. From `paper/`, compile them with:
 
 ```bash
 tectonic Target3B_TrilinearKloostermanMoebius.tex
@@ -288,6 +326,8 @@ tectonic SpectralNineEighths_UnconditionalTruncatedGoldbach.tex
 tectonic HyperbolicDirichletRatios_GRH.tex
 tectonic SinglePieceMoebiusTwistedMoment_Prime.tex
 tectonic OneSidedPrimeMarking_BinaryGoldbach.tex
+tectonic Spectral3422_UnconditionalTruncatedGoldbach.tex
+tectonic ModP2SeesawContraction_Prime.tex
 ```
 
 ---
