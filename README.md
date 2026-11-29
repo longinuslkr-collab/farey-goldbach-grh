@@ -6,7 +6,42 @@
 
 **Author:** KenRui Lin (Independent Researcher, Guangzhou, China — `longinuslkr@gmail.com`)
 
-This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, and reflected Möbius/prime/Liouville correlations. The `route-j` (`v4.0.0`) release extends `route-ghi` (`v3.0.0`) and `route-f` (`v2.0.0`) with two further preprints and two additional Lean 4.36.0 modules (**161** audited public theorems under `--trust=0`, bringing the cumulative audited extension suite to **411** declarations).
+This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, and reflected Möbius/prime/Liouville correlations. The `route-k` (`v5.0.0`) release extends `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with three further preprints and three additional Lean 4.36.0 modules (**391** newly audited public theorems under `--trust=0`, bringing the cumulative audited extension suite to **802** declarations).
+
+## Route K Preprints (`v5.0.0`)
+
+1. **Asymmetric Binary Goldbach with a Logarithmically Small Prime** ([PDF](paper/AsymmetricBinaryGoldbach_SmallPrime.pdf), [TeX](paper/AsymmetricBinaryGoldbach_SmallPrime.tex), 33 pages). Assuming Dirichlet GRH, proves the Hardy–Littlewood asymptotic $R_M(N) = M\mathfrak{S}_2(N) + o(M)$ on a single density-one set of even targets in $[X,2X]$, simultaneously for all $M_0 \le M \le X$ whenever $M_0/((\log X)^2(\log\log X)^4)\to\infty$, together with the uniform fixed-cutoff exceptional-set bound $E_M(X)\ll_C X(\log X)(\log(2M))^2/\sqrt{M}$ ($L^2\ell^C \le M \le X$, $C>4$). Establishes two sufficient regions for prescribed output windows $[X,X+H]$ (including polylogarithmic $H$ just above $(\log X)^6$ alongside partner cutoff $M$ near $\sqrt{X}$ times explicit log factors, and an unconditional consecutive-prime-gap obstruction), deduces a zero-exception pointwise ternary Goldbach asymptotic with $p_1 \le H$, $p_2 \le M$ ($1\le H\le N/4$, $M\le N-H$) down to $H/((\log N)^6(\log\log N)^2)\to\infty$ and $M/(\sqrt{N}\log N(\log\log N)^2)\to\infty$, and gives a separate unconditional zero-density proof for $X^{2/15+\varepsilon}\le M\le X$.
+2. **Extremely Asymmetric Binary Goldbach in Arithmetic Progressions** ([PDF](paper/APAsymmetricBinaryGoldbach_SmallPrime.pdf), [TeX](paper/APAsymmetricBinaryGoldbach_SmallPrime.tex), 19 pages). Assuming Dirichlet GRH, proves a simultaneous density-one Hardy–Littlewood asymptotic for labelled prime pairs $N=p+p'$ with $p\le M$, $p\equiv b_1\pmod r$, and $p'\equiv b_2\pmod r$ for arbitrary composite moduli $r\ge 1$ and arbitrary reduced residue classes $b_1, b_2 \bmod r$ (with exact local factor $1$ at $p=2$ for even $r$ and $2$ for odd $r$). Establishes a three-term progression-coordinate mean-square bound, uniform fixed-cutoff exceptional-set estimates $E_{M,r}(X;b_1,b_2)\ll (X/r)\min\{1,F(M)\}$, and three explicit ranges: $M_0\gg_\omega r^3(\log X)^2(\log\log X)^4$ for $r\asymp (\log X)^B$, $M_0\gg_\omega r^3(\log X)^6$ for $r\asymp X^\theta$ ($0<\theta<1/3$), and $r(\varphi(r)/r)^2(\log X)^2/X^{1/3}\to 0$ at $M_0\asymp X$.
+3. **The nine-eighths threshold for unconditional sharp-cutoff truncated Goldbach correlations** ([PDF](paper/SpectralNineEighths_UnconditionalTruncatedGoldbach.pdf), [TeX](paper/SpectralNineEighths_UnconditionalTruncatedGoldbach.tex), 25 pages). Advances the maximum unconditional sharp-cutoff truncated Goldbach product exponent $a+b$ from $46/41$ (Route GHI / Route J) to **$9/8$** (a strict increment of $1/328$) throughout $\mathcal{D}_{9/8}=\{1<a+b<9/8,\; b<6/11,\; 5a+2b<4\}$ and its reflection, expanding the directed outer boundary to six exact vertices $(2/5,3/5)$, $(5/9,5/9)$, $(25/44,6/11)$, $(51/88,6/11)$, $(7/12,13/24)$, $(2/3,1/3)$. Achieves the uniform nonzero-frequency power saving $O_{f_0,\eta,\varepsilon}(N^{1-\eta+\varepsilon})$ (and the same full error under RH, uniformly in $\theta$) along the entire contracted $9/8$ edge $a=9/8-\theta-\eta$, $b=\theta-\eta$ ($13/24\le\theta\le 6/11$, $0<\eta\le 10^{-5}$) by combining signed full-conductor root-number folding, prime-local CRT residue-graph Parseval bounds, weight-2 reverse Kuznetsov/Petersson splicing at $h_*=39/880$, and low-level zero-axis absorption.
+
+### Route K Formal Verification Scope (391 Audited Public Theorems)
+
+All three Route K modules are imported by [FareyGoldbach.lean](lean/FareyGoldbach.lean) alongside the original formalization, Route F, Route GHI, and Route J modules.
+
+| Module | Audited public theorems | Frozen `route-k` commit | Kernel-checked content |
+| :--- | ---: | :--- | :--- |
+| [AsymmetricGoldbach](lean/FareyGoldbach/AsymmetricGoldbach.lean) | 44 | [`2a5fbd2`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/2a5fbd23556d19477fcd843189998fab88797074) | Major/minor arc geometry and global budget (`9`), sharp bracketing and geometric-grid common exceptional set (`5`), Ramanujan/Euler/discrete-model/window-tail identities (`10`), 2D phase diagram, prime-gap obstruction, and ternary Corollary 2.2 reductions (`12`), and classical `2/15` density margin + Theorems 1–3 assembly (`8`) (+ 130 private helpers). |
+| [APAsymmetricGoldbach](lean/FareyGoldbach/APAsymmetricGoldbach.lean) | 165 | [`7bf05d8`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/7bf05d88a65c35c62c59352c2b83e1fd892eaaf3) | Progression coordinates, compatible targets, and prime powers (`26`), character projection and numerator orthogonality (`30`), coprime singular series, local factors at $2$, and square-mean tails (`11`), lattice kernels, arc completion, three-row budgets, and grid interpolation (`67`), and fixed-cutoff bounds, simultaneous density-one asymptotics, and Corollary 2's three modulus ranges via `Paper8AnalyticInputs` (`31`) (+ 163 private helpers). |
+| [SpectralNineEighths](lean/FareyGoldbach/SpectralNineEighths.lean) | 182 | [`9d13ce6`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/9d13ce6a60f4d03f2767a95c2c801a5bb330d628) | Exact ten-variable normalization, primitive rows, and corners (`50`), endpoint padding and exact-representative transport (`16`), prime-local exponent bounds and bipartite non-negative-population Cauchy–Schwarz (`16`), directed/reflected 4- and 6-vertex geometry, `46/41 < 9/8` (`+1/328`), and `IsLUB = 9/8` (`45`), sub-block contraction, weight-2 splicing at $h_*=39/880$, and uniform $\sigma=\eta$ saving (`40`), and supporting finite arithmetic (`15`) (+ 42 private helpers; 287 audited public declarations in total). |
+
+[RouteK7Audit.lean](lean/tests/RouteK7Audit.lean) (44 theorems), [RouteK8Audit.lean](lean/tests/RouteK8Audit.lean) (165 theorems), and [RouteK9Audit.lean](lean/tests/RouteK9Audit.lean) (182 theorems / 287 public declarations) verify the transitive axiom dependencies of all **391** Route K public theorems with `-DwarningAsError=true --trust=0`; every reported set is a subset of `propext`, `Classical.choice`, and `Quot.sound` (zero `sorryAx`, zero custom axioms).
+
+```powershell
+cd lean
+$env:LEAN_NUM_THREADS="3"
+lake build FareyGoldbach
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK7Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK8Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK9Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ49Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ5Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteGHIAudit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteFAudit.lean
+```
+
+See [ROUTE_K_SUMMARY.md](notes/ROUTE_K_SUMMARY.md) for the Route K summary and links to the proof drafts.
+
+---
 
 ## Route J Preprints (`v4.0.0`)
 
@@ -200,7 +235,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 tectonic main.tex
 ```
 
-The Route F, Route GHI, and Route J preprints use inline bibliographies. From `paper/`, compile them with:
+The Route F, Route GHI, Route J, and Route K preprints use inline bibliographies. From `paper/`, compile them with:
 
 ```bash
 tectonic Target3B_TrilinearKloostermanMoebius.tex
@@ -209,6 +244,9 @@ tectonic SpectralFiveElevenths_UnconditionalTruncatedGoldbach.tex
 tectonic QuantitativeReflectedChowla_RoughPrimeParity.tex
 tectonic SpectralFourNinths_UnconditionalTruncatedGoldbach.tex
 tectonic MidscaleSharpBox_LocalizedRoughParity_GRH.tex
+tectonic AsymmetricBinaryGoldbach_SmallPrime.tex
+tectonic APAsymmetricBinaryGoldbach_SmallPrime.tex
+tectonic SpectralNineEighths_UnconditionalTruncatedGoldbach.tex
 ```
 
 ---

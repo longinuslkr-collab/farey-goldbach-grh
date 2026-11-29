@@ -1,0 +1,1306 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\ifdefined\XeTeXrevision
+  \DeclareFontFamily{TU}{paperlmtt}{}
+  \DeclareFontShape{TU}{paperlmtt}{m}{n}
+    {<->\UnicodeFontFile{lmmono10-regular}{}}{}
+  \renewcommand{\ttdefault}{paperlmtt}
+\fi
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdftitle={Extremely Asymmetric Binary Goldbach in Arithmetic Progressions},
+  pdfauthor={KenRui Lin},pdfdisplaydoctitle=true}
+\counterwithout{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title[Asymmetric binary Goldbach in progressions]
+  {Extremely Asymmetric Binary Goldbach in Arithmetic Progressions}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\subjclass[2020]{Primary 11P32. Secondary 11N13, 11P55, 11M26}
+\keywords{Binary Goldbach problem, primes in arithmetic progressions,
+  exceptional sets, singular series, Dirichlet GRH, Lean 4}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Assuming Dirichlet GRH, we prove a Hardy--Littlewood asymptotic for
+labelled representations \(N=p+p'\) with \(p\le M\),
+\(p\equiv b_1\pmod r\), and \(p'\equiv b_2\pmod r\). The modulus is
+fixed in each average and may vary with \(X\). Both reduced classes
+are arbitrary. We give a three-term mean-square bound in progression
+coordinates and an explicit fixed-cutoff bound for the number of
+compatible even targets without a representation. A single density-one
+set supports all cutoffs from a common lower endpoint to \(X\).
+The lower endpoint can exceed
+\(r^3(\log X)^2(\log\log X)^4\) for polylogarithmic \(r\), or
+\(r^3(\log X)^6\) for power-sized \(r\), by an arbitrarily slowly
+diverging factor. The local factor at \(2\) is \(1\) for even \(r\)
+and \(2\) for odd \(r\).
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Write \(e(t)=\exp(2\pi it)\), and give
+\(\mathbb T=\mathbb R/\mathbb Z\) Haar measure of mass one. Put
+\(L=\log X\) and \(\ell=\log L\), and take \(X\) sufficiently large.
+Throughout, \(r\ge 1\) is an integer, and \(1\le b_i\le r\) with
+\((b_i,r)=1\) represent the prescribed classes. In particular, \(b_i=1\)
+when \(r=1\). Define
+\[
+  \mathcal N=\{N\in[X,2X]\cap 2\mathbb Z:
+     N\equiv b_1+b_2\pmod r\}.
+\]
+For real cutoffs \(M\) put
+\begin{align*}
+  R_{M,r}(N;b_1,b_2)
+   &=\sum_{\substack{p+p'=N,\ p\le M\\
+        p\equiv b_1\;(\bmod r),\ p'\equiv b_2\;(\bmod r)}}
+        (\log p)(\log p'),\\
+  E_{M,r}(X;b_1,b_2)
+   &=\#\{N\in\mathcal N:R_{M,r}(N;b_1,b_2)=0\}.
+\end{align*}
+The primes are labelled. The compatible targets occupy one class
+modulo \([2,r]\), the least common multiple of \(2\) and \(r\), since
+\(b_1+b_2\) is even when \(2\mid r\). Hence
+\(\#\mathcal N=X/[2,r]+O(1)\).
+
+For the Ramanujan sum \(c_q(n)=\sum_{a\bmod q}^{*}e(an/q)\), the
+star denotes reduced residues and includes the single residue modulo
+\(1\). Write
+\[
+  S_Q(N)=\sum_{\substack{q\le Q\\(q,r)=1}}
+     \frac{\mu(q)^2c_q(N)}{\varphi(q)^2},\qquad
+  S(N)=\mathfrak S_{2,r}(N)=\lim_{Q\to\infty}S_Q(N).
+\]
+We use the following normalizations:
+\[
+ \begin{gathered}
+  m=M/r,\qquad \rho=\varphi(r)/r,\qquad
+  A_M=\frac{Mr}{\varphi(r)^2}=\frac{m}{\rho^2},\\
+  T=\log(2rM),\qquad F(M)=\rho^3\frac{r^{3/2}LT^2}{\sqrt M}.
+ \end{gathered}
+\]
+The three terms in the mean-square budget are
+\begin{equation}\label{eq:budget}
+ \mathcal B(M,Q)=
+   \frac{\varphi(r)^2L^2\log(2Q)}{M}
+   + F(M) + \rho\,\frac{L(\log\log(3Q))^2}{Q^2}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Assuming Dirichlet GRH, the following assertions hold uniformly in
+the two reduced classes, for moduli of either parity, including
+composite moduli.
+\begin{enumerate}
+\item Suppose \(1\le M_0\le X\), \(r\le X^{2/5}\), and
+\(F(M_0)\to0\). There exist \(\epsilon_X\to0\) and
+\(\mathcal E_X\subseteq\mathcal N\) with
+\(\#\mathcal E_X=o(X/r)\) such that
+\begin{equation}\label{eq:simultaneous}
+ \begin{gathered}
+ \left|R_{M,r}(N;b_1,b_2)-A_M S(N)\right|\le\epsilon_X A_M\\
+ (N\in\mathcal N\setminus\mathcal E_X,\ M_0\le M\le X).
+ \end{gathered}
+\end{equation}
+The condition \(r\le X^{2/5}\) follows eventually from \(F(M_0)\to0\).
+
+\item Fix the interior bump once and for all as in
+Section~\ref{sec:fixed-cutoff}, and take a sufficiently small absolute
+constant \(c_0>0\). For \(1\le r\le X^{2/5}\), \(1\le M\le X\),
+\(K=\lfloor\sqrt m\rfloor\), and
+\(Q=\lfloor c_0K\rfloor\ge2\),
+\begin{subequations}
+\begin{equation}\label{eq:exceptions-rows}
+ E_{M,r}(X;b_1,b_2)\ll
+ \frac Xr\left(\mathcal B(M,Q)+Q^{-1}+\frac{rL^2}{X}\right).
+\end{equation}
+Uniformly for \(1\le r\le X\) and \(1\le M\le X\),
+\begin{equation}\label{eq:exceptions-compact}
+ E_{M,r}(X;b_1,b_2)\ll \frac Xr\min\{1,F(M)\}.
+\end{equation}
+\end{subequations}
+In particular,
+\(E_{M,r}(X;b_1,b_2)\ll (X/r)F(M)+L^2\) in the range of
+\eqref{eq:exceptions-compact}. The count is always at most
+\(\#\mathcal N\) and equals \(\#\mathcal N\) if \(1\le M<2\).
+
+\item Fix a smooth weight \(w\) from Section~\ref{sec:short},
+either a fixed-width bracket or the interior bump. Let \(1\le M\le X\),
+\(K=\lfloor\sqrt m\rfloor\), and \(2\le Q\le K\). The Fourier
+product residual satisfies
+\begin{equation}\label{eq:mean-square}
+ \|\mathcal R_w\|_2^2\ll_w \frac Xr A_M^2\,\mathcal B(M,Q)
+\end{equation}
+uniformly for \(r\le X^{2/5}\).
+The absolute singular-series tail has squared mean
+\(O(Q^{-1}+rL^2/X)\) with denominator \(X/r\), independently of GRH.
+\end{enumerate}
+\end{theorem}
+
+\begin{samepage}
+\begin{corollary}\label{cor:ranges}
+Assuming Dirichlet GRH, each of the following conditions with
+\(M_0\le X\) is sufficient for \eqref{eq:simultaneous}.
+We write \(U\gg_\omega V\) for \(U/V\to\infty\).
+\begin{enumerate}
+\item For \(r\asymp L^B\) with fixed \(B>0\), take
+\(M_0\gg_\omega r^3L^2\ell^4\).
+\item For \(r\asymp X^\theta\) with fixed \(0<\theta<1/3\), take
+\(M_0\gg_\omega r^3L^6\). In particular,
+\(M_0=X^{3\theta+\varepsilon}\) works for \(0<\varepsilon<1-3\theta\).
+\item For \(M_0\asymp X\), the refined condition is
+\[
+ r\left(\frac{\varphi(r)}{r}\right)^2=o(X^{1/3}/L^2).
+\]
+It includes \(r=o(X^{1/3}/L^2)\) and every
+\(r\le X^{1/3-\varepsilon}\) with fixed \(\varepsilon>0\).
+Section~\ref{sec:three-ranges} derives \(r\le X^{2/5}\) from this
+condition for sufficiently large \(X\).
+\end{enumerate}
+\end{corollary}
+\end{samepage}
+
+Here Dirichlet GRH asserts that every nontrivial zero of every
+primitive Dirichlet \(L\)-function, including the conductor-one
+zeta function, has real part \(1/2\). On 20 November 2026 Levent
+Alp\"oge released a Lean~4 proof of RH and Dirichlet GRH developed
+with Claude \cite{Alpoge}. The community repository records the
+canonical statements \cite{LeanGRH}. Andrew Sutherland documents
+an independent source rebuild with Lean~4.33.1 that reproduced
+the published export. The same record documents separate default
+and paranoid kernel checks of the export with Lean~4.36.0 and
+Comparator verification under Lean~4.36.0 against the canonical
+challenge, including statement matching and the axiom check
+\cite{Sutherland}. We state
+GRH as a hypothesis to display the dependence of the analytic
+argument. In classical mathematics the verified Dirichlet
+statement discharges this hypothesis. Appendix~\ref{sec:lean}
+describes the scope of this article's kernel certificate and
+specifies its analytic inputs.
+
+\section{Arithmetic normalizations}\label{sec:arithmetic}
+
+We use the elementary estimates
+\begin{equation}\label{s2:elementary}
+\begin{gathered}
+ \sum_{n\le U}\left(\frac{n}{\varphi(n)}\right)^2\ll U,\qquad
+ \sum_{q\le Q}\frac{q}{\varphi(q)^2}\ll\log(2Q),\\
+ \sum_{n>u}\varphi(n)^{-2}\ll(1+u)^{-1},\qquad
+ \sum_{d\ge1}\frac{1}{\sqrt d\,\varphi(d)}<\infty .
+\end{gathered}
+\end{equation}
+For the first, expand \((n/\varphi(n))^2=\sum_{d\mid n}g(d)\), where
+\(g\) is multiplicative, is supported on squarefree integers, and satisfies
+\(g(p)=(1-1/p)^{-2}-1=O(1/p)\). The Euler product for
+\(\sum_{d\ge1}g(d)/d\) is finite. Partial summation gives the other
+three estimates, using \(n/\varphi(n)\le(n/\varphi(n))^2\) in the last.
+We also use \(n/\varphi(n)\ll\log\log(3n)\). Split the prime factors at
+\(\log(3n)\) and apply Mertens' product below this cutoff. Above the cutoff,
+\(\sum_{p\mid n}\log p\le\log n\) bounds the sum of the remaining
+reciprocals by \(O(1)\). These estimates include \(n=1\).
+
+\subsection{Character coefficients}\label{sec:characters}
+
+Put \(d=rq\), \(g_0=(r,q)\), \(l_0=[r,q]\), and
+\(G=(\mathbb Z/d\mathbb Z)^\times\). For any numerator \(a\bmod q\), define
+\begin{equation}\label{s2:character}
+ C_{b,\chi}(a)=\frac{1}{\varphi(d)}
+ \sum_{\substack{u\in G\\u\equiv b\bmod r}}
+ e\!\left(\frac{a(u-b)}{rq}\right)\overline{\chi(u)} .
+\end{equation}
+The exponent uses the integer coordinate \((u-b)/r\bmod q\) on this coset,
+so it is independent of the representative of \(u\). Character inversion
+expands the product of the coset indicator and its phase on \(G\).
+The reduction \(G\to(\mathbb Z/r\mathbb Z)^\times\) is onto by lifting
+at each prime power and using the Chinese remainder theorem. Thus
+Parseval with normalized counting measure gives
+\(\sum_\chi |C_{b,\chi}(a)|^2=1/\varphi(r)\).
+
+The elements \(1+j l_0\bmod rq\), \(j\bmod g_0\), form a subgroup
+\(H_0\) of order \(g_0\). They are units because every prime of \(rq\)
+divides \(l_0\), and multiplication adds \(j\) because \(rq\mid l_0^2\).
+Multiplication of a coset element \(u\) by \(1+j l_0\) multiplies
+the phase in \eqref{s2:character} by \(e(abj/g_0)\), since
+\(rq\mid (u-b)l_0\). For reduced \(a\), \(ab\) is a unit modulo \(g_0\).
+Changing variables in \eqref{s2:character} forces every character
+with a nonzero coefficient to restrict to
+\(1+j l_0\mapsto e(abj/g_0)\). Dividing any member of this fiber by a
+fixed member identifies the fiber with the characters of \(G/H_0\).
+There are thus at most \(\varphi(d)/g_0\) supported characters, and
+Cauchy--Schwarz gives
+\[
+ \sum_\chi |C_{b,\chi}(a)|
+ \le \sqrt{\frac{\varphi(d)}{g_0\varphi(r)}}\le\sqrt{q/g_0}.
+\]
+For \((a,q)=1\), the same restriction forces the principal coefficient
+to vanish if \(g_0>1\). If \(g_0=1\), the coset is parametrized by
+\(v\in(\mathbb Z/q\mathbb Z)^\times\), and
+\((u-b)/r\equiv\bar r(v-b)\bmod q\), where \(r\bar r\equiv1\bmod q\).
+The reduced Ramanujan sum at \(a\bar r\) is \(\mu(q)\).
+Consequently the lattice pole coefficient for \((a,q)=1\) is
+\begin{equation}\label{s2:pole}
+ \kappa_b(a,q)=r C_{b,\chi_0}(a)=
+ \begin{cases}
+  \rho^{-1}\mu(q)\varphi(q)^{-1}e(-a\bar r b/q),&(q,r)=1,\\
+  0,&(q,r)>1,
+ \end{cases}
+ .
+\end{equation}
+When \(q=1\) all phases modulo \(1\) equal one.
+This is the shifted-coordinate form of the character bound
+in \cite{LinExceptional}.
+
+For arbitrary complex \(z_\chi\), complete the sum over \(a\bmod q\)
+before applying character orthogonality. The coordinate map on the coset
+injects into \(\mathbb Z/q\mathbb Z\), so
+\begin{equation}\label{s2:projection}
+\begin{aligned}
+ \sum_{a\bmod q}\left|\sum_\chi C_{b,\chi}(a)z_\chi\right|^2
+ &=\frac{q}{\varphi(d)^2}
+   \sum_{\substack{u\in G\\u\equiv b\bmod r}}
+       \left|\sum_\chi\overline{\chi(u)}z_\chi\right|^2\\
+ &\le\frac{q}{\varphi(d)}\sum_\chi|z_\chi|^2 .
+\end{aligned}
+\end{equation}
+Restricting to reduced \(a\) preserves the inequality. The bound is
+exactly the numerator projection factor \(q/\varphi(d)\).
+
+\subsection{Singular series and parity}
+
+For squarefree \(q=dk\) with \(d=(q,N)\), multiplicativity and the prime
+formula for \(c_p(N)\) give \(|c_q(N)|=\varphi(d)\). Define the
+nonnegative tail
+\[
+ U_Q(N)=\sum_{\substack{q>Q\\(q,r)=1}}
+ \frac{\mu(q)^2|c_q(N)|}{\varphi(q)^2}.
+\]
+Dropping the restrictions on \(k\) and using \eqref{s2:elementary} gives
+\[
+ U_Q(N)\ll
+ \sum_{\substack{d\mid N\\(d,r)=1}}\frac{1}{\varphi(d)}\min(1,d/Q).
+\]
+This proves absolute convergence for each \(N>0\).
+Expanding the square of this majorant, for each pair \(d,e\) the
+divisibility \([d,e]\mid N\) in the compatible progression leaves
+at most \(X/(r[d,e])+1\) terms by the Chinese remainder theorem.
+Imposing evenness can only reduce that count. The \(+1\) contribution
+is \(O(L^2)\) by \eqref{s2:elementary}. For the main contribution, use
+\(\min(1,d/Q)\min(1,e/Q)\le\sqrt{de}/Q\). Write \(d=ga\), \(e=gb\)
+with \((a,b)=1\). Then \(\sqrt{de}/[d,e]=1/\sqrt{ab}\) and
+\(\varphi(ga)\ge\varphi(g)\varphi(a)\). By \eqref{s2:elementary}, the
+resulting double sum after division by \(X/r\) is bounded by
+\[
+ \frac{C}{Q}\sum_{g\ge1}\frac{1}{\varphi(g)^2}
+ \left(\sum_{a\ge1}\frac{1}{\sqrt a\,\varphi(a)}\right)^2 .
+\]
+Thus
+\begin{equation}\label{s2:tail}
+\begin{gathered}
+ \frac{r}{X}\sum_{N\in\mathcal N} U_Q(N)^2\ll Q^{-1}+rL^2/X,\\
+ \frac{r}{X}\sum_{N\in\mathcal N} S(N)^2\ll 1+rL^2/X
+ \qquad (r\le X).
+\end{gathered}
+\end{equation}
+The second estimate follows by taking \(Q=1\) and accounting for the
+constant term \(q=1\). The coprimality condition on \(q\) is used before
+counting divisibilities. Equivalently, one can sum over all \(q\) by
+giving coefficient zero to those with \((q,r)>1\).
+
+In the absolutely convergent Euler product, a prime \(p\mid r\)
+contributes \(1\). If \(p\nmid r\), the factor is \(p/(p-1)\) when
+\(p\mid N\) and \(1-(p-1)^{-2}\) otherwise. At \(2\) the factor
+for even \(N\) is \(1\) when \(r\) is even and \(2\) when \(r\) is odd.
+The lattice gives the same factor. When \(2\mid r\), both prescribed
+classes contain only odd integers. When \(2\nmid r\), precisely one
+of the two parities of the short coordinate makes both summands odd
+at an even target. Each normalized prime density then carries a
+factor \(2\), giving the net factor \(2\). For either parity of \(r\),
+\begin{equation}\label{s2:lower}
+ S(N)\ge\prod_{p>2}\bigl(1-(p-1)^{-2}\bigr)
+ \ge\prod_{j=2}^{\infty}(1-j^{-2})=\tfrac12=:s_* .
+\end{equation}
+For odd \(r\) the same calculation gives \(S(N)\ge1\). We retain
+the prime \(2\) in the true-prime sums. If an even target has a
+representation involving \(2\), the other prime must be even
+and hence equal to \(2\), so the target is \(4\).
+
+\section{Analytic inputs under Dirichlet GRH}\label{sec:analytic}
+
+Write \(\varpi(n)=\mathbf 1_{\{n\text{ prime}\}}\log n\) and let
+\(\Lambda\) be the von Mangoldt function. Both vanish on nonpositive
+integers. We use the classical Dirichlet von Mangoldt explicit
+formulas in their smoothed Mellin and pointwise forms, and the
+unit-height zero count \(O(\log(2d(2+|v|)))\) for ordinates in
+\([v,v+1]\) of a primitive character of conductor \(d\), counted
+with multiplicity. The conductor-one function has its pole at \(1\).
+See the compact-test explicit formula in \cite{Helfgott} and the
+zero count and contour argument in \cite[\S\S3--5]{LinExceptional}.
+We derive the test-function, conductor, and arc ranges used here.
+
+\subsection{Short smooth stationary-phase estimate}\label{sec:short}
+
+Fix a smooth nondecreasing step \(h_*\) with values in \([0,1]\),
+zero on \((-\infty,0]\) and one on \([1,\infty)\). For
+\(0<\delta\le1/4\) and \(u\ge0\), set
+\[
+ w_-(u)=h_*\!\left(\frac{1-u}{\delta}\right),\qquad
+ w_+(u)=h_*\!\left(\frac{1+\delta-u}{\delta}\right).
+\]
+These weights bracket \(\mathbf 1_{[0,1]}\). We also fix once and
+for all a smooth bump \(0\le w\le1\) supported in \([1/4,3/4]\) with mass
+\(c_w=\int w>0\). Set \(D=1+\log(1/\delta)\), with \(\delta\) fixed
+for the bump. The weights have bounded supremum and first derivative
+in \(L^1\), and the second derivative has \(L^1\) norm at most
+\(C/\delta\). For \(f(x)=w(x/M)e^{-x/X}\) on \([0,\infty)\),
+the corresponding derivative norms are \(O(1)\) and
+\(O(1/(\delta M))\) when \(M\le X\).
+
+Let \(d_\chi\) be one for the principal character and zero otherwise.
+For the bracket family, suppose \(4\le M\le X\), \(1/M\le\delta\le1/4\),
+\(|v|\le1/2\), and \(\chi\bmod d\) with \(d\le M\). Then
+\begin{equation}\label{s3:short}
+\begin{split}
+ &\left|\sum_{n\ge1}\Lambda(n)\chi(n)f(n)e(vn)
+     -d_\chi\int_0^\infty f(x)e(vx)\,dx\right|\\
+ &\qquad\ll\sqrt M\log\bigl(2dM(1+M|v|)\bigr)
+              \bigl(\sqrt{1+M|v|}+D\bigr).
+\end{split}
+\end{equation}
+
+For a primitive character, take a fixed smooth cutoff \(0\le\eta_0\le1\)
+equal to zero for \(x\le2\) and one for \(x\ge3\). The part
+\(f(1-\eta_0)\) costs \(O(1)\) in the sum and pole integral. Apply a
+smooth dyadic partition to \(f\eta_0\), with pieces supported on
+\([Y/2,2Y]\), \(Y\le4M\). Such a partition can be formed from
+differences of a fixed cutoff at consecutive scales. At a zero
+\(1/2+i\gamma\), a piece contributes \(Y^{1/2+i\gamma}\) times an
+integral with phase \(\gamma\log u+2\pi vYu\) on \([1/2,2]\).
+Its amplitude has bounded supremum and first derivative in \(L^1\).
+Its second derivative has \(L^1\) norm \(O(1+\delta^{-1})\), since
+differentiating \(w(Yu/M)\) twice and changing variables gives a
+factor \(Y/M\) times the second derivative norm of \(w\).
+Derivatives of \(\eta_0(Yu)\) occur only when \(Y\asymp1\) and
+have bounded cost. The Mellin formula subtracts the zero terms
+from the pole integral. The negative-integer trivial zeros have
+total absolute contribution bounded by a constant times
+\(\sum_{j\ge1}\int_2^\infty x^{-j-1}\,dx=\sum_{j\ge1}2^{-j}/j\).
+A possible term at zero costs \(O(\log(2M))\), by integration
+with \(dx/x\), and is absorbed in \eqref{s3:short}.
+
+Put \(B=Y|v|\). If \(B\ge1\), the band
+\(\pi B/2\le|\gamma|\le8\pi B\) contains every possible stationary
+point. In this band the second derivative of the phase has one
+sign and size \(\gg B\). The second-derivative test followed by
+partial summation against the amplitude gives \(O(B^{-1/2})\)
+per zero. The number of zeros in the band is
+\(O((1+B)\log(2d(2+B)))\). For \(B<1\), take the band
+\(|\gamma|\le8\pi\) and use the absolute integral bound. Outside
+these bands the first derivative has magnitude
+\(\gg U=1+B+|\gamma|\), and its next two derivatives are \(O(U)\).
+One or two integrations by parts with vanishing endpoint terms
+give \(O(\min(U^{-1},\delta^{-1}U^{-2}))\). Grouping by unit
+height, the range \(U\le\delta^{-1}\) contributes at most
+\(C D\log(2d(2+B+\delta^{-1}))\). For the remaining range, the
+integral of \(\delta^{-1}U^{-2}\log(2d(2+U))\) from
+\(\max(1+B,\delta^{-1})\) to infinity obeys the same bound.
+Sum \(\sqrt Y\) and \(\sqrt{Y(1+Y|v|)}\) geometrically and use
+\(\delta^{-1}\le M\). This proves \eqref{s3:short} for primitive
+characters. Inducing a character changes the sum by at most
+\(C\omega(d)\log(2M)\), since each prime of \(d\) contributes
+at most \(O(\log(2M))\). This is absorbed using
+\(\omega(d)\ll\sqrt M\) for \(d\le M\).
+For fixed \(w\), the rescaled amplitudes have first and second
+derivative norms \(O_w(1)\). The twice-integrated bound on the
+nonstationary range then gives \eqref{s3:short} with \(D\) replaced
+by \(1\) and with \(\ll_w\), throughout \(4\le M\le X\) and
+independently of the width guard on the varying brackets.
+
+\subsection{Long damped mean square}\label{sec:damped}
+
+For \(d\le X\), \(1/(2X)\le\xi\le1/2\), and \(\chi\bmod d\),
+we prove
+\begin{equation}\label{s3:long}
+ \int_{-\xi}^{\xi}
+ \left|\sum_{n\ge1}\Lambda(n)\chi(n)e^{-n/X}e(vn)
+       -\frac{d_\chi}{X^{-1}-2\pi i v}\right|^2\,dv
+ \ll X\xi L^2.
+\end{equation}
+This is the Selberg--Gallagher bound in the conductor and bandwidth
+ranges used here. Goldston and Vaughan give primitive-character
+Selberg bounds in \cite[Lemma~2]{GoldstonVaughan}. The imprimitive
+nonprincipal case is treated in \cite[Lemma~2.4]{IkedaSuriajaya},
+with the exponentially damped moving sums used after Gallagher's
+inequality estimated in \cite[(2.22)]{IkedaSuriajaya}.
+The relation between arc width and character modulus used in
+\cite[(25) in \S5]{LanguascoPerelli} can fail here for modulus \(rq\).
+We derive the full indicated range, including conductor one.
+
+For a primitive character set
+\(G_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)-d_\chi x\) for \(x\ge0\),
+and zero otherwise. At noninteger \(x\ge2\) the pointwise explicit
+formula is a constant minus the symmetric zero sum
+\(\sum_\gamma x^{1/2+i\gamma}/(1/2+i\gamma)\) plus elementary
+trivial-zero terms. The constant cancels in differences. For
+\(y\ge x\ge2\), the difference of the trivial-zero terms is
+\(O(1+\log(y/x))\) by the possible logarithm at zero and the
+absolutely summable inverse powers.
+
+For a finite zero sum and \(p_j=\sum_{j\le\gamma<j+1}|z_\gamma|\),
+we have
+\begin{equation}\label{s3:zeros}
+ \int_Y^{3Y}\left|\sum_\gamma z_\gamma x^{i\gamma}\right|^2
+      \frac{dx}{x}\ll\sum_j p_j^2 .
+\end{equation}
+Majorize integration in \(\log(x/Y)\) by a fixed smooth compactly
+supported function. Its Fourier transform is
+\(O((1+|\gamma-\gamma'|)^{-2})\). Group by unit intervals and use
+\(2p_jp_k\le p_j^2+p_k^2\) with the summable kernel
+\(O((1+|j-k|)^{-2})\). The zero count implies that sums with
+coefficients \(1/(1/2+i\gamma)\) are Cauchy in local \(L^2\).
+Their limits agree almost everywhere with the classical pointwise
+formula taken at symmetric heights.
+
+For \(Y\ge2\) and \(1\le s\le Y\), split at \(U=Y/s\). The
+low-zero difference between \(x\) and \(x+s\) is the integral
+over \(0\le u\le s\) of
+\(\sum_{|\gamma|\le U}(x+u)^{-1/2+i\gamma}\).
+By \eqref{s3:zeros}, its integrand has squared \(L^2(dx)\) norm
+\(O((1+U)\log^2(2d(2+U)))\) on \([Y,2Y]\).
+Minkowski gives the factor \(s^2\) in squared norm.
+For the high zeros, bound both endpoints separately by
+\eqref{s3:zeros} with coefficients \(1/(1/2+i\gamma)\).
+Changing from \(dx/x\) and including \(\sqrt x\) costs \(O(Y^2)\)
+in squared norm. The sum of squared bin masses is
+\(O(\log^2(2d(2+U))/(1+U))\) by integration of
+\(t^{-2}\log^2(2dt)\). Thus
+\begin{equation}\label{s3:increment}
+ \int_Y^{2Y}|G_\chi(x+s)-G_\chi(x)|^2\,dx
+ \ll sY\log^2(2dY).
+\end{equation}
+Apply \eqref{s3:zeros} also to \(G_\chi(x)-G_\chi(x/2)\)
+on \([Y,2Y]\), \(Y\ge4\), using the coefficients
+\((1-2^{-1/2-i\gamma})/(1/2+i\gamma)\). Its \(L^2(dx)\)
+norm is \(O(Y\log(2dY))\). Telescope dyadically down to a
+bounded interval. On \([Y,2Y]\) the \(j\)-th increment has norm
+\(O(Y\,2^{-j/2}\log(2dY))\) by scaling \(dx\).
+Summing these norms and then summing the squared norms over
+dyadic \(Y\le V\) yields
+\[
+ \int_0^V|G_\chi(x)|^2\,dx\ll V^2\log^2(2d(V+2))\qquad(V\ge1).
+\]
+
+For \(1\le s\le X\) use the initial bound on
+\([-s,\max(2,s)]\) and \eqref{s3:increment} on successive dyadic
+intervals \([Y,2Y]\) beyond it. The sum
+\(\sum_Y Y e^{-2Y/X}\log^2(2dY)\) is \(O(X\log^2(2dX))\).
+Consequently
+\[
+ \int_{\mathbb R}e^{-2u/X}|G_\chi(u+s)-G_\chi(u)|^2\,du
+ \ll XsL^2.
+\]
+For \(0<s<1\), each window contains at most one integer. Its
+squared mass, integrated over windows containing \(n\), is
+\(O(s e^{-2n/X}\log^2(2n))\), and the continuous part costs
+\(O(s^2 X)\). Summing gives the same bound.
+
+Set \(h=(2\xi)^{-1}\in[1,X]\). Integration by parts gives the
+moving mass of the finite measure \(d\nu=e^{-x/X}\,dG_\chi\)
+on \((u,u+h]\) as
+\[
+\begin{split}
+ &e^{-(u+h)/X}\bigl(G_\chi(u+h)-G_\chi(u)\bigr)\\
+ &\quad+X^{-1}\int_0^h e^{-(u+s)/X}
+                \bigl(G_\chi(u+s)-G_\chi(u)\bigr)\,ds .
+\end{split}
+\]
+The preceding bound and Minkowski give squared norm \(O(XhL^2)\).
+By Plancherel, the moving mass has a Fourier multiplier of absolute
+value \(|\sin(\pi h v)/(\pi v)|\gg h\) on \([-\xi,\xi]\).
+This proves \eqref{s3:long} for primitive characters. For an
+imprimitive character, summing the exponentially damped powers
+of primes dividing \(d\) gives a correction \(O(\omega(d)L)\)
+uniformly in \(v\). Its squared integrated cost
+\(O(\xi\omega(d)^2L^2)\) is absorbed since
+\(d\le X\) and \(\omega(d)\ll\sqrt X\).
+
+\section{The product residual in progression coordinates}\label{sec:residual}
+
+Let \(n_b(k)=b+rk\) for \(k\ge0\), and for compatible \(N\) set
+\(k_N=(N-b_1-b_2)/r\), an integer. Use the true-prime sums
+\[
+\begin{aligned}
+ A_w(\alpha)&=\sum_{k\ge0}\varpi(n_{b_1}(k))w(n_{b_1}(k)/M)
+                        e^{-n_{b_1}(k)/X}e(k\alpha),\\
+ B(\alpha)&=\sum_{k\ge0}\varpi(n_{b_2}(k))
+                        e^{-n_{b_2}(k)/X}e(k\alpha).
+\end{aligned}
+\]
+Denote by \(V_w,V_\infty\) the respective series with \(\varpi\)
+deleted. The long series converge absolutely and uniformly.
+The Fourier coefficient
+\([A_w B]_{k_N}=\int_{\mathbb T}A_wB\,e(-k_N\alpha)\,d\alpha\)
+is exactly \(e^{-N/X}\) times the undamped weighted prime count
+\(R_w(N)\). Indeed, \(k+k'=k_N\) is equivalent to
+\(n_{b_1}(k)+n_{b_2}(k')=N\), and the orthogonality is for integer
+frequencies with Haar mass one.
+
+First, for \(|\beta|\le1/2\), \(m\ge1\), and \(r\le X\),
+\begin{equation}\label{s4:kernels}
+ |V_w(\beta)|\ll\min(m,|\beta|^{-1}),\qquad
+ |V_\infty(\beta)|\ll\min(X/r,|\beta|^{-1}).
+\end{equation}
+The trivial bounds count the short lattice support and sum the
+long geometric weights. The oscillatory bounds follow by
+summation by parts in \(k\) using bounded total variation,
+including the initial jump. Second, for
+\(f=w(\cdot/M)e^{-\cdot/X}\) or \(f=e^{-\cdot/X}\),
+\begin{equation}\label{s4:quadrature}
+ r\sum_{k\ge0} f(n_b(k))e(k\beta)
+ =e(-\beta b/r)\int_0^\infty f(x)e(\beta x/r)\,dx+O(r).
+\end{equation}
+For an interval \([0,y]\), the change of variable \((x-b)/r\)
+reduces the comparison after division by \(r\) to a geometric
+sum over nonnegative integers and the integral of \(e(\beta z)\).
+The lower endpoint differs from zero by at most one.
+At the upper endpoint take its integer part and compare
+\((e(\beta)-1)^{-1}\) with \((2\pi i\beta)^{-1}\). Their
+difference stays bounded on \(|\beta|\le1/2\), with the limiting
+comparison at \(\beta=0\). End fragments have length at most one.
+Partial summation with \(\|f'\|_1+\|f\|_\infty\ll1\) gives
+\eqref{s4:quadrature} uniformly in the bracket width.
+
+To quantify the passage from \(\Lambda\) to true-prime weights
+in an arbitrary reduced class \(b\), let \(I=(U,V]\subseteq[0,\infty)\)
+and, for \(j\ge2\), put \(H_j=\{a\in(\mathbb Z/r\mathbb Z)^\times
+\colon a^j=b\}\), using the singleton unit group for \(r=1\).
+The number of possible integer bases of \(j\)-th powers in \(I\) is
+\[
+ \sum_{a\in H_j}
+ \left(\left\lfloor\frac{V^{1/j}-a}{r}\right\rfloor
+       -\left\lfloor\frac{U^{1/j}-a}{r}\right\rfloor\right),
+\]
+where \(a\) uses any integer representative. For \(U\ge0\) this
+counts positive bases. Multiplying the count by \((\log V)/j\)
+and summing over \(2\le j\le\log_2 V\) bounds the prime-power
+weight. Each count is at most the smaller of the unrestricted
+integer count and \(\#H_j(1+(V^{1/j}-U^{1/j})/r)\). The short-interval
+endpoint term is thus bounded with \(\#H_j\) as a factor.
+In the Fourier bounds we use the uniform estimate
+\(\sum_{p^j\le Y,\,j\ge2}\log p\ll\sqrt Y\). This follows from
+Chebyshev's bound \(\sum_{p\le y}\log p\ll y\) and from
+\(\sum_{3\le j\le\log_2 Y}Y^{1/j}\ll Y^{1/3}\log(2Y)\ll\sqrt Y\).
+Thus the short spectral change is \(O(\sqrt M)\), and the long
+change is \(O(\sqrt X)\) by summing the damped dyadic tails.
+These bounds hold pointwise in frequency for each class and
+incorporate the prime-power correction at the Fourier-sum stage.
+
+Take \(K=\lfloor\sqrt m\rfloor\) and \(2\le Q\le K\).
+Partition \(\mathbb T\) by consecutive Farey fractions of order
+\(K\), with the mediant as the shared boundary of each adjacent
+pair. Ties at these finitely many boundaries can be assigned
+arbitrarily. For a center \(a/q\), write
+\(\alpha=a/q+\beta\bmod1\). Adjacent denominators \(q,q'\)
+satisfy \(q+q'>K\), and the adjacent fractions have determinant
+one. The distance to their mediant is \(1/(q(q+q'))\).
+Thus each cell contains \(|\beta|<1/(2qK)\) and lies within
+\(|\beta|\le1/(qK)\). Retain all cells with \(q\le Q\).
+The pole vanishes on every cell with \((q,r)>1\).
+
+On all cells define the pole factors by
+\[
+ P_A(\alpha)=\kappa_{b_1}(a,q)V_w(\beta),\qquad
+ P_B(\alpha)=\kappa_{b_2}(a,q)V_\infty(\beta).
+\]
+The differences on the cell are \(E_A=A_w-P_A\) and \(E_B=B-P_B\).
+For \(E_B\) we also use the same difference on enclosing centered
+intervals. At either end, the integer argument of the phase
+\(e((a/q+\beta)k)\), with \(n=n_b(k)\), gives
+\[
+ e(-\beta b/r)\,e\!\left(\frac{a(n-b)}{rq}\right)e(\beta n/r).
+\]
+On the units insert \eqref{s2:character}. The physical twist is
+\(v=\beta/r\). The nonunit \(\Lambda\)-terms on the progression
+come from \(p\mid q\), since \((b,r)=1\). These cost
+\(O(\omega(q)\log(2M))\) at the short end and \(O(\omega(q)L)\)
+at the long end. For the long bound, for each \(p\) the powers
+up to \(X\) have total weight at most \(\log X\), and above \(X\)
+exponential damping gives total weight \(O(\log(2X))\) per
+\(p\le rq\le X\). The principal integral matches the pole
+factor by \eqref{s4:quadrature} with discrepancy
+\(O(|\kappa_b(a,q)|)\).
+
+Here \(M\ge4\), \(rq\le M\), and \(|v|\le1/2\). For fixed \(w\)
+we use the fixed-weight form of \eqref{s3:short} and absorb its
+derivative constants into \(\ll_w\). For brackets of width depending
+on the cutoff, we use \eqref{s3:short} uniformly with
+\(1/M\le\delta\le1/4\), as ensured by the choice in
+Section~\ref{sec:density-one}, with constants uniform in \(\delta\).
+Combining the short estimate with the \(H_0\) bound and the
+\(O(\sqrt M)\) prime-power change gives, on all cells,
+\begin{equation}\label{s4:short}
+ |E_A|^2\ll M T^2\bigl(q+qm|\beta|+qD^2\bigr)
+       \ll D^2 M^{3/2}r^{-1/2}T^2 .
+\end{equation}
+Indeed \(rq\le M\) and \(1+m|\beta|\le1+m\), so the logarithm
+in \eqref{s3:short} is \(O(T)\). The nonunit terms and
+the discrepancy \(O(|\kappa_b|)=O(\rho^{-1})\) are absorbed
+since \(\omega(q)\ll\sqrt M\), \(\rho^{-1}\ll\sqrt r\), and
+\(r\le M\). The second bound uses \(q\le K\) and
+\(qm|\beta|\le m/K\).
+
+For the long-end difference, \eqref{s2:projection} and
+\eqref{s3:long} give, for all \(1/m\le t\le1/2\) and \(q\le K\),
+\begin{equation}\label{s4:long}
+ \sum_{a\bmod q}^{*}\int_{-t}^{t}|E_B(a,q;\beta)|^2\,d\beta
+ \ll qXL^2t.
+\end{equation}
+In detail, \(t/r\ge1/M\ge1/X\) and \(rq\le\sqrt{rM}\le X\).
+Changing from \(v\) to \(\beta\) multiplies the variance
+\(X(t/r)L^2\) by \(r\). The outer phase \(e(-\beta b/r)\) has
+modulus one. Apply \eqref{s2:projection} to the character
+residuals and sum over the \(\varphi(rq)\) characters,
+cancelling the denominator in \eqref{s2:projection}.
+The nonunit and prime-power losses have squared summed cost
+\(O(qt(\omega(q)^2 L^2+X))\), absorbed in \eqref{s4:long}.
+The pole discrepancy contributes at most
+\(O(qt\rho^{-2})=O(qXt)\). This also verifies
+\eqref{s4:long} for noncoprime \(q\), where the principal
+coefficient vanishes.
+
+\phantomsection\label{s4:energy}
+The full long energy satisfies
+\(\|B\|_2^2\ll XL/\varphi(r)\) for \(r\le X^{2/5}\).
+The proof of \eqref{s3:short} for a fixed bracket also works
+with the damping omitted. Take a smooth majorant of
+\(\mathbf 1_{[0,Y]}\) with parameter \(Y\) and use
+\(q=1\), \(v=0\), and \eqref{s2:character}. The character
+\(\ell^1\) norm is at most one. This yields
+\[
+ \sum_{\substack{n\le Y\\n\equiv b\bmod r}}\Lambda(n)
+ \ll \frac{Y}{\varphi(r)}+\sqrt Y\log(2rY)
+ \qquad (Y\ge X).
+\]
+The error is \(O(Y/\varphi(r))\) uniformly since \(r\le X^{2/5}\).
+Split at \(X\) and into dyadic blocks above \(X\).
+For prime \(n\le Y\) we have
+\((\log n)^2\le(\log Y)\Lambda(n)\). Parseval, with the
+exponential weights summed over these blocks, gives the claimed
+energy bound.
+
+\subsection{The three rows}\label{sec:rows}
+
+Put \(\mathcal R_w=A_wB-\mathbf 1_{\{q\le Q\}}P_A P_B\).
+On retained cells \(\mathcal R_w=P_A E_B+E_A B\).
+On discarded cells \(\mathcal R_w=(P_A+E_A)B\).
+
+For \(P_AE_B\), start with \(|\beta|\le1/m\) and then use
+annuli with successive outer radii twice as large, ending at
+\(1/(qK)\) and shortening the last annulus if necessary.
+For the initial region, \eqref{s4:kernels} and \eqref{s4:long}
+give \(O(\rho^{-2}\mu(q)^2qXL^2m/\varphi(q)^2)\) after
+summing over \(a\). This bound holds also when \((q,r)>1\), as
+\(P_A\) vanishes there. Each additional region gives the same
+bound with \(m\) replaced by the reciprocal of its outer radius.
+The possible last shortened annulus has ratio of outer to
+inner radii at most two. Sum the geometric series and use
+\eqref{s2:elementary}. Dividing by the exact normalization
+\((X/r)A_M^2=XM^2r/\varphi(r)^4\) gives the first row,
+\(\varphi(r)^2 L^2\log(2Q)/M\).
+
+For \(E_A B\), multiply the squared supremum in \eqref{s4:short}
+by \(XL/\varphi(r)\) and divide by the same normalization.
+This gives \(D^2\rho^3 r^{3/2}LT^2/\sqrt M=D^2 F(M)\).
+
+For \(P_A B\) on discarded cells, \eqref{s2:pole},
+\eqref{s4:kernels}, and the bound for \(q/\varphi(q)\) give
+\[
+ |P_A(\alpha)|^2\ll A_M^2\rho^2\frac{(\log\log(3Q))^2}{Q^2}.
+\]
+The function \(\log\log(3q)/q\) decreases for \(q\ge2\), as
+differentiation shows. Multiplying by the long-energy bound and
+dividing by \((X/r)A_M^2\) gives the third row,
+\[
+ \rho\,\frac{L(\log\log(3Q))^2}{Q^2}.
+\]
+The squared triangle inequality inside each region changes only
+absolute constants. This proves \eqref{eq:mean-square} for fixed
+weights and gives a uniform version for the bracket family with
+the second row multiplied by \(D^2\).
+
+\section{Completion, sharp cutoffs, and exceptions}\label{sec:completion}
+
+Extend the model integral on each retained cell in \(\beta\) to the
+full circle. By \eqref{s4:kernels}, the omitted contribution before
+multiplication by the arithmetic factor is \(O(qK)\), obtained by
+integrating \(|\beta|^{-2}\) over \(1/(2qK)\le |\beta|\le 1/2\).
+Equation \eqref{s2:pole} and the elementary estimates
+\eqref{s2:elementary} bound the total completion error by
+\[
+ O\left(\rho^{-2}K\sum_{q\le Q}\frac{q}{\varphi(q)}\right)
+ =O(\rho^{-2}KQ).
+\]
+Relative to \(A_M=m/\rho^2\), this is \(O(Q/K)\).
+
+Integer-frequency orthogonality gives
+\[
+ \begin{gathered}
+ \int_{\mathbb T}V_w(\beta)V_\infty(\beta)e(-k_N\beta)\,d\beta
+   =e^{-N/X}H_w(N),\\
+ H_w(N)=\sum_{\substack{1\le n<N\\ n\equiv b_1\pmod r}}w(n/M).
+ \end{gathered}
+\]
+The second lattice argument \(N-n\) must be positive and belongs to
+the second prescribed class. For \((q,r)=1\), the phases of the two
+coefficients in \eqref{s2:pole} and the coefficient phase
+\(e(-k_Na/q)\) together give \(e(-a\bar r N/q)\), since
+\(rk_N=N-b_1-b_2\). Summing over reduced numerators therefore gives
+\(c_q(N)\). For \((q,r)>1\) both principal coefficients vanish, so
+the completed term is zero. The exact coefficient identity from
+Section~\ref{sec:residual}, completion, and Bessel's inequality give,
+after undoing the damping,
+\begin{equation}\label{s5:completion}
+ R_w(N)=\rho^{-2}H_w(N)S_Q(N)+h_w(N)+O(A_MQ/K),
+\end{equation}
+where
+\begin{equation}\label{s5:residual}
+ \sum_{N\in\mathcal N}|h_w(N)|^2
+ \ll (X/r)A_M^2\left(\mathcal B(M,Q)+(D^2-1)F(M)\right).
+\end{equation}
+The indices \(k_N\) are distinct, and undoing the damping multiplies
+each coefficient by \(e^{N/X}\le e^2\) on \(\mathcal N\).
+
+For either bracket, \(H_{w_\pm}(N)=m+O(\delta m+1)\).
+Counting points up to \(M\) in one progression incurs an error at
+most one, as does counting those in the transition interval of
+length at most \(\delta M\). Since \(N\ge M\), the strict condition
+\(n<N\) can remove the endpoint of the sharp cutoff region and
+truncate the upper transition. This includes \(N=M=X\). For the
+fixed interior bump, quadrature by bounded variation gives
+\(H_w(N)=c_wm+O(1)\), since its support lies below \(N\).
+
+The mass formulas also hold for \(M<r\), where the errors can
+dominate the proposed mass. In particular, if \(b_1>M\), there is no
+positive integer of the first class below the cutoff, regardless of
+the number of compatible targets. The Farey analysis uses \(m\ge4\).
+Outside its effective range the existence bound uses the elementary
+target count. For \(r=2\), \(b_1=b_2=1\), and \(N>4\), the true-prime
+count agrees with that for \(r=1\). In this case \(A_M=2M\) and
+\(S(N)=\mathfrak S_{2,1}(N)/2\), giving the same main term.
+
+\subsection{Fixed-cutoff existence}\label{sec:fixed-cutoff}
+
+Use the interior bump fixed in Section~\ref{sec:short} and
+\(Q=\lfloor c_0K\rfloor\ge2\). Its mass and all weight-dependent
+constants used here are absolute. Since
+\(K\ge 2/c_0\), a sufficiently small absolute \(c_0>0\) ensures
+\(H_w(N)\ge c_wm/2\). By \eqref{s2:lower}, \(S_Q(N)\ge s_*/2\)
+outside the set where \(U_Q(N)>s_*/2\). Choose \(c_0\) small enough
+that the completion error in \eqref{s5:completion} is at most
+\(c_ws_*A_M/16\). Discard also the targets with
+\(|h_w(N)|>c_ws_*A_M/16\). On the remaining set,
+\eqref{s5:completion} gives \(0<R_w(N)\le R_{M,r}(N;b_1,b_2)\).
+Applying \eqref{s2:tail} and \eqref{s5:residual} to the two discarded
+sets proves \eqref{eq:exceptions-rows} with an absolute implied constant.
+
+For later use let \(Q=\lfloor cK\rfloor\ge2\) with \(0<c\le c_0\).
+Then \(Q\asymp c\sqrt m\), and with absolute implied constants,
+\begin{equation}\label{s5:comparisons}
+\begin{aligned}
+ \frac{\varphi(r)^2L^2\log(2Q)}{M}
+   &=F(M)^2\frac{\rho^{-4}}{r}\frac{\log(2Q)}{T^4}
+     \ll F(M)^2,\\
+ \rho\,\frac{L(\log\log(3Q))^2}{Q^2}
+   &\ll c^{-2}F(M)^2\frac{(\log\log(3Q))^2}{\rho^5r^2LT^4}
+     \ll c^{-2}F(M)^2,\\
+ Q^{-1}&\ll c^{-1}m^{-1/2}\ll c^{-1}F(M),\\
+ \frac{rL^2}{X}&\ll F(M)\frac L{\sqrt X}.
+\end{aligned}
+\end{equation}
+Indeed, \(\rho^{-j}\ll_j(\log\log(3r))^j\), \(\log(2Q)\le T\),
+and \(\rho^3r\gg1\). For the last comparison, dividing \(rL^2/X\)
+by \(F(M)\) gives \(\rho^{-3}L\sqrt M/(\sqrt r\,XT^2)\), which is
+\(O(L/\sqrt X)\).
+
+If \(F(M)\ge1\), use \(\#\mathcal N\ll X/r\) for \(r\le X\).
+If \(F(M)<1\), then \(F(M)\gg L/\sqrt m\) forces \(m\gg L^2\),
+so \(Q\ge2\) for \(c=c_0\) and sufficiently large \(X\). Further,
+\(\rho^3r^{3/2}\gg r^{5/4}\) by the totient bound. If
+\(r>X^{2/5}\) and \(M\le X\), this implies \(F(M)\gg L\).
+Thus \(F(M)<1\) also ensures \(r\le X^{2/5}\), and
+\eqref{s5:comparisons} bounds the right side of
+\eqref{eq:exceptions-rows} by \(O((X/r)F(M))\) for \(c=c_0\).
+Combining both cases proves \eqref{eq:exceptions-compact} uniformly
+for \(1\le r\le X\) and \(1\le M\le X\), in the form
+\begin{equation}\label{s5:uniform-exceptions}
+ E_{M,r}(X;b_1,b_2)\ll (X/r)\min\{1,F(M)\}.
+\end{equation}
+For \(r>X\) the elementary bound is \(\#\mathcal N\le1\).
+
+\subsection{A common density-one set}\label{sec:density-one}
+
+Let \(m_0=M_0/r\) and \(u=F(M_0)+rL^2/X\). The bounds just proved
+give \(u\to0\), \(m_0^{-1/2}\ll u\), and eventually \(T(M_0)\ge8\).
+For such \(X\), take \(\delta=\tau=u^{1/4}\) and set
+\(Q(M)=\lfloor c_0u^{1/4}K(M)\rfloor\) at each cutoff. Eventually
+\(\delta^{-1}\le M_0\) and \(\delta\le1/4\), so the bracket guard
+\(1/M\le\delta\le1/4\) holds for \(M_0\le M\le X\). Also,
+\(Q(M_0)\gg u^{-3/4}\) and
+\(\sup_{M\ge M_0} Q(M)/K(M)\le c_0u^{1/4}\) in the cutoff range.
+The logarithmic derivative of \(F\) with respect to \(M\) on the
+logarithmic scale is \(2/T-1/2\), so \(F\) decreases on \([M_0,X]\).
+By \eqref{s5:comparisons} the budget on the right of
+\eqref{s5:residual} is at most \(CD^2F(M)\). For its third row use
+\(u^{-1/2}F(M)^2\le F(M)\) when \(u<1\).
+
+Discard the targets satisfying \(S(N)>u^{-1/16}\) or
+\(U_{Q(M_0)}(N)>u^{1/16}\). Equation \eqref{s2:tail} bounds the
+discarded proportions relative to \(X/r\) by \(O(u^{1/8})\) and
+\(O(u^{5/8})\), respectively. Since \(U_Q\) decreases in \(Q\)
+and \(Q(M)\) is nondecreasing, one tail test suffices at every grid
+point.
+
+Use the grid \(M_j=M_0(1+\tau)^j\) while \(M_j\le X\), appending
+\(X\) if needed. At each point discard the targets for which either
+bracket has \(|h_w(N)|>A_{M_j}u^{1/16}\). If
+\(s=j\log(1+\tau)\) and \(T_0=\log(2rM_0)\ge8\), then
+\[
+ \frac{F(M_j)}{F(M_0)}=(1+s/T_0)^2e^{-s/2}\le e^{-s/4}.
+\]
+Including the possible extra endpoint, the budgets sum to
+\(O(D^2F(M_0)/\tau)\). Thus \eqref{s5:residual} bounds the
+additional discarded proportion by \(O(D^2u^{5/8})=o(1)\).
+On the retained set, \eqref{s5:completion} gives an error
+\(O(u^{1/16}A_{M_j})\) for both brackets at each grid point.
+Indeed, the clipping error divided by \(A_{M_j}\) is
+\(O((\delta+1/m_0)u^{-1/16})\), by the retained bound on \(S(N)\),
+and the relative completion error is \(O(u^{1/4})\). The replacement
+of \(S_Q\) by \(S\) costs at most \(U_Q(N)\) times \(H_w/m\ll1\)
+in relative units. The bracket inequalities therefore give the
+sharp-cutoff estimate at the grid points.
+
+For \(M_j\le M\le M_{j+1}\), the prime counts are nondecreasing in
+the cutoff and \(A_M\) is linear in \(M\). Enclose \(R_{M,r}\)
+between the two grid endpoint counts. Replacing either endpoint's
+main term by \(A_MS(N)\) costs at most
+\(\tau A_MS(N)\le u^{3/16}A_M\). This proves \eqref{eq:simultaneous}
+on a single exceptional set. The geometric decrease in the budgets
+controls its size through their sum.
+
+\subsection{Evaluation of the three ranges}\label{sec:three-ranges}
+
+For polylogarithmic \(r\), put \(M'_0=\min(M_0,r^3L^3)\). Then
+\(M'_0/(r^3L^2\ell^4)\to\infty\) and
+\(\log(2rM'_0)=O_B(\ell)\), so \(F(M'_0)=o(1)\). Monotonicity
+gives \(F(M_0)=o(1)\). For power-sized \(r\), the bounds
+\(M_0\le X\) and \(r\le X\) give \(T\ll L\) and hence
+\(F(M_0)\ll(r^3L^6/M_0)^{1/2}\).
+
+For the third case, Section~\ref{sec:arithmetic} gives
+\(\rho^{-2}\ll(\log\log(3r))^2\ll r^{1/6}\), so
+\(r\rho^2\gg r^{5/6}\). The hypothesis
+\(r\rho^2=o(X^{1/3}/L^2)\) implies \(r^{5/6}=o(X^{1/3})\).
+Thus \(r\le X^{2/5}\le X\) for sufficiently large \(X\).
+With \(M_0\asymp X\) we have \(T\asymp L\), and consequently
+\[
+ F(M_0)\asymp
+ \left(\frac{r(\varphi(r)/r)^2L^2}{X^{1/3}}\right)^{3/2}.
+\]
+In particular, \(F(M_0)=o(1)\) under the third condition.
+Equivalently, the refined condition in Corollary~\ref{cor:ranges} is
+\[
+ r=o\bigl((r/\varphi(r))^2 X^{1/3}/L^2\bigr).
+\]
+For \(M\asymp X\), the nontrivial term of
+\eqref{s5:uniform-exceptions} is \(\rho^3\sqrt{Xr}L^3\).
+This agrees with the full-length exceptional-set scale in
+\cite{LinExceptional}, including the totient factor and the power
+range \(r\le X^{1/3-\varepsilon}\). That work counts exceptions to
+existence up to \(X\), whereas \eqref{eq:simultaneous} gives a labelled
+cutoff asymptotic on the compatible dyadic targets.
+
+\section{Prior results and the modulus barrier}\label{sec:prior-results}
+
+\paragraph{Bauer.}
+Bauer's 2017 \emph{Archiv der Mathematik} paper \cite{BauerArchiv}
+gives an almost-all prime-modulus and residue-pair result at scale
+\(X^{1/3-\varepsilon}\). Its second theorem claims an all-pairs
+result for prime moduli up to \(X^{5/24-\varepsilon}\) outside a
+polylogarithmic modulus exception. Salmensuu writes that its
+minor-arc calculations ``appear to be incorrect'' and proves an
+independent all-pairs result \cite[\S\,1.1]{Salmensuu}. As reported
+there, Bauer's separate \emph{Frontiers of Mathematics in China}
+paper \cite{BauerFrontiers} fixes both reduced classes and gives a
+full-length exception count \(o(X/r)\) for almost all primes
+\(r\le X^{7/30-\varepsilon}/L^{O(1)}\).
+
+\paragraph{Bauer and Wang.}
+Theorem~1 of \cite{BauerWang} gives \(O(X/(rL^D))\) target
+exceptions for prime moduli \(r\le X^{1/4}L^{-W}\) outside a
+logarithmically small family of moduli, for one arbitrary reduced
+class and all but a logarithmically small fraction of the other
+classes. It concerns full-length existence.
+
+\paragraph{Salmensuu.}
+Theorem~1.1 of \cite{Salmensuu} treats almost all moduli up to
+\(X^{1/2}/L^A\), one fixed class, and almost all second classes.
+Theorem~1.2 treats all reduced pairs for prime
+\(r\le X^{5/24-\varepsilon}\) with only polylogarithmically many
+modulus exceptions. Under GRH, the accompanying remark removes
+those exceptions and raises the exponent in Theorem~1.2 to
+\(1/4\). The weighted theorems concern the full-length problem
+and use the same Euler product \(S_r\), with the primes dividing
+\(r\) omitted.
+
+\paragraph{Tolev.}
+Lemma~1 of \cite{Tolev} puts a sharp interval and an arithmetic
+progression condition on the same labelled prime. The second class
+is determined by the target \(N\) and the first class, subject to
+its reducedness. The modulus sum up to \(\sqrt X/L^{B(A)}\) bounds
+the absolute discrepancies summed over targets by \(O_A(X^2L^{-A})\),
+with the interval and first-class maxima outside the target sum.
+On compatible even targets, in the notation of that lemma,
+\[
+ \frac{S_{r,b_1}^{\mathrm{Tolev}}(N)}{\varphi(r)}
+   =\frac{r}{\varphi(r)^2}S(N).
+\]
+Each odd \(p\mid r\) restores \(p/(p-1)\) in Tolev's numerator,
+and \(2\mid r\) restores \(2\). The grid argument below gives an
+unconditional common density-one set for all cutoffs
+\(M\in[M_0,X]\) if \(r\le L^B\) and \(M_0\ge X/L^C\) for fixed
+\(B,C>0\).
+
+\paragraph{Halupczok.}
+The first estimate of Theorem~3.1 in \cite{Halupczok} gives an
+unconditional binary average with the same prime \(p_2\) constrained by
+\(p_2\equiv a_2\pmod{q_2}\) and \(p_2\in[X_2,X_2+Y]\). It sums
+absolute discrepancies over the two moduli and even targets
+\(2k_1\) with \(k_1\in[X_1,X_1+Y]\) and \(2k_1\equiv a_1\pmod{q_1}\).
+The integers \(a_1,a_2\) are fixed, with \(a_1\le X_1\). Its ranges
+are \(X_1^{2/3+\varepsilon}\ll Y\le X_1\) and
+\(Y\le X_2\le2X_1-Y\), with modulus cutoffs
+\(Q_1\ll Y^{3/2}X_1^{-1/2}\) and
+\(Q_2\ll YX_2^{-1/2}(\log Y)^{-B}\).
+
+\paragraph{Akeno.}
+Theorem~1.1 of \cite{Akeno} is unconditional. For integers \(N\in(X/2,X]\)
+outside \(O_A(XL^{-A})\) exceptions, it bounds a sum of errors over
+\(d\le X^\theta\), \(0<\theta<1/6\), by \(O_A(XL^{-A})\), with
+divisor weights and a maximum over compatible reduced classes.
+Both bounds have ambient scale \(X\). Relative to the
+fixed-progression scale \(X/r\), they are \(O_A(rL^{-A})\), which
+can fail to be small for power-sized \(r\). Both weights are fixed
+smooth functions supported in \([\eta,1]\) at the long scale,
+and the discrepancy uses two Mangoldt weights. On compatible
+even targets, including the factor at \(2\),
+\[
+ \psi_N(r)=\frac{\varphi(r)^2}{r}
+  \prod_{p\mid r}\left(1+\frac{c_p(N)}{\varphi(p)^2}\right),
+ \qquad
+ \frac{\mathfrak S_{2,1}(N)}{\psi_N(r)}
+   =\frac{r}{\varphi(r)^2}S(N).
+\]
+Akeno averages over moduli and has a common ambient target set.
+Equation \eqref{eq:simultaneous} treats a shrinking sharp summand
+cutoff for a fixed prescribed pair.
+
+\paragraph{The full-length and unit-modulus results.}
+The full-length result \cite{LinExceptional} supplies the global \(H_0\)
+restriction on characters and the smooth explicit-formula framework for
+arbitrary composite moduli. Its exceptional-set scale
+is \(\min\{X/r,\rho^3\sqrt{Xr}\log^3(2X)\}\). The companion
+preprint \cite{LinSmallPrime} supplies the short stationary-phase
+separation, long smoothing, and the labelled-cutoff argument at
+\(r=1\), with threshold \(L^2\ell^4\) multiplied by a diverging
+factor. The progression-specific steps here include the coset
+projection \eqref{s2:projection}, the finite arithmetic completion,
+and the coprime absolute-tail average. Section~\ref{sec:damped}
+derives and applies the Selberg--Gallagher method in the progression
+bandwidth range through \eqref{s3:long}. See
+\cite[Lemma~2]{GoldstonVaughan} and
+\cite[Lemma~2.4 and (2.22)]{IkedaSuriajaya}.
+
+\paragraph{Simultaneous cutoffs from Tolev's estimate.}
+Apply \cite[Lemma~1]{Tolev} at scale \(\lceil2X\rceil\). Fix a
+prescribed reduced pair modulo \(r\le L^B\), and between
+\(M_0\ge X/L^C\) and \(X\) take a grid of ratio \(1+L^{-1}\),
+appending \(X\) if necessary. There are \(O(L\log L)\) points.
+At each \(M_j\) take \(I=[1,M_j]\) and discard the targets whose
+discrepancy exceeds \(A_{M_j}/L\). Markov's inequality bounds the
+discarded proportion relative to \(X/r\) by
+\(O_A(\varphi(r)^2L^{C+1-A})\), since
+\(A_{M_j}\ge Xr/(\varphi(r)^2L^C)\). The union over grid points
+therefore has proportion \(O_A(L^{2B+C+2-A}\log L)=o(1)\) when
+\(A>2B+C+3\).
+
+On compatible targets the positive-integer interval mass in the
+lemma is \(M_j+O(1)\), since \(N\ge M_j\). The Euler factors and
+the totient bound in Section~\ref{sec:arithmetic} give
+\[
+ S(N)\le2\prod_{\substack{p\mid N\\p>2}}(1-1/p)^{-1}
+   \ll\log\log(3N).
+\]
+Rounding costs \(O(A_{M_j}\log\log(3N)/M_j)\) on the grid, and
+monotonicity across an adjacent grid interval costs
+\(O(A_M\log\log(3N)/L)\). Both are \(o(A_M)\) uniformly on the
+retained targets, proving the simultaneous sharp-cutoff conclusion
+in this range.
+
+\paragraph{The modulus baseline.}
+The baseline for the argument of Sections~\ref{sec:residual} and
+\ref{sec:completion} is \(r^3\) before logarithmic and totient
+refinements. For prime \(r\), the dominant row at \(M\) of order
+\(r^2\) times logarithms still carries a factor of order
+\(r^{1/2}\) before those logarithms. Holding the normalization and
+the total long-end energy fixed, reaching an \(r^2\) baseline would
+require a further gain of order \(r^{1/2}\) in the squared
+mixed-error bound, or \(r^{1/4}\) in the short supremum used to
+prove it, up to logarithms. At coprime Farey denominators one has
+\(g_0=1\), so the \(H_0\) restriction yields no such gain.
+Minimizing \(K+m/K\) already gives order \(\sqrt m\).
+Cancellation in the character combination or a sharper
+mixed-energy bound would require additional input. The optimal
+threshold remains open.
+
+\appendix
+\section{Lean 4.36.0 certificate}\label{sec:lean}
+
+The certificate uses Lean~4.36.0 \cite{Lean436} with Mathlib
+\texttt{v4.36.0}. It is frozen on the Git branch \texttt{route-k}
+of the \href{https://github.com/longinuslkr-collab/farey-goldbach-grh}
+{repository} at commit
+\begin{quote}
+\small
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/7bf05d88a65c35c62c59352c2b83e1fd892eaaf3}
+{\texttt{7bf05d88a65c35c62c59352c2b83e1fd892eaaf3}}.
+\end{quote}
+The Zenodo concept DOI is
+\href{https://doi.org/10.5281/zenodo.24630114}{\nolinkurl{10.5281/zenodo.24630114}},
+and software record~24645171
+(\href{https://doi.org/10.5281/zenodo.24645171}{\nolinkurl{10.5281/zenodo.24645171}})
+archives version \texttt{v4.0.0-route-j}.
+
+The relevant files, with their line counts at the frozen commit,
+are as follows.
+\begin{quote}
+\footnotesize\raggedright
+\nolinkurl{lean/FareyGoldbach/APAsymmetricGoldbach.lean} (10,496~lines)\\
+\nolinkurl{lean/tests/RouteK8Audit.lean} (176~lines)
+\end{quote}
+The theorem namespace is
+\nolinkurl{FareyGoldbach.APAsymmetricGoldbach}.
+The module contains 165 public theorems and lemmas, plus 163 private
+auxiliary lemmas, with no \texttt{sorry}, \texttt{admit}, or custom
+axioms.
+
+\begin{samepage}
+The public declarations are grouped by scope.
+\begin{center}
+\begin{tabular}{@{}p{0.76\linewidth}r@{}}
+\hline
+\noalign{\vskip 3pt}
+Certificate scope & Declarations\\
+\noalign{\vskip 3pt}
+\hline
+\noalign{\vskip 3pt}
+Progression coordinates, target sets, and prime powers & 26\\[2pt]
+Character projection and numerator orthogonality & 30\\[2pt]
+Singular series, local factors at \(2\), and square-mean tails & 11\\[2pt]
+Lattice kernels, arc completion, three-row budgets, and grid interpolation & 67\\[2pt]
+Fixed-cutoff exceptions, simultaneous asymptotics, and the three modulus
+ranges (Theorem~\ref{thm:main} and Corollary~\ref{cor:ranges}) & 31\\
+\noalign{\vskip 3pt}
+\hline
+\noalign{\vskip 3pt}
+Total & 165\\
+\noalign{\vskip 3pt}
+\hline
+\end{tabular}
+\end{center}
+\end{samepage}
+
+The results underlying Theorem~\ref{thm:main} are
+\begin{quote}
+\small\raggedright
+\nolinkurl{existenceExceptions_three_rows_of_grh}\\
+\nolinkurl{existenceExceptions_le_of_grh}\\
+\nolinkurl{simultaneousSharp_of_grh}
+\end{quote}
+The three public conclusions of Corollary~\ref{cor:ranges} are
+\begin{quote}
+\small\raggedright
+\nolinkurl{simultaneousSharp_polylog_of_grh}\\
+\nolinkurl{simultaneousSharp_power_of_grh}\\
+\nolinkurl{simultaneousSharp_full_of_grh}.
+\end{quote}
+These Lean theorems take \texttt{Paper8AnalyticInputs} as an
+explicit structure parameter alongside the Dirichlet GRH hypothesis.
+Its character field supplies the short single-character stationary-phase
+estimate \eqref{s3:short} and the long single-character damped variance
+estimate \eqref{s3:long}. Its energy field supplies the
+\hyperref[s4:energy]{long true-prime energy bound}
+\(\|B\|_2^2\ll XL/\varphi(r)\) of Section~\ref{sec:residual}.
+Starting from these inputs, the Lean~4.36.0 kernel checks
+the derivation of the three product budgets, Fourier completion,
+the lattice cutoff brackets, geometric-grid interpolation, the
+fixed-cutoff exception bounds \eqref{eq:exceptions-rows} and
+\eqref{eq:exceptions-compact}, the simultaneous density-one
+asymptotic \eqref{eq:simultaneous}, and all three modulus ranges
+of Corollary~\ref{cor:ranges}.
+
+The signature of \nolinkurl{simultaneousSharp_full_of_grh}
+explicitly assumes \(r\le X\) eventually along the parameter sequence.
+Section~\ref{sec:three-ranges} derives \(r\le X^{2/5}\le X\)
+from the third condition of Corollary~\ref{cor:ranges}, so that
+condition supplies the modulus guard in the Lean signature.
+
+\begin{samepage}
+From the \texttt{lean/} directory, run
+{\footnotesize
+\begin{verbatim}
+lake env lean --version
+lake build +FareyGoldbach.APAsymmetricGoldbach:olean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK8Audit.lean
+\end{verbatim}
+}
+\end{samepage}
+The \texttt{--trust=0} audit reports the transitive axiom dependencies
+of all 165 public declarations. Each reported set is a subset of
+\[
+ \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+\]
+The audit records the logical dependencies of the checked proofs.
+The explicit structure parameter in the theorem types specifies
+the analytic estimates used by those proofs, which are established
+in Sections~\ref{sec:analytic}--\ref{sec:residual}.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Akeno}
+M. Akeno,
+\emph{On the level of distribution of Goldbach primes and its applications},
+preprint (2026), \href{https://arxiv.org/abs/2606.29559v1}{arXiv:2606.29559v1}.
+
+\bibitem{Alpoge}
+L. Alp\"oge,
+\emph{Announcement of the Lean proofs of the Riemann hypothesis and Dirichlet GRH},
+20 November 2026.
+\url{https://alpo.ge/remark.pdf}.
+
+\bibitem{BauerArchiv}
+C. Bauer,
+\emph{Goldbach's conjecture in arithmetic progressions: number and size of
+exceptional prime moduli},
+Arch. Math. (Basel) \textbf{108} (2017), no.~2, 159--172.
+\href{https://doi.org/10.1007/s00013-016-0993-0}{doi:10.1007/s00013-016-0993-0}.
+
+\bibitem{BauerFrontiers}
+C. Bauer,
+\emph{Large sieve inequality with sparse sets of moduli applied to Goldbach conjecture},
+Front. Math. China \textbf{12} (2017), no.~2, 261--280.
+\href{https://doi.org/10.1007/s11464-016-0527-x}{doi:10.1007/s11464-016-0527-x}.
+
+\bibitem{BauerWang}
+C. Bauer and Y. Wang,
+\emph{The binary Goldbach conjecture with primes in arithmetic progressions
+with large modulus},
+Acta Arith. \textbf{159} (2013), no.~3, 227--243.
+\href{https://doi.org/10.4064/aa159-3-2}{doi:10.4064/aa159-3-2}.
+
+\bibitem{GoldstonVaughan}
+D. A. Goldston and R. C. Vaughan,
+\emph{On the Montgomery--Hooley asymptotic formula},
+in Sieve Methods, Exponential Sums, and their Applications in Number Theory
+(G. R. H. Greaves, G. Harman, and M. N. Huxley, eds.),
+London Math. Soc. Lecture Note Ser., vol.~237, Cambridge Univ. Press,
+Cambridge, 1997, pp.~117--142.
+\href{https://doi.org/10.1017/CBO9780511526091.010}{doi:10.1017/CBO9780511526091.010}.
+
+\bibitem{Halupczok}
+K. Halupczok,
+\emph{Goldbach's problem with primes in arithmetic progressions and in short
+intervals},
+J. Th\'eor. Nombres Bordeaux \textbf{25} (2013), no.~2, 331--351.
+\href{https://doi.org/10.5802/jtnb.839}{doi:10.5802/jtnb.839}.
+
+\bibitem{Helfgott}
+H. A. Helfgott,
+\emph{Major arcs for Goldbach's problem},
+preprint (2013), \href{https://arxiv.org/abs/1305.2897}{arXiv:1305.2897}.
+
+\bibitem{IkedaSuriajaya}
+K. Ikeda and A. I. Suriajaya,
+\emph{The average number of Goldbach representations over multiples of~$q$},
+Funct. Approx. Comment. Math. \textbf{73} (2025), no.~2, 169--183.
+\href{https://doi.org/10.7169/facm/240922-30-1}{doi:10.7169/facm/240922-30-1},
+\href{https://arxiv.org/abs/2405.04315}{arXiv:2405.04315}.
+
+\bibitem{LanguascoPerelli}
+A. Languasco and A. Perelli,
+\emph{A pair correlation hypothesis and the exceptional set in Goldbach's problem},
+Mathematika \textbf{43} (1996), no.~2, 349--361.
+\href{https://doi.org/10.1112/S0025579300011827}{doi:10.1112/S0025579300011827}.
+
+\bibitem{LeanGRH}
+Lean community,
+\emph{Lean formalization of the Riemann hypothesis and Dirichlet GRH},
+software repository (2026).
+\url{https://github.com/leanprover-community/riemann-hypothesis}.
+
+\bibitem{Lean436}
+Lean Language Reference,
+\emph{Lean 4.36.0 release notes}, 16 November 2026.
+\href{https://lean-lang.org/doc/reference/latest/releases/v4.36.0/}{Lean 4.36.0 release}.
+
+\bibitem{LinSmallPrime}
+KenRui Lin,
+\emph{Asymmetric Binary Goldbach with a Logarithmically Small Prime},
+companion preprint, 2026,
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/blob/route-k/paper/AsymmetricBinaryGoldbach_SmallPrime.pdf}
+{preprint PDF on branch \texttt{route-k}}.
+
+\bibitem{LinExceptional}
+KenRui Lin,
+\emph{On the Exceptional Set in the Binary Goldbach Problem in Arithmetic
+Progressions of Arbitrary Modulus under GRH and Its Formalization in Lean~4},
+preprint and software archive, 2026. See \S\S3--5 of the main
+manuscript in the
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/releases/tag/v1.0.0}
+{\texttt{v1.0.0} repository release} and the
+\href{https://doi.org/10.5281/zenodo.24645171}{\texttt{v4.0.0-route-j} archive}.
+\url{https://doi.org/10.5281/zenodo.24630114}.
+
+\bibitem{Salmensuu}
+J. Salmensuu,
+\emph{The Goldbach conjecture with summands in arithmetic progressions},
+Q. J. Math. \textbf{73} (2022), no.~4, 1375--1401.
+\href{https://doi.org/10.1093/qmath/haac008}{doi:10.1093/qmath/haac008},
+\href{https://arxiv.org/abs/2106.00778}{arXiv:2106.00778}.
+
+\bibitem{Sutherland}
+A. Sutherland,
+\emph{Verification files for the Lean proof of the Riemann Hypothesis},
+verification record, November 2026.
+\href{https://math.mit.edu/~drew/grh/}{MIT verification record}.
+
+\bibitem{Tolev}
+D. I. Tolev,
+\emph{The binary Goldbach problem with arithmetic weights attached to one of
+the variables},
+Acta Arith. \textbf{142} (2010), no.~2, 169--178.
+\href{https://doi.org/10.4064/aa142-2-6}{doi:10.4064/aa142-2-6},
+\href{https://arxiv.org/abs/0903.3128}{arXiv:0903.3128}.
+
+\end{thebibliography}
+
+\end{document}

@@ -7,18 +7,20 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "4.0.0"
+version: "5.0.0"
 date-released: "2026-11-29"
 license: Apache-2.0
 keywords:
   - binary Goldbach problem
   - ternary Goldbach problem
+  - restricted prime summands
   - exceptional set
   - arithmetic progressions
   - short intervals
   - Generalized Riemann Hypothesis
   - Hardy-Littlewood circle method
   - smoothed explicit formula
+  - zero-density estimates
   - Lean 4
   - formal verification
   - Kloosterman sums
@@ -55,4 +57,23 @@ abstract: >-
   short-window (H/(log X)^6 -> infinity) almost-all even fixed-power rough
   parity asymptotics, joint arithmetic-progression and short-interval
   localization, and an unconditional shared-cofactor diagonalization criterion
-  with sharpness counterexamples (107 audited public theorems).
+  with sharpness counterexamples (107 audited public theorems). The route-k
+  v5.0.0 release adds three further preprints and three Lean 4.36.0 modules
+  (391 newly audited public theorems, bringing the cumulative extension suite
+  to 802 audited public theorems under --trust=0): (i) asymmetric binary
+  Goldbach with a logarithmically small prime down to (log X)^2 (log log X)^4
+  under Dirichlet GRH, two-parameter short output windows, a prime-gap
+  obstruction, zero-exception pointwise ternary Goldbach down to
+  H >> (log N)^6 (log log N)^2 and M >> sqrt(N) log N (log log N)^2, and an
+  unconditional X^(2/15 + eps) comparison (44 audited public theorems);
+  (ii) extremely asymmetric binary Goldbach in arithmetic progressions of
+  arbitrary modulus r and arbitrary reduced residue classes with simultaneous
+  density-one cutoffs down to r^3 (log X)^2 (log log X)^4 (polylog r) and
+  r^3 (log X)^6 (power r) and exact local factors at 2 (165 audited public
+  theorems); and (iii) an unconditional sharp-cutoff truncated Goldbach
+  breakthrough advancing the maximum cutoff-product exponent from 46/41 to
+  9/8 (+1/328) along the entire edge from (51/88, 6/11) to (7/12, 13/24) with
+  uniform nonzero-frequency saving N^(1 - eta + eps) via signed conductor
+  folding, prime-local CRT residue graphs, and weight-2 reverse Kuznetsov
+  splicing at h_* = 39/880 (182 audited public theorems, 287 audited public
+  declarations).
