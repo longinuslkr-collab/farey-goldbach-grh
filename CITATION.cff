@@ -7,7 +7,7 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "5.0.0"
+version: "6.0.0"
 date-released: "2026-11-29"
 license: Apache-2.0
 keywords:
@@ -31,6 +31,11 @@ keywords:
   - Liouville function
   - rough integers
   - Dickman function
+  - Dirichlet L-function ratios
+  - twisted second moments
+  - Möbius mollifier
+  - one-sided prime marking
+  - Elliott-Halberstam conjecture
 abstract: >-
   Assuming the Generalized Riemann Hypothesis (GRH) for all primitive Dirichlet
   L-functions, we prove a uniform upper bound on the exceptional set E_r(X; b_1, b_2)
@@ -76,4 +81,23 @@ abstract: >-
   uniform nonzero-frequency saving N^(1 - eta + eps) via signed conductor
   folding, prime-local CRT residue graphs, and weight-2 reverse Kuznetsov
   splicing at h_* = 39/880 (182 audited public theorems, 287 audited public
-  declarations).
+  declarations). The route-l v6.0.0 release adds three further preprints and
+  three Lean 4.36.0 modules (73 newly audited public theorems, bringing the
+  cumulative extension suite to 875 audited public theorems / 980 declarations
+  across 10 audit files under --trust=0): (i) parity-resolved 2/2 and 2/1
+  ratios of Dirichlet L-functions at prime conductors under Dirichlet GRH via
+  hyperbolic truncation, merged right-line O(q^(-2*eta+eps)) and three-lines
+  strip O(q^(-(eta+theta)+eps)) bounds, and the exact 2*eta pointwise N=2q
+  scalar Goldbach transfer criterion (28 audited public theorems);
+  (ii) an unconditional prime-modulus twisted second moment with a single-piece
+  smooth Möbius mollifier breaking 51/101 to kappa < 27/53 (+24/5353, explicit
+  benchmark (127/250, 7/20), Delta = 7/200000) via a self-contained elementary
+  fourth-moment and all-signs classical Weil proof, plus a GRH sharp-cutoff
+  upgrade across 0 < kappa < 27/53 (28 audited public theorems); and
+  (iii) one-sided prime marking for binary Goldbach establishing an
+  unconditional almost-all-N common-box (1+o(1))T theorem, fixed-N rough-slope
+  variance cancellation o(T) (B >= 1) and a primorial (1-B)^2 counterexample
+  (0 < B < 1), a fixed-N one-sided Vaughan constant-1 split with EH balanced
+  block and Bettin-Chandee smooth model (theta < 1/78), and a countermodel
+  dichotomy alongside the z = N^(1/3) rough-semiprime parity barrier (17
+  audited public theorems).

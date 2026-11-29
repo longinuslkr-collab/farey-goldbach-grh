@@ -6,7 +6,45 @@
 
 **Author:** KenRui Lin (Independent Researcher, Guangzhou, China — `longinuslkr@gmail.com`)
 
-This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, and reflected Möbius/prime/Liouville correlations. The `route-k` (`v5.0.0`) release extends `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with three further preprints and three additional Lean 4.36.0 modules (**391** newly audited public theorems under `--trust=0`, bringing the cumulative audited extension suite to **802** declarations).
+This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, reflected Möbius/prime/Liouville correlations, parity-resolved Dirichlet $L$-function ratios and single-piece Möbius twisted second moments at prime moduli, and one-sided prime marking for binary Goldbach. The `route-l` (`v6.0.0`) release extends `route-k` (`v5.0.0`), `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with three further preprints and three additional Lean 4.36.0 modules (**73** newly audited public theorems under `--trust=0`, bringing the cumulative audited extension suite to **875** public theorems / **980** declarations across 10 audit files).
+
+## Route L Preprints (`v6.0.0`)
+
+1. **Hyperbolic Truncation and Parity-Resolved Ratios of Dirichlet $L$-Functions at Prime Conductors under GRH** ([PDF](paper/HyperbolicDirichletRatios_GRH.pdf), [TeX](paper/HyperbolicDirichletRatios_GRH.tex), 21 pages). Assuming Dirichlet GRH, proves parity-resolved `2/2` and `2/1` ratios of Dirichlet $L$-functions modulo odd primes $q$ on independent logarithmic height boxes $|\Im|\le C\log q$ with error $O(q^{-\eta+\varepsilon})$, obtains the merged right-line bound $O(q^{-2\eta+\varepsilon})$ and three-lines strip bound $O(q^{-(\eta+\theta)+\varepsilon})$ ($0<\theta<\eta$) separating the swapped term on the absolute scale $o(q^{-2\theta})$, and establishes the exact $2\eta$ pointwise scalar Goldbach transfer criterion at $N=2q$ via Barnes's first lemma and conductor projection.
+2. **Twisted Second Moments of Dirichlet $L$-Functions Modulo a Prime with a Single-Piece Möbius Mollifier Beyond $51/101$** ([PDF](paper/SinglePieceMoebiusTwistedMoment_Prime.pdf), [TeX](paper/SinglePieceMoebiusTwistedMoment_Prime.tex), 21 pages). Unconditionally advances the prime-modulus twisted second moment for a single-piece smooth Möbius mollifier $w_n=\mu(n)W(n/X)$ ($X=q^\kappa$) from $51/101$ to **$\kappa < 27/53$** (an improvement of $24/5353$, with explicit rational benchmark $(\kappa,c)=(127/250,7/20)$ and saving $\Delta=7/200000$) via a completely self-contained proof combining equal-cutoff Möbius convolution, an elementary fourth-moment bound, and all-signs classical Weil bounds; under Dirichlet GRH, upgrades the smooth cutoff to the sharp cutoff $w_n=\mu(n)\mathbf{1}_{n\le X}$ across $0<\kappa<27/53$ with positive saving $\Delta_{\rm sharp}(\kappa,C_0,C_1)$.
+3. **One-Sided Prime Marking for Binary Goldbach: Sharp Averaged Variance, Rough-Slope Benchmarks, One-Sided Vaughan Reductions, and Countermodel Boundaries** ([PDF](paper/OneSidedPrimeMarking_BinaryGoldbach.pdf), [TeX](paper/OneSidedPrimeMarking_BinaryGoldbach.tex), 20 pages). Proves an unconditional almost-all-$N$ common-box $(1+o(1))T$ theorem for one-sided prime marking, an unconditional fixed-$N$ rough-slope variance cancellation $o(T)$ ($B\ge 1$) with an explicit primorial counterexample achieving $(1-B)^2$ on $0<B<1$, a fixed-$N$ one-sided Vaughan constant-$1$ reduction $\mathcal{S}=T+B_{\rm II}+o(T)$ alongside an EH balanced-block evaluation and a Bettin–Chandee §9 smooth model ($\theta<1/78$), and a countermodel dichotomy ($2P<y$ Hoeffding vs. fixed-power EH detection with Selberg remainder $O(P^{1/2}(\log P)^5)$) together with the $z=N^{1/3}$ rough-semiprime parity barrier.
+
+### Route L Formal Verification Scope (73 Audited Public Theorems)
+
+All three Route L modules are imported by [FareyGoldbach.lean](lean/FareyGoldbach.lean) alongside the original formalization, Route F, Route GHI, Route J, and Route K modules.
+
+| Module | Audited public theorems | Frozen `route-l` commit | Kernel-checked content |
+| :--- | ---: | :--- | :--- |
+| [DirichletRatios](lean/FareyGoldbach/DirichletRatios.lean) | 28 | [`bd50012`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/bd50012e49c24bfdf0764e5ff7f6dd457b4ac01c) | Primitive parity counts and orthogonality (`4`), unique diagonal witness (`1`), local Euler factorizations and reciprocal zeta at $1$ (`6`), Gamma reflection $X_{q,j}(a)X_{q,j}(1-a)=1$, pole cancellation, and coalesced-pole division (`5`), hyperbolic/merged/three-lines exponents (`8`), and scalar transfer and pointwise $N=2q$ threshold reductions (`4`) (+ 10 private helpers, 3 private defs; `DirichletGRHInput ↔ FareyGoldbach.DirichletGRH`). |
+| [MoebiusTwistedMoment](lean/FareyGoldbach/MoebiusTwistedMoment.lean) | 28 | [`8b37974`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/8b37974dc95996e41fad2a988976ee4a2fbe644a) | Equal-cutoff Möbius convolution, three-factor block splitting, forward/reverse Poisson and mixed-block exponent ledger, all-signs Weil/Ramanujan exponents, strict $27/53$ feasibility and $+24/5353$ improvement over $51/101$, explicit $(127/250, 7/20)$ rational certificate ($\Delta=7/200000$), and sharp-cutoff exponent reductions (`28` public theorems, `0` private helpers). |
+| [OneSidedPrimeMarking](lean/FareyGoldbach/OneSidedPrimeMarking.lean) | 17 | [`4634d15`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/4634d153ca05385c1bf219beb370be94338e35fc) | Row sums and exact variance expansion (`2`), unique marking and good-row isolation (`4`), odd-prime and 2-adic singular-series local averages (`5`), and Bettin–Chandee balanced-scale exponents ($\theta<1/78$), logarithmic constant bound, and cubic-root rough-semiprime parity split (`6`) (+ 1 private helper `pow_length_le_prod`). |
+
+[RouteL10Audit.lean](lean/tests/RouteL10Audit.lean) (28 theorems), [RouteL11Audit.lean](lean/tests/RouteL11Audit.lean) (28 theorems), and [RouteL12Audit.lean](lean/tests/RouteL12Audit.lean) (17 theorems) verify the transitive axiom dependencies of all **73** Route L public theorems with `-DwarningAsError=true --trust=0`; every reported set is a subset of `propext`, `Classical.choice`, and `Quot.sound` (zero `sorryAx`, zero custom axioms).
+
+```powershell
+cd lean
+$env:LEAN_NUM_THREADS="3"
+lake build FareyGoldbach
+lake env lean -DwarningAsError=true --trust=0 tests/RouteL10Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteL11Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteL12Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK7Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK8Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteK9Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ49Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteJ5Audit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteGHIAudit.lean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteFAudit.lean
+```
+
+See [ROUTE_L_SUMMARY.md](notes/ROUTE_L_SUMMARY.md) for the Route L summary and links to the proof drafts.
+
+---
 
 ## Route K Preprints (`v5.0.0`)
 
@@ -235,7 +273,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 tectonic main.tex
 ```
 
-The Route F, Route GHI, Route J, and Route K preprints use inline bibliographies. From `paper/`, compile them with:
+The Route F, Route GHI, Route J, Route K, and Route L preprints use inline bibliographies. From `paper/`, compile them with:
 
 ```bash
 tectonic Target3B_TrilinearKloostermanMoebius.tex
@@ -247,6 +285,9 @@ tectonic MidscaleSharpBox_LocalizedRoughParity_GRH.tex
 tectonic AsymmetricBinaryGoldbach_SmallPrime.tex
 tectonic APAsymmetricBinaryGoldbach_SmallPrime.tex
 tectonic SpectralNineEighths_UnconditionalTruncatedGoldbach.tex
+tectonic HyperbolicDirichletRatios_GRH.tex
+tectonic SinglePieceMoebiusTwistedMoment_Prime.tex
+tectonic OneSidedPrimeMarking_BinaryGoldbach.tex
 ```
 
 ---
