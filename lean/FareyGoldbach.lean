@@ -68,3 +68,4 @@ import FareyGoldbach.MoebiusTwistedMoment
 import FareyGoldbach.OneSidedPrimeMarking
 import FareyGoldbach.Spectral3422
 import FareyGoldbach.ModP2Seesaw
+import FareyGoldbach.ModP2SeesawSupercontraction
