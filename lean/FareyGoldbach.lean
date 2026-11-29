@@ -62,3 +62,4 @@ import FareyGoldbach.SpectralFourNinths
 import FareyGoldbach.MidscaleLocalizedParity
 import FareyGoldbach.AsymmetricGoldbach
 import FareyGoldbach.APAsymmetricGoldbach
+import FareyGoldbach.SpectralNineEighths
