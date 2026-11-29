@@ -1,7 +1,7 @@
 # Unconditional 4/9 Truncated Goldbach Proof Draft (Double-Poisson Reverse Kuznetsov + Old Lemma H Minimax)
 
 > Source: GPT-A proof draft, patched with all 6 cold-start red-team minor fixes (ready for final cold-start re-audit).
-> Baseline repo: `C:\Users\18388\.gemini\antigravity\scratch\farey-goldbach-grh` (`route-ghi @ 76ab47bd5ddd7d3d29c9c023950db210975224e0`), Paper 3 `paper/SpectralFiveElevenths_UnconditionalTruncatedGoldbach.tex`.
+> Baseline repo: `farey-goldbach-grh` (`route-ghi @ 76ab47bd5ddd7d3d29c9c023950db210975224e0`), Paper 3 `paper/SpectralFiveElevenths_UnconditionalTruncatedGoldbach.tex`.
 
 Paper 3 的方法可以推出所述有向区域，并在平衡端点附近给出 \(O_{f_0,\eta,\varepsilon}(N^{1-9\eta/8+\varepsilon})\) 的非零频界。下文给出证明。
 
