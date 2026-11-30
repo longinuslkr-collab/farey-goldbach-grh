@@ -73,3 +73,4 @@ import FareyGoldbach.MajorArcSchatten4
 import FareyGoldbach.HorocycleMoebiusBalanced
 import FareyGoldbach.OneSidedMoebiusMoment
 import FareyGoldbach.N2QCoverageResidual
+import FareyGoldbach.TwistedMoment1528
