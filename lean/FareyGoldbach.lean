@@ -72,3 +72,4 @@ import FareyGoldbach.ModP2SeesawSupercontraction
 import FareyGoldbach.MajorArcSchatten4
 import FareyGoldbach.HorocycleMoebiusBalanced
 import FareyGoldbach.OneSidedMoebiusMoment
+import FareyGoldbach.N2QCoverageResidual
