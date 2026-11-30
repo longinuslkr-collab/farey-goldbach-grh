@@ -1,0 +1,826 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\ifdefined\XeTeXrevision
+  \DeclareFontFamily{TU}{paperlmtt}{}
+  \DeclareFontShape{TU}{paperlmtt}{m}{n}
+    {<->\UnicodeFontFile{lmmono10-regular}{}}{}
+  \renewcommand{\ttdefault}{paperlmtt}
+  \DeclareMathAlphabet{\mathsf}{TU}{paperlmtt}{m}{n}
+\fi
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\emergencystretch=1em
+\raggedbottom
+
+\title[One-sided M\"obius moment at vanishing height]
+  {\texorpdfstring{An Unconditional One-Sided M\"obius Moment at Vanishing Height}
+    {An Unconditional One-Sided Möbius Moment at Vanishing Height}}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\date{}
+\hypersetup{
+  pdftitle={An Unconditional One-Sided Möbius Moment at Vanishing Height},
+  pdfauthor={KenRui Lin},
+  pdfdisplaydoctitle=true
+}
+
+\begin{document}
+\begin{abstract}
+We evaluate a one-sided Möbius twist of the full second moment of primitive Dirichlet \(L\)-functions of odd prime conductor \(q\). The Möbius polynomial has a hard cutoff at \(q(\log q)^k\), and the smooth height average has width \((\log q)^{-b}\). For \(1/2<b<1\) and \(0\le k<2(1-b)\), the main term is \(1\). The off-diagonal proof uses Shiu's estimate to discard outer blocks and a Möbius estimate for centered Siegel transforms on rectangular lattice orbits in the remaining blocks. The height average makes the aspect ratios summable with a cost of \((\log q)^b\). A finite Dirichlet polynomial on the shifted diagonal contour suffices to extract the main term. We also give a zero-height estimate for shorter cutoffs and an unconditional finite moment with a fixed positive displacement in the twist.
+\end{abstract}
+
+\maketitle
+
+\section{Statements and notation}\label{sec:main}
+
+Let \(q\) be an odd prime, \(\ell=\log q\), and \(\zeta_q(u)=(1-q^{-u})\zeta(u)\). Characters are extended by zero on multiples of \(q\). The star on a sum denotes primitive characters. Let \(\mathcal X_\epsilon(q)\) be the primitive characters with \(\chi(-1)=(-1)^\epsilon\), where \(\epsilon\in\{0,1\}\). Their numbers are \(N_0=(q-3)/2\) and \(N_1=(q-1)/2\).
+
+For a real \(X\ge1\) define
+\[
+P_X(s,\chi)=\sum_{d\le X}\frac{\mu(d)\chi(d)}{d^s}.
+\]
+All intervals in the twist are sharp, including the endpoint \(d=X\) when \(X\) is an integer. For even \(w\in C_c^\infty(\mathbb R)\) with \(\int_{\mathbb R}w(u)\,du=1\), write \(w_\tau(t)=\tau^{-1}w(t/\tau)\) and
+\[
+\mathcal M(q,X;w_\tau)=
+\frac1{q-1}\sum_{\chi\bmod q}^{*}P_X(1/2,\chi)
+  \int_{\mathbb R}w_\tau(t)|L(1/2+it,\chi)|^2\,dt .
+\]
+
+\begin{theorem}\label{thm:main}
+Fix \(1/2<b<1\) and \(0\le k<2(1-b)\). With \(\tau=\ell^{-b}\) and \(X=q\ell^k\), as \(q\) tends to infinity through odd primes,
+\[
+\mathcal M(q,X;w_\tau)
+=1+O_{w,b,k}\!\left(\ell^{1-2b}+\ell^{\,b+k/2-1}\log\ell\right)
+\]
+unconditionally. For \(b=2/3,\ k=1/3\) the cutoff is \(q\ell^{1/3}\) and the error is \(O_w(\ell^{-1/6}\log\ell)\).
+\end{theorem}
+
+\newpage
+\begin{proposition}\label{prop:endpoints}
+The following estimates are unconditional.
+\begin{enumerate}
+
+\item At \(t=0\), for \(X=q\ell^{-A}\) with \(A>4\),
+\[
+\frac1{q-1}\sum_{\chi\bmod q}^{*}P_X(1/2,\chi)|L(1/2,\chi)|^2
+=1+O_A\!\left(\sqrt{X/q}\,\ell^2\right).
+\]
+\item Fix \(0<\eta<1/2\). For \(\Re a=\Re c=1/2\), \(\Re s=1/2+\eta\), and independent heights bounded by \(C\log q\), the parity-\(j\) average of \(P_X(s,\chi)L(a,\chi)L(c,\bar\chi)\), normalized by \(q-1\), has the two-term main expression
+\[
+\begin{gathered}
+\frac{N_j}{q-1}
+\left[
+\frac{\zeta_q(a+c)}{\zeta_q(s+c)}+
+X_{q,j}(a)X_{q,j}(c)\frac{\zeta_q(2-a-c)}{\zeta_q(s+1-a)}
+\right],
+\\
+X_{q,j}(u)=\left(\frac q\pi\right)^{1/2-u}
+\frac{\Gamma((1-u+j)/2)}{\Gamma((u+j)/2)}.
+\end{gathered}
+\]
+The bracket is continued through \(a+c=1\). For \(1\le X\le q^K\) with \(C,K\) fixed, the error is
+\[
+O_{\eta,C,K,\varepsilon}\!\left(
+q^\varepsilon[X^{-\eta}+q^{-1/2}X^{1/2-\eta}+q^{-\eta}]\right)
+\qquad(\varepsilon>0).
+\]
+In particular, \(X=q^{1+\delta}\) has a power-saving error for \(0\le\delta<2\eta/(1-2\eta)\) and sufficiently small \(\varepsilon\).
+\end{enumerate}
+\end{proposition}
+
+The choice of the \(2/1\) kernel and the gamma multipliers follows Paper~10~\cite{P10}. Paper~11~\cite{P11} studies a mollifier on each side. Theorem 1.1 of Bui--Pratt--Robles--Zaharescu uses \(\lvert A(\chi)\rvert^2\). The expansion has two summation indices with the same cutoff \(q^\kappa\)~\cite[Theorem~1.1]{BPRZ}. For the centered lattice sums we use the congruence-cover and sieve method of Paper~17~\cite[\S\S~2.2--2.3, 3.1--3.3]{P17} and establish its uniformity in the rectangle, the scale and the number of periods.
+
+Throughout, powers of positive reals use the real logarithm. The symbol \(\ll\) allows constants depending on fixed parameters. Statements with arbitrary logarithmic savings are for each fixed savings exponent, with the auxiliary parameters chosen accordingly.
+
+\section{The product functional equation and height weights}\label{sec:afe}
+
+For \(\chi\in\mathcal X_\epsilon(q)\) let
+\[
+\Lambda(u,\chi)= (q/\pi)^{(u+\epsilon)/2}
+  \Gamma((u+\epsilon)/2)L(u,\chi).
+\]
+This completed function is entire and satisfies
+\(\Lambda(u,\chi)=\omega_\chi\Lambda(1-u,\bar\chi)\), with
+\(\omega_\chi=i^{-\epsilon}\mathfrak g(\chi)/\sqrt q\) for the Gauss sum \(\mathfrak g(\chi)\). Its product with the root number of \(\bar\chi\) is \(i^{-2\epsilon}\chi(-1)=1\) by \(\mathfrak g(\chi)\mathfrak g(\bar\chi)=\chi(-1)q\). Thus the normalized product
+\[
+\mathcal L_\epsilon(s,t)=
+\frac{\Lambda(1/2+it+s,\chi)\Lambda(1/2-it+s,\bar\chi)}
+     {(q/\pi)^{1/2+\epsilon}\prod_{\pm}\Gamma((1/2+\epsilon\pm it)/2)}
+\]
+is even in \(s\). The conductor exponent after normalization is \(s\) and is independent of \(t\). Set
+\[
+\begin{gathered}
+G(s)=e^{s^2},\qquad
+\gamma_\epsilon(s,t)=
+\prod_{\pm}\frac{\Gamma((1/2+\epsilon\pm it+s)/2)}
+                  {\Gamma((1/2+\epsilon\pm it)/2)},
+\\
+V_\epsilon(x,t)=\frac1{2\pi i}\int_{(2)}
+  G(s)\gamma_\epsilon(s,t)(\pi x)^{-s}\,\frac{ds}{s}.
+\end{gathered}
+\]
+Move the integral of \(G(s)\mathcal L_\epsilon(s,t)/s\) from \(2\) to \(-2\). The residue is \(|L(1/2+it,\chi)|^2\). On the horizontal segments one may reflect completed \(L\)-factors with real part below \(1/2\), whereupon Stirling's formula and polynomial vertical-strip bounds give at most exponential growth in \(|\Im s|\). The Gaussian makes those segments vanish. Evenness makes the integral on \(-2\) the negative of the one on \(2\), so the residue equals twice the integral on \(2\). Absolute convergence there gives
+\begin{equation}\label{eq:2.1}
+|L(1/2+it,\chi)|^2=
+2\sum_{m,n\ge1}\frac{\chi(m)\bar\chi(n)}{\sqrt{mn}}
+  e^{it\log(n/m)}V_\epsilon(mn/q,t).
+\end{equation}
+
+Put
+\[
+K_\epsilon(m,n)=\int_{\mathbb R} w(u)
+ e^{i\tau u\log(n/m)}V_\epsilon(mn/q,\tau u)\,du .
+\]
+Let \(u\) range over a compact interval containing the support of \(w\). On each fixed Mellin line \(\Re s=a\) with \(a>0\) or \(a=-1/8\), all gamma arguments in the quotients have positive real part. Uniform Stirling estimates in these half-strips, or Cauchy estimates in a fixed small complex neighborhood of the bounded real \(t=\tau u\), bound every fixed \(t\)-derivative of \(\gamma_\epsilon(a+iv,t)\) by a polynomial in \(1+|v|\) times at most \(e^{C|v|}\). Multiplication by \(G(a+iv)\) absorbs both factors, including the powers of \(s\) produced by logarithmic \(x\)-derivatives. The identity \(\partial_u^j=\tau^j\partial_t^j\) on the gamma-dependent term incurs no \(\log q\) loss. In moving the weight integral to \(-1/8\), its residue at \(s=0\) is \(1\) for every \(u\), and all positive-order \(u\)- or \(x\partial_x\)-derivatives of that residue vanish. Hence for \(x\le1\) the weight is \(1+O(x^{1/8})\) and each positive-order mixed derivative is \(O(x^{1/8})\). For \(x\ge1\) the line \(a=A_0\) gives \(O(x^{-A_0})\) for the weight and these derivatives.
+
+On a dyadic rectangle \(m\asymp M,\ n\asymp N\), integration by parts in \(u\) now gives the bound
+\begin{equation}\label{eq:2.2}
+W_{M,N}=(1+MN/q)^{-A_0}
+           (1+\tau|\log(N/M)|)^{-B_0}
+\end{equation}
+up to constants depending on \(w,A_0,B_0\). It also bounds any fixed Euler derivatives in \(m,n\). Differentiating the phase in either variable produces powers of \(\tau u\), and the \(u\)-derivatives of these factors are bounded. The logarithms \(\log(n/m)\) and \(\log(N/M)\) differ by a bounded amount on the rectangle. These estimates remain valid at any fixed derivative order and justify the dyadic localization below.
+
+For units \(dm,n\bmod q\), the exact coefficient after the factor \(2\) in \eqref{eq:2.1} is
+\begin{equation}\label{eq:2.3}
+\begin{gathered}
+\frac{2}{q-1}\sum_{\chi\in\mathcal X_\epsilon(q)}
+   \chi(dm)\bar\chi(n)
+\\
+=\mathbf1_{dm\equiv n}
+   +(-1)^\epsilon\mathbf1_{dm\equiv -n}
+   -\frac{2\mathbf1_{\epsilon=0}}{q-1}.
+\end{gathered}
+\end{equation}
+Indeed one inserts \((1+(-1)^\epsilon\chi(-1))/2\) into the full character sum and subtracts the principal character in even parity. Terms with \(q\mid dmn\) vanish before using this identity. We take \(dm=n\) from the positive congruence term as the true diagonal and keep the principal subtraction with the other terms.
+
+Use a smooth dyadic partition of unity on the positive \(m,n\) axes with fixed scaled derivative bounds. Take \(M,N=2^j\) with \(j\ge0\) for the positive integers, allowing a modified first cutoff. Denote the rescaled cutoffs by \(\psi_M,\psi_N\), each supported in \([1/2,2]\). Restrict \(d\) to disjoint intervals \([D,2D)\) intersected with \(d\le X\). On a block define the normalized profile
+\begin{equation}\label{eq:2.4}
+\phi(x,y)=\psi_M(x)\psi_N(y)(xy)^{-1/2}
+  K_\epsilon(Mx,Ny)/W_{M,N}.
+\end{equation}
+The profile is extended by zero, and all its fixed-order derivative bounds are uniform by \eqref{eq:2.2}. The weight of a pair \(m,n\) is exactly \(W_{M,N}\phi(m/M,n/N)\allowbreak/\sqrt{MN}\). Fixed support constants in the dyadic scales only affect the implied constants, and the lattice argument permits a complex-valued profile.
+
+\section{Dyadic estimates for the off-diagonal}\label{sec:outer}
+
+Remove \(dm=n\) from the positive congruence of Section 2, and keep the whole principal subtraction. Use dyadic scales \(D,M,N\), with \(d\in[D,2D)\) and with the smooth profiles of \(m,n\) supported in \([M/2,2M]\), \([N/2,2N]\), respectively. The cutoff \(d\le X\) stays in the interval for \(d\). Write \(U=DM\), \(z=MN/q\), and \(h=\log(N/M)\). The absolute size of a term on the block, before its congruence or principal coefficient, is
+\begin{equation}\label{eq:3.1}
+\ll \frac{W_{M,N}}{\sqrt{DMN}},
+      \qquad W_{M,N}=(1+z)^{-A_0}(1+\tau|h|)^{-B_0}.
+\end{equation}
+With \(\tau=0\) we use the point value at \(t=0\) and set the second factor to one. All absolute counts below allow the support to straddle the integral endpoints. The coprimality restrictions can be dropped in an upper bound except where an application of Shiu requires a unit residue class.
+
+\subsection{A power-saving reduction}\label{subsec:3.1}
+
+Fix \(\xi=1/100\). The blocks with \(MN>q^{1+\xi}\) contribute \(O_C(q^{-C})\) for any fixed \(C>0\), by taking \(A_0\) sufficiently large. Indeed, trivial counts give \(O(W_{M,N}\sqrt{DMN})\), the dyadic \(D\)-sum is \(O(\sqrt X)\), and at \(MN=2^j\) there are at most \(j+1\) scale pairs. The remaining geometric tail is
+\[
+\ll_{A_0}\sqrt X\,\ell\, q^{A_0+(1+\xi)(1/2-A_0)}
+ \qquad(A_0>1/2).
+\]
+Here and below \(X\le q\ell^k\) for some fixed \(k\ge0\).
+
+For \(MN\le q^{1+\xi}\), an off-diagonal congruence implies \(\max(U,N)\ge q/8\). In fact \(a=dm\) lies in \([U/2,4U]\), and \(|a-n|\ge q\) on the positive off-diagonal while \(a+n\ge q\) on the negative congruence. Fixing an integer in the shorter of the \(a,n\) ranges and counting the other integer in a prescribed residue class gives \(O(UN/q)\) eligible ordered pairs \((a,n)\). Each \(a\) has at most \(\tau_2(a)\ll_{\varepsilon}a^\varepsilon\) representations \(dm\), where \(\tau_2\) is the ordinary divisor function. The scale bound \(a\ll q^{2+\xi}\ell^k\) lets us write the resulting triple count as \(O_\varepsilon(q^\varepsilon DMN/q)\) with the exponent \(\varepsilon\) relabelled. The principal term has at most \(O(DMN)\) triples and coefficient \(O(q^{-1})\). Both bounds give the normalized block estimate
+\begin{equation}\label{eq:3.2}
+\ll_\varepsilon q^\varepsilon W_{M,N}\frac{\sqrt{DMN}}{q}.
+\end{equation}
+For \(D\le q^{9/10}\), the last factor is at most \(q^{-1/20+\xi/2}\). For \(MN\le q^{3/5}\), it is at most \(q^{-1/5}\ell^{k/2}\). These ranges together cost \(O(q^{-c})\) for a fixed \(c>0\), since there are \(O(\ell^3)\) blocks and \(\varepsilon\) can be chosen smaller than \(1/20-\xi/2\).
+
+\subsection{The Shiu estimate in the remaining blocks}\label{subsec:3.2}
+
+We use the following specialization of Shiu's theorem. For fixed \(0<\alpha,\beta<1\), if \(x^\beta\le y\le x\), \(2\le h_0\le y^{1-\alpha}\), \(0<a_0<h_0\), and \((a_0,h_0)=1\), then
+\begin{equation}\label{eq:3.3}
+\sum_{\substack{x-y<n\le x\\ n\equiv a_0\bmod h_0}}
+       \tau_2(n)\ll_{\alpha,\beta}\frac{y\log(2x)}{\varphi(h_0)} .
+\end{equation}
+The function \(\tau_2\) is nonnegative and multiplicative, satisfies \(\tau_2(p^j)=j+1\le 2^j\), and has the divisor bound \(\tau_2(n)\ll_\varepsilon n^\varepsilon\). Since \(\tau_2(p)=2\), the prime factor in Shiu's upper bound is \(O((\log(2x))^2)\) by Mertens' estimate. We apply \eqref{eq:3.3} with \(h_0=q\), using the positive representatives of unit classes~\cite[Theorem~1]{Shiu}.
+
+Assume \(D>q^{9/10}\) and \(MN>q^{3/5}\). If \(M\ge q^{1/5}\), then \(U\ge q^{11/10}\). For each \(n\) coprime to \(q\), the possible \(a\)'s lie in the interval \(x-y<a\le x\) with \(x=4U+1\) and \(y=x-U/4\), in one unit class modulo \(q\) for each sign. In \eqref{eq:3.3} take \(\alpha=1/20\) and \(\beta=3/10\). We have \(x^{3/10}\le y\le x\) and \(q\le y^{19/20}\) for large \(q\). The count with multiplicity is \(O(U\ell/q)\) per \(n\).
+
+Suppose \(M<q^{1/5}\), so that \(N>q^{2/5}\). If \(N\ge q/8\), each \((d,m)\) contributes \(O(1+N/q)=O(N/q)\) choices of \(n\) for each sign. If \(N<q/8\), then \(0<n<q/4\) and the remaining possibilities have \(a=jq\pm n\), with \(j\ge1\). For the positive congruence, \(j=0\) is the removed equality and a negative \(j\) gives \(a<0\). For the negative congruence, positivity forces \(j\ge1\). In either case \(jq\asymp U\), because \(a\asymp U\) and \(n\le jq/4\). Thus there are \(O(U/q)\) eligible integers \(j\), with an empty contribution when no such \(j\) exists. For each \(j\), sign and fixed \(m\in[M/2,2M]\), the multiples \(a=dm\) in \(jq\pm[N/2,2N]\) number \(O(1+N/m)=O(N/m)\), since \(N>q^{2/5}\) and \(m\le2q^{1/5}\). Each such multiple determines \(d\) and \(n\). Summing over \(m\) uses \(\sum_{M/2\le m\le2M}m^{-1}=O(1)\), for a total of \(O(N)\) triples per \(j\) and \(O(UN/q)\) over \(j\). All cases give \(O(DMN\ell/q)\) for the congruence triples. Including the principal subtraction as in \eqref{eq:3.2}, their normalized absolute contribution is
+\begin{equation}\label{eq:3.4}
+\ll W_{M,N}\frac{\sqrt{DMN}}q\,\ell .
+\end{equation}
+
+\subsection{The inner range}\label{subsec:3.3}
+
+Fix \(\delta\in(0,1-b)\). For any fixed \(J>0\), we may restrict all the remaining blocks to
+\begin{equation}\label{eq:3.5}
+D\ge q\ell^{-K},\qquad
+ \ell^{-K}\le z\le\ell^K,\qquad
+ |h|\le\ell^{b+\delta},
+\end{equation}
+at cost \(O_J(\ell^{-J})\), by choosing \(K,A_0,B_0\) sufficiently large. To see this, write \eqref{eq:3.4} as \(\ell\sqrt{D/q}\sqrt z\,W_{M,N}\). For each dyadic product \(MN\) there are \(O(\ell)\) aspect choices, and \(\sum_D\sqrt{D/q}\ll\ell^{k/2}\). With the height factor bounded by one, the cost of \(D<q\ell^{-K}\) is \(O(\ell^{2-K/2})\), because the full sum of \(\sqrt z(1+z)^{-A_0}\) over dyadic \(z\) is bounded. The small- and large-\(z\) tails cost \(O(\ell^{2+k/2-K/2})\) and \(O(\ell^{2+k/2-K(A_0-1/2)})\), respectively. The excluded aspect range has \(\tau |h|>\ell^\delta\) and costs \(O(\ell^{2+k/2-\delta B_0})\). These estimates give \eqref{eq:3.5}. Throughout \eqref{eq:3.5} we have \(dm>n\), since \(n/m\ll \exp(\ell^{b+\delta})=q^{o(1)}\) and \(d\ge q\ell^{-K}\).
+
+\section{Rectangular lattices, cusp truncation and orbit sampling}\label{sec:orbit}
+
+Write \(G=\mathrm{SL}_2(\mathbb R)\), \(\Gamma=\mathrm{SL}_2(\mathbb Z)\) and \(\mathscr X=G/\Gamma\), with Haar probability \(m_{\mathscr X}\). A point \(g\Gamma\) is identified with the lattice \(g\mathbb Z^2\). Given \(M,N>0\), put
+\[
+\begin{gathered}
+z=\frac{MN}{q},\qquad r=\sqrt z,\qquad
+A=\operatorname{diag}\big(\sqrt{N/M},\sqrt{M/N}\big),
+\\
+g_{d,q}=\begin{pmatrix}q^{-1/2}&0\\dq^{-1/2}&q^{1/2}\end{pmatrix},
+\qquad y_d=A g_{d,q}\Gamma .
+\end{gathered}
+\]
+Fix \(K>0\) and \(0<\delta<1-b\). In this section and the next assume
+\begin{equation}\label{eq:4.1}
+q\ell^{-K}\le D\le q\ell^k,\qquad
+\ell^{-K}\le z\le\ell^K,\qquad
+|\log(N/M)|\le\ell^{b+\delta}.
+\end{equation}
+The estimates hold uniformly for every subinterval \(I\subset[D,2D]\), with either convention at either endpoint. The profiles \(\phi\) may be complex and vary with the parameters in a bounded subset of \(C_c^\infty((0,\infty)^2)\) with a common compact support. The corresponding reflected profiles \(\phi(x,-y)\) are also allowed. Write
+\[
+F_z(\mathcal L)=\sum_{v\in\mathcal L\setminus\{0\}}\phi(v/r),
+\qquad
+m_z=z\int_{\mathbb R^2}\phi,\qquad U_z=F_z-m_z.
+\]
+
+\begin{lemma}[Centered rectangular estimate]\label{lem:rectangular}
+For every \(J>0\), under \eqref{eq:4.1},
+\begin{equation}\label{eq:4.2}
+\left|\sum_{\substack{d\in I\cap\mathbb Z\\q\nmid d}}\mu(d)U_z(y_d)\right|
+\ll D z\frac{\log\ell}{\ell}+O_J(D\ell^{-J}).
+\end{equation}
+The constants depend on the fixed parameters and on finitely many uniform profile seminorms. The proof of the lemma is completed in Section 5.
+\end{lemma}
+
+\subsection{Balancing the rectangle}\label{subsec:4.1}
+
+The determinant of \(A\) is one, and direct multiplication gives
+\[
+Aq^{-1/2}\binom{m}{n}
+=r\binom{m/M}{n/N}.
+\]
+The vectors of \(g_{d,q}\mathbb Z^2\) are \(q^{-1/2}(m,n)\) with \(n\equiv dm\bmod q\). Thus \(F_z(y_d)\) is the weighted congruence sum with profile \(\phi(m/M,n/N)\). Reflection in the second coordinate of the profile gives the sum for \(dm\equiv -n\bmod q\) with the original positive-coordinate weight. The Haar integrals of a profile and its reflection are equal.
+
+By Siegel's mean-value theorem~\cite{Siegel},
+\begin{equation}\label{eq:4.3}
+\int_{\mathscr X}F_z\,dm_{\mathscr X}=m_z,\qquad
+\int_{\mathscr X}|F_z|\,dm_{\mathscr X}\le z\int_{\mathbb R^2}|\phi|\ll z .
+\end{equation}
+Let \(\lambda(\mathcal L)\) be the length of a shortest nonzero vector. Choose a smooth nonnegative radial test \(\phi_0\) of compact support that equals one on the unit ball. The smooth height
+\[
+\mathcal H(\mathcal L)=1+\sum_{v\in\mathcal L\setminus\{0\}}\phi_0(v)
+\]
+satisfies \(\mathcal H\asymp1+\lambda^{-1}\). For the lower bound count multiples of a shortest vector. For the upper bound, extend a shortest primitive vector to a basis. Parallel lattice lines along the vector have spacing \(\lambda^{-1}\) and the points on each line have spacing \(\lambda\). A ball of radius \(R\) therefore contains \(O((1+R\lambda)(1+R/\lambda))\) lattice points. A nonzero point in the support of \(\phi(\cdot/r)\) requires \(\lambda\ll r\). On that event the constant term in the ball bound is \(O(r/\lambda)\), and \(\lambda\ll1\) follows from unimodularity. It follows that
+\begin{equation}\label{eq:4.4}
+\left|\partial^j F_z(\mathcal L)\right|\ll_j z+\sqrt z\,\mathcal H(\mathcal L)
+\end{equation}
+for every fixed order of Lie derivatives. Here \(\partial_Z f(x)=\left.\frac{d}{dt}f(\exp(tZ)x)\right|_{t=0}\) for a fixed Lie algebra basis. Differentiating inside the sum replaces \(\phi\) by bounded smooth profiles on the same compact support, since the derivatives insert linear vector fields in the scaled variable. This also proves smoothness by local finiteness. The same argument with \(\phi_0\) shows that its transform has derivatives \(O_j(\mathcal H)\). The height has compact sublevel sets by Mahler's criterion. Siegel's theorem applied to a ball of radius \(u\) gives \(m_{\mathscr X}\{\lambda\le u\}\ll u^2\).
+
+\subsection{The discrete cusp and a centered cutoff}\label{subsec:4.2}
+
+For a shortest vector of \(y_d\) of length at most \(u\le1\), the integer coordinates before balancing satisfy
+\[
+|m|\le u\sqrt{qM/N},\qquad |n|\le u\sqrt{qN/M}.
+\]
+Both bounds are \(q^{1/2+o(1)}<q\), by \eqref{eq:4.1}. If \(q\nmid d\), both coordinates are nonzero since \(n\equiv dm\bmod q\). Each pair then determines one residue \(d\bmod q\), and the product of the two coordinate bounds is \(qu^2\). Counting nonzero integers by the corresponding floors gives
+\begin{equation}\label{eq:4.5}
+\#\{d\bmod q:q\nmid d,\ \lambda(y_d)\le u\}\le4qu^2 .
+\end{equation}
+The restriction to nonzero residues is necessary for this argument. The orbit is \(q\)-periodic because \(g_{d+q,q}=g_{d,q}\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)\).
+
+Take a fixed smooth \(\chi\) between zero and one, equal to one on \([0,1]\) and zero on \([2,\infty)\). Take a fixed nonnegative \(\psi\in C_c^\infty(\mathscr X)\) with integral one. For \(T\) larger than a fixed constant put
+\[
+\chi_T=\chi(\mathcal H/T),\qquad
+c_T=\int_{\mathscr X}\chi_T U_z\,dm_{\mathscr X},\qquad
+G_T=\chi_T U_z-c_T\psi .
+\]
+The function \(G_T\) is compactly supported and has mean zero. From \(\int U_z=0\), the Haar cusp bound and \eqref{eq:4.4},
+\[
+|c_T|\le \int_{\mathcal H>T}|U_z|\,dm_{\mathscr X}
+\ll z/T^2+\sqrt z/T .
+\]
+We also have \(|c_T|\le \|U_z\|_1\ll z\) by \eqref{eq:4.3}, hence \(\|G_T\|_1\ll z\). For each fixed derivative order the sup norm of \(G_T\) is polynomial in \(T\), \(z\) and \(\sqrt z\). The derivatives of \(\chi_T\) of positive order occur only on \(\mathcal H\asymp T\), where the derivative bounds for \(\mathcal H\) apply.
+
+By \eqref{eq:4.5} and periodicity the number of nonzero-residue samples in \(I\) with height \(>v\) is \(O((q+D)v^{-2})\) for \(v\) above a fixed constant. Integrating this tail bounds the sum of \(\mathcal H\) over heights \(>T\) by \(O((q+D)/T)\). Including the centering term gives
+\begin{equation}\label{eq:4.6}
+\sum_{\substack{d\in I\cap\mathbb Z\\q\nmid d}}|U_z(y_d)-G_T(y_d)|
+\ll(q+D)\big(z/T^2+\sqrt z/T\big).
+\end{equation}
+In view of \(q+D\ll D\ell^K\), one can choose \(T=\ell^t\), with \(t\) depending on \(K,J\), so that \eqref{eq:4.6} is \(O_J(D\ell^{-J})\). All fixed-order derivative norms of \(G_T\) are then bounded by powers of \(\ell\).
+
+The zero residue occurs at most once per segment of at most \(q\) consecutive integers. At \(y_0\) the vector \(q^{-1/2}A(1,0)^{\mathsf t}\) has length \(q^{-1/2+o(1)}\), so \(\mathcal H(y_0)\gg q^{1/2-o(1)}\). For large \(q\) this gives \(G_T(y_0)=0\). For the uncut transform \(F_z(y_0)=0\), since \(n\) is a multiple of \(q\) and the compact profile requires \(0<|n|\ll N<q\). The bound \eqref{eq:4.6} was taken after excluding this residue. If a smooth sum requires its deletion, the cost is at most \(O((1+D/q)\|G_T\|_\infty)\), and for the chosen cutoff that cost vanishes.
+
+\subsection{Sampling sharp intervals and divisibility classes}\label{subsec:4.3}
+
+Write \(a(v)=\operatorname{diag}(\sqrt v,1/\sqrt v)\) and \(u_x=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\). Conjugation by \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) sends \(g_{d,q}\) to \(a(q)u_{d/q}\). We use the dimension-one case of Khalil--Luethi, Proposition 7.1. On its projective principal congruence cover of level \(L_0\), there are absolute \(\sigma>0,c\ge1\) and an integer \(j_0\) such that
+\begin{equation}\label{eq:4.7}
+\begin{gathered}
+\frac{1}{L}\sum_{j=0}^{L-1}\Phi(a(L)u_{j/L}x)
+=\int\Phi\,dm_x
+\\
++O\!\left([\Gamma(1):\Gamma(L_0)]^{1/2}\|\Phi\|_{C^{j_0}}
+\max\{1,\operatorname{inj}(x)^{-c}\}L^{-\sigma}\right).
+\end{gathered}
+\end{equation}
+Here \(m_x\) is Haar probability on the component of \(x\), and \(C^{j_0}\) denotes a sum of sup norms of Lie derivatives. The proposition permits arbitrary positive integer \(L\) via its parameters \(p=L,m=1\)~\cite[Proposition~7.1 and Eq.~(3.6)]{KL}. In particular we can pull tests back from the base quotient or, after the upper-unipotent conjugation, from \(\Gamma_0(L_0)\). At the squarefree odd levels \(L_0=pp'\) used below, projective principal congruence imposes reduction to a scalar at each prime. The positive component thus covers the \(\Gamma_0(L_0)\) quotient, and the index factor is \(O(L_0^{3/2})\) by reduction into the two finite projective groups. Haar probability and the derivative sup norms are preserved by pullback. Extend a test pulled back to the positive component by zero on every other component of the cover.
+
+For a segment of at most \(q\) consecutive integers, the members divisible by \(h\) have the form \(h(k_0+j)\), \(0\le j<L\), with \(hL\le q+h\). The elementary identity
+\begin{equation}\label{eq:4.8}
+a(h)a(L)u_{j/L}\,a(q/(hL))u_{hk_0/q}
+=a(q)u_{h(k_0+j)/q}
+\end{equation}
+holds for \(L>0\). Reduce \(hk_0/q\) modulo one when lifting the identity for a test descending to the base quotient. The change alters only the orbit representative. For \(h=1\) this reduction is also allowed for a test descending to the \(\Gamma_0(L_0)\) quotient because \(u_1\in\Gamma_0(L_0)\).
+
+Let \(B=a(q/(hL))u_{hk_0/q}\) with its unipotent parameter reduced as above. If \(1\le h\le q^{1/2}\) and \(L\ge q^{1-\nu}/h\), then \(1/2\le q/(hL)\le q^\nu\) and \(\|B\|\|B^{-1}\|\ll q^\nu\). A nonidentity projective stabilizer element has an integral determinant-one representative whose distances from \(I\) and \(-I\) are bounded below by a positive constant. Conjugating by \(B\) thus places it at distance \(\gg q^{-\nu}\) from the identity in the projective group. Local comparison of the metric with matrix norms gives \(\operatorname{inj}(B\Gamma(L_0))\gg q^{-\nu}\), uniformly for the covers under consideration. Applying \eqref{eq:4.7}, the additive error in the \(L\)-point average is bounded by
+\[
+O\!\left(L_0^{3/2} q^{-\sigma+\nu(c+\sigma)} h^{\sigma+j_0}
+\|\Phi\|_{C^{j_0}}\right).
+\]
+The factor \(h^{j_0}\) comes from left translating the test by \(a(h)\) and its adjoint action on the Lie derivatives. The Haar mean is unchanged. Choose \(0<\nu<\sigma/(2(1+c+\sigma))\). If \(L<q^{1-\nu}/h\), the error for the sum is at most \(2L\|\Phi\|_\infty\), even for \(L=0\). Combining both cases gives an absolute \(\kappa>0\) and a fixed \(C\ge0\) such that the sum differs from \(L\int\Phi\) by \(O(q^{1-\kappa} h^C \|\Phi\|_{C^{j_0}})\) at level one, and with the factor \(L_0^{3/2}\) at level \(L_0\) when \(h=1\). Replacing the integer count by the real segment length divided by \(h\) adds at most \(O(\|\Phi\|_\infty)\).
+
+For the rectangular test, left translation by \(A\) preserves every Haar \(L^p\) norm and the mean. In the \(C^{j_0}\) norm it costs at most a fixed power of \(\max(N/M,M/N)\), which is \(q^{o(1)}\) uniformly by \(b+\delta<1\). Splitting \(I\) into \(O(1+D/q)\) segments with at most \(q\) consecutive integers therefore gives the following level-one statement. If a compactly supported smooth test \(H\) has the indicated derivative norms bounded by powers of \(\ell\), then
+\begin{equation}\label{eq:4.9}
+\begin{aligned}
+&\sum_{\substack{d\in I\cap\mathbb Z\\h\mid d}} H(y_d)
+=\frac{|I|}{h}\int_{\mathscr X}H\,dm_{\mathscr X}\\
+&\qquad {}+O\!\left((1+D/q)q^{1-\kappa+o(1)}h^C\right)
+\quad(1\le h\le q^{1/2}).
+\end{aligned}
+\end{equation}
+The interval length \(|I|\) is real. The implied constants can depend on the chosen seminorm bounds. Divisibility and endpoints in \eqref{eq:4.9} refer to the original integers throughout.
+
+\subsection{The two-prime Haar pairing}\label{subsec:4.4}
+
+Let \(f=G_T\circ L_A\), where \(L_A\) denotes left translation by \(A\), and set \(D_a=\operatorname{diag}(a^{-1/2},a^{1/2})\) for \(a>0\). For distinct odd primes \(p,p'\),
+\[
+D_p g_{m,q}D_p^{-1}=g_{pm,q}.
+\]
+On \(G/\Lambda\), where \(\Lambda=\Gamma^0(pp')=\{\gamma\in\Gamma:pp'\mid\gamma_{12}\}\), the test
+\[
+\mathcal F_{p,p'}(x\Lambda)
+=f(D_pxD_p^{-1}\Gamma)\,
+\overline{f(D_{p'}xD_{p'}^{-1}\Gamma)}
+\]
+is well defined. This follows because the upper-right entry of \(D_a\gamma D_a^{-1}\) is \(\gamma_{12}/a\) and its lower-left entry is \(a\gamma_{21}\). Its value at \(g_{m,q}\Lambda\) is \(G_T(y_{pm})\overline{G_T(y_{p'm})}\), which is \(q\)-periodic also on this cover. The test is compactly supported because each conjugated cover projects by a finite covering map to \(\mathscr X\). Its \(C^{j_0}\) bound is \(q^{o(1)}(pp')^{C'}\) for a fixed \(C'\), since each conjugation costs a fixed power of \(p\) or \(p'\).
+
+Put \(a_0=D_pD_{p'}^{-1}=(pp')^{-1/2}\operatorname{diag}(p',p)\) and conjugate the cover by \(D_p\). The resulting subgroup is \(\Lambda'=\Gamma\cap a_0\Gamma a_0^{-1}\). Its conditions are \(p'\mid\gamma_{12}\) and \(p\mid\gamma_{21}\). The fibers of \(G/\Lambda'\to \mathscr X\) consist of \(x\gamma\Lambda'\), \(\gamma\Lambda'\in\Gamma/\Lambda'\). They have cardinality \((p+1)(p'+1)\), by reduction at each prime and counting lines. Disintegrating the probability Haar measure over these fibers yields
+\begin{equation}\label{eq:4.10}
+\begin{gathered}
+\int_{G/\Lambda}\mathcal F_{p,p'}
+=\int_{\mathscr X} f(x\Gamma)\,
+\overline{T_{pp'}(f\circ L_{a_0^{-1}})(x\Gamma)}\,dm_{\mathscr X}(x\Gamma),
+\\
+T_{pp'}g(x\Gamma)=\frac{1}{[\Gamma:\Lambda']}
+\sum_{\gamma\Lambda'\in\Gamma/\Lambda'}g(x\gamma a_0\Gamma).
+\end{gathered}
+\end{equation}
+The integer representative \(\operatorname{diag}(p',p)\) has Smith invariants \(1,pp'\). Consequently the last correspondence is the product of the primitive determinant-\(p\) and determinant-\(p'\) averaging Hecke operators. At a prime \(p\) the eigenvalue is \(\sqrt p(\alpha_p+\beta_p)/(p+1)\) for normalized Satake parameters \(\alpha_p,\beta_p\). Kim--Sarnak~\cite[Appendix~2, Proposition~2]{KimSarnak} gives \(|\alpha_p|,|\beta_p|\le p^{7/64}\) on the cusp spectrum. The parameters have modulus one on the continuous spectrum, and the constant spectrum is removed by the mean-zero condition. These finite-place eigenvalues apply to all real \(K\)-types. On \(L^2_0(\mathscr X)\) this gives \(\|T_{pp'}\|\ll(pp')^{-1/2+7/64}\ll(pp')^{-1/4}\). Left translation preserves the mean and the \(L^2\) norm, so
+\begin{equation}\label{eq:4.11}
+\left|\int_{G/\Lambda}\mathcal F_{p,p'}\right|
+\ll (pp')^{-1/4}\|G_T\|_2^2 .
+\end{equation}
+This is the averaging normalization of the pairing used in Paper~17~\cite[\S~2.2, (2.5)--(2.7)]{P17}.
+
+For \(p,p'\asymp R\) and \(I'=I/p\cap I/p'\), apply the sharp-interval consequence of \eqref{eq:4.7} proved after \eqref{eq:4.8}, with \(h=1\) and \(L_0=pp'\), to each segment of the true integer variable \(m\) of length at most \(q\). The error per segment is \(O(q^{1-\kappa}L_0^{3/2}\|\mathcal F_{p,p'}\|_{C^{j_0}})\). Reduce only the starting orbit parameter modulo \(q\). There are \(O(1+D/(Rq))\) segments, at most \(O(1+D/q)\). Using \eqref{eq:4.11} for the mean and absorbing \(L_0^{3/2}\) and the prime factors in the derivative norm into \(R^{C_0}\) gives
+\begin{equation}\label{eq:4.12}
+\begin{aligned}
+&\left|\sum_{m\in I'\cap\mathbb Z}G_T(y_{pm})\overline{G_T(y_{p'm})}\right|
+\ll \frac{D}{R}R^{-1/2}\|G_T\|_2^2\\
+&\qquad {}+(1+D/q)q^{1-\kappa+o(1)}R^{C_0}
+\end{aligned}
+\end{equation}
+for \(R\le q^\beta\) and any fixed \(\beta<1/2\). In its use here \(D/R\to\infty\). The zero residue \(q\mid m\) contributes zero by the cutoff when \(p,p'<q\). Each summation over a segment still has its original endpoints, so the splitting does not alter the arithmetic weights used in Section 5.
+
+\section{Möbius cancellation with a positive sieve weight}\label{sec:sieve}
+
+Set \(P=q^\beta\) and \(Z=\ell^H\), where the positive constants \(\beta,H\) will be chosen below. Let \(\mathscr P=\{p: p\ \text{prime},\ Z\le p\le P\}\), \(\Pi=\prod_{p\in\mathscr P}p\), and write \(\omega_{\mathscr P}(n)\) for the number of \(\mathscr P\)-prime divisors of \(n\). Let \(E=\{d\in I\cap\mathbb Z:(d,\Pi)=1\}\). Write \(f_d=G_T(y_d)\), with \(f_d=0\) on the zero residue as in Section 4.2. For the fixed \(T\) chosen there, fix a power \(U\) of \(\ell\) bounding \(\|G_T\|_\infty\) and \(\|G_T\|_2\).
+
+\subsection{Integers divisible by a prime in the sieve range}\label{subsec:5.1}
+
+For \(d\notin E\), insert \(\sum_{p\in\mathscr P,\ p\mid d}\omega_{\mathscr P}(d)^{-1}=1\). For \(d=pm\) and \(p\nmid m\), multiplicativity gives \(\mu(pm)=-\mu(m)\) and \(\omega_{\mathscr P}(pm)=1+\omega_{\mathscr P}(m)\). On \(p\mid m\) the original Möbius term vanishes. Extending the new coefficient to that set costs \(O(DU/Z)\), since for each \(p\) at most \(2D/p^2\) positive multiples of \(p^2\) are at most \(2D\). Thus
+\begin{equation}\label{eq:5.1}
+\sum_{d\in I\cap\mathbb Z}\mu(d)f_d
+=\sum_{d\in E}\mu(d)f_d
+-\sum_{p\in\mathscr P}\sum_{m:\,pm\in I}
+\frac{\mu(m)}{1+\omega_{\mathscr P}(m)} f_{pm}
++O(DU/Z).
+\end{equation}
+The integer \(m\) in this coefficient remains \(d/p\) even when the sampling estimate uses a representative modulo \(q\).
+
+For a block \(R\le p<2R\), Cauchy--Schwarz in \(m\) bounds the squared block by \(O(D/R)\) times
+\[
+\sum_m\left|\sum_{\substack{p\in\mathscr P,\ R\le p<2R\\pm\in I}}f_{pm}\right|^2.
+\]
+The diagonal is \(O(DU^2)\) by counting \(O(R)\) primes and \(O(D/R)\) possible \(m\) per prime. Off the diagonal apply \eqref{eq:4.12} to the interval \(I/p\cap I/p'\). The sum of the Haar bounds over prime pairs is \(O(DU^2R^{1/2})\). The total sampling error is \(O((1+D/q)q^{1-\kappa+o(1)}R^{C_0+2})\). Taking square roots after the outer Cauchy factor and using \((1+D/q)q\ll D\ell^K\), the block divided by \(D\) is
+\begin{equation}\label{eq:5.2}
+\ll U(R^{-1/2}+R^{-1/4})+q^{-\kappa/2+o(1)}R^{(C_0+1)/2}.
+\end{equation}
+Choose \(\beta>0\) sufficiently small that \(\beta(C_0+1)<\kappa/2\). Dyadic summation of \eqref{eq:5.2} is bounded by \(O(UZ^{-1/4}+q^{-\kappa/4+o(1)})\), by geometric summation at \(Z\) and \(P\), respectively. Once \(T\) and \(U\) are fixed, choosing \(H\) sufficiently large makes this and the prime-square term in \eqref{eq:5.1}, divided by \(D\), \(O_J(\ell^{-J})\).
+
+\subsection{A weighted upper-bound sieve}\label{subsec:5.2}
+
+Define a smooth positive envelope by
+\[
+H_T=\chi(\mathcal H/(2T))\sqrt{z^2+|G_T|^2}.
+\]
+The prefactor equals one on the support of \(G_T\) for large \(T\). Thus \(H_T\ge|G_T|\), it is compactly supported, and \(\int H_T\,dm_{\mathscr X}\ll z\) by \eqref{eq:4.3} and the \(L^1\) bound for \(G_T\). The derivatives of the square root cost at most fixed powers of \(z^{-1}\) and the sup norms of the derivatives of \(G_T\). As \(z\ge\ell^{-K}\), all fixed-order derivative norms of \(H_T\) are again bounded by powers of \(\ell\). In particular \eqref{eq:4.9} applies to \(H_T\). The scale \(z\) inside the square root is used to keep the bound for the integral uniform as \(z\) tends to zero.
+
+For \(Q=q^\rho\) let \(\mathcal A=\{u\le Q:u\mid\Pi\}\) and set
+\[
+\mathfrak G=\sum_{u\in\mathcal A}\frac1{\varphi(u)},\qquad
+y_u=\frac{\mu(u)}{\varphi(u)\mathfrak G},\qquad
+\lambda_v=v\sum_{\substack{u\in\mathcal A\\v\mid u}}\mu(u/v)y_u
+\quad(v\in\mathcal A).
+\]
+Take \(\lambda_v=0\) otherwise. Finite Möbius inversion gives \(y_u=\sum_{v:u\mid v}\lambda_v/v\) for \(u\in\mathcal A\), and \(\lambda_1=1\). Using \((v,w)=\sum_{u\mid v,\ u\mid w}\varphi(u)\) yields
+\begin{equation}\label{eq:5.3}
+\sum_{v,w}\frac{\lambda_v\lambda_w}{[v,w]}
+=\sum_u\varphi(u)y_u^2=\frac1{\mathfrak G}.
+\end{equation}
+The coefficients have \(|\lambda_v|\le1\). Indeed,
+\[
+|\lambda_v|\mathfrak G
+=\frac{v}{\varphi(v)}
+\sum_{\substack{j\le Q/v,\ j\mid\Pi\\(j,v)=1}}\frac1{\varphi(j)}.
+\]
+For each summand, the elements \(je\), \(e\mid v\), lie in \(\mathcal A\) without duplication across these pairs \((j,e)\). Their \(1/\varphi\) weights sum to \(v/(\varphi(v)\varphi(j))\). The resulting weight is at most \(\mathfrak G\).
+
+On all divisors of \(\Pi\), the weights \(1/\varphi(u)\) sum to \(\prod_{p\in\mathscr P}(1-1/p)^{-1}\). After normalization to a probability measure, each prime is included independently with probability \(1/p\). The expectation of \(\log u\) is \(\sum_{p\in\mathscr P}(\log p)/p\ll\log P\). If \(\beta\) is sufficiently small relative to \(\rho\), Markov's inequality at \(\log Q\) places at least half the mass on \(u\le Q\). Mertens' product theorem then gives
+\begin{equation}\label{eq:5.4}
+\mathfrak G\gg\log P/\log Z.
+\end{equation}
+
+For every positive integer \(d\), \(\mathbf1_{(d,\Pi)=1}\le(\sum_{v\mid d}\lambda_v)^2\). Multiply by \(H_T(y_d)\) and expand the square. Each pair \((v,w)\) requires the divisibility class \([v,w]\mid d\) on the original integer interval. Choose \(2\rho<1/2\) and \(2\rho(C+1)<\kappa/2\), where \(C\) is the exponent in \eqref{eq:4.9}. Take \(\beta\) small enough for both \eqref{eq:5.2} and \eqref{eq:5.4}. Since \([v,w]\le Q^2\) and the number of pairs is \(O(Q^2)\), \eqref{eq:4.9} and \eqref{eq:5.3} give
+\begin{equation}\label{eq:5.5}
+\begin{aligned}
+\sum_{d\in E}|f_d|
+&\le \frac{|I|}{\mathfrak G}\int_{\mathscr X}H_T\,dm_{\mathscr X}
++O\!\left((1+D/q)q^{1-\kappa+o(1)}Q^{2(C+1)}\right)\\
+&\ll Dz\frac{\log\ell}{\ell}+O_J(D\ell^{-J}).
+\end{aligned}
+\end{equation}
+The zero residue adds zero here because \(H_T(y_0)=0\) for large \(q\), by the same height bound used for \(G_T\). The main term includes the factor \(z\) for all rectangles in \eqref{eq:4.1}.
+
+Combining \eqref{eq:4.6}, \eqref{eq:5.1}, \eqref{eq:5.2} and \eqref{eq:5.5} proves \eqref{eq:4.2}. The construction applies with the same parameters to every subinterval of \([D,2D]\). Abel summation therefore gives
+\begin{equation}\label{eq:5.6}
+\left|\sum_{\substack{d\in I\cap\mathbb Z\\q\nmid d}}
+\frac{\mu(d)}{\sqrt d}U_z(y_d)\right|
+\ll \sqrt D\left(z\frac{\log\ell}{\ell}+O_J(\ell^{-J})\right).
+\end{equation}
+Indeed the endpoint contribution costs \(O(D^{-1/2})\) times the bound in \eqref{eq:4.2}, and the integral of the absolute derivative of \(x^{-1/2}\) over \([D,2D]\) is also \(O(D^{-1/2})\).
+
+\section{Completion of Theorem 1}\label{sec:proof}
+
+\subsection{Recombining the local off-diagonal estimates}\label{subsec:6.1}
+
+In the inner range of Section 3 we have \(M,N=q^{1/2+o(1)}\) and \(D\ge q\ell^{-K}\). Thus \(q\nmid mn\) on the support of the profile and \(dm=n\) is impossible. Apply the weighted form of the centered estimate in Sections 4--5 to each sign. The negative sign is implemented by reflecting the second coordinate of the profile, so its Haar mean is identical to that of the positive sign, \(m_z=z\int\phi\). For odd parity the two mean terms cancel. For even parity compare their sum \(2m_z\) with the principal term in \eqref{eq:2.3}. Two applications of one-dimensional Euler summation give
+\[
+\sum_{m,n}\phi(m/M,n/N)
+  =MN\left[\int_{\mathbb R^2}\phi+
+      O(M^{-1}+N^{-1})\right].
+\]
+For instance, after division by \(M\), the \(m\)-sum differs from its integral by \(O(M^{-1})\) times the uniform \(L^1\) norm of the first derivative in its first coordinate. There are \(O(N)\) eligible \(n\). The \(n\)-sum of the resulting integrals has the corresponding \(O(N^{-1})\) error after division by \(N\). Consequently the principal term differs from \(2m_z\) by \(O(z(M^{-1}+N^{-1}+q^{-1}))\). The remaining \(\mu(d)/\sqrt d\) sum has absolute bound \(O(\sqrt D)\), so this error is negligible even after adding all inner blocks.
+
+The block estimate, including the factor \(W_{M,N}/\sqrt{MN}\), is therefore
+\begin{equation}\label{eq:6.1}
+\ll W_{M,N}\sqrt{D/q}\left[
+  \sqrt z\,\frac{\log\ell}{\ell}+
+  z^{-1/2}\ell^{-J}+
+  \sqrt z\, (M^{-1}+N^{-1}+q^{-1})\right] .
+\end{equation}
+Choose \(J\) arbitrarily large after fixing \(K\). There are \(O(\ell^3)\) inner blocks, \(z^{-1/2}\le\ell^{K/2}\), and \(\sqrt{D/q}\le\ell^{k/2}\). Thus the \(\ell^{-J}\) term can be made smaller than any fixed inverse power of \(\ell\). The discretization term has a power saving in \(q\).
+
+For the leading error, group the logarithms of the \(M,N\) scales by their sum and difference. For each product index the aspect indices have bounded multiplicity at each step of fixed positive size. The aspect sum is \(O_{B_0}(\tau^{-1})\) by summation of \((1+\tau|v|)^{-B_0}\) for \(B_0>1\). The product sum \(\sum_z\sqrt z(1+z)^{-A_0}\) is bounded for \(A_0>1/2\) by two geometric series. Finally \(\sum_{D\le X}\sqrt{D/q}\ll\sqrt{X/q}=\ell^{k/2}\) on the dyadic scales. Together with the outer estimates this gives the total off-diagonal bound
+\begin{equation}\label{eq:6.2}
+O_{w,b,k}\!\left(\ell^{\,b+k/2-1}\log\ell\right).
+\end{equation}
+
+\subsection{The diagonal with its finite polynomial}\label{subsec:6.2}
+
+Let
+\[
+B_{q,X}(u)=\sum_{\substack{d\le X\\q\nmid d}}\frac{\mu(d)}{d^u},
+\qquad B_q(u)=\frac1{\zeta_q(u)} .
+\]
+We first record the uniform summatory bound
+\begin{equation}\label{eq:6.3}
+\sum_{\substack{d\le y\\q\nmid d}}\mu(d)\ll_J
+y(\log(2y))^{-J}.
+\end{equation}
+The classical bound \(M(y)=\sum_{d\le y}\mu(d)\ll y\exp(-c\sqrt{\log y})\) for \(y\ge2\) implies \(M(y)\ll_J y(\log(2y))^{-J}\). For example, Lee--Leong's bound~\cite[Theorem~1.1, Eq.~(10)]{LeeLeong} has an extra factor \(\log y\), which is absorbed by decreasing \(c\). By the local Euler-factor identity the left side of \eqref{eq:6.3} is \(\sum_{h\ge0}M(y/q^h)\), with the terms at \(y/q^h<1\) equal to zero. For \(q^h\le\sqrt y\) the logarithms are comparable and the sum of \(q^{-h}\) is bounded. For \(q^h>\sqrt y\) the trivial bound costs \(O(\sqrt y)\). This proves \eqref{eq:6.3} with constants independent of the prime.
+
+On the diagonal \(n=dm\), the phase is \(d^{it}\), the weight argument is \(dm^2/q\), and the parity coefficient is \(1\). Before integrating in \(t\), write the total diagonal as \(\frac12\sum_{\epsilon=0}^1\mathscr D_\epsilon(t)\), where
+\begin{equation}\label{eq:6.4}
+\mathscr D_\epsilon(t)=
+\frac{2}{2\pi i}\int_{(2)}
+ G(s)\gamma_\epsilon(s,t)(q/\pi)^s
+ \zeta_q(1+2s)B_{q,X}(1-it+s)\,\frac{ds}{s}.
+\end{equation}
+The initial expansion is absolutely convergent. Keep \(B_{q,X}\) finite throughout the contour shift to \(\Re s=-1/8\). There are no gamma poles in this strip. The Gaussian controls the horizontal segments, since \(\zeta_q(1+2s)\) has polynomial vertical growth away from its pole and the finite polynomial satisfies the bound obtained by absolute summation. On the new line Abel summation with \eqref{eq:6.3} gives, for \(|t|\) bounded and any \(J>0\),
+\[
+|B_{q,X}(7/8+i(v-t))|
+\ll_J (1+|v|)X^{1/8}(\log(2X))^{-J}.
+\]
+Indeed the boundary term and the integral of \(y^{-7/8}(\log(2y))^{-J}\) up to \(X\) satisfy this bound, by splitting at \(\sqrt X\) if needed. The contribution on the new line is
+\begin{equation}\label{eq:6.5}
+O_J\!\left(q^{-1/8}X^{1/8}\ell^{-J}\right)
+\end{equation}
+for \(X=q\ell^k\), and also for \(X=q\ell^{-A}\) with \(A\) fixed. The implied constant is uniform for \(t\) on the relevant compact interval.
+
+Write \(a_q=1-q^{-1}\), and let \(\gamma_{\rm E}\) denote Euler's constant. Near zero
+\[
+\zeta_q(1+2s)=\frac{a_q}{2s}+a_q\gamma_{\rm E}+\frac{\ell}{q}+O_q(s).
+\]
+The simple pole of the zeta factor and \(1/s\) give a double pole in \eqref{eq:6.4}. Since \(G(0)=1,\ G'(0)=0,\ \gamma_\epsilon(0,t)=1\), its contribution, including the factor \(2\), is
+\begin{equation}\label{eq:6.6}
+\begin{gathered}
+a_q\left[(\ell+c_\epsilon(t,q))B_{q,X}(1-it)
+             + B'_{q,X}(1-it)\right],
+\\
+c_\epsilon(t,q)=-\log\pi+\partial_s\gamma_\epsilon(0,t)
++2\gamma_{\rm E}+\frac{2\ell}{q-1}.
+\end{gathered}
+\end{equation}
+In particular \(c_\epsilon(t,q)\) is uniformly bounded for bounded real \(t\), and it is even in \(t\).
+
+On \(\Re u=1\), \eqref{eq:6.3} and Abel summation bound the cutoff tails of the series and its first derivative by \(O_J((1+|t|)(\log(2X))^{-J})\) at \(u=1-it\). The derivative adds a factor \(1+\log y\) in the summation integral, which is absorbed by taking \eqref{eq:6.3} with a larger exponent. The boundary values of both series agree with \(B_q\) and \(B_q'\), by their Euler product identities for \(\Re u>1\) followed by dominated convergence in the partial summation integrals. We make this replacement in \eqref{eq:6.6}, using an extra logarithmic saving to absorb the coefficient \(\ell\).
+
+The Laurent expansion of \(\zeta\) at one yields
+\[
+B_q(1-it)=\frac{-it}{a_q}+O(t^2),\qquad
+a_q B'_q(1)=1,\qquad B'_q(1-it)=B'_q(1)+O(|t|),
+\]
+uniformly for small \(t\). For uniformity, the regular factor \((u-1)\zeta(u)\) has a nonzero value at \(1\) and is bounded away from zero on a fixed small disk, while \(1-q^{-u}\) and its inverse have uniform bounds there. The term \(-it(\ell+c_\epsilon(t,q))\) integrates to zero because \(w_\tau\) and \(c_\epsilon\) are even. Integrating the other terms and using \(\int w_\tau=1\) gives for each twice-normalized parity contribution
+\[
+1+O_w(\ell\tau^2+\tau)+O_{w,J}(\ell^{-J})
+=1+O_{w,b}(\ell^{1-2b}).
+\]
+Averaging the two contributions and adding \eqref{eq:6.2} proves Theorem 1.
+
+\section{Endpoint and displaced finite moments}\label{sec:endpoints}
+
+\subsection{\texorpdfstring{The point \(t=0\)}{The point t = 0}}\label{subsec:7.1}
+
+Set \(t=0\) throughout the exact approximate functional equation and the parity calculation. The weight bound is then \(W_{M,N}=(1+MN/q)^{-A_0}\). The power-saving reduction and \eqref{eq:3.4} still apply. For each product \(MN=2^j\le q^{1+\xi}\) there are \(j+1=O(\ell)\) pairs of dyadic scales, while \(\sum_z\sqrt z(1+z)^{-A_0}\ll_{A_0}1\) and \(\sum_{D\le X}\sqrt{D/q}\ll \sqrt{X/q}\). Consequently the full off-diagonal, including the principal subtraction, is
+\[
+O\!\left(\sqrt{X/q}\,\ell^2+q^{-c}\right).
+\]
+For \(X=q\ell^{-A}\) with fixed \(A>4\), the finite-polynomial diagonal contour and its residue at \(t=0\) give \(1+O_J(\ell^{-J})\) for every fixed \(J\). Indeed \(\log X\asymp\ell\), the residue has \(B_q(1)=0\) and \((1-q^{-1})B'_q(1)=1\), and \(q^{-1/8} X^{1/8}\le1\). Taking \(J>A/2\) therefore gives
+\[
+\frac1{q-1}\sum_{\chi\bmod q}^{*}
+       \left(\sum_{d\le X}\frac{\mu(d)\chi(d)}{\sqrt d}\right)
+       |L(1/2,\chi)|^2
+     =1+O_A\!\left(\sqrt{X/q}\,\ell^2\right)=1+o(1).
+\]
+
+At \(X=q\), a product level \(MN\asymp q\) has \(\asymp\ell\) dyadic aspect choices. A direct sum of the centered orbit bound \(O(\ell^{-1}\log\ell)\) per aspect at this product scale would therefore give \(O(\log\ell)\) even if that bound held on every aspect. This count describes the summation loss, and the rectangular orbit argument here applies on the aspect range in \eqref{eq:3.5}. Height averaging supplies \((1+\tau|\log(N/M)|)^{-B_0}\), which both removes the far aspects and bounds the sum of the remaining weights by \(O_{B_0}(\tau^{-1})\) when \(B_0>1\). Thus the corresponding factor at \(X=q\) in the averaged moment is \(O(\ell^{b-1}\log\ell)\).
+
+\subsection{A fixed positive displacement}\label{subsec:7.2}
+
+Let \(0<\eta<1/2\), let \(\Re a=\Re c=1/2\) and \(\Re s=1/2+\eta\), and allow their imaginary parts to vary independently in \([-C\ell,C\ell]\) for fixed \(C\). For \(j\in\{0,1\}\), write \(\mathcal X_j(q)=\{\chi\bmod q:\chi\ \text{primitive},\ \chi(-1)=(-1)^j\}\) and \(N_j=|\mathcal X_j(q)|\). Thus \(N_0=(q-3)/2\) and \(N_1=(q-1)/2\). Define
+\[
+\begin{aligned}
+R^{(X)}_j(a,c;s)
+ &=\frac1{q-1}\sum_{\chi\in\mathcal X_j(q)}
+ L(a,\chi)L(c,\bar\chi)\sum_{d\le X}\frac{\mu(d)\chi(d)}{d^s},\\
+X_{q,j}(u)
+ &=(q/\pi)^{1/2-u}\frac{\Gamma((1-u+j)/2)}{\Gamma((u+j)/2)},\\
+Z_q(a,c;s)
+ &=\frac{\zeta_q(a+c)}{\zeta_q(s+c)},\qquad
+ \zeta_q(u)=(1-q^{-u})\zeta(u).
+\end{aligned}
+\]
+The second assertion of Proposition 2 is the parity-resolved formula
+\[
+\begin{gathered}
+R^{(X)}_j(a,c;s)
+=\frac{N_j}{q-1}\big[
+ Z_q(a,c;s)+X_{q,j}(a)X_{q,j}(c)Z_q(1-c,1-a;s)\big]
+\\
++O_{\eta,C,\varepsilon}\!\left(q^\varepsilon
+ [X^{-\eta}+q^{-1/2}X^{1/2-\eta}+q^{-\eta}]\right).
+\end{gathered}
+\]
+The bracket is evaluated by continuation when \(a+c=1\). The stated constants apply for \(1\le X\le q^{1/(1-2\eta)}\), and the proof works on any fixed range \(1\le X\le q^{K_*}\) with the constant also depending on \(K_*\). Summing over \(j\) gives the formula with parity unrestricted. The two terms are those of Paper~10~\cite{P10} with the present normalization.
+
+\subsubsection*{Finite moment and the diagonal contour}
+
+With \(G(v)=e^{v^2}\), put
+\[
+\begin{aligned}
+H_j(a,c;v)
+ &=(q/\pi)^v\frac{\Gamma((a+j+v)/2)\Gamma((c+j+v)/2)}
+                         {\Gamma((a+j)/2)\Gamma((c+j)/2)},\\
+V_j(a,c;y)
+ &=\frac{1}{2\pi i}\int_{(2)}G(v)H_j(a,c;v)y^{-v}\frac{dv}{v}.
+\end{aligned}
+\]
+The completed-product argument of Section 2 now gives
+\[
+\begin{aligned}
+L(a,\chi)L(c,\bar\chi)
+={}&\sum_{m,n\ge1}\frac{\chi(m)\bar\chi(n)}{m^a n^c}V_j(a,c;mn)\\
+&+X_{q,j}(a)X_{q,j}(c)\sum_{m,n\ge1}
+ \frac{\chi(m)\bar\chi(n)}{m^{1-c}n^{1-a}}V_j(1-c,1-a;mn).
+\end{aligned}
+\]
+In each branch, Stirling's formula on fixed vertical lines and the Gaussian bound give
+\[
+|V_j(a,c;y)|\ll_{C,R}(1+y/\mathcal Q)^{-R},\qquad
+\mathcal Q=(q/\pi)\sqrt{(1+|\Im a|)(1+|\Im c|)}\ll_C q\ell.
+\]
+Indeed, the gamma quotient on such a line \(\Re v=r>-1/2\) is bounded by \((\mathcal Q/(q/\pi))^r\) times a fixed power of \(1+|\Im v|\) and \(e^{\pi|\Im v|/2}\). Moving \(v\) left across zero to any fixed line in \((-1/2,0)\) gives the bound for \(y\le\mathcal Q\). Using \(r=R\) gives the remaining range. Also \(|X_{q,j}(a)X_{q,j}(c)|=1\).
+
+The parity projection of Section 2 assigns coefficient \(1/2\) to \(dm\equiv n\pmod q\), coefficient \((-1)^j/2\) to \(dm\equiv -n\pmod q\), and a constant subtraction \(-\mathbf 1_{j=0}/(q-1)\). All three variables are units modulo \(q\). Remove the equality \(dm=n\) from the first congruence. As in Section 3, on a block \(d\asymp D,m\asymp M,n\asymp N\), the remaining congruences require \(\max(DM,N)\gg q\). Counting pairs \(u=dm,n\) gives \(O(DMN/q)\), because one can fix the integer from the shorter range and count the residue class in the longer range. The divisor bound for \(u\) lifts this to \(O_\varepsilon(q^\varepsilon DMN/q)\) triples after trimming to \(mn\le q^3\). This trim costs an arbitrarily large power saving by the bound for \(V_j\), the divisor bound for \(mn\), and \(X\le q^{K_*}\). The constant subtraction has \(O(DMN)\) triples and a coefficient of order \(q^{-1}\). The size per block, with a small exponent \(\varepsilon'>0\) in the lifting step, is therefore
+\[
+\ll_{C,R,\varepsilon',K_*}
+q^{-1+\varepsilon'}D^{1/2-\eta}(MN)^{1/2}
+(1+MN/\mathcal Q)^{-R}.
+\]
+Summing the powers of \(D\) up to \(X\), then the powers of \(MN\) with its dyadic multiplicity, gives \(O_{\eta,C,\varepsilon,K_*}(q^{\varepsilon-1/2}X^{1/2-\eta})\). The logarithmic factors fit into \(q^\varepsilon\) by taking \(\varepsilon'\) smaller than \(\varepsilon\).
+
+For the equality \(n=dm\), the absolute weight in the first branch is \(d^{-1-\eta}m^{-1}\allowbreak|V_j(a,c;dm^2)|\). For every \(d\ge1\) the sum over \(m\) of \(m^{-1}\allowbreak|V_j(a,c;dm^2)|\) is \(O_C(1+\log(2\mathcal Q))\). The reflected equality has the same bound. Replacing \(d\le X\) by \(d\ge1\) in these equality sums thus costs \(O_{\eta,C}(X^{-\eta}\ell)\). For the resulting first equality contribution before its factor \(1/2\), Mellin inversion on \(\Re v=2\) gives
+\[
+I_j(a,c;s)=
+\frac{1}{2\pi i}\int_{(2)}G(v)H_j(a,c;v)
+\frac{\zeta_q(a+c+2v)}{\zeta_q(s+c+v)}\,\frac{dv}{v}.
+\]
+The \(m\)-series comes from \(m^{-(a+c+2v)}\), and the \(d\)-series from \(\mu(d)d^{-(s+c+v)}\), with \(q\)-multiples omitted in both. The reflected integral is \(X_{q,j}(a)X_{q,j}(c)\allowbreak I_j(1-c,1-a;s)\).
+
+Fix a small \(\nu\) with \(0<\nu<\min(\eta,\varepsilon/4)\), and move both integrals to \(\Re v=-\eta+\nu\). On and to the right of that line the reciprocal zeta arguments have real part at least \(1+\nu\), so their absolutely convergent series are uniformly bounded. The gamma arguments have positive real part. The numerator zeta after removal of its pole has polynomial growth on the strip in question. For example, this follows in \(\Re z>0\) from \(\zeta(z)=z/(z-1)-z\int_1^\infty\{x\}x^{-z-1}\,dx\). The new line lies a fixed positive distance from the numerator pole, and the Gaussian makes the horizontal segments tend to zero. The moved lines contribute \(O_{\eta,C,\varepsilon}(q^{-\eta+\varepsilon})\) by Stirling and the conductor factor \(q^{-\eta+\nu}\).
+
+For \(a+c\ne1\), the residues at \(v=0\) give the two stated terms. The first integral also has a zeta pole at \(v_0=(1-a-c)/2\), and the reflected integral has one at \(-v_0\). Their shifted numerator pairs agree there, since
+\[
+(1-c-v_0,\,1-a-v_0)=(a+v_0,\,c+v_0).
+\]
+Consequently the reciprocal arguments in the residues agree and
+\[
+X_{q,j}(a)X_{q,j}(c)H_j(1-c,1-a;-v_0)=H_j(a,c;v_0).
+\]
+In this identity the gamma factors cancel in pairs and \(1-a-c-v_0=v_0\) gives equality of the conductor powers. The zeta residue in \(v\) is \((1-q^{-1})/2\) in each branch, while \(G(v)/v\) is odd. The two residues cancel.
+
+At \(a+c=1\) the sum of the two model terms is regular. For the exact value set \(c_0=1-a\), \(A_q=1-q^{-1}\), \(C_q=A_q\gamma_{\mathrm E}+q^{-1}\ell\), and \(B_q(u)=1/\zeta_q(u)\), where \(\gamma_{\mathrm E}\) is Euler's constant. The expansion \(\zeta_q(1+h)=A_q/h+C_q+O_q(h)\) with \(h=c-c_0\), and \(X_{q,j}(a)X_{q,j}(c_0)=1\), give the value
+\[
+A_q\!\left[B_q'(s+c_0)-\frac{X_{q,j}'(c_0)}{X_{q,j}(c_0)}B_q(s+c_0)\right]
+ +2C_q B_q(s+c_0).
+\]
+The residue formula through coalescence also follows by continuity on the initial and moved contours, using the same Gaussian domination. The combined bracket is \(O_{\eta,C,\varepsilon}(q^\varepsilon)\), uniformly even at coalescence. For \(|a+c-1|\) bounded below by a small fixed positive constant, this follows from the integral expression for \(\zeta\) on \(\Re z=1\) and absolute convergence of the reciprocal. For small \(|a+c-1|\), the divided difference of the reciprocal factors and \(X_{q,j}\) is \(O_{\eta,C}(1+\ell)\). Indeed the segment \(c_0\) to \(c\) is on the critical line, where \(|X_{q,j}|=1\) and logarithmic differentiation gives \(X_{q,j}'/X_{q,j}=O_C(1+\ell)\) by Stirling. One can now replace the equality coefficient \(1/2\) by \(N_j/(q-1)=1/2-\mathbf 1_{j=0}/(q-1)\) at a cost \(O(q^{-1+\varepsilon})\). This completes the finite-moment estimate.
+
+\subsubsection*{\texorpdfstring{Length and the reciprocal \(L\)-function}{Length and the reciprocal L-function}}
+
+For \(X=q^{1+\delta}\), \(0\le\delta<2\eta/(1-2\eta)\), the off-diagonal error has size \(q^{-\eta+\delta(1/2-\eta)+\varepsilon}\). All three error terms give a power saving for
+\[
+0<\varepsilon<
+\min\{\eta(1+\delta),\,\eta-\delta(1/2-\eta),\,\eta\}.
+\]
+Passing to the infinite \(2/1\) ratio requires a separate approximation to \(1/L(s,\chi)\).
+
+Paper~10 states its ratios result for \(0<\eta<1/16\). The single-reciprocal Mellin argument in Paper~10~\cite[Section~2.1]{P10} applies also for \(0<\eta<1/2\). Take \(W\) smooth on \([0,\infty)\), equal to one on \([0,1]\) and supported in \([0,2]\). On \(\Re v=2\), Mellin inversion and the absolutely convergent inverse series give the smoothed polynomial as the integral with integrand \(\widehat W(v)X^v/L(s+v,\chi)\). The identity \(\widehat W(v)=-v^{-1}\int W'(x)x^v\,dx\) gives a simple pole of residue \(1\) at zero and rapid vertical decay. Under Dirichlet GRH, shift to \(\Re v=-\eta+\nu\), where \(0<\nu<\eta\) and \(\Re(s+v)=1/2+\nu\). The residue is \(1/L(s,\chi)\). The fixed-strip reciprocal bounds under GRH and the decay of \(\widehat W\) give \(O(q^{\varepsilon/2}X^{-\eta+\nu})\) for the new line, allowing a smaller conductor exponent if the numerator \(L\)-values are included. For \(X\le q^K\) with fixed \(K\), choose \(\nu\) small enough that \(X^\nu\le q^{\varepsilon/2}\). This yields the \(O(q^\varepsilon X^{-\eta})\) truncation error for the smooth cutoff throughout the stated range.
+
+The same finite moment estimate for \(W(d/X)\) follows from the absolute block counts and the diagonal tail estimate above, since \(W(d/X)=1\) for \(d\le X\) and vanishes past \(2X\). With this cutoff and the reciprocal bound, the exponents for the reciprocal truncation and the off-diagonal are \(-\eta-\eta\delta\) and \(-\eta+(1/2-\eta)\delta\), respectively. They balance at \(\delta=0\), giving \(X=q\) and error \(q^{-\eta+\varepsilon}\). The unconditional finite moment uses the reciprocal of \(\zeta_q\) at real parts greater than one.
+
+\appendix
+\section{Frozen Lean 4.36.0 certificate}\label{app:lean}
+\raggedright
+
+The following commit on branch \texttt{route-n} freezes the certificate and its audit.
+\begin{center}
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/4dec2c4b55ed88262f66d1a04926f1704cdc882c}{\texttt{4dec2c4b55ed88262f66d1a04926f1704cdc882c}}
+\end{center}
+The project pins Lean and Mathlib to version~4.36.0.
+The certificate \mbox{\texttt{FareyGoldbach/OneSidedMoebiusMoment.lean}} comprises
+2,753 lines, and \mbox{\texttt{tests/RouteN18Audit.lean}} comprises 41 lines.
+
+\subsection{Build and audit}
+
+The following commands were run from the project's \texttt{lean} directory.
+Both exited with status~\(0\) and produced no warnings.
+
+{\small
+\begin{verbatim}
+lake build +FareyGoldbach.OneSidedMoebiusMoment:olean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteN18Audit.lean
+\end{verbatim}
+}
+
+The certificate contains 99 explicit public and 28 explicit private theorem
+declarations. The audit inspects all 478 Lean environment declarations owned
+by the module. It classifies 157 as public theorems and 186 as private
+theorems, including internally generated auxiliaries. The union of the
+transitive axioms is exactly
+\[
+\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+\]
+
+\subsection{Finite certificates}
+
+The main range and benchmark are checked by \mbox{\texttt{mainErrorExponents}},
+\mbox{\texttt{mainErrorTendsToZero}}, and \mbox{\texttt{benchmarkExponents}}. The outer
+partition and the translated-interval count use \mbox{\texttt{shiuPartitionExponents}}
+and \mbox{\texttt{shortMTranslatedTotal}}. Character projection and the product of
+the root numbers are certified by \mbox{\texttt{primitiveParityOrthogonality}} and
+\mbox{\texttt{rootNumberProduct}}.
+
+The balancing and cusp estimates in Section~\ref{sec:orbit} use
+\mbox{\texttt{balanceRectDet}}, \mbox{\texttt{balanceRectScale}}, \mbox{\texttt{splitRun}},
+\mbox{\texttt{shortResidueBound}}, and \mbox{\texttt{multiperiodTail}}. The finite steps of
+the Möbius and Selberg arguments are certified by \mbox{\texttt{ramarePrimeSplit}},
+\mbox{\texttt{ramareSquareCorrectionPrimeTail}}, \mbox{\texttt{selbergCutoffCertificate}},
+\mbox{\texttt{weightedSelbergBound}}, and \mbox{\texttt{weightedSievePreservesZ}}.
+The passage to the \(d^{-1/2}\) weight uses \mbox{\texttt{abelRect\_interval}}.
+
+The coefficient of the double pole and the value at coalescence are
+certified by \mbox{\texttt{diagonalDoublePoleCoeff}} and \mbox{\texttt{coalescedPoleCoeff}}.
+The continued reciprocal satisfies \mbox{\texttt{qReciprocal\_one}} and
+\mbox{\texttt{qReciprocal\_deriv\_one}}. The even-weight integral and the finite
+diagonal calculation use \mbox{\texttt{linearResidue\_integral\_zero}} and
+\mbox{\texttt{finiteDiagonal\_even\_height}}. The exponent and power estimates for
+Proposition~\ref{prop:endpoints} include \mbox{\texttt{zeroHeightExponent}} and
+\mbox{\texttt{fixedShiftPowerBound}}.
+
+\subsection{Analytic interfaces and moment theorems}
+
+In the certificate, \nolinkurl{ProfileBounds} uses Mathlib v4.36.0's
+\[
+  \texttt{ContDiff}\ \mathbb R\ \infty
+\]
+for the smoothness of the profile, with \mbox{\texttt{open scoped ContDiff}}.
+The real-analytic order in the same index type is \(\top\).
+The two sharp-interval contracts \mbox{\texttt{SharpBaseSamplingSpec}} and
+\mbox{\texttt{SharpCoverSamplingSpec}} require \(1\le S.\mathrm{lo}\). Their main
+term uses the actual sample count \(L\). The lemmas
+\mbox{\texttt{sharpBaseSampling\_length}} and \mbox{\texttt{sharpCoverSampling\_length}}
+then use \(\lvert L-S.\mathrm{length}/h\rvert\le1\), with \(h=1\) in the
+cover case.
+
+\begin{itemize}
+\raggedright
+\item \mbox{\texttt{oneSidedMoebiusMoment\_of\_blocks}} combines the finite-residue
+expansion with the separate bounds for the three dyadic scale sums.
+\item \mbox{\texttt{zeroHeightMoment}} and \mbox{\texttt{positiveDisplacementMoment}}
+combine their finite-moment decompositions with the respective diagonal
+and off-diagonal bounds.
+\end{itemize}
+These interfaces state the analytic inputs as explicit \texttt{Prop}
+parameters. The analytic proofs of the moment estimates are given in
+Sections~\ref{sec:afe}--\ref{sec:endpoints}.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BPRZ}
+H.~M. Bui, K.~Pratt, N.~Robles, and A.~Zaharescu,
+\emph{Breaking the \(1/2\)-barrier for the twisted second moment of Dirichlet \(L\)-functions},
+Adv. Math. \textbf{370} (2020), 107175.
+\href{https://doi.org/10.1016/j.aim.2020.107175}{doi:10.1016/j.aim.2020.107175}.
+
+\bibitem{KL}
+O.~Khalil and M.~Luethi,
+\emph{Random walks, spectral gaps, and Khintchine's theorem on fractals},
+Invent. Math. \textbf{232} (2023), no.~2, 713--831.
+\href{https://doi.org/10.1007/s00222-022-01171-4}{doi:10.1007/s00222-022-01171-4}.
+
+\bibitem{KimSarnak}
+H.~H. Kim and P.~Sarnak,
+\emph{Refined estimates towards the Ramanujan and Selberg conjectures},
+Appendix~2 to H.~H. Kim, \emph{Functoriality for the exterior square of
+\(\mathrm{GL}_4\) and the symmetric fourth of \(\mathrm{GL}_2\)},
+J. Amer. Math. Soc. \textbf{16} (2003), no.~1, 139--183.
+\href{https://doi.org/10.1090/S0894-0347-02-00410-1}{doi:10.1090/S0894-0347-02-00410-1}.
+
+\bibitem{LeeLeong}
+E.~S. Lee and N.~Leong,
+\emph{New explicit bounds for Mertens function and the reciprocal of the Riemann zeta function},
+\href{https://arxiv.org/html/2208.06141v5#S1.Thmtheorem1}{arXiv:2208.06141v5} (2026).
+
+\bibitem{P10}
+K.~Lin,
+\emph{Hyperbolic Truncation and Parity-Resolved Ratios of Dirichlet
+\(L\)-Functions at Prime Conductors under GRH},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24656856}{doi:10.5281/zenodo.24656856}.
+
+\bibitem{P11}
+K.~Lin,
+\emph{Twisted Second Moments of Dirichlet \(L\)-Functions Modulo a Prime
+with a Single-Piece M\"obius Mollifier Beyond \(51/101\)},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24656859}{doi:10.5281/zenodo.24656859}.
+
+\bibitem{P17}
+KenRui Lin,
+\emph{Fixed-Twist M\"obius Cancellation and Bilinear Estimates for a Balanced Exponential Kernel},
+companion preprint (2026), \texttt{farey-goldbach-grh} repository, \texttt{route-n} release.
+
+\bibitem{Shiu}
+P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions},
+J. Reine Angew. Math. \textbf{313} (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{doi:10.1515/crll.1980.313.161}.
+
+\bibitem{Siegel}
+C.~L. Siegel, \emph{A mean value theorem in geometry of numbers},
+Ann. of Math. (2) \textbf{46} (1945), no.~2, 340--347.
+\href{https://www.jstor.org/stable/1969027}{JSTOR~1969027}.
+
+\end{thebibliography}
+
+\end{document}

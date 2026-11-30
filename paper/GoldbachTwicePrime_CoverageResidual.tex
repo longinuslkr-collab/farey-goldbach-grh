@@ -1,0 +1,1354 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\ifdefined\XeTeXrevision
+  \DeclareFontFamily{TU}{paperlmtt}{}
+  \DeclareFontShape{TU}{paperlmtt}{m}{n}
+    {<->\UnicodeFontFile{lmmono10-regular}{}}{}
+  \renewcommand{\ttdefault}{paperlmtt}
+\fi
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\emergencystretch=1em
+\raggedbottom
+
+\title[Goldbach at Twice a Prime]{Goldbach at Twice a Prime: Exact Detector Inversion,
+  Divisor-Block Coverage, and a Residual Criterion}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\date{}
+\hypersetup{
+  pdftitle={Goldbach at Twice a Prime: Exact Detector Inversion, Divisor-Block Coverage, and a Residual Criterion},
+  pdfauthor={KenRui Lin},
+  pdfdisplaydoctitle=true
+}
+
+\begin{document}
+
+\begin{abstract}
+
+Let \(q\) run through the odd primes. We study the Hardy--Littlewood asymptotic for the weighted binary Goldbach count at \(H=2q\). We invert the integrated right-line Dirichlet ratios remainder of Paper~10 and evaluate the principal-character tail left by its product cutoff at \(q^2\). We derive log-power cancellation in balanced divisor blocks for every fixed cofactor exponent \(4/9<\beta<1\), with a power saving under the Riemann hypothesis for \(\zeta\). We combine the asymmetric cutoff geometry of Paper~13 with a character--Parseval estimate under Dirichlet GRH. The resulting coverage leaves an explicit region in the upper-right quadrant of the divisor-exponent square. A single signed sum of centered divisor fibres on the complement of a fixed inward approximation to the covered region tends to zero, in the stated iterated-limit sense, if and only if the full Goldbach asymptotic holds along \(2q\). The proof isolates the analytic inputs to this equivalence and gives a Lean 4.36.0 certificate for its finite identities and rational inequalities.
+
+\end{abstract}
+
+\maketitle
+
+\section{Setup}
+
+Write \(e(x)=\exp(2\pi i x)\), \(e_c(x)=e(x/c)\), and \(\widehat f(\xi)=\int_{\mathbb R} f(x)e(-x\xi)\,dx\). We extend functions in \(C_c^\infty((0,1))\) by zero. All sums in an additive fibre have positive integer variables. Let
+
+\[
+\begin{aligned}
+R_\Lambda(H;f)&=\sum_{1\le A<H}\Lambda(A)\Lambda(H-A)f(A/H),\\
+R_\Lambda(H)&=\sum_{1\le A<H}\Lambda(A)\Lambda(H-A).
+\end{aligned}
+\]
+
+For a positive integer \(h\) put
+
+\[
+\mathfrak S(h)=\prod_{p\mid h}(1-p^{-1})^{-1}
+\prod_{p\nmid h}\left(1-(p-1)^{-2}\right).
+\]
+
+In particular \(\mathfrak S(2q)=2C_2(q-1)/(q-2)\), where \(C_2=\prod_{p>2}(1-(p-1)^{-2})>0\). All \(o\)-terms are along odd prime \(q\to\infty\). RH refers to \(\zeta\), while Dirichlet GRH includes conductor one. We use both identities
+
+\begin{equation}
+\Lambda(A)=\sum_{dm=A}\mu(d)\log m=-\sum_{d\mid A}\mu(d)\log d .
+\label{eq:1.1}
+\end{equation}
+
+The first identity comes from differentiating a ratios numerator. The second gives a divisor-only coefficient for the physical-space residual. They give the same full weight because \(\sum_{d\mid A}\mu(d)=0\) for \(A>1\), but their individual blocks have different weights.
+
+\section{Detector inversion and the cutoff tail}
+
+Let \(H=2q\), \(0<\eta<1/16\), \(\sigma=1/2+\eta\), and
+
+\[
+w_*(x)=e^{20(1-x)}\left(\frac{\sin(\pi(x-1))}{\pi(x-1)}\right)^2,\qquad w_*(1)=1.
+\]
+
+Let \(\widetilde g(z)=\int_0^\infty g(x)x^{z-1}\,dx\) denote the one-variable Mellin transform, and let \(\mathcal W(s,t)\) denote the double Mellin transform of \(w_*(x+y)\) on the positive quadrant. For positive integers \(A,B\) coprime to \(q\), put
+
+\[
+K_q(A,B)=\frac{(q-1)\mathbf 1_{q\mid A+B}-1}{q-2}.
+\]
+
+For \(j=0,1\), let \(R_j(a,b;s,t)\) be the sum of \(L(a,\chi)L(b,\bar\chi)/(L(s,\chi)L(t,\bar\chi))\) over primitive characters modulo \(q\) with \(\chi(-1)=(-1)^j\), divided by \(q-2\). Write \(E_j=R_j-M_j\) for its difference from the direct-plus-exchanged model of \cite[(1.4), (3.9)]{P10}. In that model \(N_0=(q-3)/2\), \(N_1=(q-1)/2\), \(\zeta_q(s)=(1-q^{-s})\zeta(s)\), and
+
+\[
+\begin{aligned}
+Z_q(\alpha,\beta;s,t)
+&=\zeta_q(\alpha+\beta)
+  \prod_{p\ne q}\bigl(1-p^{-s-\beta}-p^{-t-\alpha}+p^{-s-t}\bigr),\\
+M_j(a,b;s,t)
+&=\frac{N_j}{q-2}
+  \bigl[Z_q(a,b;s,t)+X_{q,j}(a)X_{q,j}(b)Z_q(1-b,1-a;s,t)\bigr],
+\end{aligned}
+\]
+
+with the continuations in \cite[\S3.2]{P10} and the functional equation factor displayed in \S2.2 below. The scalar in \cite[(4.3)]{P10} is
+
+\[
+\begin{aligned}
+\mathscr E_\eta(q)&=\frac1{(2\pi i)^2}
+\int_{(\sigma)}\int_{(\sigma)}
+\mathcal W(s,t)H^{s+t-2\sigma}\\
+&\qquad\times\left.\partial_a\partial_b(E_0-E_1)(a,b;s,t)\right|_{a=s,\ b=t}\,dt\,ds .
+\end{aligned}
+\]
+
+\begin{theorem}\label{thm:1}
+Under Dirichlet GRH the scalar \(\mathscr E_\eta(q)\) defined in \cite[(4.3)]{P10} satisfies the exact identity
+
+\begin{equation}
+\begin{aligned}
+H^{2\sigma}\mathscr E_\eta(q)&=
+\sum_{\substack{d_1,d_2,m,n\ge1\\(AB,q)=1}}
+\mu(d_1)\mu(d_2)\log m\log n\,K_q(A,B)\\
+&\quad\times w_*((A+B)/H)-\mathcal M(q),\\
+&\quad A=d_1m,\quad B=d_2n.
+\end{aligned}
+\label{eq:2.1}
+\end{equation}
+
+The unnormalized expression is independent of \(\eta\). Its exact model \(\mathcal M(q)\) satisfies
+
+\begin{equation}
+\mathcal M(q)=\frac{q-1}{q-2}H\mathfrak S(H)-\frac{H^2}{q-2}\mathcal W(1,1)
+ +O_\eta(q^{1/4}+q^{2\eta}).
+\label{eq:2.2}
+\end{equation}
+
+Let \(W_c\) be smooth, \(0\le W_c\le1\), equal to \(1\) on \((0,1]\) and to \(0\) on \([2,\infty)\). The cutoff \(W_c(AB/q^2)\) retains every quadruple on \(A+B=H\). The omitted principal contribution at product cutoff \(X\) is
+
+\begin{equation}
+T_X=-\frac1{q-2}\sum_{(AB,q)=1}\Lambda(A)\Lambda(B)w_*((A+B)/H)[1-W_c(AB/X)].
+\label{eq:2.3}
+\end{equation}
+
+At \(X=q^2\) it equals \(-H^2(I_c+o(1))/(q-2)\), where
+
+\begin{equation}
+I_c=\iint_{(0,\infty)^2}w_*(x+y)[1-W_c(4xy)]\,dx\,dy>0.
+\label{eq:2.4}
+\end{equation}
+
+For every \(X\ge q^2\), the full detector is recovered from its truncated version by adding \eqref{eq:2.3} and the omitted odd-multiple contribution, which is \(O(\log^2 q)\). At \(X=q^2(\log q)^{B_0}\), for every fixed \(B_0>0\), \(H^{-2\sigma}T_X=o(q^{-2\eta})\). The normalized physical-space detector restricted to dyadic side products \(P\asymp A\), \(Q\asymp B\) with \(P/Q\ge q^\alpha\) or \(Q/P\ge q^\alpha\) is \(O_{\alpha,\varepsilon}(q^{-2\eta-\alpha+\varepsilon})\) for fixed \(\alpha>0\). This last bound also holds with the product cutoff inserted.
+
+\end{theorem}
+
+\subsection{Exact inversion}
+
+For a character \(\chi\) modulo \(q\), set
+
+\[
+D_\chi(s)=-L'(s,\chi)/L(s,\chi).
+\]
+
+The parity-difference average in \cite[(2.10)]{P10} is normalized by \(q-2\). For units \(A,B\), finite character orthogonality gives
+
+\begin{equation}
+ \frac1{q-2}\sum_{\chi\ne\chi_0}\chi(-1)\chi(A)\overline{\chi(B)}=K_q(A,B).
+\label{eq:2.5}
+\end{equation}
+
+Indeed the unrestricted sum equals \((q-1)\mathbf 1_{q\mid A+B}\) and its principal summand is \(1\). This includes \(q=3\), when there are no even primitive characters. With the denominators held fixed, the two independent numerator derivatives at \(a=s\), \(b=t\) give \(-D_\chi(s)\) and \(-D_{\bar\chi}(t)\), with product \(D_\chi(s)D_{\bar\chi}(t)\). Let \(\mathcal M(q)\) be the integral of the corresponding mixed derivative of the difference of the two parity models of \cite{P10}, with multiplier \(\mathcal W(s,t)H^{s+t}\) and measure \(ds\,dt/(2\pi i)^2\) on the two lines \(\Re s=\Re t=\sigma\).
+
+Under Dirichlet GRH the logarithmic derivatives for the \(q-2\) primitive characters have no poles in the strip from \(\sigma\) to \(c=5/4\). The Euler factors of imprimitive characters are irrelevant to this shift. The beta-integral identity
+
+\[
+\mathcal W(s,t)=\frac{\Gamma(s)\Gamma(t)}{\Gamma(s+t)}\widetilde w_*(s+t)
+\]
+
+and the exponential vertical decay established in \cite[(4.2)]{P10} justify the displacement against the logarithmic derivatives. On \(c>1\), their series converge absolutely. Double Mellin inversion and \eqref{eq:2.5} give the \(\Lambda(A)\Lambda(B)\) detector. Applying \eqref{eq:1.1} gives \eqref{eq:2.1}, with absolute convergence because of the exponential decay in \((A+B)/H\).
+
+\subsection{Evaluation and line independence of the model}
+
+Put \(z=s+t-1\), and use the Euler factors and series from \cite[(4.8)--(4.9)]{P10}
+
+\begin{equation}
+\begin{aligned}
+P_q(z)&=\sum_{(m,q)=1}\Lambda(m)^2m^{-1-z},\\
+F_p(z)&=\frac{1-2/p+p^{-1-z}}{(1-1/p)^2},\\
+D_1(z)&=\zeta(z)\prod_p F_p(z),\\
+D_q(z)&=(1-q^{-1})^{-2}\zeta(z)(1-q^{z-1})\prod_{p\ne q}F_p(z),\\
+C_q(z)&=(1-q^{-1})^{-2}\zeta(1-z)(1-q^{z-1})\prod_{p\ne q}F_p(z).
+\end{aligned}
+\label{eq:2.6}
+\end{equation}
+
+Set \(Y_j=X_{q,j}(s)X_{q,j}(t)\) with
+\(X_{q,j}(u)=(q/\pi)^{1/2-u}\Gamma((1-u+j)/2)/\Gamma((u+j)/2)\),
+and \(\Delta=-1\), the even-minus-odd primitive character count. In the notation of \cite[(4.10)]{P10}, the exact mixed derivative of the model difference is
+
+\begin{equation}
+\frac{\Delta}{q-2}\left(P_q(z)+\tfrac{Y_0+Y_1}{2}C_q(z)\right)
+ +\tfrac{Y_0-Y_1}{2}C_q(z).
+\label{eq:2.7}
+\end{equation}
+
+The two terms with \(\Delta\) are \(O_\eta(q^{2\eta})\) after Mellin integration. Here \(P_q\) is bounded for fixed \(\Re z>0\), and the functional equation factors and the Euler product give polynomial vertical growth and conductor factor \(q^{-2\eta}\) in the exchanged term. They are holomorphic on the intervening two-variable contours, with \(\Re s,\Re t\in(1/2,9/16)\). Their integral is therefore independent of the choice of line in that range. For the other term, \cite[(4.11)--(4.12)]{P10} gives \(q^{-z}D_q(z)\Gamma(1-s)\Gamma(1-t)/\Gamma(1-z)\) and evaluates the inner beta--gamma integral. With \(F_*(x)=xw_*(x)\), the contribution to \(\mathcal M(q)\) is exactly
+
+\begin{equation}
+\frac{H}{2\pi i}\int_{(2\eta)}(H/q)^zD_q(z)\widetilde F_*(z)\,dz.
+\label{eq:2.8}
+\end{equation}
+
+The products converge normally on \(\Re z>0\) and \(1-q^{z-1}\) cancels the pole of \(\zeta(z)\) at \(1\) in \(D_q\). Thus \eqref{eq:2.8} is independent of the line and can be moved to \(3/2\). On this line the local identity \cite[(4.14)]{P10} reads
+
+\[
+D_1(z)+(q-2)q^{-z}D_q(z)=(q-1)\sum_{2q\mid h}\mathfrak S(h)h^{-z}.
+\]
+
+The last sum inverts to the first term of \eqref{eq:2.2}, since \(F_*(k)=\mathbf 1_{k=1}\) for positive integers \(k\). The negative \(D_1\) integral, moved to \(1/4\), has the residue \(-H^2\widetilde F_*(1)/(q-2)\). Indeed \(F_p(1)=1\) and \(\operatorname{Res}_{z=1}D_1(z)=1\). Its shifted integral is \(O(q^{1/4})\), and \(\widetilde F_*(1)=\mathcal W(1,1)\). This proves \eqref{eq:2.2} and the exact line independence.
+
+\subsection{Odd multiples, the omitted tail, and product imbalance}
+
+Even multiples \(A+B=2jq\) with \(j>1\) are zeros of the detector. On an odd line \(A+B=(2j+1)q\), one of the two prime powers contributing to \(\Lambda(A)\Lambda(B)\) is a power of \(2\). There are two choices of side and at most \(O(\log((2j+1)q))\) exponents. Since \(\Lambda(2^k)=\log 2\) and the other von Mangoldt factor is at most \(\log((2j+1)q)\), the sum of the products on that line is \(O(\log^2((2j+1)q))\) before multiplication by \(w_*\). Summing the detector-weighted bounds gives \(O(\log^2 q)\). Any cutoff depending only on \(A,B\) and bounded by \(1\) has the same estimate, after the factorization sums have been taken. On \(A+B=H\), \(4AB\le(A+B)^2=4q^2\). This is pointwise in the quadruple, including the line's \((q,q)\) pair before coprimality is imposed. Thus for \(X\ge q^2\) the full-minus-cut detector is \eqref{eq:2.3} plus an \(O(\log^2 q)\) congruence contribution.
+
+The prime number theorem gives weak convergence on compact subsets of the scaled measure \(H^{-1}\sum_{q\nmid A}\Lambda(A)\delta_{A/H}\) to Lebesgue measure. The omitted \(q\)-power masses are negligible on each fixed compact. Chebyshev's bound and the exponential decay of \(w_*\) give integrable majorants on strips of bounded width in \(x+y\), uniformly in \(q\). Applying the same argument to the product measures proves \eqref{eq:2.4} and the asserted asymptotic for \(T_{q^2}\). For positivity, take a small neighborhood of \((x,y)=(4/5,4/5)\), where \(4xy>2\) and \(w_*(x+y)>0\). At \(X=q^2(\log q)^{B_0}\), the omitted support has \((A+B)/H>(\log q)^{B_0/2}\). The strip bound gives \(|T_X|\ll q\exp(-c(\log q)^{B_0/2})\) for some \(c>0\), which is \(o(q)\). The normalization in \eqref{eq:2.1} then gives the stated tail threshold.
+
+For imbalance, work with \(A\in[P,2P)\), \(B\in[Q,2Q)\) and \(P\ge q^\alpha Q\). The absolute factorization weight at \(A\) is bounded by \(\tau(A)\log(2A)\). The principal part of \(K_q\) has pair count weighted by \(O(1/q)\), hence \(O(PQ/q)\) before divisor weights. A nonempty congruence block forces \(P\gg q\), so each \(B\) has \(O(1+P/q)=O(P/q)\) possible \(A\). Thus for either part the dyadic bound is \(O_\varepsilon(q^{-1}(PQ)^{1+\varepsilon}e^{-cP/q})\). Sum first over \(Q\le Pq^{-\alpha}\) and then over \(P\), absorbing the divisor loss by choosing its exponent smaller than the desired \(\varepsilon\). This gives \(O(q^{1-\alpha+\varepsilon})\) before normalization. The same proof applies with the products reversed. This is a bound for the Mellin-integrated detector after localization to side products. The model in \eqref{eq:2.1} is a separate explicit integral.
+
+For comparison, by the prime number theorem the full principal subtraction is \(-H^2\mathcal W(1,1)/(q-2)+o(q)\). The primitive line omits the \((q,q)\) contribution of size \(\log^2 q\). Together with \eqref{eq:2.2} this gives
+
+\begin{equation}
+H^{2\sigma}\mathscr E_\eta(q)=\frac{q-1}{q-2}\bigl(R_\Lambda(H)-H\mathfrak S(H)\bigr)+o(q),
+\label{eq:2.9}
+\end{equation}
+
+also consistent with the stronger transfer error in \cite[(4.4)]{P10}. The positive constant in \eqref{eq:2.4} shows why the untreated \(q^2\) principal tail alone uses the entire \(q^{-2\eta}\) normalized scale.
+
+\section{Symmetric divisor blocks}
+
+Write \(e(z)=\exp(2\pi iz)\), \(e_b(z)=e(z/b)\), and use the Fourier convention \(\widehat F(\xi)=\int_{\mathbb R}F(z)e(-\xi z)\,dz\). Fix \(4/9<\beta<1\), and let \(D,E\asymp q^{1-\beta}\), \(M_1,M_2\asymp q^\beta\). Let \(V\in C_c^\infty((0,\infty)^4)\) and define
+
+\[
+\mathcal B=\sum_{dm+en=H}\mu(d)\mu(e)
+ V(d/D,e/E,m/M_1,n/M_2),\qquad H=2q.
+\]
+
+All four variables are positive integers. We also permit interval restrictions within the corresponding fixed-ratio dyads. In particular the intervals can have relative thickness \(\Delta\), with the estimates below uniform in the endpoints at the stated dyadic scales.
+
+\begin{theorem}\label{thm:2}
+For every \(A>0\), unconditionally \(\mathcal B\ll_{A,\beta,V}q(\log q)^{-A}\). On the Riemann hypothesis for \(\zeta\), the entire block satisfies \(\mathcal B\ll_{\beta,V}q^{1-c_\beta}\) for some \(c_\beta>0\), and its zero frequency satisfies \(\mathcal B_0\ll_{\beta,V,\varepsilon} q^{\beta+\varepsilon}\). The bound with arbitrary log saving also holds with the factors \(\log m\log n\) inserted. For smooth \(m,n\) weights, including sharp restrictions on the divisors \(d,e\), the nonzero frequency admits the following unconditional benchmarks.
+
+\begin{center}
+\normalfont\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Input} & \textbf{Range and saving}\\
+\midrule
+\parbox[t]{.28\linewidth}{\raggedright Baker, Lemma 8\strut} & \parbox[t]{.65\linewidth}{\raggedright At \(\beta=1/2\), the inner sum at a fixed squarefree modulus \(b\asymp q^{1/2}\) is \(O_\varepsilon(b^{1-\delta_0+\varepsilon})\) with \(\delta_0=(1/3)^4/2100=1/170100\), uniformly on the retained frequencies with a sufficiently small power padding.\strut}\\
+\parbox[t]{.28\linewidth}{\raggedright Baker, Lemmas 9--11, and Paper~3\strut} & \parbox[t]{.65\linewidth}{\raggedright At \(\beta=1/2\), the block bounds are \(q^{1-1/24+\varepsilon}\) and \(q^{1-1/16+\varepsilon}\), respectively.\strut}\\
+\parbox[t]{.28\linewidth}{\raggedright Elementary fourth energy\strut} & \parbox[t]{.65\linewidth}{\raggedright For \(6/13<\beta\le 1/2\), the block is \(O_\varepsilon(q^{1-\delta_{\rm elem}(\beta)+\varepsilon})\), with \(\delta_{\rm elem}(\beta)=\min\{(11\beta-5)/12,(13\beta-6)/8\}\). The optimized cutoff below gives the uniform choice \(\delta=(13\beta-6)/8\) throughout that interval.\strut}\\
+\parbox[t]{.28\linewidth}{\raggedright Paper~6, Proposition 5.1\strut} & \parbox[t]{.65\linewidth}{\raggedright For \(4/9<\beta\le1/2\), the block is \(O_\varepsilon(q^{1-\delta_6(\beta)+\varepsilon})\), where \(\delta_6(\beta)=\tfrac98\min\{\beta-4/9,1/99\}\).\strut}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(\beta>1/2\) the smooth nonzero frequency has arbitrarily large power decay. If sharp endpoints are imposed on \(m,n\), a fixed positive nonzero-frequency saving follows from the smoothing argument below. The explicit rows in the table use smooth \(m,n\) weights.
+
+\end{theorem}
+
+\textbf{Poisson decomposition.} Put \(g=(d,e)\). The fiber is empty unless \(g\mid H\), and \(g\in\{1,2\}\) for these scales and large \(q\). When \(g\mid H\), put \(a=d/g\), \(b=e/g\), \(C=H/g\), and \(L=C/(ab)\). The coordinate \(z=dm/H=am/C\) has step \(1/L\) along \(m\equiv C\bar a\pmod b\). For smooth \(m,n\) weights, put
+
+\[
+F_{d,e}(z)=V\left(d/D,e/E,Hz/(dM_1),H(1-z)/(eM_2)\right).
+\]
+
+Extend it by zero off \((0,1)\). Then the fiber sum is
+
+\begin{equation}
+L\sum_{\nu\in\mathbb Z}\widehat F_{d,e}(\nu L)e_b(\nu C\bar a).
+\label{eq:3.1}
+\end{equation}
+
+Sharp divisor interval restrictions stay in the two divisor sums. Since \(L\asymp q^{2\beta-1}\), the case \(\beta>1/2\) follows for nonzero frequencies by integrating the Fourier transform by parts to arbitrary order. Otherwise fix a small \(\kappa>0\). The same argument discards \(|\nu|\gg q^{1-2\beta+\kappa}\) with an error \(O_M(q^{-M})\) for every fixed \(M>0\), after choosing the integration-by-parts order. Decompose the remaining frequencies into smooth signed dyads \(J\asymp|\nu|\), \(J\ge1\). Factor out \(C/((D/g)(E/g))\) and retain the variation of \(L\) in the smooth amplitude. All mixed derivatives of any fixed order in the normalized \(a,b,\nu\) coordinates are bounded. The factors of \(J L\) introduced by differentiation are absorbed by Schwartz decay. The same assertion holds after the phase changes under reciprocity, since \(e(\nu L)\widehat F_{d,e}(\nu L)\) has the same bounds. A fixed smooth weight can be separated by Fourier inversion in the logarithms of the three normalized coordinates, with integrable transform and finite-seminorm bounds. This separation also works for products of factors of \(a\), or of \(b\), because each multiplicative twist splits into one-variable twists of modulus one.
+
+\textbf{Zero frequency.} Its expression, including sharp intervals, is
+
+\begin{equation}
+H\int_0^1\sum_{d,e}\frac{\mu(d)\mu(e)(d,e)\mathbf1_{(d,e)\mid H}}{de}
+F_{d,e}(z)\,dz.
+\label{eq:3.2}
+\end{equation}
+
+For fixed \(z\), sharp restrictions on \(m=Hz/d\) and \(n=H(1-z)/e\) produce independent interval restrictions on \(d,e\). The smooth part of \(F_{d,e}(z)\) has uniformly bounded mixed scaled derivatives. Use the zero-mode coefficient convolution in Paper~6, \S6, and Paper~13, \S6.4. Its precise form is
+
+\[
+\frac{\mu(d)\mu(e)(d,e)\mathbf1_{(d,e)\mid H}}{de}
+=\sum_{i\mid d,\ j\mid e} g_H(i,j)\frac{\mu(d/i)\mu(e/j)}{(d/i)(e/j)}.
+\]
+
+Indeed, at a prime \(p\) the generating factor is \(1-X-Y+p\mathbf1_{p\mid H}XY\), with \(X=p^{-1-s}\), \(Y=p^{-1-t}\). Dividing by \((1-X)(1-Y)\) gives \(g_H(1,1)=1\) and the local coefficients \(g_H(p^a,p^b)=(p\mathbf1_{p\mid H}-1)p^{-a-b}\) for \(a,b\ge1\), with zero coefficients on the remaining axes. For \(0<\theta<1/2\), \(\sum |g_H(i,j)|(ij)^\theta\ll_\theta1\) uniformly for \(H=2q\). Away from \(2,q\) the local increments are \(O_\theta(p^{-2+2\theta})\), while the two exceptional local factors are bounded.
+
+For an interval at scale \(T\gg1\), partial summation and the Vinogradov--Korobov Mertens bound yield \(\sum\mu(n)/n\ll_A (\log(2T))^{-A}\), uniformly in the endpoints. Two-dimensional partial summation applies this estimate after coefficient convolution at scales \(D/i,E/j\) with the same endpoint uniformity. The terms \(i\le D^{1/2},j\le E^{1/2}\) save any fixed power of \(\log q\). The terms with \(i>D^{1/2}\) or \(j>E^{1/2}\) have total \(g_H\)-mass \(O_\theta(D^{-\theta/2}+E^{-\theta/2})\) and the absolute one-dimensional sums at all nonempty scales are \(O(1)\). This proves \(\mathcal B_0\ll_{A,\beta,V}q(\log q)^{-A}\). Ordinary RH instead gives \(\sum\mu(n)/n\ll_\varepsilon T^{-1/2+\varepsilon}\) on each such interval. Use the preceding weighted mass with \(\theta=1/2-\varepsilon\) and two-dimensional partial summation to obtain \(\mathcal B_0\ll_\varepsilon H(DE)^{-1/2+\varepsilon}\ll_\varepsilon q^{\beta+2\varepsilon}\). Relabeling \(2\varepsilon\) proves the asserted bound.
+
+\textbf{Fixed modulus and average at \(\beta=1/2\).} For these benchmarks keep \(b\) as the outer modulus in \eqref{eq:3.1}. It is squarefree on the support of \(\mu(gb)\). Put \(T=b^{1/3}\) and write \(\mu_s=\mu\mathbf1_{[1,T]}\) and \(\mu_l=\mu-\mu_s\). The identity \(\mu*1=\delta_1\) implies
+
+\begin{equation}
+\mu=2\mu_s-\mu_s*\mu_s*1+\mu_l*\mu_l*1.
+\label{eq:3.3}
+\end{equation}
+
+The first term vanishes on \(a\asymp b\). In the second, let \(k\) be the product of the first two factors. For \(k\le T\) write \(a=kw\) and complete the long variable \(w\) modulo \(b\). The masks require \((k,bg)=1\), \((w,b)=1\) and \((w,g)=1\). Expand the last mask by \(\sum_{\ell\mid(w,g)}\mu(\ell)\) and write \(w=\ell w'\). Since \((b,g)=1\), both \(k\) and \(\ell\) are units modulo \(b\). The completed phase thus has gcd \(G=(b,\nu C)\) with the modulus for every \(\ell\). For an interval of scale \(Y\asymp b/k\) before rescaling, the resulting bound is \(O_\varepsilon(b^{1/2+\varepsilon}+(Y/b)G)\). Rescaling only shortens the interval, and \(\tau(g)\) is bounded. The interval geometric sum supplies the completion coefficients, the Ramanujan bound controls the zero coefficient, and the Weil--Estermann bound controls the nonzero coefficients after divisor grouping. Since \(G\le 2|\nu|\), summing the Type I contributions gives \(O_\varepsilon(b^{5/6+\varepsilon})\) with sufficiently small frequency padding \(q^\kappa\). For \(T<k\le T^2\), both factors have length \(\gg b^{1/3}\). The third convolution in \eqref{eq:3.3} also has this property after grouping the third factor into one of the long factors. The two lengths \(U,V_1\) have product \(\asymp b\) and are \(\ll b^{2/3}\). Dyadically subdivide them. The coefficient losses are \(b^\varepsilon\), and product interval cuts can be separated with logarithmic cost. For the latter, in the logarithmic coordinate interpolate across a transition containing no integer samples. A first derivative of bounded integral and a second derivative of integral \(O(b)\) give Fourier \(L^1\) norm \(O(\log(2b))\).
+
+To treat nonunit numerators put \(b'=b/G\). The inequality \(G\le2|\nu|\) follows from \(b<q\). Reduce the phase to modulus \(b'\) with unit numerator, carrying the removed prime restrictions as coefficient masks. The squarefree modulus \(b'\) has squarefull part \(1\). For \(\kappa\) sufficiently small both Type II variables lie below \(b'/2\), so their dyads fit in Baker's residue intervals and the longer interval is disjoint from its negative modulo \(b'\). The lengths satisfy \(\min(U,V_1)\gg (b')^{1/3}\) and \(UV_1\gg(b')^{1/2+1/3}\). Baker's Lemma 8 with parameter \(1/3\) gives \(UV_1(b')^{-1/170100}\) before the small coefficient loss. Shrinking the frequency padding in terms of \(\varepsilon\) proves \(b^{1-1/170100+\varepsilon}\). After summing the outer moduli this fixed-modulus rate corresponds to a \(q\)-saving of \(1/340200\).
+
+For the modulus average use Baker's Lemmas 9--11 after the same conductor reduction, grouping by \(G\mid\nu C\). These bounds use absolute coefficient norms and so allow the resulting modulus-dependent unit masks. For \(\mathcal Q\asymp q^{1/2}\), \(X\asymp\mathcal Q\), and larger factor \(V_1\ll\mathcal Q^{2/3}\), the argument of Lemma 11 at the enlarged modulus scale \(\mathcal Q\) gives
+
+\[
+q^\varepsilon\left(\mathcal Q^{9/8}X^{3/4}+\mathcal QX^{3/4}V_1^{1/4}\right)
+\ll q^\varepsilon(\mathcal Q^{15/8}+\mathcal Q^{23/12}).
+\]
+
+Indeed Lemma 9 bounds a bilinear sum by
+
+\[
+b'^{1/8+\varepsilon}(UV_1)^{1/2}J_U(b')^{1/8}J_{V_1}(b')^{1/8},
+\]
+
+where \(J_U(b')\) is the fourth reciprocal energy modulo \(b'\). Lemma 10 bounds its dyadic modulus average by \(q^\varepsilon(U^2\mathcal Q+U^4)\) for \(U\), and likewise for \(V_1\). Hölder on the \(b'\)-sum gives the displayed result. Within each group the true scale \(\mathcal Q/G\) may be enlarged to \(\mathcal Q\) in the upper bound. The divisor and frequency counts are \(q^{O(\kappa)+\varepsilon}\). The averaged Type I cost is \(q^{11/12+\varepsilon}\), and the Poisson prefactor is bounded. The resulting nonzero block bound is \(q^{23/24+\varepsilon}\). \cite[Lemmas 7--11]{Baker}
+
+\textbf{Elementary frequency average.} Let \(x=1-\beta\), \(c=2x-1\), and \(j=\log_q J\) before the arbitrarily small padding. Write \(A\asymp B\asymp q^x\) for the divisor scales. The trilinear normalization is \(AB\). Apply \eqref{eq:3.3} with \(T=q^R\) and choose \(R=(x-c)/3\). The Type I rows from interval completion, divided by \(AB\), have exponents \(j-x\) and \(j+R-x/2\). For the row \(j-x\), sum the zero completion coefficient over the outer moduli using \(\sum_{b\asymp B}(b,\nu C)/b\ll\tau(|\nu C|)\). The gcd is unchanged by the masked rescaling just described. The harmonic sum in the short factor is absorbed into \(q^\varepsilon\). \cite[\S2, (2.6) and (2.8)]{P3} In Type II let the short factor have length \(U=q^t\), with \(R\le t\le x/2\), and the long factor length \(V_1\asymp q^{x-t}\). A factored-modulus second moment and a joint fourth moment have complementary ranges.
+
+For the second moment, switch the phase by reciprocity to modulus equal to the product of the two factors, and apply Cauchy in the outer variable and the long factor. For short factors \(u_1,u_2\), put \(g_1=(u_1,u_2)\), \(u_i=g_1w_i\), and combine the two inverse phases at modulus \([u_1,u_2]v\) with \(v\asymp V_1\). The new numerator is a fixed multiple of \(\nu_1w_2-\nu_2w_1\). If a common factor of the short factor and \(C\) is present, first group by \(s=(u_i,C)\), divide it out in the phase, and carry the unit masks in the weights. The reduced short factors are coprime to the reduced numerator base \(C/s\). Each \(s\mid C\) can be summed at divisor cost. The diagonal, Ramanujan and Weil counts below use a short length \(U/s\le U\) and the unchanged normalization \(AB\asymp AUV_1\). The numerator-zero pairs number \(\ll JUq^\varepsilon\), because \((\nu_1,\nu_2)\) is a multiple of \((w_1,w_2)\). At nonzero numerator the zero dual frequency after Poisson is bounded by Ramanujan sums. Over \(g_1,w_1,w_2,v\) the gcd ratios are bounded using \(\sum_{k\asymp K}(k,F)/k\ll\tau(|F|)\) for \(F\ne0\). For example the ratios at \(w_1,w_2\) reduce to gcds with the respective original nonzero frequencies, and the \(g_1\) sum holds the difference fixed. This gives a count \(O(q^\varepsilon J^2)\) after the normalized zero dual coefficient. For nonzero dual frequencies, summing \((Q,F,k)^{1/2}\) up to the Poisson length \(K\) costs \(O(K\tau(Q))\). This follows by grouping by divisors of \(Q\). Summing the square roots of the short-factor lcm over the short pairs gives \(O(U^3)\) from \(\sum_{g_1\ge1}g_1^{-5/2}\). After restoring the Cauchy and Poisson prefactors, the three squared contributions normalized by \((AB)^2\) are bounded by
+
+\[
+q^\varepsilon\left(\frac{J}{U}+\frac{J^2}{U^2V_1}+\frac{J^2 U V_1^{1/2}}{A}\right),\qquad A\asymp q^x.
+\]
+
+Their exponents after square roots are \((j-t)/2, j-t/2-x/2, j+t/4-x/4\), as in \cite[\S3]{P3}.
+
+For the joint fourth moment return by reciprocity to the outer modulus. Reduce by its gcd with \(C\), then sum moduli \(b_1\asymp Q\) in each group; \(Q\le q^x\) up to a fixed factor. Group the frequency and long factor by the value \(\nu\bar v\pmod{b_1}\) into a sequence \(r_{b_1}\). Its \(\ell^1\) norm is \(\ll q^\varepsilon JV_1\), and its squared \(\ell^2\) norm is \(\ll q^\varepsilon JV_1(1+JV_1/Q)\). The second bound follows by clearing the inverse in two equal residues and counting pairs of products in a common progression with divisor-bounded multiplicities. Let \(E_{b_1}(U)\) count the fourth reciprocal congruences on unit short factors. Bloom--Maynard's rational energy theorem, with one rational \(1/u\) per denominator, bounds the rational equalities by \(U^2(\log(2U))^{O(1)}\). For a tuple with unequal rational sums, clearing denominators gives a nonzero integer of size \(O(U^3)\), so only \(q^\varepsilon\) moduli can divide it. Therefore
+
+\[
+\sum_{b_1\asymp Q}E_{b_1}(U)\ll q^\varepsilon(QU^2+U^4).
+\]
+
+Orthogonality bounds the fourth power of the short Fourier factor by \(q^\varepsilon b_1 E_{b_1}(U)\). Hölder in the residue variable and over moduli, with \(\|r_{b_1}\|_{4/3}\le\|r_{b_1}\|_1^{1/2}\|r_{b_1}\|_2^{1/2}\), bounds the Type II group by
+
+\[
+q^\varepsilon(JV_1)^{3/4}(Q+JV_1)^{1/4}Q^{3/4}(QU^2+U^4)^{1/4}.
+\]
+
+All factors are nondecreasing in \(Q\). At \(Q=q^x\) this gives the normalized fourth-moment exponent
+
+\begin{equation}
+\frac{3j-t+(j-t)_++(2t-x)_+}{4}.
+\label{eq:3.4}
+\end{equation}
+
+The argument uses Bloom--Maynard for the rational subcount only. The passage to residues and the sum over possibly composite moduli follow from the clearing-denominators argument. Paper~3 obtains the same fourth row using a direct least-common-multiple count in place of the rational energy theorem. \cite[Theorem 2]{BM}; \cite[Theorem 1.4 and \S3]{P3}
+
+Suppose \(6/13<\beta\le1/2\), so that \(0\le c<x/7\) and \(c\le R\le (x-c)/2\le x/2\). The rows are nondecreasing in \(j\), and we may set \(j=c\). The change from the factored Weil row to \eqref{eq:3.4} occurs at \(t_*=(x-c)/2\). In units of \(x\), it is \(t_*/x=(1-r_f)/2\) with \(r_f=c/x\). The Weil row increases up to this switch and the fourth row decreases afterwards. Their common value is \((7c-x)/8=(6-13\beta)/8\). The two Type I maxima are \(c-x,(4c-x)/6\). The diagonal and Ramanujan rows are maximized at \(t=R\) with values \((4c-x)/6\) and \((4c-x)/6+(c-x)/2\), respectively. All four are at most \((7c-x)/8\). This gives the uniform exponent in Theorem 2 and hence also its stated minimum. Its two lines cross at \(8/17\), and the vanishing line at the open \(6/13\) endpoint is the fourth-energy line. At \(\beta=1/2\), \(c=0\) and \(t_*=1/4\) in units of \(\log q\), giving the \(1/16\) saving in Paper~3. The Poisson factor changes \(AB\) into \(O(q)\), and the small frequency padding and all divisor losses enter the final \(q^\varepsilon\). The Target 3B precursor gives a fourth-only saving of \(1/24\) at balance and a mixed fourth-and-sixth elementary saving of \(1/20\). \cite[Theorem 1.1 and the following paragraph]{Target3B}
+
+\textbf{Spectral transfer for \(4/9<\beta\le1/2\).} For coprime \(a,b\), reciprocity gives
+
+\begin{equation}
+e_b(\nu C\bar a)=e_a(-\nu C\bar b)e(\nu C/(ab)).
+\label{eq:3.5}
+\end{equation}
+
+This follows from \(a\bar a+b\bar b\equiv1\pmod{ab}\), where each inverse is taken modulo the other factor. In the trilinear rectangle of \cite[\S2.1]{P6}, take \(\mathscr N=H\), \(u=b\), \(v=a\), \(d_0=g\), and \(P_*=H/g=C\), where \(\mathscr N\) denotes that paper's ambient parameter. For the nominal scales take \(A=B=H^{1-\beta}/g\). The original fixed ratios \(E/(gA)\) and \(D/(gB)\) are incorporated into the amplitude support. Put \(\delta_g=\log_H g\) and
+
+\[
+\begin{gathered}
+\eta_*=\min\{\beta-4/9,1/99\},\qquad
+a_0=b_0=5/9-\eta_*,\qquad\\
+\lambda_0=\mu_0=a_0-(1-\beta)\ge0.
+\end{gathered}
+\]
+
+The retained-scale exponents in Paper~6 \S5.3 are exactly
+
+\[
+a_{\rm sp}=a_0-\lambda_0-\delta_g,\qquad
+b_{\rm sp}=b_0-\mu_0-\delta_g,\qquad
+p_{\rm sp}=1-\delta_g.
+\]
+
+Since \(g\) is squarefree, the coefficient \(\mu(ga)\mu(gb)\) is \(\mu(a)\mu(b)\) on \((a,g)=(b,g)=1\) and vanishes outside those masks. The outer coefficient is \(\mu(b)\), with its interval restriction if present. The additional coprimality condition is \((a,b)=1\).
+
+On each signed frequency dyad let \(h=-\nu\), and put \(x=u/A\), \(y=v/B\), \(z=h/J\), and \(U=P_*Jz/(ABxy)\). After taking out \(P_*/(AB)\) the amplitude, up to the smooth dyadic cutoff, is
+
+\[
+(xy)^{-1}\widehat F_{gBy,gAx}(-U)e(-U).
+\]
+
+The cap is \(1\le J\ll(AB/P_*)H^\kappa\), with \(\zeta=\kappa\) in Paper~6. Thus \(\log_H J\le a_{\rm sp}+b_{\rm sp}-p_{\rm sp}+\kappa+O(1/\log H)\), including the fixed support constants. For smooth cofactors, derivatives in \(x,y\) of the fibre profile are uniformly smooth in its integration variable. Each normalized derivative of the amplitude is controlled by Schwartz seminorms of those profiles. A derivative falling on \(e(-U)\) introduces a power of \(U\), which is absorbed by the decay of the Fourier transform. The frequency cutoff has uniformly bounded scaled derivatives on the retained support.
+
+The balanced parent is in the strict improved region of Paper~6. Its Proposition 5.1 gives a saving \(\delta_6=(9/8)\eta_*\) relative to \(AB\). This equals \(1/88\) for \(\beta\ge5/11\). The proposition's padding loss is \(H^{O(\kappa)}\), with the constant in the exponent independent of \(\kappa\). For smooth cofactors, first fix the desired final \(\varepsilon\) and take \(\kappa\) sufficiently small. Then choose the outer Poisson tail order to make the contribution above the cap negligible. Multiplication by \(P_*/(AB)\) and summation over the logarithmically many signed dyads give the stated exponent, absorbing the padding and logarithmic losses into \(\varepsilon\). Paper~9's additional branch has second cutoff exponent \(<6/11\) and is contained in the new Paper~13 branch. The stated balanced saving comes from the Paper~6 subblock proposition. \cite[(2.2), Proposition 5.1 and \S6]{P6}; \cite[Theorems 1--3]{P9}; \cite[\S1]{P13}
+
+\textbf{Sharp \(m,n\) endpoints.} Define the nonzero part of a sharp block by subtracting its zero frequency \eqref{eq:3.2} from the exact count. Replace the two interval indicators by smooth ones with transitions of normalized width \(q^{-\lambda}\) at the endpoints, for a small fixed \(\lambda>0\). For an \(m\)-endpoint the discrepancy in the original line count is at most
+
+\[
+\sum_{d\asymp D}\sum_{m\,\text{in the transition}}\tau(H-dm)
+\ll_\varepsilon q^\varepsilon(q^{1-\lambda}+q^{1-\beta}),
+\]
+
+where only \(0<dm<H\) contributes. Swapping the two sides gives the same estimate at each \(n\)-endpoint. The change in the zero frequency is \(O(q^{1-\lambda})\) by \eqref{eq:3.2}. For fixed \(d,e\), each altered segment of the fibre profile has length \(O(q^{-\lambda})\) in the integration coordinate, and the absolute sum of \(L\) over the admissible divisors is \(O(q)\). These bounds apply even if the transition intervals overlap.
+
+Write \(F_\lambda\) for the smoothed profile, with its divisor dependence understood. Each derivative of total order \(i\) in the fibre variable and normalized divisor coordinates has supremum \(O_i(q^{i\lambda})\). The support is in a common compact subinterval of \((0,1)\). Consequently
+
+\[
+|\widehat F_\lambda(\xi)|\ll_M \min\{1,q^{M\lambda}|\xi|^{-M}\}.
+\]
+
+For \(\beta\le1/2\) use outer padding \(\kappa=2\lambda\), placing a smooth cutoff at the nominal scale \((AB/P_*)q^{2\lambda}\). Uniformly in \(d,e\) the omitted frequencies satisfy \(|\nu|\gg L^{-1}q^{2\lambda}\), with a constant depending on the fixed supports. For \(M>1\), comparison with the decreasing integral gives the per-fibre bound, including the Poisson prefactor,
+
+\[
+L\sum_{|\nu|\gg L^{-1}q^{2\lambda}}
+|\widehat F_\lambda(\nu L)|
+\ll_M q^{M\lambda}L^{1-M}(L^{-1}q^{2\lambda})^{1-M}
+=q^{-(M-2)\lambda}.
+\]
+
+The total outer tail is \(O(q^{2-2\beta-(M-2)\lambda})\). Choose \(M\) after fixing \(\lambda\), for example with \((M-2)\lambda>4\).
+
+For the retained part, \(|U|\ll q^{2\lambda}\). Derivatives in the Fourier argument insert bounded powers of the fibre variable under the integral. In a scaled mixed derivative of order \(i\), terms with \(j\) derivatives falling directly on the profile cost \(q^{j\lambda}\) from those derivatives. The remaining factors of \(U\) from the chain rule cost at most \(q^{2(i-j)\lambda}\). The scaled frequency cutoff and its derivatives are bounded. The amplitude therefore has derivatives of order \(i\le4\) bounded by \(O_i(q^{2i\lambda})\). Type I partial summation uses the supremum and total variation in the long coordinate, giving a cost \(O(q^{2\lambda})\), including the compensating phase from its second reciprocity and the long variable rescaling. For Type II take the three logarithmic coordinates on a fixed compact box. If \(\Psi\) is the resulting amplitude, \((1-\Delta_{\mathbb R^3})^2\Psi\) has \(L^1\) norm \(O(q^{8\lambda})\). Fourier inversion with the integrable majorant \((1+4\pi^2|\xi|^2)^{-2}\) on \(\mathbb R^3\) gives a separation cost \(O(q^{8\lambda})\). A sharp divisor endpoint in \(v\) adds the \(O(\log(2B))\) factor from Paper~6's half-integer interpolation, and the \(u\)-interval is absorbed in the bounded coefficient.
+
+After this separation the logarithmic Fourier twists enter the coefficient sequences and have modulus one. The envelopes \(W_A,W_M\) in the Type II Cauchy step of Paper~6 are fixed. Its internal Poisson tail and separated inverse Bessel weight in (Sp.2)--(Sp.3) therefore use those fixed envelopes, so their high derivative orders do not differentiate \(F_\lambda\). Fix the spectral truncation parameter \(\rho\) for the parent, then take the inner Poisson padding \(0<\chi\le\min(\lambda,\chi_0)\), where \(\chi_0\) is the allowance in that proof, with \(2\lambda+\chi\le\rho/2\). The inverse Bessel weight uses the order \(D_W=2B_1+A_1+5\) fixed by \(\rho\) in Paper~6. The inner Poisson tail uses its own freely chosen Schwartz order for \(\chi\).
+
+There are a fixed padding threshold \(\kappa_\beta>0\) and a constant \(C_\beta\ge1\), depending on the spectral proof at the chosen parent, for which the retained contribution is
+
+\[
+\ll_{\beta,V,\lambda,\varepsilon}
+q^{1-\delta_6+8\lambda+C_\beta(2\lambda+\chi)+\varepsilon}.
+\]
+
+Here \(\varepsilon\) includes divisor and dyadic losses. The Type I completion bound is linear in the variation norm. The separated Type II bounds are uniform in the unit-modulus twists and are integrated against \(\widehat\Psi\). The remaining scale losses are the \(H^{O(\kappa+\chi)}\) of Paper~6. For example, take
+
+\[
+0<\lambda<\min\left\{\frac{\beta}{2},\frac{\kappa_\beta}{2},
+\frac{\rho}{8},\frac{\delta_6}{4(8+3C_\beta)}\right\},
+\qquad
+0<\varepsilon<\frac14\min\{\lambda,\beta,\delta_6\}.
+\]
+
+The retained blocks, discarded tail, original count discrepancy and zero-frequency discrepancy all have a fixed power saving.
+
+For \(\beta>1/2\) put \(\gamma=2\beta-1\) and choose \(0<\lambda<\gamma\). Summing the same Fourier bound directly over all nonzero frequencies gives \(O_M(q^{\gamma-M(\gamma-\lambda)})\) per fibre, since \(L\asymp q^\gamma\). If the divisor-pair count is \(O(q^{B_{\rm ct}})\), choose \(M\) after fixing \(\lambda\) so that \(M(\gamma-\lambda)>\gamma+B_{\rm ct}+L_{\rm tail}\) for any prescribed \(L_{\rm tail}>0\). The same two endpoint comparisons complete this range. Thus sharp cofactor intervals give a positive exponent, with the table's explicit exponents proved for smooth cofactors. The pointwise fibre argument uses different estimates from the additive Fourier supremum for a sharp one-sided divisor box in Paper~5, Theorem 1. \cite[Theorem 1]{P5}; \cite[\S2, (Sp.2)--(Sp.3), and Proposition 5.1]{P6}
+
+The zero and nonzero estimates prove the unconditional and RH assertions. On the support, each normalized factor \((\log m)/(\log q)\) and \((\log n)/(\log q)\) is bounded in all fixed-order scaled seminorms, and the same applies to the divisor logarithms. The estimates thus hold uniformly with the normalized logarithms inserted. Two more powers of \(\log q\) in the unconditional saving suffice to restore the original logarithms. \unskip\nobreak\hfill\qedsymbol
+
+\textbf{Localization of the full kernel.} On the same scaled compact support, \(dm+en\ll_V q\). Consequently the congruence term in \(K_q(dm,en)\) is a finite sum of exact lines \(dm+en=kq\) with positive integers \(k\ll_V1\). All four variables lie below \(q\) for large \(q\), so the unit restriction modulo \(q\) is automatic. Each line uses \eqref{eq:3.1} with \(H=kq\). The nonvanishing terms have squarefree \(g\mid k\). The masks \((a,g)=(b,g)=1\) persist, and the zero-mode Euler factors at primes dividing \(kq\) have uniformly bounded total weighted mass for fixed \(k\). The same proofs and exponents apply with the ambient parameter \(H=kq\). In the Baker rows \(q\nmid b\) gives \(G=(b,\nu C)\le k|\nu|\), which stays within the permitted padding. The principal-character subtraction has no line constraint. At fixed \(m,n\), apply two-dimensional partial summation to the two Möbius sums with weight \(V\) and the other smooth localized factors, and then sum the \(O(M_1M_2)\) choices of \(m,n\). The factor \(1/(q-2)\) makes the resulting bound \(O_{A,\beta,V}(q(\log q)^{-A})\) unconditionally and \(O_{\beta,V,\varepsilon}(q^{\beta+\varepsilon})\) on RH. The argument also allows separate sharp endpoints in all four variables.
+
+\pagebreak
+\section{The divisor-scale coverage and its complement}
+
+For \(f\in C_c^\infty((0,1))\) extended by zero, set \(I_f=\int_0^1 f(x)\,dx\) and \(g=(d,e)\). The centered exact-line sum on \(\mathcal D\times\mathcal E\) is
+\begin{equation}
+\sum_{\substack{d\in\mathcal D\\e\in\mathcal E}}
+\mu(d)\mu(e)\log d\log e
+\left(\sum_{dm+en=H}f(dm/H)
+ -\mathbf 1_{g\mid H}\frac{Hg}{de}I_f\right).
+\label{eq:4.1}
+\end{equation}
+Here \(m,n\ge1\). The exponents \(u,v\in[0,1]\) specify proportional divisor scales \(D_1\asymp q^u,D_2\asymp q^v\). In a grid built from the actual logarithms of scales up to \(H=2q\), one can clip \(\log_q D_i\) at \(1\). Equivalently one can use \(\log_H D_i\), since the change is \(O(1/\log q)\) and every application to a family of boxes uses fixed inward margins. Put \(r=\max(u,v)\), \(\ell=\min(u,v)\).
+
+\begin{theorem}\label{thm:3}
+The contribution on the exact line from \(\min(A,B)\le q/(\log q)^K\) is \(o(q)\) in absolute value for every fixed \(K>10\), even before summing the divisor signs. For the centered contribution \eqref{eq:4.1}, the downward completion of Paper~13's directed polygon and its transpose has the description
+\begin{equation}
+\begin{gathered}
+r<\frac23,\qquad \ell<F(r),\\
+F(r)=
+\begin{cases}
+3/5 & 0\le r\le 2/5,\\
+(5-2r)/7 & 2/5\le r\le 5/9,\\
+(5-4r)/5 & 5/9\le r\le 25/44,\\
+6/11 & 25/44\le r\le 421/726,\\
+(542-264r)/713 & 421/726\le r\le 1768/3037,\\
+(4-5r)/2 & 1768/3037\le r\le 2/3.
+\end{cases}
+\end{gathered}
+\label{eq:4.2}
+\end{equation}
+The maximum of \(u+v\) on the closure of this completed spectral region is \(3422/3037\), attained only at \((1768/3037,1654/3037)\) and its transpose. Under Dirichlet GRH every fixed \(v<1/2\) is also covered, with the bound \(O_{f,\varepsilon}(q^{1/2+v+\varepsilon})\) in \eqref{eq:4.1}, uniformly in the other divisor scale. The reflected estimate applies when \(u<1/2\). The complement of these open coverage tests in the full square is
+\begin{equation}
+\begin{aligned}
+\mathcal U_{\rm rem}
+&=\{5/9\le r<3/5,\ \ell\ge F(r)\}
+\\ &\quad\cup \{3/5\le r\le 1,\ \ell\ge 1/2\},
+\\
+&\quad\mathcal U_{\rm rem}\subset[1/2,1]^2 .
+\end{aligned}
+\label{eq:4.3}
+\end{equation}
+The covered contributions admit fixed power savings on fixed compact subsets of the stated regions. The complement in \eqref{eq:4.3} specifies where these estimates leave a centered two-Möbius term.
+
+\end{theorem}
+
+\subsection{Endpoints and the exact ordered envelope}
+
+Put \(L_0=q/(\log q)^K\). At fixed \(A+B=H\) each absolute divisor sum with either choice of the logarithmic numerator or reciprocal weight is bounded by \(\tau(A)\tau(B)(\log H)^2\). The inequality \(\tau^2(n)\le\tau_4(n)\) follows at each prime power from \((j+1)^2\le\binom{j+3}{3}\), where \(\tau_4(n)\) counts ordered factorizations into four positive integers. Summing three harmonic factors gives \(\sum_{n\le X}\tau_4(n)\ll X(1+\log X)^3\). Cauchy--Schwarz now gives
+\[
+\begin{aligned}
+(\log H)^2\sum_{A\le L_0}\tau(A)\tau(H-A)
+&\ll (\log H)^2
+ \big(L_0(\log H)^3\cdot H(\log H)^3\big)^{1/2}
+\\ &\ll q(\log q)^{5-K/2}.
+\end{aligned}
+\]
+The reflected endpoint has the same bound. This estimate is for the physical line. Section 5 treats the endpoint of a fixed relative interval using a prime-pair upper bound.
+
+The directed region of Paper~13, \S1, is the union of the first four domains below, with common lower edge \(a+b>1\). The last three rows give the coverage after combining the spectral region with the Dirichlet GRH strip.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Directed component & Upper constraints\\
+\midrule
+\(\mathcal D_{\rm spec}\) & \(5a+2b<4,\quad 2a+9b<6\)\\
+\(\mathcal D_{\rm imp}\) & \(5a+2b<4,\quad 2a+7b<5,\quad 4a+5b<5\)\\
+\(\mathcal D_{9/8}\) & \(a+b<9/8,\quad b<6/11,\quad 5a+2b<4\)\\
+\(\mathcal D_{3422/3037}\) & \(b<6/11,\quad 5a+2b<4,\quad 264a+713b<542\)\\
+\midrule
+Ordered range & Coverage and residual\\
+\midrule
+\(0\le r<5/9\) & All points covered\\
+\(5/9\le r<3/5\) & Residual lower boundary \(\ell=F(r)\)\\
+\(3/5\le r\le 1\) & Residual lower boundary \(\ell=1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both lower boundaries belong to the residual region. Swapping coordinates recovers the full square \([0,1]^2\).
+
+Paper~13, Theorem 3, identifies its projection \(2/5<a<2/3\) and its upper envelope, the last five pieces of \eqref{eq:4.2}. To apply the nonzero-frequency estimate, fix a strictly admissible parent \((a_0,b_0)\) dominating the two scales. After grouping by \(g=(d,e)\mid H\), set \(\delta_0=\log_H g\). On the actual reduced block the two exponents are \(a_0-\lambda-\delta_0\) and \(b_0-\mu-\delta_0\), with \(\lambda,\mu\ge0\), and \(P_*=H/g\). This is the contraction in \cite[\S2.1, (2.2)]{P13}. For \(\mathcal D_{3422/3037}\), \cite[\S6.1]{P13} applies the contracted corner bounds and the routing tests to these actual reduced blocks. Sections 6.3--6.4 absorb the frequency padding and reinsert the Poisson factor \(P_*/(AB)\) at reduced scales \(A,B\). For \(\mathcal D_{\rm spec}\) and \(\mathcal D_{\rm imp}\) the corresponding input is \cite[Proposition 5.1]{P6}. The old \(9/8\) component is contained in \(\mathcal D_{3422/3037}\).
+
+At a sharp divisor endpoint, \cite[\S2.1]{P13} puts the transition at the half-integer boundary and makes it narrower than the integer gap. On a proportional interval of reduced scale \(B\) the separated Fourier transform is bounded by a constant times \(\min(1,|\xi|^{-1},B|\xi|^{-2})\). Its \(L^1\) cost is \(O(\log(2H))\), and the integer cutoff is preserved. For a strict parent, each retained reduced block therefore has a bound \(O(ABH^{-\sigma+\varepsilon})\) before multiplication by \(P_*/(AB)\), with \(\sigma>0\) depending on the parent. Restoring the divisor logarithms and summing the logarithmically many signed frequency blocks and the admissible gcds costs at most \(H^\varepsilon\) after relabeling \(\varepsilon\). The bound for \eqref{eq:4.1} is \(O_{f,a_0,b_0,\varepsilon}(H^{1-\sigma+\varepsilon})\). For \(r+\ell<1\) with a fixed product gap, the spacing \(Hg/(de)\gg q^{1-r-\ell}\) in the nonzero Poisson sum also gives an arbitrary power saving by rapid decay. Points on \(r+\ell=1\) within \eqref{eq:4.2} have an admissible parent strictly above both coordinates. At \(r\le2/5\) the ordinate \(3/5\) records the constant continuation used for downward completion. Here \(\ell\le r\le2/5\), strictly below the product threshold.
+
+For clarity, reflection gives no additional ordered edge. When the directed first coordinate equals \(r\), the stated directed envelope applies. When the directed second coordinate equals \(r\), all four domains require \(r\le3/5\) on their closures. For \(r<5/9\) every ordered point is already below \(F\); at \(r=5/9\) the only remaining candidate is \(\ell=r\). At \((a,b)=(5/9,5/9)\), the original spectral branch fails \(2a+9b<6\) because \(2a+9b=55/9>6\). The improved branch meets the strict boundary at \(2a+7b=4a+5b=5\). For \(r>5/9\) the last two directed components have second coordinate \(<6/11\), so only the first two can yield a reflected candidate. They give, respectively,
+\[
+\ell<\frac{6-9r}{2}\le\frac{5-7r}{2}
+\quad\text{and}\quad
+\ell<\frac{5-7r}{2}.
+\]
+On \(5/9\le r\le 1768/3037\), \(F(r)\ge (5-4r)/5\ge(5-7r)/2\). On \(1768/3037\le r\le3/5\), \(F(r)=(4-5r)/2\ge(5-7r)/2\). Thus the directed union and its transpose in the unit square equal the region in \eqref{eq:4.2} intersected with \(u+v>1\). Monotonicity of \(F\) preserves \eqref{eq:4.2} when both coordinates decrease. Conversely, for \(2/5<r<2/3\), \(F(r)>1-r\), and any \(\ell<F(r)\) is strictly dominated by a point in the directed polygon. Increase \(r\) a little, then choose a second coordinate above both \(\ell\) and the lower edge. For \(r\le2/5\), a parent just to the right of \(2/5\) dominates both coordinates. These observations give the claimed strict downward completion. Its relative closure in \([0,1]^2\) has \(r\le2/3\) and \(\ell\le F(r)\). In fact, scaling a point of that weak region toward the origin gives points satisfying both strict inequalities, and continuity gives the reverse inclusion.
+
+The common values of adjacent pieces at the five joins are \(3/5\), \(5/9\), \(6/11\), \(6/11\), and \(1654/3037\), in order. The first five slopes of \(r+F(r)\) are \(1\), \(5/7\), \(1/5\), \(1\), and \(449/713\). The last is \(-3/2\). Thus \(r+F(r)\) has its unique maximum at \(1768/3037\), where \(F(r)=1654/3037\le r\). Equality forces \(\ell=F(r)\), giving the two stated points in the closure. The linear certificate on the last Paper~13 component is
+\[
+a+b=\frac{449}{3037}(5a+2b)+\frac3{3037}(264a+713b).
+\]
+The extremal calculation here concerns the spectral region.
+
+\subsection{The GRH strip at the smaller divisor}
+
+Fix an interval \(e\asymp E\) with \(E\asymp q^v,\ v<1/2\), and another \(d\asymp D\), where \(1\ll D\ll q\) includes proportional scales up to \(H\). It suffices to prove \(O_{f,\varepsilon}(q^{1/2+\varepsilon})\) for the inner centered \(d\)-sum at each \(e\); factors \(\log d,\log e\) are absorbed into \(q^\varepsilon\). Since \(e<q\) for all sufficiently large \(q\), compatibility gives \(g=(d,e)\in\{1,2\}\). For a fixed compatible \(g\), put \(d=ga,\ e=gb,\ C=H/g\) and \(c=(C,b)\in\{1,2\}\). The relation is
+\[
+(a,b)=1,\qquad am\equiv C\pmod b .
+\]
+It forces \(m=ck\), and the resulting congruence is \(ak\equiv C/c\pmod{b'}\), where \(b'=b/c\) and \((C/c,b')=1\). As \(f\) has support in \((0,1)\), the congruence in this sum ensures \(n=(H-dm)/e>0\). Dirichlet character orthogonality gives the coefficients of this congruence, with the same formula for modulus \(1\). The condition \((a,b)=1\) adds, at most, a restriction modulo \(2\) beyond the character's unit condition modulo \(b'\).
+
+On an \(a\) interval of scale \(D/g\), the Dirichlet-GRH estimate of Paper~5, Lemma 1.1, gives partial sums \(O_\varepsilon((D/g)^{1/2}q^\varepsilon)\) for \(\mu(ga)\chi(a)\) with the unit masks. Indeed, for \(g=2\) the coefficient is \(-\mu(a)\mathbf 1_{2\nmid a}\); a mask at \(2\) is incorporated by lifting the character to \(\operatorname{lcm}(2,b')\). The lemma also applies to the principal character.
+
+For \(x\asymp D/g\), put \(M_0=H/(cD)\), \(w_x(k)=f(gc xk/H)\), and \(U_\chi(x)=\sum_{k\ge1}\chi(k)w_x(k)\). Two bounds from character Parseval yield
+\begin{equation}
+\left(\frac1{\varphi(b')}\sum_{\chi\ne\chi_0}|U_\chi(x)|^2\right)^{1/2}
+ \ll_f \sqrt{\min(M_0,b')}.
+\label{eq:4.4}
+\end{equation}
+If the length is at most \(b'\) up to a fixed constant, each residue contains \(O(1)\) points and ordinary Parseval bounds the square by \(O_f(M_0)\). For larger lengths, the weighted sum on each unit residue differs from \(b'^{-1}\int_0^\infty w_x(t)\,dt\) by \(O_f(1)\), by bounded variation. Subtract this common term from each coordinate of the residue vector before using Parseval. This gives the square bound \(O_f(b')\). Both arguments apply with \(w_x\) replaced by \(x\partial_x w_x\), since it uses the fixed profile \(z f'(z)\). Individual factors \(\chi(C/c)\) have absolute value one. Abel summation in \(a\), followed by Cauchy--Schwarz for the normalized character average, bounds the nonprincipal contribution by
+\[
+\ll_{f,\varepsilon} (D/g)^{1/2}q^\varepsilon\,\sqrt{\min(M_0,b')}
+\ll_{f,\varepsilon} q^{1/2+\varepsilon}.
+\]
+
+For the principal term, inclusion--exclusion on \((k,b')=1\) and sum--integral comparison give
+\begin{equation}
+\frac{U_{\chi_0}(x)}{\varphi(b')}
+=\frac{H}{gcxb'} I_f+O_f\big(\tau(b')/\varphi(b')\big).
+\label{eq:4.5}
+\end{equation}
+The first term at \(x=a\) is \(HgI_f/(de)\), exactly the zero term in \eqref{eq:4.1}. The same error bound applies after \(x\partial_x\) to the difference in \eqref{eq:4.5}, by applying the sum--integral comparison to \(z f'(z)\). Abel summation and the principal Möbius bound now yield \(O_{f,\varepsilon}(q^{1/2+\varepsilon})\) for this centered term. Counting \(e\) proves the strip estimate. Reflection replaces \(f(x)\) by \(f(1-x)\).
+
+For \(r<5/9\) we have \(F(r)>r\), and for \(5/9\le r<3/5\) we have \(F(r)>1/2\). At \(r=3/5\) the last branch of \(F\) is \(1/2\), and it decreases thereafter. Complementing \eqref{eq:4.2} and \(\ell<1/2\) proves \eqref{eq:4.3} with its stated equality conventions. In particular \((5/9,5/9)\) belongs to the residual region and every \((s,s)\) with \(0\le s<5/9\) belongs to the covered region. For the \(4/9\) balanced numerator threshold of Theorem 2, \(s=1-\beta\).
+
+\subsection{General reflected affine slices near the corner}
+
+Fix \(m,n\ge1\), put \(g_0=(m,n)\), and suppose \(g_0\mid H\). Every integer solution in the \(d,e\) variables is
+\begin{equation}
+d=d_0+\frac{n}{g_0}j,\qquad
+e=e_0-\frac{m}{g_0}j,\qquad j\in\mathbb Z ,
+\label{eq:4.6}
+\end{equation}
+for any one integer solution \((d_0,e_0)\). If \(g_0\nmid H\) there are no solutions. The two positive divisor windows and the profile \(f(dm/H)\) restrict \(j\) to the intersection of the corresponding affine ranges. At \(d\asymp q^u,e\asymp q^v\), the slice parameters satisfy \(m\ll q^{1-u}\) and \(n\ll q^{1-v}\), and the arithmetic summand contains
+\[
+\mu\!\left(d_0+\frac{n}{g_0}j\right)
+\mu\!\left(e_0-\frac{m}{g_0}j\right)
+\log\!\left(d_0+\frac{n}{g_0}j\right)
+\log\!\left(e_0-\frac{m}{g_0}j\right).
+\]
+At the proportional-scale corner there are boundedly many \(m,n\). In any fixed neighborhood of the corner, the slopes can already grow as small powers of \(q\). The case \(m=n=1\) contains the ordinary reflected Möbius correlation. Under Dirichlet GRH, \cite[Theorem 4, (L.2)]{P5} bounds equal-slope reflection on an interval of length \(H_0\) in a residue class modulo \(r_0\) under the joint condition \(Hr_0/H_0\le(\log H)^B\). The bound is \(O_{B,\varepsilon}(V_w(H_0/r_0)(\log H)^{-1+\varepsilon})\), where \(V_w\) is the supremum plus total variation of the weight on the interval. On a fixed proportional slice with \(m=n=1\), restoring the two divisor logarithms gives an upper bound of order \(q(\log q)^{1+\varepsilon}\). A neighborhood needs control of unequal slopes, growing parameters, and the centered sum. Equation \eqref{eq:4.6} identifies a family of correlations in that sum, whose cancellation is sought after summation over the signed fibres.
+
+Paper~17 \cite[Theorem~1 and \S\S5.2--5.3]{P17} proves logarithmic cancellation for a fixed twist of a balanced kernel and transfers the estimate to a selected positive-frequency local \(2/1\) dual tile with fixed separated profiles, \(N_0=M=\sqrt q\), and \(d\asymp q\). Its \S5.3 leaves the signed \(2/2\) scalar estimate open. Paper~18, Theorem 1, evaluates an unconditional one-sided \(2/1\) moment with one finite Möbius polynomial. Its height width is \(\tau=(\log q)^{-b}\) and its twist cutoff is \(q(\log q)^k\) for \(1/2<b<1\) and \(0\le k<2(1-b)\). For \(m\asymp M\) and \(n\asymp N\), the factor \(\exp(it\log(n/m))\) in \cite[(2.1)]{P18} gives the height-averaged aspect bound \((1+\tau|\log(N/M)|)^{-B_0}\) in \cite[(2.2)]{P18}. At a fixed dyadic product scale, the sum of this bound over dyadic aspects is \(O_{B_0}(\tau^{-1})\) for \(B_0>1\) \cite[\S6.1]{P18}.
+
+In the signed \(2/2\) detector here, after the mixed numerator differentiation and specialization \(a=s\), \(b=t\), the Mellin phase and inverted detector weight in \eqref{eq:2.1} depend on the combined products \(A=d_1m\) and \(B=d_2n\). At fixed \((A,B)\) they are constant across factorizations, so height averaging of this phase supplies no decay in the internal ratio \(m/n\). The coefficients still contain the individual factors \(\log m\log n\). A bound for the two signed reciprocal sequences with the weights and block uniformity of \eqref{eq:4.1} remains open. These results add no covered cells to \eqref{eq:4.3}.
+
+\section{A single necessary-and-sufficient residual condition}
+
+For \(f\in C_c^\infty((0,1))\), \(1\le d,e\le H\), and \(g=(d,e)\), define
+
+\begin{equation}
+h_{d,e}(f)=\sum_{dm+en=H} f(dm/H)
+-\mathbf 1_{g\mid H}\frac{Hg}{de}\int_0^1 f(x)\,dx .
+\label{eq:5.1}
+\end{equation}
+
+When \(g\mid H\), set \(L=Hg/(de)\), \(b=e/g\) and \(m_0\equiv (H/g)\overline{d/g}\pmod b\). Progression Poisson gives
+
+\begin{equation}
+h_{d,e}(f)=L\sum_{k\ne0}\widehat f(kL)e_b\bigl(k(H/g)\overline{d/g}\bigr).
+\label{eq:5.2}
+\end{equation}
+
+The incompatible fibre is zero, and the phase for \(b=1\) is \(1\). To verify the sign and scale, extend the sum in the class \(m_0\) to \(m=m_0+bj\), \(j\in\mathbb Z\). Its argument \(dm/H\) has spacing \(1/L\), and its offset in units of that spacing is \(m_0/b\). The support of \(f\) enforces \(m,n\ge1\). With the stated Fourier convention the phase has the plus sign in \eqref{eq:5.2}. To compare with \cite[\S2.1, (2.1)]{P13}, set \(a=d/g\), \(C=H/g\) and \(F_0(x)=f(1-x)\). Then \(\widehat F_0(\xi)=e(-\xi)\widehat f(-\xi)\). Reversing the frequency in the complementary progression gives \(\widehat f(kL)e(kL)e_a(-kC\bar b)\). By \eqref{eq:3.5} its phase is \(e_b(kC\bar a)\), including the modulus-one convention.
+
+Form a partition of \(1\le d,e\le H\) into dyadic cells intersected with that finite square. For cells with lower scales \(D,E\) use the coordinates \((\min(1,\log_q D),\min(1,\log_q E))\). For a fixed small \(\rho>0\), let \(\mathcal K_\rho(q)\) be the union of cells whose coordinate is at distance at least \(\rho\) from \(\mathcal U_{\rm rem}\) in the sup norm relative to \([0,1]^2\). Define the signed residual
+
+\begin{equation}
+\operatorname{Res}_\rho(q;f)=\sum_{\substack{1\le d,e\le H\\(d,e)\notin\mathcal K_\rho(q)}}
+\mu(d)\mu(e)\log d\log e\,h_{d,e}(f).
+\label{eq:5.3}
+\end{equation}
+
+One may also use any fixed inward union of dyadic cells with a uniform margin for the estimates in Theorem 3. For the distance convention, the residual consists of the region \(\mathcal U_{\rm rem}\) and its inward collar of width \(\rho\), at dyadic resolution. The collar lets the estimates be summed at a fixed power. Residuals from two fixed margins \(\rho_1,\rho_2\) differ by \(o_{f,\rho_1,\rho_2}(q)\) under Dirichlet GRH, as follows by applying the covered-block estimates to the difference of the two cell sets.
+
+\begin{theorem}\label{thm:4}
+Assume Dirichlet GRH. For each \(0<\delta<1/2\) choose \(f_\delta\in C_c^\infty((0,1))\) with \(0\le f_\delta\le1\) and \(f_\delta=1\) on \([\delta,1-\delta]\). For any fixed admissible \(\rho>0\), the following are equivalent:
+
+\begin{equation}
+\lim_{\delta\downarrow0}\limsup_{\substack{q\to\infty\\q\ {\rm prime}}}
+\frac{|\operatorname{Res}_\rho(q;f_\delta)|}{q}=0,
+\label{eq:5.4}
+\end{equation}
+
+\begin{equation}
+R_\Lambda(2q)=2q\mathfrak S(2q)+o(q).
+\label{eq:5.5}
+\end{equation}
+
+If they hold, the number of ordered representations by distinct primes satisfies
+
+\begin{equation}
+\#\{(p_1,p_2):p_1+p_2=2q,\ p_1\ne p_2\}
+=\frac{2q\mathfrak S(2q)}{(\log(2q))^2}+o\left(\frac{q}{\log^2 q}\right).
+\label{eq:5.6}
+\end{equation}
+
+The unordered count is half of \eqref{eq:5.6}. In particular, the asymptotic gives distinct-prime representations for all sufficiently large prime \(q\).
+
+\end{theorem}
+
+\subsection{The full zero frequency and the covered contribution}
+
+By \eqref{eq:1.1} and the definition of the fibres, the full weighted sum of \eqref{eq:5.1} is exactly
+
+\begin{equation}
+\begin{gathered}
+R_\Lambda(H;f)-H\widehat f(0)\mathcal C(H,H;H),\\
+\mathcal C(Y,Z;H)=\sum_{\substack{d\le Y,\ e\le Z\\(d,e)\mid H}}
+\frac{\mu(d)\mu(e)(d,e)\log d\log e}{de}.
+\end{gathered}
+\label{eq:5.7}
+\end{equation}
+
+The evaluation of this zero mode in \cite[\S6.4, (6.3)]{P13} uses no nonzero-frequency restriction on \((Y,Z)\). To see why it applies to the full cutoffs, factor the double series without the logarithms as \(\zeta(1+s)^{-1}\zeta(1+t)^{-1}\) times a multiplicative series. At \(p\nmid H\) the numerator of the local quotient is \(1-x-y\) and at \(p\mid H\) it is \(1-x-y+pxy\), with \(x=p^{-1-s},y=p^{-1-t}\). The denominator is \((1-x)(1-y)\). The quotient's nonconstant coefficients are supported at positive powers of both \(p\) variables, with common coefficient \(-1\) or \(p-1\). Evaluating at \(s=t=0\) gives the local singular-series factors. The weighted absolute coefficient sums with an extra factor \(d^\theta\) or \(e^\theta\), \(0<\theta<1\), are \(O_{\theta,\varepsilon}(H^\varepsilon)\), since the off-\(H\) prime increments are summable and the contribution of primes dividing \(H\) is bounded by the product of \(1+O_\theta(p^{-1+\theta})\).
+
+For a convolution factor at \(d\), let \(L_Y(d)=\sum_{m\le Y/d}\mu(m)\log(dm)/m\) and fix \(0<\omega<1/2\). The RH Mertens bound and the value and derivative of \(1/\zeta\) at \(1\) give
+
+\[
+L_Y(d)+1\ll_\omega (1+\log d)(Y/d)^{-1/2+\omega}
+\]
+
+for \(d\le Y\), and the same inequality for \(d>Y\) with the sum empty. Applying it to \(L_Y(d)L_Z(e)-1=(L_Y(d)+1)L_Z(e)-(L_Z(e)+1)\), with \(|L_X(d)|\ll(1+\log X)^2\) on its support, reduces the error to the weighted coefficient bounds with moment exponent \(1/2-\omega/2\). This choice absorbs \(1+\log d\) or \(1+\log e\) in the respective term. At \(Y=Z=H\), take \(\omega\) and the small power in the coefficient bounds sufficiently small in terms of \(\varepsilon\), then absorb the remaining logarithms. This gives \(\mathcal C(H,H;H)=\mathfrak S(H)+O_\varepsilon(H^{-1/2+\varepsilon})\). This is the ordinary-RH specialization of \cite[\S6.4]{P13} at cutoff exponents \(a=b=1\).
+
+On \(\mathcal K_\rho(q)\), the nonzero-frequency estimates of Theorem 3 have a uniform fixed saving. Indeed the coordinates range over a compact subset of the covered region, which can be covered by finitely many strict Paper~13 cutoff parents, elementary short-product ranges, and closed inward portions of the GRH strips. Each cell lies in the corresponding physical box for all sufficiently large \(q\). The scales \(q\) and \(H\) differ by a constant factor, which preserves every fixed margin. Take a positive exponent \(c_\rho\) smaller than the available savings in this finite cover, with room for divisor logarithms. For fixed \(f,\rho\) all covered cells in \eqref{eq:4.1} are then bounded by \(C_{f,\rho}q^{1-c_\rho}\) for all sufficiently large \(q\). There are \(O(\log^2 q)\) cells, so the covered contribution is \(o_{f,\rho}(q)\). Thus for every fixed \(f\),
+
+\begin{equation}
+R_\Lambda(H;f)-H\widehat f(0)\mathfrak S(H)
+=\operatorname{Res}_\rho(q;f)+o_{f,\rho}(q).
+\label{eq:5.8}
+\end{equation}
+
+\subsection{Endpoint control by the Selberg upper-bound sieve}
+
+Let \(I\) be an interval of length \(T\) in \([1,H)\) and sieve \(x(H-x)\) for \(x\in I\). For a squarefree \(d\) the number of root classes is multiplicative, with \(\nu(p)=1\) for \(p\mid H\) and \(\nu(p)=2\) otherwise. The Chinese remainder theorem gives the divisor count \(T\nu(d)/d+O(\nu(d))\). Take Selberg level \(z=H^{1/10}\), which is smaller than \(q\) for large \(q\). For completeness, with \(g(p)=\nu(p)/p\) on \(p\le z\), the quadratic Selberg denominator for weights supported on \(d\le z\) is
+
+\[
+G(z)=\sum_{\substack{d\le z\\d\text{ squarefree}}}\prod_{p\mid d}\frac{g(p)}{1-g(p)}\gg(\log z)^2 .
+\]
+
+For the lower bound, the odd terms majorize \(\sum_{d\le z,\ d\text{ odd}}\mu^2(d)2^{\omega(d)}/d\asymp (\log z)^2\). This follows by writing its unweighted-coefficient Dirichlet series as \(\zeta(s)^2\) times an Euler product absolutely convergent for \(\Re s>1/2\) and positive at \(s=1\), then using the harmonic sum of the divisor function. The minimizing Selberg weights have \(|\lambda_d|\le\prod_{p\mid d}(1-g(p))^{-1}\ll(\log z)^2\). One sees this by diagonalizing the main quadratic form as \(\sum_r (\prod_{p\mid r}(1-g(p))/g(p))(\sum_{r\mid d}\lambda_d g(d))^2\) and minimizing with \(\lambda_1=1\). Consequently the remainder in the square-of-divisor-sum majorant is at most \(O(z^2(\log z)^C)\), since \(\nu([d,e])\le\tau(d)\tau(e)\). Prime pairs with one prime at most \(z\) contribute \(O(z)\) pairs. This proves the uniform bound
+
+\begin{equation}
+\#\{x\in I:x,H-x\text{ both prime}\}\ll \frac{T}{\log^2 H}+H^{1/5}(\log H)^C+H^{1/10}.
+\label{eq:5.9}
+\end{equation}
+
+The number of proper prime powers up to \(H\) is \(O(\sqrt H\log H)\). Multiplying \eqref{eq:5.9} by \((\log H)^2\) and adding the total von Mangoldt contribution of pairs containing such powers gives, uniformly in \(0<\delta<1/2\),
+
+\begin{equation}
+0\le R_\Lambda(H)-R_\Lambda(H;f_\delta)\le C_0\delta H+o(H),
+\label{eq:5.10}
+\end{equation}
+
+by taking the two endpoint intervals of length at most \(\delta H\) (with harmless integer rounding). The constants here do not depend on the profile of \(f_\delta\). Also \(0\le1-\widehat f_\delta(0)\le2\delta\) and \(\mathfrak S(H)\ll1\) along \(H=2q\).
+
+\subsection{The two directions and removal of the prime weights}
+
+Let \(D(q)=[R_\Lambda(H)-H\mathfrak S(H)]/q\). Equations \eqref{eq:5.8}--\eqref{eq:5.10} show that, for each fixed \(\delta\),
+
+\begin{equation}
+\limsup_{q\to\infty}\left|D(q)-\operatorname{Res}_\rho(q;f_\delta)/q\right|\le C_1\delta.
+\label{eq:5.11}
+\end{equation}
+
+If \(D(q)\to0\), \eqref{eq:5.11} bounds the inner limsup of \eqref{eq:5.4} by \(C_1\delta\). Conversely \eqref{eq:5.4} and \eqref{eq:5.11} force \(\limsup|D(q)|=0\). The order of the limits permits the analytic errors in \eqref{eq:5.8} to depend on \(f_\delta\). Cancellation is required for the one signed sum \eqref{eq:5.3}. An absolute sum over its individual fibres would be a stronger requirement.
+
+Equation \eqref{eq:2.9} also makes \eqref{eq:5.4} equivalent to \(\mathscr E_\eta(q)=o(q^{-2\eta})\) at any fixed \(0<\eta<1/16\). The model evaluation and principal-tail repair explain how this single scalar threshold passes to the physical-space criterion.
+
+For fixed \(\delta\), on \(\delta H\le x\le(1-\delta)H\) the weight of prime pairs is \((\log H)^2(1+O_\delta(1/\log H))\). The proper-prime-power error is \(o(H)\) in the weighted count. The endpoint contributions are \(O(\delta H)+o(H)\) with von Mangoldt weights by \eqref{eq:5.10}, and \(O(\delta H/\log^2 H)+o(H/\log^2 H)\) without weights by \eqref{eq:5.9}. Taking \(q\to\infty\) and then \(\delta\downarrow0\) gives the ordered-prime asymptotic. Removing the sole equal-prime pair \((q,q)\) proves \eqref{eq:5.6}. Its main term is also asymptotic to \(\mathfrak S(H)\int_2^{H-2}dt/(\log t\log(H-t))\).
+
+\subsection{Scope of the equivalent condition}
+
+Hypothesis 1.1 of Gou--Wang--Xu supplies an unnormalized, shift-uniform \(2/2\) ratios formula for primitive characters at every conductor \(Q>1\), including composite conductors. It fixes \(0<\omega_D\le 1/2\) and assumes the estimate for every fixed \(0<\eta<\eta_0\) for some \(\eta_0>0\). Its numerator real parts are \(1/2\), its denominator real parts are \(1/2+\eta\), and the maximum height \(T\) of the four independent shifts is at most \(100\log(2Q)\). The error is \(O_{\eta,\varepsilon}(Q^{1-\omega_D+\varepsilon}(1+T)^B)\) for every \(\varepsilon>0\), with \(B\) and \(\omega_D\) independent of \(\eta\). Their Theorem 1.1 assumes both Dirichlet GRH and Hypothesis 1.1 and gives a Goldbach error \(O_\varepsilon(H^{1-\omega_D+\varepsilon})\) for all even targets. The condition \eqref{eq:5.4} concerns one target sequence, one signed average with the endpoint convention above, and only the centered fibres left by the covered cells. Its threshold is \(o(q)\) after summation, consistent with the strength of the equivalent asymptotic \eqref{eq:5.5}. \cite[Hypothesis 1.1 and Theorem 1.1]{GWX}.
+
+\appendix
+
+\section{Lean 4.36.0 finite certificate}\label{app:lean}
+
+The certificate uses Lean 4.36.0 and Mathlib \texttt{v4.36.0}
+\cite{Lean,Mathlib}. Its module namespace is
+\nolinkurl{FareyGoldbach.N2QCoverageResidual}. The geometry and exponent
+rows for actual scales are over \(\mathbb R\) with exact rational
+coefficients. Finite divisor reindexing uses \(\mathbb N\),
+progression parameters use \(\mathbb Z\), and character
+orthogonality is over \(\mathbb C\).
+
+\begin{quote}
+\small\raggedright
+Branch \quad \texttt{route-n}\\
+Commit \quad
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/41d32b2e55f4ef297f51c66487a2b1c5ebf1df71}
+{\nolinkurl{41d32b2e55f4ef297f51c66487a2b1c5ebf1df71}}\\
+Lean toolchain \quad \nolinkurl{leanprover/lean4:v4.36.0}\\
+Module \quad \nolinkurl{FareyGoldbach/N2QCoverageResidual.lean}
+\quad (2,978 lines)\\
+Audit \quad \nolinkurl{tests/RouteN19Audit.lean}
+\quad (95 lines)
+\end{quote}
+
+The module source contains 186 explicit public theorems and 18 explicit
+private theorems. The audit traverses the transitive dependencies of all
+598 declarations whose recorded module owner is the certificate.
+It counts 253 named public and 40 named private theorem constants,
+including those generated by Lean, and 129 additional internal
+theorem constants. The six namespace filters in
+Table~\ref{tab:paper19-lean-audit} account for 246 of the public theorem
+constants. Seven further public theorem constants lie outside those
+filters and are included in the whole-module count.
+
+\begin{table}[htbp]
+\centering
+\caption{Named theorem constants in the six audit groups.}
+\label{tab:paper19-lean-audit}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Audit group & Public & Private\\
+\midrule
+Detector   & 35 & 0\\
+Arithmetic & 43 & 28\\
+Geometry   & 39 & 8\\
+Exponents  & 62 & 0\\
+Residual   & 56 & 4\\
+Assembly   & 11 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certificate contains zero \texttt{sorry}, zero \texttt{admit}, and
+zero custom axioms. The union of the transitive axiom dependencies is
+exactly
+\[
+\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+\]
+The recorded verification used the following commands from the project's
+\texttt{lean} directory under the pinned toolchain. Both exited~\(0\)
+and produced no Lean warning diagnostics. Lake may separately issue notices
+about the working-tree status.
+{\footnotesize
+\begin{verbatim}
+lake build +FareyGoldbach.N2QCoverageResidual:olean
+lake env lean -DwarningAsError=true --trust=0 tests/RouteN19Audit.lean
+\end{verbatim}
+}
+
+\subsection{Coverage geometry}
+
+In the \texttt{Geometry} namespace, put
+\[
+\begin{gathered}
+Q=[0,1]^2,\qquad r=\max(u,v),\qquad \ell=\min(u,v),\\
+S=\{(u,v)\in Q:r<2/3,\ \ell<F(r)\},\qquad
+G=\{(u,v)\in Q:\ell<1/2\}.
+\end{gathered}
+\]
+The function \(F\) uses the six ordered branches of
+\eqref{eq:4.2} with the last affine branch continued for \(r>2/3\).
+The theorem \nolinkurl{frontier_joins} checks the successive common values
+\(3/5,5/9,6/11,6/11,1654/3037\) at
+\(2/5,5/9,25/44,421/726,1768/3037\). The corresponding continuity
+and antitonicity on \([0,2/3]\) are
+\nolinkurl{continuousOn_F} and \nolinkurl{antitoneOn_F}.
+The proofs expose the affine branches before applying exact
+normalization and linear arithmetic.
+
+The theorem \nolinkurl{directed_envelope} identifies the envelope on
+\([2/5,2/3]\) with \nolinkurl{Spectral3422.directedUnionUpper3422}.
+In a reflected case with \(r>5/9\), only the first two directed
+branches are possible. Their ordinate bounds are \((6-9r)/2\) and
+\((5-7r)/2\), respectively. The comparison with \(F\) is recorded in
+\nolinkurl{reflected_below_envelope}. The theorem
+\nolinkurl{directed_swap_iff} identifies the directed region and its
+transpose, restricted to \(Q\), with \(S\cap\{u+v>1\}\).
+The downward-completion form
+\nolinkurl{spectralCovered_iff_dominated} uses \(F(r)>1-r\) on
+\(2/5<r<2/3\) and continuity to the right of \(2/5\). It characterizes
+membership by a strict parent above both coordinates, with its
+transposed counterpart allowed. The theorem
+\nolinkurl{compact_strict_parents} gives a finite rectangular subcover
+with a common positive margin for a compact subset.
+
+The theorem \nolinkurl{closure_spectralCovered_eq} gives
+\(\overline S=\{(u,v)\in Q:r\le2/3,\ \ell\le F(r)\}\).
+Continuity yields closedness of the weak-inequality region. For the
+reverse inclusion the proof dilates points of that region by
+\(1-\epsilon\), using antitonicity and \(F\ge1/3\), then lets
+\(\epsilon\) decrease to zero. At \(\ell=0\) positivity of \(F\)
+gives the required strict inequality. The slopes of \(r+F(r)\) on
+the six pieces, together with \(\ell\le F(r)\), yield
+\nolinkurl{closed_max_iff} and \nolinkurl{strict_supremum}.
+The maximum of \(u+v\) on \(\overline S\) is \(3422/3037\);
+its equality points are \((1768/3037,1654/3037)\) and its transpose.
+The identity \nolinkurl{Spectral3422.product_lp_identity} also
+certifies the product bound on the newest polygon. Inward approaches
+to the two maximizers give the least upper bound on \(S\).
+
+The theorem \nolinkurl{covered_or_residual} verifies
+\(Q\setminus(S\cup G)=U_{\rm rem}\) with \(U_{\rm rem}\) as in
+\eqref{eq:4.3}. The declaration \nolinkurl{residual_upper_square}
+gives its containment in \([1/2,1]^2\) and
+\nolinkurl{residual_swap} gives its symmetry.
+The declaration \nolinkurl{diagonal_critical} gives the exact
+criterion \(s<5/9\) on \(0\le s\le1\).
+The endpoint values include \(F(5/9)=5/9\), \(F(3/5)=1/2\), and
+\(F(2/3)=1/3\). The theorem \nolinkurl{balanced_improved_boundary}
+records the two equalities of the improved branch at the
+critical point. These statements establish the geometry and
+compact-cover reduction used by the analytic estimates.
+
+\subsection{Balanced exponents and outer-frequency budget}
+
+The \texttt{Exponents} namespace gives real versions of the affine
+balances in the following rational certificates of
+\texttt{MobiusKloosterman}.
+\begin{quote}
+\small\raggedright
+\nolinkurl{balanced_cutoffs}, \nolinkurl{balanced_typeI},
+\nolinkurl{balanced_factor},\\
+\nolinkurl{balanced_meeting}, \nolinkurl{balanced_fourth}.
+\end{quote}
+The proofs split positive parts on the scale guards, then use linear
+arithmetic with exact coefficients.
+
+The theorem \nolinkurl{baker_fixed_saving} verifies
+\((1/3)^4/2100=1/170100>0\) over \(\mathbb Q\).
+The theorem \nolinkurl{baker_reduced_modulus_thresholds} gives
+\((b')^{1/3}\le b^{1/3}\) and \((b')^{5/6}\le b\) for
+\(1\le b'\le b\). These are the length and product tests for a
+squarefree reduced modulus. The interval representatives, their
+comparability constants, and Baker's estimate enter the analytic
+argument.
+The theorem \nolinkurl{baker_average_rows} checks the rational
+averaged exponents and their \(1/24\) saving. At \(\beta=1/2\),
+\nolinkurl{paper3_balance} identifies the fourth-moment switching
+scale \(1/4\) and exponent \(-1/16\).
+
+For \(6/13\le\beta\le1/2\), put \(r=1-\beta\), \(c=2r-1\),
+\(s_0=(r-c)/3\), and \(t_0=(r-c)/2=(1-r)/2\).
+The declaration \nolinkurl{elementary_rows_real} uses the guard
+\(0\le c\), \(7c\le r\), and \(c\le s_0\le t_0\le r/2\).
+For \(0\le j\le c\), the Type~I rows \(j-r\) and \(j+s_0-r/2\)
+are at most \(E=(7c-r)/8\). On \(s_0\le t\le t_0\) the rows
+\((j-t)/2\), \(j-t/2-r/2\), and \(j+t/4-r/4\) are at most \(E\).
+For \(t_0\le t\le r/2\), the positive parts in \eqref{eq:3.4}
+vanish because \(j\le t\) and \(2t\le r\). The remaining row
+\((3j-t)/4\) is at most \(E\). At \(j=c,t=t_0\) the Weil and
+fourth-moment rows agree at \(E=(6-13\beta)/8\). The secondary
+Type~I bound at \(j=c\) is
+\((4c-r)/6=(3-7\beta)/6\le(5-11\beta)/12\).
+The declarations \nolinkurl{elementary_delta_positive_iff} and
+\nolinkurl{elementary_delta_pieces} show that
+\(\min((11\beta-5)/12,(13\beta-6)/8)\) is positive precisely for
+\(\beta>6/13\) on \(0\le\beta\le1/2\), is zero at \(6/13\), and
+has its separate branch junction at \(8/17\), since the branch
+difference is \((8-17\beta)/24\).
+
+For \(4/9<\beta\le1/2\), take
+\(\eta_*=\min(\beta-4/9,1/99)\), \(a_*=5/9-\eta_*\), and
+\(s=1-\beta\). The declarations \nolinkurl{delta_six_parent},
+\nolinkurl{delta_six_positive_iff}, \nolinkurl{delta_six_limits},
+and \nolinkurl{delta_six_nominal_contraction} give
+\(0<\eta_*\le1/99\), \(s\le a_*\), \(\delta_6=9\eta_*/8>0\),
+and the substitutions
+\[
+\lambda_0=\mu_0=a_*-s,\qquad
+a=b=s-\delta_g,\qquad p=1-\delta_g,\qquad \delta_g=\log_H g.
+\]
+The equalities \(H^{1-\beta-\delta_g}=H^{1-\beta}/g\) and
+\(H^{1-\delta_g}=H/g\) are checked by
+\nolinkurl{delta_six_actual_scales}.
+The saving vanishes at \(4/9\) and equals \(1/88\) for
+\(5/11\le\beta\le1/2\). In \texttt{SpectralFourNinths},
+\nolinkurl{balanced_subblock_spectral_saving} compares selected
+spectral rows under the ledger conditions. The full retained
+subblock estimate, including the Type~I, diagonal, and Ramanujan
+contributions, is the quantified input in
+\S\ref{app:lean-interfaces}.
+
+The theorem \nolinkurl{sharp_budget_positive} first fixes a small
+\(\lambda>0\) for prescribed \(s_*>0\),
+\(\zeta_*,\chi_0,\rho_{\rm spec}>0\),
+\(C_{\rm pad}\ge0\), and \(0<\varepsilon<s_*\).
+It allows \(2\lambda<\zeta_*\), \(3\lambda\le\rho_{\rm spec}/2\), and
+\((8+3C_{\rm pad})\lambda+\varepsilon<s_*\).
+With \(\zeta=2\lambda\) and \(0<\chi\le\min(\lambda,\chi_0)\),
+one then has \(2\lambda+\chi\le\rho_{\rm spec}/2\).
+The independent tail-order choice
+\nolinkurl{lower_regime_tail_order} takes \(M>2\) with
+\((M-2)\lambda>B_{\rm ct}+L_{\rm tail}\).
+Here \(B_{\rm ct}\) is the fixed counting exponent and
+\(L_{\rm tail}\) is the desired decay exponent.
+For \(\beta>1/2\), write \(\gamma=2\beta-1>0\), choose
+\(0<\lambda<\gamma\), and apply \nolinkurl{upper_regime_tail_order}
+to require \(M(\gamma-\lambda)>\gamma+B_{\rm ct}+L_{\rm tail}\).
+The declaration \nolinkurl{sharp_upper_smoothing_and_tail} chooses
+\(\lambda=\gamma/2\) and an integer \(M>2\) satisfying that bound.
+
+For positive coprime \(a,b\) and integers \(x,y\) with
+\(b\mid ax-1\), \(a\mid by-1\),
+\nolinkurl{inverse_reciprocity_divisibility} supplies
+\(ab\mid ax+by-1\). Dividing by the nonzero \(ab\) and applying
+the additive character gives
+\(e_b(\nu Cx)=e_a(-\nu Cy)e(\nu C/(ab))\)
+for integer \(\nu C\), as in \nolinkurl{inverse_reciprocity_exp}.
+
+\subsection{Finite lines, local coefficients, and partition}
+
+The declarations \nolinkurl{line_product_le},
+\nolinkurl{line_product_eq}, and \nolinkurl{cutoff_preserves_line}
+use \(q^2-AB=(A-q)^2\) over \(\mathbb Z\) when \(A+B=2q\).
+For positive \(A,B,q\) one has \(AB\le q^2\) with equality exactly
+at \(A=B=q\). For real \(X\ge q^2\), the argument \(AB/X\)
+lies in \(0<y\le1\), where the cutoff equals \(1\).
+The theorem \nolinkurl{signed_primitive_parity_kernel} constructs
+the unit residues for \(q\nmid AB\) and identifies
+\(A\equiv-B\pmod q\) with \(q\mid A+B\). It uses
+\nolinkurl{full_parity_orthogonality} and
+\nolinkurl{remove_principal_parity}, then divides by \(q-2\),
+nonzero for odd prime \(q\). The case \(q=3\) has an empty even
+primitive family and the same formula applies.
+The equivalent even-minus-odd subtraction
+\nolinkurl{parity_difference_on_units} uses the declaration
+\nolinkurl{parity_orthogonality} from \texttt{DirichletRatios}.
+
+The declaration \nolinkurl{unnormalized_scalar_eta_independent}
+deduces the independence of \(\eta\) from the common inversion
+identity. The theorem \nolinkurl{square_principal_tail_ratio}
+gives the normalized square-tail algebra.
+The declaration \nolinkurl{log_cutoff_tail_support} checks the
+support implication for the enlarged cutoff.
+The declaration \nolinkurl{log_cutoff_normalized_tail_small}
+checks the normalized tail bound under that estimate.
+The exponential majorant for the asymmetric
+dyads is \nolinkurl{imbalance_detector_decay}.
+
+For \(d,e>0\) the line \(dm+en=H\) forces \(g=(d,e)\mid H\).
+Under compatibility, \nolinkurl{progression_iff} restricts \(m\)
+to the class \((H/g)\overline{d/g}\pmod{e/g}\) and gives a
+unique positive \(n\) when \(0<dm<H\).
+For fixed positive \(m,n\), \nolinkurl{reflected_slope_param}
+represents the solutions relative to a particular integer
+solution by \eqref{eq:4.6}, with unique \(j\in\mathbb Z\).
+The modulus-one progression is included.
+The declaration \nolinkurl{coprime_mask} gives
+\(\sum_{s\mid(a,b)}\mu(s)=\mathbf 1_{(a,b)=1}\).
+The theorem \nolinkurl{squarefree_gcd_masks} removes the two
+Möbius factors of \(g\) when \(g\) is squarefree and coprime to
+both reduced divisors. The product outside those conditions
+vanishes by squarefreeness and multiplicativity.
+
+The declarations \nolinkurl{nonunit_strip_reduction} and
+\nolinkurl{nonunit_character_projector} use
+\(a=d/g,\ b=e/g,\ C=H/g,\ c=(C,b)\).
+The congruence \(am\equiv C\pmod b\) is equivalent to
+\(m=ck\), \(ak\equiv C/c\pmod{b/c}\). Indeed \(c\mid am\),
+\((a,c)=1\), and \(c>0\), so one divides the congruence by \(c\).
+For \(b'=b/c\), the three entries \(a,k,C/c\) are units, and the
+projection on a unit congruence is
+\(\varphi(b')^{-1}\sum_{\chi\bmod b'}\chi(a)\chi(k)
+\overline{\chi(C/c)}\).
+At \(b'=1\) the sole character is used. For \(H=2q\) and \(0<e<q\),
+\nolinkurl{small_strip_factorization} gives \(gc=(2,e)\), so
+\(g,c\in\{1,2\}\). A mask at \(2\) on \(a\) can be incorporated by
+extending the character to modulus \(\operatorname{lcm}(2,b')\).
+For the lines \(H=kq\), \nolinkurl{exceptional_conductor_gcd} gives
+\((b,\nu C)\le k|\nu|\) when \(q\nmid b\), \(C\mid kq\) and \(\nu\ne0\).
+
+The density \(Hg/(de)\) is formed in \(\mathbb Q\) with positive
+integer \(H,d,e\). The declarations \nolinkurl{fibre_density_coe}
+and \nolinkurl{zeroDensity_eq_coe_rational} identify its image in
+\(\mathbb R\) with the real density on a compatible fibre, with
+zero density for \(g\nmid H\). Define the rational coefficient
+\[
+K_H(d,e)=\frac{\mu(d)\mu(e)(d,e)\mathbf 1_{(d,e)\mid H}}{de}
+\in\mathbb Q .
+\]
+The convolution immediately following \eqref{eq:3.2} is an
+identity in \(\mathbb Q\). The declarations
+\nolinkurl{zero_coefficient_convolution} and
+\nolinkurl{actual_zero_coefficient_convolution} give its finite
+prime-box and actual divisor-sum forms, respectively. The latter
+identifies \(K_H(d,e)\) with
+\[
+\sum_{\substack{i\mid d\\j\mid e}}
+g_H(i,j)\frac{\mu(d/i)}{d/i}\frac{\mu(e/j)}{e/j},
+\qquad g_H(i,j)\in\mathbb Q .
+\]
+At a prime \(p\) one uses \(\alpha_p(0)=1\),
+\(\alpha_p(1)=-p^{-1}\), and \(\alpha_p(i)=0\) for \(i\ge2\).
+The local coefficients \(b_{p,H}(i,j)\) of \(g_H\) are \(1\)
+at \((0,0)\), \((p\mathbf 1_{p\mid H}-1)p^{-i-j}\) for \(i,j\ge1\),
+and zero at the other axis positions. The theorem
+\nolinkurl{eulerCoefficientQ_prime_power} evaluates these
+coefficients for the actual rational Euler coefficient.
+The theorem \nolinkurl{zero_local_coefficients} shows that
+\(\sum_{a\le i,b\le j}b_{p,H}(a,b)\alpha_p(i-a)\alpha_p(j-b)\)
+is the coefficient of \(x^iy^j\) in
+\(1-x/p-y/p+\mathbf 1_{p\mid H}xy/p\).
+Its mixed coefficient comes from adding
+\((p\mathbf 1_{p\mid H}-1)xy/p^2\) to \((1-x/p)(1-y/p)\).
+
+The coefficient identity enters \eqref{eq:3.2} by the scalar
+inclusion \(\mathbb Q\hookrightarrow\mathbb R\) before multiplication
+by the real profile \(F_{d,e}(z)\).
+For the logarithmically weighted full zero mode, the declarations
+\nolinkurl{real_zero_weight_from_rational} and
+\nolinkurl{fullZero_eq_rational_Euler_sum} apply this same inclusion
+before multiplying by the real logarithms and the real profile
+integral \(I_f\). Inserting the two logarithms and reindexing by
+\(d=im\), \(e=jn\) within the finite bounds gives
+\(\mathcal C(Y,Z;H)=\sum_{i\le Y,j\le Z}g_H(i,j)L_Y(i)L_Z(j)\)
+with the real cutoff functions in Section~5.1.
+The finite cutoff products and their expansion are recorded in
+\nolinkurl{zero_cutoff_convolution}.
+
+The full divisor square is \(\mathcal T_H=\{1,\ldots,H\}^2\).
+The declarations \nolinkurl{line_divisor_assembly},
+\nolinkurl{centered_partition}, and \nolinkurl{residual_difference}
+expand both divisor identities for \(\Lambda\), with the two
+negatives cancelling, and reindex on \(\mathcal T_H\).
+At \(d=H\) or \(e=H\) the physical fibre is empty and the full zero
+term still uses that index. Subtracting the zero term and
+partitioning the centered sum gives the exact covered and residual
+identity. For two covered subsets, the difference of their
+residuals equals the oppositely ordered difference of their
+covered sums. The real integral \(I_f\) is an explicit parameter
+of the finite partition. The separate \nolinkurl{FibrePoissonInput}
+supplies the full Poisson formula with the plus phase, absolute convergence
+and the zero term for \(I_f=\int_0^1 f\). The theorem
+\nolinkurl{centered_fibre_poisson} removes that term to obtain
+\eqref{eq:5.2}.
+The identity \(\widehat{f(1-\cdot)}(\xi)=e(-\xi)\widehat f(-\xi)\)
+transports the formula to the orientation used in \cite{P13}.
+
+\subsection{Analytic interfaces and assembly}\label{app:lean-interfaces}
+
+\paragraph{Retained blocks.}
+The explicit proposition \nolinkurl{ReciprocalSubblockSpec} supplies
+the retained-subblock estimate of \cite{P6}, and its new-parent
+instance supplies the estimate from \cite[\S\S2.1, 6.1--6.4]{P13}.
+Choose \((a_0,b_0)\) in the relevant strict region, allowing
+\((1/2,1/2)\) for the Paper~6 instance. For fixed support in
+positive proportional \(x,y\) intervals and a compact signed
+\(z\) interval away from zero, fix \(s>0\) and \(C_{\rm pad}\ge0\).
+For every \(\varepsilon>0\), there are positive allowances
+\(\zeta_0,\chi_0,\rho_{\rm spec}\). If \(0<\zeta\le\zeta_0\),
+\(0<\chi\le\chi_0\), and \(\zeta+\chi\le\rho_{\rm spec}/2\),
+then for all sufficiently large integer \(N\) every admissible
+retained scale tuple with fixed proportionality constants satisfies
+\[
+\begin{aligned}
+|S_{\rm box}|
+ &\le C_{\varepsilon,\zeta,\chi}\|\beta_\bullet\|_\infty\,
+ AB N^{-s+\varepsilon+C_{\rm pad}(\zeta+\chi)}
+ \mathcal N_{\rm out}(\Phi).
+\end{aligned}
+\]
+Here \(d_0\mid N\), \(P_*=N/d_0\), \(\delta_0=\log_N d_0\),
+and \(A=N^a\), \(B=N^b\), where \(a=a_0-\lambda_0-\delta_0\),
+\(b=b_0-\mu_0-\delta_0\), \(p=1-\delta_0\),
+and \(\lambda_0,\mu_0\ge0\). Allow fixed-ratio variations of the
+support. The conditions include \(1\ll A,B\ll N\) and
+\(1\le J\ll(AB/P_*)N^\zeta\), with one sign of \(h\) in the dyad
+\(|h|\asymp J\). The factors are
+\(\beta_u\mu(v)e_v(P_*h\bar u)\) with
+\((u,v)=(u,d_0)=(v,d_0)=1\), and the integer endpoints in
+\(u,v\) are arbitrary. The explicit proposition
+\nolinkurl{PaperSixBalancedSpec} gives \(s=9\eta/8\) at
+\(a_0=b_0=5/9-\eta\), \(0<\eta\le1/99\).
+The first two old directed branches use \cite{P6}, and the old
+\(9/8\) branch is contained in the new region of \cite{P13}.
+
+The outer norm controls the Type~I supremum and total variation
+in the completed variable after the reciprocity phase. It also
+controls the Type~II \(L^1\) norm of the Fourier transform
+in three logarithmic coordinates on each signed support.
+Integration by parts with \((1-\Delta)^2\) bounds the latter
+by the fourth-derivative supremum on a fixed compact support.
+The half-integer sharp-divisor step contributes \(O(\log(2N))\)
+to the separation, absorbed in \(N^\varepsilon\).
+After separation the inner Poisson and spectral estimates use
+fixed envelopes uniformly in the separated phases.
+
+\paragraph{Tail tolerances.}
+The proposition \nolinkurl{OuterPoissonTailSpec} requires, for each
+fixed smooth \(f\), each fixed admissible \(\zeta>0\), and every
+\(T>0\), a bound \(C_{f,\zeta,T}N^{-T}\) for the discarded outer
+tail after summation of the physical prefactors and polynomial
+counts. The bound uses sufficiently high derivatives of \(f\).
+For a sharp cofactor transition of relative width \(q^{-\lambda}\),
+\nolinkurl{SharpFiberFourierSpec} states the Fourier derivative
+input. In the range \(\beta\le1/2\) with \(L\asymp q^{2\beta-1}\)
+the independent tail estimate is
+\[
+L\sum_{|\nu|>L^{-1}q^{2\lambda}}
+|\widehat F_\lambda(\nu L)|\ll_M q^{-(M-2)\lambda}.
+\]
+On \(|\nu L|\ll q^{2\lambda}\) the fourth-derivative supremum of
+the retained profile costs at most \(q^{8\lambda}\).
+Use \(\zeta=2\lambda\) and \(0<\chi\le\min(\lambda,\chi_0)\).
+Fix \(\lambda\) against the retained saving and padding cost
+before selecting the independent derivative order \(M\).
+For \(\beta>1/2\) the entire nonzero sum is
+\(O_M(q^{M\lambda}L^{1-M})\). With
+\(\gamma=2\beta-1>0\) and \(0<\lambda<\gamma\), the choice
+\(M(\gamma-\lambda)>\gamma+B_{\rm ct}+L_{\rm tail}\)
+absorbs the counting exponent and gives the required decay.
+
+\paragraph{Coverage and final inputs.}
+The proposition \nolinkurl{CoverageInputs} has five explicit fields.
+The first two, \nolinkurl{covered_small} and \nolinkurl{full_zero},
+control the covered cells and the full zero mode.
+The last three, \nolinkurl{selberg_endpoint},
+\nolinkurl{cutoff_mass}, and \nolinkurl{singular_bound},
+control the unsmoothing step. Their estimates are used as follows.
+\begin{enumerate}
+\item For each fixed \(f\in C_c^\infty((0,1))\) and \(\rho>0\),
+the centered signed contribution \eqref{eq:4.1} of each cell of
+\(\mathcal K_\rho(q)\) is bounded by \(C_{f,\rho}q^{1-s_{f,\rho}}\)
+with \(s_{f,\rho}>0\) for all sufficiently large odd prime \(q\),
+uniformly in cell scales and integer endpoints. Cover the compact
+distance-\(\rho\) set by finitely many open strict-parent
+rectangles, short-product neighborhoods of fixed gap, and
+inward GRH strips. In the spectral cells use the prefactor
+\(P_*/(AB)\), the sharp-divisor separation, and the independent
+outer tail. In the strip cells use the finite nonunit reduction,
+the Dirichlet GRH character bound of \cite[Lemma~1.1]{P5}, and
+the Parseval and principal subtraction estimates of the strip
+argument. The minimum of the finitely many savings can be
+decreased to absorb dyadic counts and logarithms.
+There are \(O(\log^2 q)\) dyadic cells, giving
+\nolinkurl{covered_small} after summation. The finite steps are
+\nolinkurl{sum_over_labelled_cells} and
+\nolinkurl{covered_cell_aggregation}.
+\item For each fixed smooth \(f\), the unrestricted full zero sum
+minus \(H\mathfrak S(H)I_f\), divided by \(q\), tends to zero along
+the odd primes. Here one uses the finite convolution and
+\(Y=Z=H\) in \cite[\S6.4]{P13}. Its RH bound
+\(O_{f,\varepsilon}(H^{1/2+\varepsilon})\) for the unnormalized
+error suffices.
+\item Write \(D(q)=R_\Lambda(2q)-H\mathfrak S(H)\) and
+\(D_\delta(q)=R_\Lambda(H;f_\delta)-H\mathfrak S(H)I_{f_\delta}\).
+The uniform Selberg endpoint input, together with control of the
+cutoff mass and the singular series, gives
+\(\limsup_{q\to\infty}|D(q)-D_\delta(q)|/q\le C\delta\)
+along odd primes, with one \(C\) for every \(0<\delta<1/2\) and
+admissible \(f_\delta\).
+\end{enumerate}
+
+The theorem \nolinkurl{residual_iff_hardyLittlewood} applies the
+explicit inputs to the finite partition. For fixed \(\delta,\rho\),
+\((D_\delta(q)-\operatorname{Res}_\rho(q;f_\delta))/q\to0\).
+The endpoint bound then gives \eqref{eq:5.11}.
+In the forward direction, choose \(\delta\) to make the residual
+limsup and \(C\delta\) small before taking \(q\) large.
+In the reverse direction, if \(D(q)/q\to0\), the residual limsup
+is at most \(C\delta\) for each fixed \(\delta\), and one lets
+\(\delta\downarrow0\). The convergence is expressed by eventual
+inequalities for natural numbers \(q\) satisfying \nolinkurl{OddPrime}.
+For every \(\varepsilon>0\)
+and every sufficiently small \(\delta>0\) there is a threshold
+\(Q(\delta,\rho,\varepsilon)\) beyond which
+\(|\operatorname{Res}_\rho(q;f_\delta)|/q<\varepsilon\).
+The declarations \nolinkurl{covered_margin_comparison} and
+\nolinkurl{paper19_residual_iff_hardyLittlewood} specialize the
+finite difference and equivalence to the covered cells.
+For fixed \(\rho_1,\rho_2\) the residual difference is
+\(o_{f,\rho_1,\rho_2}(q)\).
+The further explicit proposition \nolinkurl{PrimePairInputs}
+holds the prime-power, endpoint-sieve, and interior unweighting
+estimates used by \nolinkurl{paper19_distinct_prime_asymptotic}.
+The theorem \nolinkurl{residual_implies_distinct_prime_pair_asymptotic}
+uses these inputs and \nolinkurl{CoverageInputs} to deduce the ordered
+distinct-prime-pair asymptotic from the iterated residual condition.
+
+For Theorem~1, \nolinkurl{ScalarDetectorInputs} carries the inversion
+input and \nolinkurl{ScalarModelSpec} carries the model input.
+The analytic argument uses Barnes inversion and the prime number
+theorem. Theorem~2 combines the Vinogradov--Korobov
+and ordinary RH zero-mode inputs with the nonzero-mode bound
+through \nolinkurl{CancellationInputs}. Its separate analytic
+estimates include the Baker and fourth-energy estimates.
+The certificate verifies the finite identities and the exact
+scale conditions through which these estimates enter the
+argument.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{99}
+
+\bibitem{P3}
+KenRui Lin,
+\emph{Elementary \(6/13\) and spectral \(5/11\) bounds for trilinear
+M\"obius--Kloosterman sums and unconditional sharp-cutoff Goldbach
+correlations},
+Zenodo preprint, \texttt{v3.0.0-route-ghi}, 2026.
+\href{https://doi.org/10.5281/zenodo.24635812}
+{\nolinkurl{10.5281/zenodo.24635812}}.
+
+\bibitem{P5}
+KenRui Lin,
+\emph{Sharp M\"obius Boxes and Localized Rough-Prime Parity under GRH},
+Zenodo preprint, \texttt{v4.0.0-route-j}, 2026.
+\href{https://doi.org/10.5281/zenodo.24645305}
+{\nolinkurl{10.5281/zenodo.24645305}}.
+\href{https://doi.org/10.5281/zenodo.24645171}
+{Versioned archive \nolinkurl{10.5281/zenodo.24645171}}.
+\href{https://doi.org/10.5281/zenodo.24630114}
+{Software concept DOI \nolinkurl{10.5281/zenodo.24630114}}.
+
+\bibitem{P6}
+KenRui Lin,
+\emph{The spectral \(4/9\) threshold for unconditional sharp-cutoff
+Goldbach correlations},
+Zenodo preprint, \texttt{v4.0.0-route-j}, 2026.
+\href{https://doi.org/10.5281/zenodo.24645295}
+{\nolinkurl{10.5281/zenodo.24645295}}.
+
+\bibitem{P9}
+KenRui Lin,
+\emph{The nine-eighths threshold for unconditional sharp-cutoff truncated
+Goldbach correlations},
+Zenodo preprint, \texttt{v5.0.0-route-k}, 2026.
+\href{https://doi.org/10.5281/zenodo.24652292}
+{\nolinkurl{10.5281/zenodo.24652292}}.
+
+\bibitem{P10}
+KenRui Lin,
+\emph{Hyperbolic Truncation and Parity-Resolved Ratios of Dirichlet
+\(L\)-Functions at Prime Conductors under GRH},
+Zenodo preprint, \texttt{v6.0.0-route-l}, 2026.
+\href{https://doi.org/10.5281/zenodo.24656856}
+{\nolinkurl{10.5281/zenodo.24656856}}.
+
+\bibitem{P13}
+KenRui Lin,
+\emph{An unconditional cutoff-product supremum of \(3422/3037\) for
+truncated Goldbach correlations} (PDF cover title),
+Zenodo preprint, \texttt{v7.0.0-route-m}, 2026.
+\href{https://doi.org/10.5281/zenodo.24659384}
+{\nolinkurl{10.5281/zenodo.24659384}}.
+Registered Zenodo title: \emph{Beyond the nine-eighths threshold for
+unconditional sharp-cutoff truncated Goldbach correlations}.
+
+\bibitem{P17}
+KenRui Lin,
+\emph{Fixed-twist M\"obius cancellation and bilinear estimates for a
+balanced exponential kernel},
+companion preprint, Paper~17, 2026.
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/1c55c6822ad6ed19507fc01a1d225f2308e1440a}
+{Repository revision \texttt{1c55c68}}.
+
+\bibitem{P18}
+KenRui Lin,
+\emph{An unconditional one-sided M\"obius moment at vanishing height},
+companion preprint, Paper~18, 2026.
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/4dec2c4b55ed88262f66d1a04926f1704cdc882c}
+{Repository revision \texttt{4dec2c4}}.
+
+\bibitem{Baker}
+Roger C. Baker,
+\emph{Kloosterman sums with prime variable},
+Acta Arith. \textbf{156} (2012), no.~4, 351--372.
+\href{https://doi.org/10.4064/aa156-4-4}
+{\nolinkurl{10.4064/aa156-4-4}}.
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82065}
+{Publisher full text}.
+
+\bibitem{BM}
+Thomas F. Bloom and James Maynard,
+\emph{A new upper bound for sets with no square differences},
+Compos. Math. \textbf{158} (2022), no.~8, 1777--1798.
+\href{https://doi.org/10.1112/S0010437X22007679}
+{\nolinkurl{10.1112/S0010437X22007679}}.
+\href{https://arxiv.org/abs/2011.13266}{arXiv:2011.13266}.
+
+\bibitem{GWX}
+Haozhe Gou, Victor Y. Wang, and Max Wenqiang Xu,
+\emph{Landau's problems through ratios of \(L\)-functions},
+\href{https://arxiv.org/abs/2611.18825v1}
+{arXiv:2611.18825v1 [math.NT]}, 13 November 2026.
+
+\bibitem{Target3B}
+KenRui Lin,
+\emph{M\"obius-weighted trilinear Kloosterman sums at composite moduli
+and Goldbach remainder rectangles},
+Zenodo preprint, \texttt{v2.0.0-route-f}, 2026.
+\href{https://doi.org/10.5281/zenodo.24630209}
+{\nolinkurl{10.5281/zenodo.24630209}}.
+\href{https://doi.org/10.5281/zenodo.24630114}
+{Zenodo software archive (concept DOI \nolinkurl{10.5281/zenodo.24630114})}.
+
+\bibitem{Lean}
+Lean developers,
+\emph{Lean 4.36.0},
+\href{https://github.com/leanprover/lean4/releases/tag/v4.36.0}
+{release \texttt{v4.36.0}}.
+
+\bibitem{Mathlib}
+Mathlib community,
+\emph{Mathlib 4.36.0},
+\href{https://github.com/leanprover-community/mathlib4/tree/v4.36.0}
+{tag \texttt{v4.36.0}}.
+
+\end{thebibliography}
+
+\end{document}
