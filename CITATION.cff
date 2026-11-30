@@ -7,7 +7,7 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "7.0.0"
+version: "8.0.0"
 date-released: "2026-11-30"
 license: Apache-2.0
 keywords:
@@ -39,6 +39,13 @@ keywords:
   - theta correspondence
   - seesaw dual pair
   - finite-ring Fourier analysis
+  - major-arc stripping
+  - Schatten norm
+  - incomplete Eisenstein series
+  - closed horocycles
+  - Siegel transform
+  - sharp-cutoff mollifier
+  - central nonvanishing
 abstract: >-
   Assuming the Generalized Riemann Hypothesis (GRH) for all primitive Dirichlet
   L-functions, we prove a uniform upper bound on the exceptional set E_r(X; b_1, b_2)
@@ -122,4 +129,36 @@ abstract: >-
   norm-preserving primitive root-unipotent direct sums, zero-tail global
   adelic theta-period extraction of <v,a> and <v,T_o a> at N=2p, and a sharp
   p^1 arbitrary-input inversion obstruction (229 explicit public theorems /
-  289 audited public declarations).
+  289 audited public declarations). The route-n v8.0.0 release adds six further
+  preprints (180 pages) and six Lean 4.36.0 modules (904 newly audited explicit
+  public theorems / 1,350 newly audited public declarations, pushing the
+  cumulative audited extension suite past 2,000 to 2,131 explicit public
+  theorems / 2,742 audited public declarations across 18 audit files under
+  --trust=0): (i) double-short mod-p^2 seesaw supercontraction O(p^(-9/8+eps)),
+  Weyl decay O(p^(-1/8+eps)), Bruhat big-cell p^2 mass and (1-1/p)/2 high-digit
+  obstruction, full-rank SL_2 Poincaré spectral expansion, and two-way 2*eta
+  equivalence (254 explicit / 353 audited public); (ii) smooth major-arc
+  stripping, raw q^4 fourth-moment spikes, unconditional twist-averaged fourth
+  Schatten bound O(q^(23/6+eps)) with simultaneous q^(3/2-delta+eps) bilinear
+  savings (delta < 1/24), sharp GRH O(q^(7/2+eps)) matching unconditional
+  q^(7/2)(log q)^2 lower bounds, quadratic-character obstruction, and incomplete
+  Eisenstein unification J(t)/H = F_D(g_{t,q} Z^2) (126 explicit / 150 audited
+  public); (iii) unconditional fixed-twist h=1 breaking of q^(3/2) to
+  O(q^(3/2)/log q) via closed horocycles and stratified bilateral Selberg
+  sieving, fixed-level Kuznetsov bilinear power saving up to 25/167 (peak
+  25/462), moving-horocycle O(q/log q) equidistribution for bounded
+  multiplicative functions, and O(q^(3/2)) von Mangoldt kernel bounds (112
+  explicit / 167 audited public); (iv) unconditional sharp-cutoff one-sided
+  Möbius twisted second moments past X = q to X = q(log q)^k under shrinking
+  height averages tau = (log q)^(-b) (1/2 < b < 1, 0 <= k < 2(1-b)) (99
+  explicit / 157 audited public); (v) exact physical-space inversion of Paper
+  10's scalar remainder and X=q^2 tail repair, symmetric 2/2 block cancellation
+  across 4/9 < beta < 1 (unconditional O_A(q(log q)^(-A)), RH power saving),
+  the global [0,1]^2 coverage map compressing the uncovered region into
+  U_rem subset [1/2,1]^2, and the minimal two-way residual equivalence for
+  Goldbach at N=2q under Dirichlet GRH (186 explicit / 253 audited public); and
+  (vi) unconditional hard-cutoff two-sided single-piece Möbius twisted second
+  moments breaking 27/53 to kappa < 15/29 at the fixed central point t=0
+  (nonvanishing bound 15/44) and kappa < 15/28 under height averages via
+  oriented complex displacement and Paper 6's full inverse Kuznetsov spectrum
+  (127 explicit / 270 audited public).
