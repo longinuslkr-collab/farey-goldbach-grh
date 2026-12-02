@@ -75,3 +75,4 @@ import FareyGoldbach.OneSidedMoebiusMoment
 import FareyGoldbach.N2QCoverageResidual
 import FareyGoldbach.TwistedMoment1528
 import FareyGoldbach.HorocycleSemiprimeSpectrum
+import FareyGoldbach.TwistedMomentSixElevenths
