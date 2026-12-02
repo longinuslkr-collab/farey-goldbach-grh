@@ -7,8 +7,8 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "8.0.0"
-date-released: "2026-11-30"
+version: "9.0.0"
+date-released: "2026-12-02"
 license: Apache-2.0
 keywords:
   - binary Goldbach problem
@@ -46,6 +46,9 @@ keywords:
   - Siegel transform
   - sharp-cutoff mollifier
   - central nonvanishing
+  - six-elevenths threshold
+  - semiprime cancellation
+  - Eisenstein series
 abstract: >-
   Assuming the Generalized Riemann Hypothesis (GRH) for all primitive Dirichlet
   L-functions, we prove a uniform upper bound on the exceptional set E_r(X; b_1, b_2)
@@ -161,4 +164,27 @@ abstract: >-
   moments breaking 27/53 to kappa < 15/29 at the fixed central point t=0
   (nonvanishing bound 15/44) and kappa < 15/28 under height averages via
   oriented complex displacement and Paper 6's full inverse Kuznetsov spectrum
-  (127 explicit / 270 audited public).
+  (127 explicit / 270 audited public). The route-o v9.0.0 release adds two
+  further preprints (67 pages) and two Lean 4.36.0 modules (1,160 newly audited
+  public theorems / 2,659 newly audited public declarations — 1,545 owned
+  theorems / 3,224 owned declarations — pushing the cumulative audited extension
+  suite past 3,000 to 3,291 audited public theorems / 5,401 audited public
+  declarations across 20 audit files under --trust=0 and leanchecker): (i) an
+  unconditional hard-cutoff height-averaged twisted second moment pushing single-
+  piece two-sided Möbius mollifiers modulo odd primes past 15/28 to kappa < 6/11
+  (+3/308 past 15/28, +45/1111 past BPRZ's 51/101) via separated dyadic spectral
+  layer summation, exact integer-endpoint oscillatory completion, per-block
+  adaptive numerator thresholds, and local denominator Möbius splitting, with
+  q-power saving for controlled exponential-type entire windows and arbitrary
+  log-power saving for fixed even C_c^infinity windows at tau=(log q)^(-b_win)
+  (1/2<b_win<1) or tau=1 (879 public / 1,104 owned theorems, 1,964 public /
+  2,335 owned declarations, 208 core theorems, 183 dependency obligations); and
+  (ii) unconditional o(q^(3/2)/log q) semiprime cancellation for the balanced
+  kernel and stripped kernel J_D across the closed exponent band [25/167, 3/19],
+  O(q^(3/2)/(log q)^(3/2)) rough-set absolute bounds on fixed-ratio bands,
+  conductor-resolved fixed-level Kuznetsov continuous (gamma < 1/3) and zero-
+  mode (gamma < 1/2) bounds, variable sharp-interval Type I bounds (gamma > 1/2),
+  sharp R^(-1/2) incomplete Eisenstein projection bounds and full cuspidal L^2
+  mass, crossing-1/6 conditions, and fixed-twist rough-sector Möbius reductions
+  (281 public / 441 owned theorems, 695 public / 889 owned declarations, 86 core
+  theorems, 207 assembly dependencies).

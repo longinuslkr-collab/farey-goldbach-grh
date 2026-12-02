@@ -1,0 +1,1329 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\ifdefined\XeTeXrevision
+  \DeclareFontFamily{TU}{paperlmtt}{}
+  \DeclareFontShape{TU}{paperlmtt}{m}{n}
+    {<->\UnicodeFontFile{lmmono10-regular}{}}{}
+  \renewcommand{\ttdefault}{paperlmtt}
+\fi
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\emergencystretch=1em
+\raggedbottom
+
+\title[The Six-Elevenths Threshold]
+  {The Six-Elevenths Threshold for Height Averages of Hard-Cutoff
+   \texorpdfstring{M\"obius}{Möbius}-Twisted Second Moments}
+\author{KenRui Lin}
+\address{Independent Researcher, Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\date{}
+\hypersetup{
+  pdftitle={The Six-Elevenths Threshold for Height Averages of Hard-Cutoff Möbius-Twisted Second Moments},
+  pdfauthor={KenRui Lin},
+  pdfdisplaydoctitle=true
+}
+
+\begin{document}
+
+\begin{abstract}
+For prime conductor \(q\), we evaluate the height average of the second moment of primitive Dirichlet \(L\)-functions twisted on both sides by a single-piece M\"obius polynomial. The two polynomial cutoffs can be sharp and independent. For each parity and each fixed length exponent \(\kappa<6/11\), the error has a power saving in \(q\) for entire windows of controlled exponential type. For compactly supported smooth windows at fixed width or width \((\log q)^{-b_{\rm win}}\), \(1/2<b_{\rm win}<1\), the error saves every fixed power of \(\log q\). The proof separates the two length contributions of the inverse spectral large sieve before summing the spectral parameter. An oscillatory completion estimate at the exact integer endpoints and a local M\"obius splitting handle the remaining blocks.
+\end{abstract}
+
+\maketitle
+
+\section{Statement and notation}\label{sec:statement}
+
+Let \(q\ge5\) be prime, \(\ell=\log q\), \(p\in\{0,1\}\), and \(c_p=(1/2+p)/2\). Write \(\mathcal X_p(q)\) for the primitive characters modulo \(q\) with \(\chi(-1)=(-1)^p\). Its cardinality is \((q-3)/2\) for \(p=0\) and \((q-1)/2\) for \(p=1\). Set
+
+\[
+\begin{gathered}
+\omega_i(n)=\mu(n)\mathbf 1_{n\le X_i}
+     P_i\!\left(\frac{\log(X_i/n)}{\log X_i}\right),\\
+M_i(\chi)=\sum_{n\ge1}\frac{\omega_i(n)\chi(n)}{\sqrt n},
+\qquad 2\le X_i\le X .
+\end{gathered}
+\]
+
+The \(P_i\) may be fixed complex polynomials, including constants with \(P_i(0)\ne0\). More generally the smooth parts of the profiles may vary subject to uniform bounds through each fixed logarithmic derivative order used in the proof, including order zero. At a cutoff the smooth part must extend across the endpoint in the normalized logarithmic coordinate with the same bounds. This extension is used solely to interpolate between adjacent integer arguments. The values in \(M_i\) are defined by the sharp indicators.
+
+For \(\omega=(\omega_1,\omega_2)\) put
+
+\begin{equation}\label{eq:moment-and-main-term}
+\begin{aligned}[b]
+I_p(\omega;\alpha,\beta)
+  &=\frac1{|\mathcal X_p(q)|}\sum_{\chi\in\mathcal X_p(q)}
+     L(1/2+\alpha,\chi)L(1/2+\beta,\bar\chi)\\
+ &\quad M_1(\chi)\overline{M_2(\chi)},\\
+D_\omega(\alpha,\beta)
+  &=\sum_{d\ge1}\sum_{\substack{a_0,b_0\ge 1\\(a_0,b_0)=1}}
+    \frac{\omega_1(da_0)\overline{\omega_2(db_0)}}{
+           d\,a_0^{1+\beta}b_0^{1+\alpha}},\\
+X_p(\alpha,\beta)
+  &=(q/\pi)^{-\alpha-\beta}
+       \frac{\Gamma(c_p-\alpha/2)\Gamma(c_p-\beta/2)}
+            {\Gamma(c_p+\alpha/2)\Gamma(c_p+\beta/2)},\\
+\mathcal D_p(\omega;\alpha,\beta)
+  &=\zeta(1+\alpha+\beta)D_\omega(\alpha,\beta)\\
+ &\quad{}+X_p(\alpha,\beta)\zeta(1-\alpha-\beta)D_\omega(-\beta,-\alpha).
+\end{aligned}
+\end{equation}
+
+The two zeta poles cancel on \(\alpha+\beta=0\), where \(X_p=1\) and the two finite sums agree. On this line the continued value is
+
+\begin{equation}\label{eq:continued-main-term}
+\begin{aligned}[b]
+\mathcal D_p(\omega;it,-it)&=
+ \sum_{d,(a_0,b_0)=1}\frac{\omega_1(da_0)\overline{\omega_2(db_0)}}{da_0b_0}
+ \left(\frac{a_0}{b_0}\right)^{it}\\
+ &\quad \bigl(\log(q/\pi)+\Re\psi(c_p+it/2)+2\gamma-\log(a_0b_0)\bigr),
+\end{aligned}
+\end{equation}
+
+where \(\psi=\Gamma'/\Gamma\) and \(\gamma\) is Euler's constant. All complex powers of positive reals use the real logarithm. We use \(e(u)=\exp(2\pi i u)\), \(e_v(n)=e(n/v)\), \(u_+=\max(u,0)\), and the Fourier transform \(\widehat f(\xi)=\int_{\mathbb R}f(x)e(-x\xi)\,dx\), except for the angular-frequency convention in the window transfer.
+
+\begin{theorem}[Height averages with hard cutoffs]\label{thm:height}
+Fix \(0<\kappa<6/11\) and \(X=q^\kappa\). For both parities, and with the coefficient profiles above,
+
+\begin{equation}\label{eq:height-average}
+\begin{gathered}[b]
+\int_{\mathbb R}w_\tau(t)I_p(\omega;it,-it)\,dt
+ =\int_{\mathbb R}w_\tau(t)\mathcal D_p(\omega;it,-it)\,dt+\mathcal E,
+\\
+w_\tau(t)=\tau^{-1}w(t/\tau).
+\end{gathered}
+\end{equation}
+
+\textup{\textbf{(a)}} Let \(w\) be real on \(\mathbb R\), even, entire, and satisfy
+
+\begin{equation}\label{eq:entire-window}
+|w(u+iv)|\le C_D(1+|v|)^D e^{B_{\rm win}|v|}(1+|u|)^{-D}
+ \quad(u,v\in\mathbb R)
+\end{equation}
+
+for a sufficiently large fixed \(D\). If \(0<\tau\le1\), \(\tau^{-1}=o(\ell)\) and \(B_{\rm win}/\tau=o(\ell)\), then \(\mathcal E=O(q^{-\Delta})\) for some fixed \(\Delta>0\). For a family of windows, the statement is uniform when \(C_D\) is uniformly bounded and the little-oh bounds are uniform. The letter \(B_{\rm win}\) denotes the exponential type, distinguished from the dyadic coefficient scale \(B\) below.
+
+\textup{\textbf{(b)}} Let \(w\in C_c^\infty(\mathbb R)\) be fixed, real and even. For \(\tau=\ell^{-b_{\rm win}}\) with \(1/2<b_{\rm win}<1\), or for \(\tau=1\), one has \(\mathcal E=O_{A,w,\kappa,b_{\rm win},P_1,P_2}(\ell^{-A})\) for every fixed \(A>0\), with the corresponding profile seminorm dependence for general profiles.
+
+\end{theorem}
+
+Paper 20~\cite{P20} gives the same two-residue main term and reaches \(\kappa<15/28\) for these height averages. The new length gain is \(6/11-15/28=3/308\). Relative to the \(51/101\) prime-modulus benchmark of~\cite{BPRZ}, the numerical gain is \(45/1111=0.040504\ldots\). The comparison concerns length exponents. The result of~\cite{BPRZ} has a different coefficient class and is at the central point. The present proof uses the oriented contour shift of~\cite{P20} and the inverse spectral arithmetic of~\cite{P6}, with three changes. It completes the reciprocal phase while preserving the integer endpoints, chooses the numerator factorization threshold separately for each block, and sums the regular spectrum separately for the two terms of the sequence square root. This last step isolates the spectral cost that belongs to the common diagonal. The main term is determined on the real height line.
+
+\section{Reduction to oriented nonzero Poisson frequencies}\label{sec:poisson-reduction}
+
+\subsection{Approximate functional equation and block geometry}\label{sec:afe-geometry}
+
+Write \(e(x)=e^{2\pi i x}\), \(\epsilon_p=(-1)^p\), and \((\alpha,\beta)=(z+it,z-it)\). We first take \(|z|=\ell^{-1}\). For \(\gamma=(\gamma_1,\gamma_2)\) with \(\gamma_1+\gamma_2=\pm2z\) put
+
+\begin{equation}\label{eq:afe-weights}
+\begin{aligned}[b]
+G_z(s)&=e^{s^2}(1-s^2/z^2),\\
+\mathcal G_p(s;\gamma)&=G_z(s)
+\frac{\Gamma(c_p+(\gamma_1+s)/2)\Gamma(c_p+(\gamma_2+s)/2)}
+     {\Gamma(c_p+\gamma_1/2)\Gamma(c_p+\gamma_2/2)},\\
+V_\gamma(y)&=\frac1{2\pi i}\int_{(\eta)}\mathcal G_p(s;\gamma)y^{-s}\,\frac{ds}{s}.
+\end{aligned}
+\end{equation}
+
+For a primitive character the product of its completed \(L\)-function and that of its conjugate is entire. Start the integral for the completed product at shifts \((\alpha+s,\beta+s)\) on a line of absolute Dirichlet-series convergence, pass through \(s=0\), and apply the functional equations on the reflected line. The root numbers multiply to one and \(G_z\) is even. This gives two Dirichlet sums with character factor \(\chi(m)\overline{\chi(n)}\). Their weights are \(m^{-1/2-\alpha}n^{-1/2-\beta}V_{(\alpha,\beta)}(\pi mn/q)\) and\newline
+\(X_p(\alpha,\beta)m^{-1/2+\beta}n^{-1/2+\alpha}V_{(-\beta,-\alpha)}(\pi mn/q)\), respectively. For sufficiently large primes \(q\) satisfying \(1/\ell<\min(\eta,1/2)\), one has \(\Re(c_p\pm z/2)\ge 1/4-1/(2\ell)>0\) and \(\Re(c_p+(\gamma_i+s)/2)>0\) on \(\Re s\ge\eta\) for real \(t\), with \(|z|<\eta\), so the gamma quotients are regular on and between the positive Mellin lines and the weight integrals can use~\eqref{eq:afe-weights}.
+
+For \(q\nmid UV\), primitive parity orthogonality gives
+
+\begin{equation}\label{eq:parity-orthogonality}
+\sum_{\chi\in\mathcal X_p(q)}\chi(U)\overline{\chi(V)}
+=\frac{q-1}{2}\big(\mathbf1_{U\equiv V\bmod q}+\epsilon_p\mathbf1_{U\equiv -V\bmod q}\big)-\mathbf1_{p=0}.
+\end{equation}
+
+Use smooth partitions of unity in the logarithms of the four summation variables. Their scales are \(A,B\) for the coefficients and \(M,N\) for \(m,n\), with fixed support ratios. The two coefficient cutoffs remain integer conditions. Fix small \(\delta>0\), then \(0<\eta\ll\delta\), and take the height exponent \(\xi>0\) sufficiently small. At real heights \(|t|\le q^\xi\) we retain \(MN\le C q^{1+\eta_1}\) with arbitrary power accuracy, where \(\eta_1>\xi\) and \(\eta_1=O(\eta+\xi)\). On the line \(\Re s=L>0\), Stirling and the Gaussian bound the integrated gamma quotient by \(O_L(\ell^2(1+|t|)^{L+C_0})\) with \(C_0\) independent of \(L\). Taking \(L\) large gives the truncation. At \(\Re s=\eta\) each fixed scaled seminorm costs \(q^{O(\eta)+O(\xi)+\varepsilon}\).
+
+Write \(D=ABMN\). For fixed Mellin variable \(s\), a signed off-diagonal block has the form
+
+\begin{equation}\label{eq:signed-block}
+\begin{gathered}[b]
+\frac{1}{\sqrt D}
+\sum_{a_{\rm int}m-\sigma b_{\rm int}n=qr_{\rm int},\ r_{\rm int}\ne0}
+\beta_{a_{\rm int}}\gamma_{b_{\rm int}}W_1(m/M)W_2(n/N),
+\\
+\sigma\in\{1,-1\}.
+\end{gathered}
+\end{equation}
+
+The parity weights on \(\sigma=1,-1\) are \(1,\epsilon_p\). The positive sign also has the equality diagonal. The absolute off-diagonal is \(O_\varepsilon(q^{-1+\varepsilon}\sqrt D)\) before the smooth seminorm losses. For each \(0<|r_{\rm int}|\ll\max(AM,BN)/q\), enumerate the smaller product and apply the divisor bound to the other product determined by the equation. The equality diagonal is absolutely bounded by \(O_\varepsilon(q^\varepsilon)\) using \(a_{\rm int}=da_0\), \(b_{\rm int}=db_0\), \(m=b_0k\), \(n=a_0k\) and summing \((da_0b_0k)^{-1}\). The unrestricted block is \(O(\sqrt D)\) by absolute values. It follows that the normalized congruence coefficient in~\eqref{eq:parity-orthogonality} can be replaced by one and the principal subtraction by \((1+\epsilon_p)/q\), with power-saving errors. In either congruence, if one of \(m,n\) is divisible by \(q\), so is the other since \(a_{\rm int},b_{\rm int}<q\). The product cutoff excludes those pairs. In the unrestricted term, writing one variable as \(qj\) bounds the absolute weighted sum over the moment variables with \(q\mid mn\) by \(O(q^{-1/2+O(\eta_1)+\varepsilon})\). Multiplication by the coefficient sum and the principal factor \(O(q^{-1})\) is harmless.
+
+Assign each retained block to the first applicable region in
+
+\begin{equation}\label{eq:easy-regions}
+\begin{array}[b]{ll}
+\mathcal A_1& D\le q^{2-2\delta},\\
+\mathcal A_{2,<}& BM\le q^{1-6\delta+\eta_1},\quad A\le q^{-2\delta}N,\quad M\le q^{-2\delta}B,\\
+\mathcal A_{2,>}& AN\le q^{1-6\delta+\eta_1},\quad B\le q^{-2\delta}M,\quad N\le q^{-2\delta}A,\\
+\mathcal A_3&\text{the other retained blocks}.
+\end{array}
+\end{equation}
+
+Fixed support ratios affect these inequalities only by fixed constants. The divisor count gives the saving on \(\mathcal A_1\). In \(\mathcal A_{2,<}\) the equality diagonal is absent since \(AM/BN\le q^{-4\delta}\). For each sign apply~\cite[Proposition~3.2 and the proof of (3.10)--(3.11)]{BPRZ} in \(n\bmod q\). Its zero term is the unrestricted weighted block divided by \(q\) with the \(n\)-sum replaced by its integral. The error before seminorm losses is
+
+\begin{equation}\label{eq:bprz-error}
+O_\varepsilon\!\left((q/(BM))^{-1/6+\varepsilon}
+       +q^\varepsilon(\sqrt{A/N}+\sqrt{M/B})\right)
+=O(q^{-\delta+O(\eta_1)+O(\varepsilon)}).
+\end{equation}
+
+The proposition allows arbitrary divisor-bounded coefficient sequences on fixed-ratio intervals. Its nonzero-frequency proof uses the supremum norms of \(W_1\) and the transform of \(W_2\) and finitely many derivatives to truncate the Fourier expansion. Using it per sign at real height therefore costs \(q^{O(\eta)+O(\xi)+\varepsilon}\). The exchanged argument in \(\mathcal A_{2,>}\) integrates \(m\). Section~\ref{sec:real-height} treats these continuum terms and the principal subtraction.
+
+On \(\mathcal A_3\) the product and the two excluded easy regions give
+
+\begin{equation}\label{eq:hard-geometry}
+\begin{gathered}[b]
+A,B\gg q^{1-\kappa-2\delta-O(\eta_1)},\qquad
+q^{2-3\kappa-8\delta-O(\eta_1)}\ll M,N\ll q^{\kappa+6\delta+O(\eta_1)},\\
+\max(N/M,M/N)\ll q^{4\kappa-2+14\delta+O(\eta_1)}.
+\end{gathered}
+\end{equation}
+
+For the coefficient lower bounds use \(AB\gg q^{1-2\delta-\eta_1}\) and \(A,B\ll q^\kappa\). If \(N\) exceeds a sufficiently large fixed multiple of \(q^{\kappa+6\delta}\), the upper bound on \(MN\) gives the three \(\mathcal A_{2,<}\) conditions. Exchanging sides deals with \(M\). The lower moment scales follow from \(D>q^{2-2\delta}\), and the ratio from \(N/M=N^2AB/D\) and its exchange.
+
+\subsection{The exact Poisson remainder}\label{sec:exact-poisson}
+
+In each \(\mathcal A_3\) block exchange \((a_{\rm int},m)\) with \((b_{\rm int},n)\) if necessary to arrange \(AM\le BN\). Carry the weights, shifts and integer coefficient supports under the relabeling. Let \(\epsilon_B=1\) in the original orientation and \(-1\) after an exchange. In oriented variables put
+
+\begin{equation}\label{eq:oriented-scales}
+\begin{gathered}[b]
+a=\log_q A,\qquad b=\log_q B,\\ r=\log_q(N/M),\qquad h=b-a+r\ge0.
+\end{gathered}
+\end{equation}
+
+For \(d=(a_{\rm int},b_{\rm int})\) write \(a_{\rm int}=du\) and \(b_{\rm int}=dv\). Since \((d,q)=1\), the oriented displacement in~\eqref{eq:signed-block} has the form \(r_{\rm int}=dr_0\). Poisson summation in \(m\bmod v\) uses \(m\equiv qr_0\bar u\bmod v\) and gives
+
+\begin{equation}\label{eq:exact-poisson}
+\sum_{g\in\mathbb Z}e_v(qr_0g\bar u)
+\int_{\mathbb R}W_1(vx/M)W_2\big(\sigma(ux-qr_0/v)/N\big)e(-gx)\,dx.
+\end{equation}
+
+Here \(e_v(y)=e(y/v)\) and the integration variable corresponds to \(m=vx\). The identity applies to the full weight by absolute convergence of the \(s\)-integral. Let \(\mathscr S(z,t)\) be the exact off-diagonal block for the chosen sign and branch and \(\mathscr Z(z,t)\) its expression at \(g=0\), using the original coefficients and hard cutoffs in both. Set \(\mathscr R(z,t)=\mathscr S(z,t)-\mathscr Z(z,t)\) before factorizing any M\"obius coefficient or truncating any Poisson frequency. The zero-frequency measure satisfies \(dx=|dm|/v=|dn|/u\), so \(\mathscr Z\) can be put back in the original orientation before recombination.
+
+The Poisson weight has \(x\asymp X_d=dM/B\). The bounds \(uX_d/N\ll AM/(BN)\le1\) and \(q|r_0|/(vN)\ll1\) give a factor \(X_d^{-1}\) per \(x\)-derivative, times the appropriate smooth seminorm. For any fixed frequency padding \(\chi>0\), repeated integration by parts will remove \(|g|>Cq^\chi/X_d\) with an arbitrary power error, using sufficiently many derivatives. Their height cost is absorbed by taking \(\xi\) small relative to \(\chi\) and the derivative orders. The retained nonzero integers satisfy
+
+\begin{equation}\label{eq:first-frequency}
+\begin{gathered}[b]
+0<|r_0|\ll \frac{BN}{dq},\qquad
+0<|g|\ll q^\chi\frac{B}{dM},\\
+0<|k_1|=|r_0g|\ll q^\chi\frac{B^2N}{d^2qM}.
+\end{gathered}
+\end{equation}
+
+For fixed \(x\), Fourier separate the smooth weights on bounded logarithmic boxes in \(u,v,|r_0|\) for each displacement sign. The smooth separating transforms have absolute integrals \(q^{O(\eta)+O(\xi)+\varepsilon}\), including any fixed polynomial in their Fourier variables if one takes enough seminorms. Grouping \(r_0g\) gives a divisor-bounded frequency coefficient and integrating in \(x\) costs \(O(X_d)\). The two hard cutoffs remain in the integer coefficients until a factorization requires separating a product cutoff.
+
+\subsection{Displacement of the remainder in height}\label{sec:height-displacement}
+
+Put \(H_\eta=1/2-\eta\). At \(\Re s=\eta\) and \(|\Im t|\le H_\eta\), the direct gamma numerator arguments have real parts at least \(\eta-1/(2\ell)\). Combine \(X_p(\alpha,\beta)\) with the reflected weight first. Its gamma numerator then has arguments \(c_p+(-z\pm it+s)/2\) and the denominator is the same as for the direct weight. The reflected numerator has the same real-part lower bound. The common denominator arguments have real parts at least \(\eta/2-1/(2\ell)\), and the additional conductor factor is \((q/\pi)^{-2z}\). Both weights are holomorphic on a neighborhood of the closed strip. For \(t=t_1+it_2\), the sum of the absolute imaginary parts of the numerator pair before division by two is at least \(2|t_1|\). The corresponding denominator sum is at most \(2|t_1|+2|\Im z|\). Stirling bounds the exponential factor uniformly, and the Gaussian makes the remaining powers integrable. The original \(\mathscr S\) and \(\mathscr Z\) are holomorphic there by termwise integration on fixed positive supports and finite integer sums.
+
+The \(t\)-dependent powers in either branch and orientation contain
+
+\begin{equation}\label{eq:height-phase}
+m^{-i\epsilon_B t}n^{i\epsilon_B t}=(N/M)^{i\epsilon_B t}
+   \left(\frac{n/N}{m/M}\right)^{i\epsilon_B t}.
+\end{equation}
+
+The last factor has smooth seminorms polynomial in \(1+|t_1|\) within the strip. The scalar in front factors out of both \(\mathscr S\) and \(\mathscr Z\). Apply Cauchy's theorem to \(w_\tau(t)\mathscr R(z,t)\) between the real segment over \(|t_1|\le q^\xi\) and the segment with
+
+\begin{equation}\label{eq:contour-shift}
+\Im t=H_\eta\epsilon_B\operatorname{sgn}(r),\qquad
+\big|(N/M)^{i\epsilon_B t}\big|=q^{-|r|/2+\eta|r|}.
+\end{equation}
+
+For \(r=0\) use the real segment. The exact zero term used in the main term stays on the real axis. Apply the nonzero-frequency truncation on the displaced segment. The normalization of a bound for the finite sum divided by \(A'B'\), with \(A'=A/d\) and \(B'=B/d\), is
+
+\begin{equation}\label{eq:poisson-normalization}
+\frac{X_d A'B'}{\sqrt{ABMN}}q^{-|r|/2}
+=d^{-1}q^{-h/2-|r|/2},
+\end{equation}
+
+up to the factor \(q^{\eta|r|}\), which is a small power by~\eqref{eq:hard-geometry}.
+
+The window hypothesis gives \(|w_\tau(t_1+it_2)|\ll q^{o(1)}(1+|t_1|)^{-D_w}\) in this strip, where \(D_w\) is the window decay order \(D\) in~\eqref{eq:entire-window}. The scaling contributes at most \(\tau^{-1}(1+H_\eta/\tau)^{D_w}e^{B_{\rm win}H_\eta/\tau}=q^{o(1)}\). The exact block expressions have polynomial bounds in \(q\) and \(1+|t_1|\) by term counts and the bounds for the weight. With \(D_w\) large after \(\xi\) is fixed, the vertical sides give an arbitrary prescribed power saving after summing all blocks, and both horizontal segments have window \(L^1\) norms \(q^{o(1)}\). On the real axis, \(|M_i(\chi)|\ll X^{1/2}\) and \(|L(\sigma+it,\chi)|\ll q(1+|t|)\) for \(1/4\le\sigma\le3/4\), by partial summation using bounded character partial sums. The combined kernel \(\mathcal D_p\) has a polynomial bound there by the gamma and zeta estimates on \(|z|=\ell^{-1}\) and removal of the singularity at \(z=0\). The real-height tails \(|t|>q^\xi\) are negligible with the same choice of \(D_w\).
+
+\section{The blockwise numerator threshold}\label{sec:numerator}
+
+On an oriented hard block write \(A=q^a,\ B=q^b,\ r=\log_q(N/M)\), and \(h=b-a+r\ge0\). We use \(x=\kappa-a,\ y=\kappa-b\). Fixed support constants perturb the scale exponents by \(O(1/\ell)\). We state the exponent computations at exact scales, with \(x,y\ge0\), and record the allowances below. The height displacement multiplies the nonzero first Poisson contribution by \(q^{-|r|/2+\eta |r|}\). We keep \(q^{-|r|/2}\) in the exponents and absorb \(q^{\eta|r|}\) using the hard-block geometry.
+
+The displacement and nonzero first Poisson frequency at fixed gcd \(d\) have product \(k_1\ne0\). Before a frequency dyadic subdivision the lengths satisfy
+
+\begin{equation}\label{eq:numerator-lengths}
+R\ll\frac{BN}{dq},\qquad
+ G_{\rm P}\ll q^\chi\frac B{dM},\qquad
+ J\ll q^\chi\frac{B^2N}{d^2qM}.
+\end{equation}
+
+Here \(\chi>0\) is frequency padding. For fixed first Poisson integration variable, the smoothly localized weight separates in the logarithms of the two reduced coefficients and the displacement. Indeed the three normalized arguments are bounded on the oriented block, and finitely many scaled derivatives and Fourier inversion give an \(L^1\) loss \(q^{O(\eta+\xi)+\varepsilon}\). Grouping the two nonzero integers by their signed product then gives a divisor-bounded coefficient of \(k_1\). The integration variable has length \(X_d=dM/B\). Sharp coefficient cutoffs admit the following exact separation when needed. On a fixed logarithmic product box, interpolate the step from its value at \(K=\lfloor X_i\rfloor\) to its value at \(K+1\), using a smooth transition of width \(\asymp (K+1)^{-1}\) in the logarithmic coordinate. With a fixed smooth envelope the resulting profile \(F\) satisfies \(\|F\|_1+\|F'\|_1\ll1\) and \(\|F''\|_1\ll K+1\). Thus
+
+\begin{equation}\label{eq:cutoff-transform}
+|\widehat F(\xi)|\ll\min\{1,|\xi|^{-1},(K+1)|\xi|^{-2}\},
+ \qquad \|\widehat F\|_1\ll\log(2K).
+\end{equation}
+
+Fourier inversion separates the product into factor phases while preserving every integer value. The first Poisson truncation precedes this separation. We retain the sharp interval directly when completing a smooth factor.
+
+\subsection{The elementary fourth moment}\label{sec:fourth-moment}
+
+Put \(Y_0=q^{\kappa/2}\) and \(\mu_0=\mu\mathbf1_{[1,Y_0]}\). For \(n\le q^\kappa\),
+
+\begin{equation}\label{eq:mobius-numerator}
+\mu(n)=2\mu_0(n)-(\mu_0*\mu_0*\mathbf1)(n).
+\end{equation}
+
+For the identity, \(\mathbf1*\mu_0-\delta_1\) is supported above \(Y_0\), so its convolution square, followed by convolution with \(\mu\), vanishes up to \(Y_0^2\). Expanding gives~\eqref{eq:mobius-numerator}. The term \(2\mu_0\) vanishes on the hard block since \(a\ge1-\kappa-O(\delta+\eta_1)>\kappa/2\). Apply the convolution only on the oriented numerator. In a factor box collect the largest-scale variable in one slot and the other two in the second slot. The latter has scale \(O(A^{2/3})\). For two slots of scale \(O(q^c)\) use~\eqref{eq:cutoff-transform}. If the largest slot exceeds \(q^c\) and \(c>\kappa/2\), it is the coefficient-one variable and its partner has scale \(O(Aq^{-c})\).
+
+In a balanced box with scales \(A_1,A_2\), allocate the gcd by \(d_1=(a_1,d),\ d_2=d/d_1\), writing \(a_i=d_i a'_i\). The exact residual condition is \((a'_1,d_2)=1\). This follows by taking the minimum of the valuations of \(a_1,d\) at each prime. Put \(U_0=B/d\), and let \(S_0\le T_0\) be \(A_1/d_1,A_2/d_2\) in increasing order. Thus \(S_0T_0\asymp A/d\). The separated sum \(\Omega\) is over a modulus \(u\asymp U_0\), \(0<|k|\ll J\), and the two factor slots of lengths \(S_0,T_0\), with \((s_0t_0,u)=1\), phase \(e_u(qk\overline{s_0t_0})\) and divisor-bounded coefficients. The modulus is coprime to \(q\). We have
+
+\begin{equation}\label{eq:fourth-moment}
+|\Omega|^4\ll_\varepsilon q^\varepsilon
+     (U_0JS_0)^2(U_0JS_0+J^2S_0^2)(U_0T_0^4+U_0^2T_0^2).
+\end{equation}
+
+To see this, let \(N_u(v)\) count pairs \((k,s_0)\) with \(qk\bar s_0\equiv v\bmod u\), and let \(F_u(v)\) be the weighted \(t_0\)-sum with phase \(e_u(v\bar t_0)\). H\"older gives the factors \((\sum N_u)^2,\ \sum N_u^2,\ \sum|F_u|^4\), with divisor losses. The first sum is \(O(U_0JS_0)\). For the second, a nonzero \(k_1s_2-k_2s_1\) has \(q^\varepsilon\) admissible divisors \(u\). Equality is counted by the divisor bound on the common nonzero product. For the fourth moment in \(F_u\), orthogonality contributes \(u\) and the congruence
+
+\[
+u\mid(t_1+t_2)t_3t_4-(t_3+t_4)t_1t_2.
+\]
+
+If the integer vanishes, fix \(t_1,t_2\) and reduce \(1/t_1+1/t_2=A_0/B_0\). The possible \(t_3,t_4\) satisfy \((A_0t_3-B_0)(A_0t_4-B_0)=B_0^2\), so there are \(q^\varepsilon\) of them. For nonzero integers use the modulus divisor bound. These are the last two terms in~\eqref{eq:fourth-moment}. All integers used in divisor bounds have polynomial size in \(q\).
+
+The hard-block bound \(N/M\ll q^{4\kappa-2+14\delta+O(\eta_1)}\) and \(S_0\ll\sqrt{A/d}\) give
+
+\begin{equation}\label{eq:collision-ratio}
+\frac{JS_0}{U_0}
+ \ll d^{-3/2}q^{11\kappa/2-3+14\delta+O(\eta_1)+\chi+o(1)} .
+\end{equation}
+
+This ratio is bounded for each fixed \(\kappa<6/11\) after the losses are chosen. Taking fourth roots gives \(\ll q^\varepsilon U_0(JS_0T_0)^{3/4}(T_0^{1/4}+(U_0/T_0)^{1/4})\). Multiplication by \(X_d/\sqrt{ABMN}\) brings the prefactor
+
+\[
+\frac{X_d}{\sqrt{ABMN}}U_0(JS_0T_0)^{3/4}
+ \ll q^{-3/4+3\chi/4}d^{-9/4}A^{1/4}B(N/M)^{1/4}.
+\]
+
+Since \(T_0\ll q^c\) and \(U_0/T_0\asymp(B/A)S_0\ll (B/A)q^c\), summation over \(d\) and its allocations is absolute. Before the height shift and small losses the resulting bound is
+
+\begin{equation}\label{eq:balanced-bound}
+q^{-3/4}\big(A^{1/4}B+B^{5/4}\big)(N/M)^{1/4}q^{c/4}.
+\end{equation}
+
+\subsection{The long numerator factor}\label{sec:long-numerator}
+
+In the long branch allocate the gcd first to the rough variable. If the long smooth factor and its partner are \(a_1,a_2\), take \(d_2=(a_2,d),\ d_1=d/d_2\) and \(a_i=d_i a'_i\). The residual gcd mask \((a'_2,d_1)=1\) belongs to the rough coefficient. The smooth variable \(a'_1\) retains the exact integer upper bound \(\lfloor X_{\rm num}/(d a'_2)\rfloor\). At fixed \(d_i,a'_2,u,k_1\) and first Poisson integration variable, extend its weight by zero on the other integers. Its discrete total variation is \(O(q^\varepsilon)\), with the localized derivative losses understood. This follows by integrating the bounded normalized first derivative across the smooth support and adding the jump at each endpoint.
+
+The zero completion coefficient modulo \(u\asymp B/d\) has size \(O(q^\varepsilon A_1/(d_1u))\). A nonzero coefficient is \(O(q^\varepsilon/\min(\ell_0,u-\ell_0))\), by finite summation by parts. The complete sums have one argument \(qk_1\overline{a'_2}\) and second argument \(\ell_0\). The Ramanujan bound is \(O(q^\varepsilon(u,k_1))\) at zero and the Weil bound is \(O(q^\varepsilon u^{1/2}(u,k_1)^{1/2})\) otherwise~\cite{Est}. For either \(\sigma=1/2\) or \(1\), the divisor expansion gives \(\sum_{u\asymp U_0}(u,k_1)^\sigma\ll q^\varepsilon U_0\), since the count of multiples of each nonzero divisor \(m\) is \(O(U_0/m)\) whenever there are any. Summing the coefficients and using \(X_dRG_{\rm P}\ll q^\chi BN/(dq)\), the Weil multiplier in the \(d\)-sum is \(d^{-5/2}/d_2\) and the Ramanujan multiplier is \(d^{-2}\). For instance the Weil contribution before summing \(d\) is
+
+\[
+q^{\chi+\varepsilon}\frac{BN}{dq\sqrt{ABMN}}\,
+       \frac{A_2}{d_2}\left(\frac Bd\right)^{3/2}.
+\]
+
+The zero branch replaces \((B/d)^{3/2}\) by \(A_1/d_1\). With \(A_2\ll Aq^{-c}\) the resulting bounds, before the height shift and small losses, are
+
+\begin{equation}\label{eq:long-bounds}
+q^{-1}A^{1/2}B^2q^{-c}(N/M)^{1/2},
+ \qquad
+ q^{-1}\sqrt{AB}(N/M)^{1/2}.
+\end{equation}
+
+These completion frequencies are distinct from the zero frequency of the first Poisson summation. The first Poisson zero is evaluated in \S~\ref{sec:real-height} on the original coefficients.
+
+\subsection{Choice of threshold and geometry}\label{sec:threshold}
+
+Define
+
+\begin{equation}\label{eq:adaptive-threshold}
+\begin{gathered}[b]
+ e=\frac{17\kappa-9}{12},\qquad
+ L=\frac{x}{6}+y+\frac{\min(x,y)}4+\frac{|r|}2-\frac r4,\\
+ W=-1-\frac a6+2b+\frac{r-|r|}{2},\qquad
+ \rho_{\rm req}=W_+,\\
+ c=\frac{2a}{3}+\rho_{\rm req}+\rho_0,\qquad
+ E=L-\frac{\rho_{\rm req}}4 ,
+\end{gathered}
+\end{equation}
+
+where \(\rho_0>0\). We use \(e\) without an argument for the scale budget and \(e(u)\) for the additive character. Since
+
+\begin{equation}\label{eq:residual-identities}
+\begin{gathered}[b]
+W=\frac{11\kappa-6}{6}+\frac x6-2y+\frac{r-|r|}{2},
+ \qquad \rho_{\rm req}\le\frac{x}{6},
+ \\
+ E\ge \frac x8+y+\frac{\min(x,y)}4+\frac{|r|}2-\frac r4 ,
+\end{gathered}
+\end{equation}
+
+the threshold \(q^c\) exceeds the lengths of both \(\mu_0\) factors by a fixed power. Indeed the hard-block lower bound for \(a\) gives \(c-\kappa/2\ge (4-7\kappa)/6+\rho_0-O(\delta+\eta_1)\ge 1/33+\rho_0-O(\delta+\eta_1)>0\). Any fixed multiplicative factor-box overlap is absorbed by this gap or by \(q^{o(1)}\) at a splitting threshold.
+
+Multiply~\eqref{eq:balanced-bound} and~\eqref{eq:long-bounds} by the height factor. Their exponents, in the same order and before the small analytic allowances, are
+
+\begin{equation}\label{eq:numerator-exponents}
+\begin{aligned}[b]
+ &-\tfrac34+\tfrac a6+b+\tfrac{\max(a,b)}4+\tfrac r4-\tfrac{|r|}2+
+        \tfrac{\rho_{\rm req}+\rho_0}4
+      =e-E+\tfrac{\rho_0}4,\\
+ &W-W_+-\rho_0\le-\rho_0,\qquad
+ -1+\tfrac{a+b}2+\tfrac{r-|r|}2\le\kappa-1.
+\end{aligned}
+\end{equation}
+
+Use the elementary estimates on \(E>e+\lambda\), where the first exponent is at most \(-\lambda+\rho_0/4\). On \(E\le e+\lambda\), estimate the original nonzero Poisson block by factoring the denominator, before expanding the numerator. Here and below \(\lambda>0\) is a small fixed margin. If \(\kappa<9/17\), take \(\lambda<-e\), and~\eqref{eq:residual-identities} leaves all hard blocks in the elementary case. For the spectral estimates we therefore take \(9/17\le\kappa\le6/11\).
+
+Write \(d=q^{\delta_d}\), \(A'=A/d=q^{a'}\), \(B'=B/d=q^{b'}\), \(c_*=a'+b'-1\), and \(J=q^j\) on a nonempty signed frequency dyad. In the exact scale model with frequency allowance \(\chi\),
+
+\begin{equation}\label{eq:residual-scales}
+\begin{gathered}[b]
+0\le j\le c_*+h+\chi=2b'-1+r+\chi,\\
+ t_0'=\min\{b'/3,(1-2a'+b')/3\}-1/44.
+\end{gathered}
+\end{equation}
+
+At \(\lambda=\chi=0\),~\eqref{eq:residual-identities} gives \(x,h\le8e,\ |r|\le4e,\ y\le e\). For \(h\) use \(h\le x+r_+\le8E\). From~\eqref{eq:residual-scales} we obtain \(b'\ge(1-r)/2\ge5/11\). Also \(x\le2\kappa-1\) by the hard-block lower bound for \(a\) in its zero-loss form, so \(a'-b'/2=b'/2-x+y\ge3/22\). The other bounds we need are
+
+\begin{equation}\label{eq:exact-geometry}
+\begin{gathered}[b]
+b\ge\kappa-e\ge23/44,\qquad
+ t_0'\ge \min\{17/132,13/132\}=13/132,\\
+ c_*\le2\kappa-1\le12/132 .
+\end{gathered}
+\end{equation}
+
+For actual blocks \(x,h\le8(e+\lambda)+O(\gamma_{\rm geo})\), \(|r|\le4(e+\lambda)+O(\gamma_{\rm geo})\), \(y\le e+\lambda+O(\gamma_{\rm geo})\), where \(\gamma_{\rm geo}=\delta+\eta_1+O(1/\ell)\) can be taken nonnegative. The \(O(1/\ell)\) allowance also covers fixed dyadic overlap. Up to \(O(\gamma_{\rm geo})\), the explicit remaining allowances are
+
+\begin{equation}\label{eq:padded-geometry}
+\begin{aligned}[b]
+ b'&\ge 5/11-2\lambda-\chi/2,\\
+ a'-b'/2&\ge3/22-\lambda-\chi/4,\qquad b\ge23/44-\lambda,\\
+ t_0'&\ge13/132-2\lambda/3-\chi/6,\qquad c_*\le 12/132,\\
+ j-b'/2&\le -1/11+4\lambda+\chi,\qquad a'+h=b'+r\le7/11+4\lambda .
+\end{aligned}
+\end{equation}
+
+These follow by repeating~\eqref{eq:residual-scales}--~\eqref{eq:exact-geometry} with \(e+\lambda\) and using \(\kappa\le6/11\). In particular \(b>1/2\), \(t_0'>0\), and \(a'>b'/2\) hold with positive margins. Approximate scale equalities can be substituted into the displayed bounds by the Lipschitz property of finite sums, minima and positive parts. Thus the constants implicit in \(O(\gamma_{\rm geo})\) are uniform over the admissible blocks.
+
+\section{Denominator factorization and completion}\label{sec:denominator}
+
+In the spectral region the finite sum, after fixing \(d\) and a signed dyad \(J=q^j\), is a superposition of sums
+
+\begin{equation}\label{eq:denominator-sum}
+\mathcal S=
+ \sum_{\substack{u\asymp A',\ v\asymp B'\\(u,v)=1,\ (uv,d)=1}}
+ \beta_u\mu(v)\sum_{|k_1|\asymp J}\omega_{k_1} e_v(qk_1\bar u).
+\end{equation}
+
+Only squarefree \(d\) contribute. For these, \(\mu(du)\mu(dv)=\mu(u)\mu(v)\mathbf1_{(uv,d)=1}\). The factor \(\mu(u)\), the sharp numerator interval, and all separated \(u\)-weights can be put in \(\beta_u\). The \(v\)-weight, including its sharp interval, is retained in the \(v\)-slot until the factorization is chosen. The smooth separation costs and divisor bounds are as in \S~\ref{sec:numerator}. Relative to \(\mathcal S/(A'B')\), the block prefactor is
+
+\begin{equation}\label{eq:denominator-prefactor}
+\frac{X_d A'B'}{\sqrt{ABMN}}\,q^{-|r|/2}
+   =d^{-1}q^{-h/2-|r|/2}.
+\end{equation}
+
+The factor \(d^{-1}\) is always external. For the denominator M\"obius decomposition let \(R_0=q^{t_0'}\), \(\mu_s=\mu\mathbf1_{[1,R_0]}\) and \(\mu_l=\mu-\mu_s\). The exact identity
+
+\begin{equation}\label{eq:mobius-denominator}
+\mu=\mu_l*\mu_l*\mathbf1+2\mu_s-\mu_s*\mu_s*\mathbf1
+\end{equation}
+
+follows from \(\mu*\mathbf1=\delta_1\). The single short term vanishes on \(v\asymp B'\). Group the two short factors in the last convolution into one factor \(f\). If \(f\le R_0\), the other variable has coefficient one, giving Type I. If \(f>R_0\), the remaining variable is also \(\gg R_0\), since \(R_0^3<B'\) with a fixed power margin. The first convolution gives two variables \(\gg R_0\) by placing one long M\"obius factor in each slot. After dyadic factorization, the shorter scale \(D_0=q^t\) and longer scale \(M_0=B'/D_0\) satisfy \(t_0'\le t\le b'/2\) up to fixed support constants. We use \(t\) for the short-factor exponent in \S\S~\ref{sec:denominator}--~\ref{sec:spectrum}. The height has already been fixed on its displaced segment.
+
+\subsection{An oscillatory completion lemma for an integer interval}\label{sec:integer-completion}
+
+Fix a modulus \(u\ge1\), a length \(L_m\gg1\), a real number \(\theta\), and a smooth weight on a fixed positive multiple of \([L_m,2L_m]\), restricted to an arbitrary integer interval. In the scaled coordinate \(x=n/L_m\), suppose the weight and its first two derivatives have bound \(M_A\). Extend across the hard endpoints on the interval of length \(1/L_m\) between adjacent sampling points. If \(n_{\max}\) is the last included integer, multiply by a smooth step that equals one through \(n_{\max}/L_m\) and vanishes from \((n_{\max}+1)/L_m\) onward. Use the reversed step at the lower end. Their products with the smooth weight and a fixed positive-support envelope give \(A\in C_c^\infty((0,\infty))\), agreeing with the required values at every \(n/L_m\). Each transition has length \(O(1/L_m)\) and scaled derivatives \(O(L_m)\), \(O(L_m^2)\), respectively. Consequently
+
+\begin{equation}\label{eq:interpolation-norms}
+\|A\|_\infty+\|A'\|_1\ll M_A,\qquad
+ \|A''\|_1\ll M_A(1+L_m).
+\end{equation}
+
+There is no jump in this interpolation. When \(L_m\asymp1\), one can shorten the transitions by a fixed factor to keep the support in a fixed subinterval of \((0,\infty)\). The bounds~\eqref{eq:interpolation-norms} are unchanged.
+
+Put \(H=L_m/u,\ T=1+|\theta|\), and
+
+\[
+I(\xi)=\int_{\mathbb R} A(x)e(\theta/x-\xi x)\,dx .
+\]
+
+For \(|\theta|\ge1\), \(|\Phi''(x)|=|2\theta/x^3|\asymp T\) on the fixed positive support, where \(\Phi(x)=\theta/x-\xi x\). The part where \(|\Phi'(x)|\le\sqrt T\) has length \(O(T^{-1/2})\). On each complementary interval use one integration by parts. Boundary terms are \(O(\|A\|_\infty T^{-1/2})\), the amplitude derivative term is \(O(T^{-1/2}\|A'\|_1)\), and the variation of \(1/\Phi'\) is \(O(T^{-1/2})\) by monotonicity. For \(|\theta|<1\) use \(\|A\|_1\ll M_A\). In particular
+
+\begin{equation}\label{eq:near-transform}
+|I(\xi)|\ll M_A T^{-1/2}\qquad (|\xi|\le C_0T).
+\end{equation}
+
+For \(|\xi|>C_0T\) with a sufficiently large fixed \(C_0\), \(|\Phi'|\gg|\xi|\) and \(\Phi''\), \(\Phi'''\) are \(O(T)\). One integration by parts gives \(O(M_A/|\xi|)\). Two give a bound by a constant times
+
+\[
+\frac{\|A''\|_1}{|\xi|^2}
+ +\frac{T(\|A'\|_1+\|A\|_1)}{|\xi|^3}
+ +\frac{T^2\|A\|_1}{|\xi|^4}
+ \ll \frac{M_A L_m}{|\xi|^2}.
+\]
+
+The outside boundary terms vanish by compact support. The factor \(L_m\) in the second estimate accounts for the endpoint derivatives.
+
+For \(0\le\ell_0<u\), the exact completion coefficient of the integer weight, with phase \(\theta/(n/L_m)\), is
+
+\begin{equation}\label{eq:alias-formula}
+\begin{aligned}[b]
+\widehat a_u(\ell_0)
+ &=\frac1u\sum_n A(n/L_m)e(\theta/(n/L_m))e_u(-\ell_0n)\\
+ &=H\sum_{N\equiv\ell_0\bmod u} I(NH).
+\end{aligned}
+\end{equation}
+
+The sum uses positive \(n\) on the support. The Poisson series is absolutely convergent. Retain the zero coefficient as the exact weighted integer sum divided by \(u\). For the other classes, sum absolute values over all \(N\ne0\). The range \(|NH|\le C_0T\) contains at most \(2\lfloor C_0T/H\rfloor\) such integers, so costs \(O(M_A\sqrt T)\) after the factor \(H\). The remainder is bounded by
+
+\[
+M_A\left(\sum_{1\le|N|\le u}\frac1{|N|}
+       +u\sum_{|N|>u}\frac1{N^2}\right)\ll M_A\log(2u).
+\]
+
+Here we used the bound \(M_A/|NH|\) below \(|N|=u\) and \(M_AL_m/(NH)^2\) above it. Hence
+
+\begin{equation}\label{eq:nonzero-aliases}
+\sum_{\ell_0\ne0}|\widehat a_u(\ell_0)|
+     \ll M_A(\sqrt T+\log(2u)).
+\end{equation}
+
+This form includes small \(T\), intervals containing a single integer, and either sign of the reciprocal phase.
+
+\subsection{The Type I exponents}\label{sec:type-i}
+
+In~\eqref{eq:denominator-sum} put \(v=fm_0\) in Type I. Additive reciprocity writes
+
+\[
+e_{fm_0}(qk_1\bar u)
+   = e_u(-qk_1\bar f\bar m_0)\, e(qk_1/(ufm_0)).
+\]
+
+Expand \(\mathbf1_{(m_0,d)=1}\) using divisors \(v_d\mid d\) and set \(m_0=v_dn\). Since \((u,d)=1\), \(f v_d\) is invertible modulo \(u\) on the nonzero summands. The parameters in the lemma are
+
+\begin{equation}\label{eq:type-i-scales}
+\begin{gathered}[b]
+L_m=B'/(fv_d),\qquad H=L_m/u,\\
+ \theta=qk_1/(ufv_dL_m),\qquad T=1+|\theta|\ll q^{h+\chi+o(1)}.
+\end{gathered}
+\end{equation}
+
+The last bound follows from \(1+j-a'-b'=j-c_*\) and~\eqref{eq:residual-scales}. The sharp interval for \(v\) gives an exact integer interval for \(n\). The smooth profile and any smooth logarithmic separation modes have the seminorms in~\eqref{eq:interpolation-norms}, with the mode dependence integrated using finitely many weighted Fourier \(L^1\) norms. Only the smooth factors are separated before applying the lemma. Formula~\eqref{eq:cutoff-transform} is used for the sharp product in Type II.
+
+At \(\ell_0=0\) use the exact weighted count \(O(M_A L_m/u)\) and the Ramanujan bound \(\ll q^\varepsilon(u,qk_1)\). At the other residues, Weil gives \(\ll q^\varepsilon u^{1/2}(u,qk_1)^{1/2}\) uniformly~\cite{Est}. The divisor average in \(u\asymp A'\) costs \(O(q^\varepsilon A')\) for either gcd power \(1\) or \(1/2\). Summing \(f,v_d,k_1\) and applying~\eqref{eq:nonzero-aliases}, we obtain, for the zero and nonzero parts of \(\mathcal S/(A'B')\), exponents
+
+\begin{equation}\label{eq:type-i-exponents}
+j-a',\qquad j+t_0'+a'/2-b'+h/2+\chi/2,
+\end{equation}
+
+apart from arbitrarily small seminorm and divisor losses. For the zero term the factor count is \(\sum_{f\ll R_0}1/f\ll\log(2R_0)\), and the \(v_d^{-1}\) contributes at most a divisor loss. For the other terms the count is \(O(R_0)\), with the divisor loss for \(v_d\). This is where the oscillatory completion saves \(h/2\) in the exponent.
+
+After~\eqref{eq:denominator-prefactor} and~\eqref{eq:residual-scales}, the nonzero exponent is bounded by
+
+\begin{equation}\label{eq:type-i-margin}
+\begin{aligned}[b]
+ F_{\rm I}
+ &\le \frac{7\kappa-4}{6}-\frac1{44}
+       +\frac x6-\frac{4y}{3}+r-\frac{|r|}2-\frac{7\delta_d}6
+       +\frac{3\chi}2\\
+ &\le \frac{7\kappa-4}{6}-\frac1{44}+2(e+\lambda)+\frac{3\chi}2 .
+\end{aligned}
+\end{equation}
+
+Indeed \(x/6+r-|r|/2\le2E\) by~\eqref{eq:residual-identities}. The zero exponent is at most \(\kappa-1+4(e+\lambda)+\chi\). At the upper endpoint with no allowances these bounds are \(-1/132\) and \(-4/11\).
+
+\subsection{The two elementary Type II terms}\label{sec:elementary-type-ii}
+
+For Type II we place the separated \(v\)-phases in the short and long coefficients. For a short factor \(f\asymp D_0\), keep the notation \(s=(f,q)\), \(f=sf'\), \(D_s=D_0/s\), \(P=q/s\). These strata cost at most a constant for prime \(q\). Cauchy--Schwarz in \(u\) and \(m_0\asymp M_0\) costs \(O(q^\varepsilon A'M_0)\) before the square. Insert fixed smooth nonnegative majorants \(W_A(u/A')\) and \(W_M(m_0/M_0)\). The \(u,m_0\) coefficients and their independent hard cutoffs have been removed by the inequality. The coprimality \((u,fm_0)=1\) remains inside the short-factor sum. For two reduced short factors write \(f'_1=g_0\alpha,\ f'_2=g_0\beta\) with \((\alpha,\beta)=1\), and put
+
+\begin{equation}\label{eq:difference-pair}
+Q_c=g_0\alpha\beta,\qquad
+ \Delta=\beta k_{1,1}-\alpha k_{1,2}.
+\end{equation}
+
+The paired phase is \(e_{Q_cm_0}(P\Delta\bar u)\), with \((u,Q_cm_0)=1\) and \((P,Q_c)=1\). Write \(T_f=D_s/g_0\). For \(\Delta\ne0\) let \(A_\Delta\) be its grouped coefficient at the fixed pair, and let \(V\) be the dyadic size of \(|\Delta|\). Each fibre of the map in~\eqref{eq:difference-pair} is a segment of a translate of the lattice \(\mathbb Z(\alpha,\beta)\). Its cardinality is \(O(1+J/T_f)\). There are \(O(J^2)\) ordered pairs in total. Thus
+
+\begin{equation}\label{eq:fibre-norm}
+\|A_{\pm V}\|_2^2\ll q^\varepsilon
+ \min\!\left\{J^2(1+J/T_f),\ V(1+J/T_f)^2\right\},
+ \qquad V\ll JT_f .
+\end{equation}
+
+This holds on both sides of \(J=T_f\). At \(\Delta=0\) we have \(k_{1,1}=\ell_0\alpha,\ k_{1,2}=\ell_0\beta\) with \(0<|\ell_0|\ll J/T_f\). At fixed \(g_0\) the number is \(O(JT_f)\) since there are \(O(T_f^2)\) reduced pairs. A \(g_0\)-dyad therefore costs \(O(JD_s)\), up to divisor losses. Trivial summation in \(u,m_0\), normalization and the outer square root give exponent at most \((j-t)/2\) for \(\mathcal S/(A'B')\).
+
+For \(\Delta\ne0\) apply Poisson in \(u\) modulo \(Q_cm_0\), giving
+
+\begin{equation}\label{eq:second-poisson}
+\begin{gathered}[b]
+\frac{A'}{Q_cm_0}
+ \sum_{k\in\mathbb Z}S(P\Delta,k;Q_cm_0)
+       \widehat W_A(kA'/(Q_cm_0)),
+\\
+ S(a,b;c)=\sum_{x\bmod c}^{*}e_c(a\bar x+bx).
+\end{gathered}
+\end{equation}
+
+The zero Fourier mode has
+
+\[
+\sum_{m_0\asymp M_0}\frac{|S(P\Delta,0;Q_cm_0)|}{Q_cm_0}
+     \ll q^\varepsilon \frac{(Q_c,\Delta)}{Q_c}.
+\]
+
+Use \((Q_cm_0,P\Delta)\le(Q_c,\Delta)(m_0,P\Delta)\) and the divisor bound in \(m_0\). To sum the right hand side over short pairs, bound it by
+
+\[
+\frac{(g_0,\Delta)(\alpha,k_{1,1})(\beta,k_{1,2})}
+          {g_0\alpha\beta}.
+\]
+
+Within a \(g_0\)-dyad, sum in \(g_0\) at fixed \(\alpha,\beta,k_{1,1},k_{1,2}\), and then sum in \(\alpha,\beta\). Each operation uses \(\sum_{n\asymp D}(n,L')/n\ll\tau(|L'|)\) for a nonzero fixed integer \(L'\). In the first operation \(\Delta\ne0\) is independent of \(g_0\), and in the other operations both \(k_{1,i}\) are nonzero. This gives \(O(q^\varepsilon J^2)\) before the factor \(A'\) and the Cauchy--Schwarz cost. The normalized exponent is \(j-t/2-b'/2\). Thus after~\eqref{eq:denominator-prefactor} both elementary Type II terms are bounded by
+
+\begin{equation}\label{eq:type-ii-margin}
+F_{\rm II,el}\le \frac{c_*-t_0'}{2}+\chi
+        \le -\frac1{264}+\frac{\lambda}{3}+\frac{13\chi}{12}
+\end{equation}
+
+before geometric and seminorm losses. The second term uses the additional summand \((a'-1+h)/2\le0\) supplied by~\eqref{eq:padded-geometry}. These arguments hold throughout \(j\ge0\). The remaining terms have \(\Delta k\ne0\).
+
+\section{The nonzero Type II spectrum}\label{sec:spectrum}
+
+\subsection{Separation and inverse Kuznetsov}\label{sec:inverse-kuznetsov}
+
+Fix a short-factor pair and a nonzero difference dyad from \S~\ref{sec:denominator}. Let \(A_n\) denote the coefficients for \(n=|\Delta|\), with the sign of \(\Delta\) fixed. Put \(C=Q_cM_0\) and \(K=C/A'\), and localize the nonzero second Poisson frequency to a signed dyad of scale \(K'\). Write \(\epsilon_k\) for the fixed sign of this frequency and \(\varsigma\) for the product of the two signs. We write \(k>0\) for its absolute value. The dyadic cutoff \(\psi_2(k/K')\) will be part of the coefficient in \(k\). After extracting \(A'/C\), the weight on the sum over \(n,k,c\) is
+
+\begin{equation}\label{eq:separation-weight}
+\begin{gathered}[b]
+W(z_1,z_2,z_3)=\frac{W_M(z_3)}{z_3}
+      \widehat W_A\!\left(\epsilon_k\frac{K'}{K}\frac{z_2}{z_3}\right),
+ \\
+ (z_1,z_2,z_3)=(n/V,k/K',c/C).
+\end{gathered}
+\end{equation}
+
+Include fixed smooth cutoffs in \(z_1,z_2\) that are one on the two coefficient supports. The support of \(W_M\) gives fixed positive bounds on \(z_3\). The change to the positive first index uses \(S(-m,-n;c)=S(m,n;c)\). Integration by parts in \(W_A\) gives the individual frequency cutoff with padding \(\chi/2\). Absorbing dyadic overlaps into \(\chi\) yields \(K'\ll Kq^\chi\). For a fixed power saving in the discarded tail, the number of derivatives needed is finite, since all remaining lengths and counts are bounded by fixed powers of \(q\).
+
+Set \(Y=4\pi\sqrt{PVK'}/C\), and define
+
+\begin{equation}\label{eq:separated-transform}
+\begin{aligned}[b]
+ W^\sharp(z_1,z_2,z_3)
+   &=\frac{\sqrt{z_1z_2}}{z_3}
+     W\!\left(z_1,z_2,\frac{\sqrt{z_1z_2}}{z_3}\right),\\
+ \phi_{\xi,\xi'}(y)
+   &=\iint W^\sharp(z_1,z_2,y/Y)e(-z_1\xi-z_2\xi')\,dz_1\,dz_2 .
+ \end{aligned}
+\end{equation}
+
+Fourier inversion writes the sum with weight~\eqref{eq:separation-weight} as \(C\) times the integral against the separated coefficients \(A_n e(n\xi/V)\) and \(\psi_2(k/K')e(k\xi'/K')\) of
+
+\begin{equation}\label{eq:kuz-geometric}
+\sum_{Q_c\mid c}\frac{S(Pn,\varsigma k;c)}{c}\,
+       \phi_{\xi,\xi'}(4\pi\sqrt{Pnk}/c).
+\end{equation}
+
+The factor \(C\) follows because the prefactor in the first line of~\eqref{eq:separated-transform}, at \(y=4\pi\sqrt{Pnk}/c\), is \(c/C\). For each pair of nonnegative integers \(B,i\),
+
+\begin{equation}\label{eq:fourier-seminorm}
+\operatorname{supp}\phi_{\xi,\xi'}\subset [c_1Y,c_2Y],
+ \qquad
+ Y^i\|\phi_{\xi,\xi'}^{(i)}\|_\infty
+ \ll_{B,i} (1+|\xi|)^{-B}(1+|\xi'|)^{-B},
+\end{equation}
+
+with fixed \(0<c_1<c_2\). The chain rule gives this estimate by integrating by parts in the two Fourier variables. Every derivative of the Poisson factor introduces at most one extra power of \(K'/K\), which is absorbed by the Schwartz seminorms of \(\widehat W_A\) because \(z_2/z_3\) is bounded above and below. Thus there is no loss in~\eqref{eq:fourier-seminorm} from the fixed padding in \(K'\). This is the separation in~\cite[(Sp.2)--(Sp.3)]{P6}.
+
+Use the inverse Kuznetsov formula at the cusp \(\infty\) of \(\Gamma_0(Q_c)\), with trivial character and width-one scaling. For Maass forms let \(\rho_f(n)\) be the coefficient of \(W_{0,it_f}(4\pi|n|y)e(nx)\). For holomorphic weight \(\mathfrak k\) let \(a_f(n)\) be the coefficient of \(e(nz)\). The normalized coefficients in the inverse formula are
+
+\begin{equation}\label{eq:coefficient-normalization}
+R_f(n)=\sqrt{|n|}\rho_f(n)
+ \quad\text{or}\quad
+ R_f(n)=
+ \left(\frac{\Gamma(\mathfrak k)}{(4\pi)^{\mathfrak k-1}}\right)^{1/2}
+ n^{-(\mathfrak k-1)/2}a_f(n),
+\end{equation}
+
+respectively, with orthonormal bases for the unnormalized hyperbolic measure. For Eisenstein series put \(R_{\mathfrak a}(n,u)=\sqrt{|n|}\rho_{\mathfrak a}(n,u)/\sqrt{\cosh(\pi u)}\), with the incoming constant term normalized to one. For any compactly supported \(\phi=\phi_{\xi,\xi'}\) define
+
+\begin{equation}\label{eq:bessel-transforms}
+\begin{aligned}[b]
+ \dot\phi(\mathfrak k)&=i^{\mathfrak k}\int_0^\infty J_{\mathfrak k-1}(y)\phi(y)\frac{dy}{y},\\
+ \mathcal B_+(u)&=\frac{i}{2\sinh(\pi u)}
+       \int_0^\infty \bigl(J_{2iu}(y)-J_{-2iu}(y)\bigr)\phi(y)\frac{dy}{y},\\
+ \mathcal B_-(u)&=\frac{2}{\pi}\cosh(\pi u)
+       \int_0^\infty K_{2iu}(y)\phi(y)\frac{dy}{y}.
+ \end{aligned}
+\end{equation}
+
+The value at \(u=0\) is by continuity. For \(m,n>0\), the transform of the Kloosterman sum with indices \(m,\varsigma n\) is
+
+\begin{equation}\label{eq:inverse-kuznetsov}
+\begin{aligned}[b]
+ &\sum_{Q_c\mid c}\frac{S(m,\varsigma n;c)}{c}\,
+       \phi(4\pi\sqrt{mn}/c)\\
+ &\quad=
+ \frac{\mathbf 1_{\varsigma=+1}}{\pi}
+   \sum_{\mathfrak k\in 2\mathbb Z_{>0}}\dot\phi(\mathfrak k)
+   \sum_{f\in\mathcal B_{\mathfrak k}(Q_c)}\overline{R_f(m)}R_f(n)\\
+ &\qquad+
+ 4\pi\sum_{f\in\mathcal B_{\rm M}(Q_c)}
+   \frac{\mathcal B_{\varsigma}(t_f)}{\cosh(\pi t_f)}
+          \overline{R_f(m)}R_f(\varsigma n)\\
+ &\qquad+
+ \int_{\mathbb R}\mathcal B_{\varsigma}(u)
+   \sum_{\mathfrak a}\overline{R_{\mathfrak a}(m,u)}
+          R_{\mathfrak a}(\varsigma n,u)\,du .
+ \end{aligned}
+\end{equation}
+
+Here \(\mathcal B_{\mathfrak k}(Q_c)\) and \(\mathcal B_{\rm M}(Q_c)\) are orthonormal cuspidal bases. Formula~\eqref{eq:inverse-kuznetsov} is~\cite[(2.10)--(2.12)]{BHM} in~\eqref{eq:coefficient-normalization}. The induced Hecke basis gives the same continuous pairing as the cusp basis by unitarity~\cite[\S~2.1.1]{BHM}. Reflection at \(\infty\) acts by a sign on Maass newforms of definite parity and commutes with dilation. On the continuous spectrum it preserves the quadratic norms by unitarity. The spectral estimates therefore apply to both signs. The constant eigenfunction has zero coefficients at the indices in~\eqref{eq:inverse-kuznetsov}.
+
+\subsection{The Bessel scale and the discrete sieve}\label{sec:spectral-sieve}
+
+For a nonnegative even \(B\) let \(M_{\phi,B}=\max_{i\le B+1}Y^i\|\phi^{(i)}\|_\infty\), and put \(Z=1+Y\). For the regular spectrum let \(T_*\) denote \(|u|\) or the holomorphic weight. The estimates used below are
+
+\begin{equation}\label{eq:regular-bessel}
+|\mathcal B_\pm(u)|,\ |\dot\phi(\mathfrak k)|
+ \ll_B M_{\phi,B}\,\frac{1+|\log Y|}{Z}
+           \min\!\left(1,\left(\frac{Z}{1+T_*}\right)^B\right),
+\end{equation}
+
+where the minimum uses \(M_{\phi,0}\le M_{\phi,B}\). To see this for \(B=0\), one integration by parts gives
+\(\left|\int \phi(y)e^{-wy}\,dy/y\right| \ll M_{\phi,0}\min(1,(Y|w|)^{-1})\) for \(\Re w\ge0\). The integer-order \(J\) representation uses \(w=\pm i\sin v\). For the same-sign Maass kernel use the connection formula
+
+\[
+\frac{i(J_{2iu}(y)-J_{-2iu}(y))}{2\sinh(\pi u)}
+   =\frac{K_{2iu}(iy)+K_{2iu}(-iy)}{\pi}.
+\]
+
+Taking the boundary limits of the \(K\) representation from the right half-plane gives \(w=\pm i\cosh v\). For the opposite sign use evenness in \(u\), take \(u\ge0\), and shift the \(K\) integral in \(v\) by \(i\pi/2\). The factor \(e^{-\pi u}\cosh(\pi u)\) is bounded. To justify the shift, first move to \(v+i\alpha\) with \(0<\alpha<\pi/2\). The vertical sides vanish before taking \(\alpha\uparrow\pi/2\), and \(|\cosh(v+i\alpha)|\ge|\sinh v|\) provides the integrable majorant after integration in \(y\). The integrals of \(\min(1,(Y|\sin v|)^{-1})\) on a finite period and of the two hyperbolic analogues are \(O((1+|\log Y|)/Z)\). This follows by splitting at distance \(Y^{-1}\) from each simple zero for \(Y\ge1\), and at \(|v|\asymp 1+|\log Y|\) for the hyperbolic integrals with \(Y<1\).
+
+For \(B>0\), transfer \(B/2\) applications of the Bessel differential operator in \(dy/y\) to \(\phi\). The operators are \((y\partial_y)^2+y^2\) for \(J\) and \((y\partial_y)^2-y^2\) for \(K\), with eigenvalues \((\mathfrak k-1)^2\) or \(-4u^2\). There are no boundary terms by~\eqref{eq:fourier-seminorm}. The transferred function has first scaled seminorm \(O_B(Z^B M_{\phi,B})\), giving~\eqref{eq:regular-bessel} for \(T_*>1\). The range \(T_*\le1\) follows from \(B=0\). This proves the bound of~\cite[(Sp.8)]{P6} in the normalization above.
+
+For the exceptional parameter \(u=i\theta\) with \(0<\theta\le\nu=7/64\)~\cite{KS}, one has
+
+\begin{equation}\label{eq:exceptional-bessel}
+|\mathcal B_\pm(i\theta)|
+ \ll M_{\phi,0}(1+|\log Y|)(1+Y^{-2\nu}).
+\end{equation}
+
+For \(y\le1\), split the integral for \(K_{2\theta}(y)\) at \(v=\log(2/y)\). The earlier part is \(O((1+|\log y|)y^{-2\theta})\). Translate the lower limit of the tail to zero to majorize the integrand by a constant times \(y^{-2\theta}\exp(2\nu v-e^v)\) for \(v\ge0\). For the \(J\)-difference, the mean value theorem in the order and \(\sin(\pi\theta)\asymp\theta\) reduce to an order derivative. For real order \(|\alpha|\le2\theta\), the power series gives the bound \(O((1+|\log y|)y^{-2\theta})\), since the factorial decay is uniform after differentiating the coefficients. For \(y\ge1\), the \(K\) integral is bounded, and Schl\"afli's integral for the order derivative of \(J\) has a bounded finite-interval part and a tail dominated by \(O((1+v)\exp(2\nu v-\sinh v))\). This gives~\eqref{eq:exceptional-bessel} uniformly as \(\theta\downarrow0\).
+
+At primitive level \(Q_0\mid Q_c\), let \(u_0,v_0\mid Q_c/Q_0\) be the dilations in the two coefficient slots. Their joint multiplier is
+
+\begin{equation}\label{eq:oldform-lift}
+O_\varepsilon\!\left(q^\varepsilon\frac{Q_0}{Q_c}\sqrt{u_0v_0}\right).
+\end{equation}
+
+Indeed the level-index normalization on each side contributes the square root of the ratio of the two congruence-group indices. The ratio of the factors \(\prod_{p\mid Q_0}(1+1/p)\) and \(\prod_{p\mid Q_c}(1+1/p)\) is at most one. The normalized coefficient at index \(m\) under dilation by \(u_0\) is \(\sqrt{u_0}R_f(m/u_0)\mathbf 1_{u_0\mid m}\), by~\eqref{eq:coefficient-normalization}. For holomorphic weight the corresponding form is \(u_0^{\mathfrak k/2}f(u_0z)\). The orthonormal oldform coefficients in the level-normalized dilations are \(O_\varepsilon(q^\varepsilon)\)~\cite[\S~5]{BM}~\cite[\S~3.5]{KY}. Bound these coefficients in absolute value before the two spectral squares to obtain sequences independent of the newform. The number of levels, oldform basis indices and dilations is divisor-bounded.
+
+Because \((P,Q_c)=1\), the first dilation requires \(u_0\mid n\). At \(l=n/u_0\), M\"obius inversion in the unramified Hecke identity gives
+
+\begin{equation}\label{eq:hecke-divisor}
+R_f(Pl)=\sum_{r_M\mid(P,l)}\mu(r_M)\lambda_f(P/r_M)R_f(l/r_M).
+\end{equation}
+
+Fix \(r_M\). The first spectral square is at the single index \(P/r_M\). On the surviving indices \(u_0r_M\mid n\) and \(v_0\mid k\), put \(l_1=n/(u_0r_M)\) and \(l_2=k/v_0\), where \(k\) is the absolute second Poisson frequency. In the second square the two remaining Hecke factors are grouped by
+\(\lambda_f(l_1)\lambda_f(l_2)=\sum_{f_0\mid(l_1,l_2),\,(f_0,Q_0)=1}\lambda_f(l_1l_2/f_0^2)\), using the principal character in the newform Hecke relation. The two normalized first coefficients give \(|R_f(1)|^2\). Thus, with the appropriate spectral measure and after discarding bounded oldform multipliers, Cauchy--Schwarz acts on the product of \(R_f(P/r_M)\) and \(\sum_m d_{\rm seq}(m)R_f(m)\). Here \(d_{\rm seq}\) is the grouped sequence, including the two Fourier phases. It has length at most \(O(VK'/(u_0v_0r_M))\) and satisfies
+
+\begin{equation}\label{eq:grouped-sequence}
+\|d_{\rm seq}\|_2\ll_\varepsilon
+ q^\varepsilon(K'/v_0)^{1/2}\|A_{u_0r_M\cdot}\|_2 .
+\end{equation}
+
+For a fixed \(f_0\), the grouping is multiplicative convolution with lengths at most \(V/(u_0r_Mf_0)\) and \(K'/(v_0f_0)\). Cauchy--Schwarz over the divisors of each resulting index bounds its square norm by \(q^\varepsilon K'/(v_0f_0)\) times the square norm of the subsequence on multiples of \(u_0r_Mf_0\). Summing the norms over \(f_0\) and applying Cauchy--Schwarz gives a harmonic sum in \(f_0\) and a divisor multiplicity for each coefficient of \(A_{u_0r_M\cdot}\). Both costs are absorbed in \(q^\varepsilon\).
+
+For \(T_*\le U\), \(U\ge1\), the discrete large sieves at \(\infty\) bound the two squares by
+
+\begin{equation}\label{eq:discrete-sieves}
+\begin{aligned}[b]
+ &q^\varepsilon U^\varepsilon(U^2+D_1^{\rm sz}),\qquad
+ q^\varepsilon U^\varepsilon(U^2+D_2^{\rm sz})\|d_{\rm seq}\|_2^2,\\
+ &D_1^{\rm sz}=\frac{\sqrt{P/r_M}}{Q_0},\qquad
+ D_2^{\rm sz}=\frac{VK'}{u_0v_0r_MQ_0}.
+ \end{aligned}
+\end{equation}
+
+Use the singleton bound~\cite[Lemma~G]{Pas} with \((P/r_M,Q_0)=1\) and the sequence bound~\cite[Theorem~2]{DI}~\cite[Lemma~H]{Pas}. The cusp parameter is \(1/Q_0\). If the sequence covers several dyads, apply the sieve on each and Cauchy--Schwarz over the \(O(\log q)\) dyads. Both are positive squares, so a newform subset is bounded by the full square at \(Q_0\). On the exceptional spectrum use \(U=1\), by~\cite[(3.28) with \(X=1\) and Lemma~H]{Pas}. In the continuous pairing, the Hecke basis gives \(|\lambda_u(P/r_M)|\le\tau(P/r_M)\). Apply the continuous large sieve in the two remaining slots, of lengths \(V/r_M\) and \(K'\), at level \(Q_c\). The full continuous factor at regular cutoff \(U\), apart from \(q^\varepsilon U^{2+\varepsilon}\), is
+
+\begin{equation}\label{eq:continuous-sieve}
+(K')^{1/2}\|A\|_2(1+V/Q_c)^{1/2}(1+K'/Q_c)^{1/2}.
+\end{equation}
+
+All continuous spectral parameters are real.
+
+For the discrete spectrum the two sieves must be combined in their additive form~\eqref{eq:discrete-sieves}. For every \(U\ge1\) and \(D_1^{\rm sz},D_2^{\rm sz}\ge0\),
+
+\begin{equation}\label{eq:constant-one-split}
+\sqrt{U^2+D_1^{\rm sz}}\sqrt{U^2+D_2^{\rm sz}}
+ \le\sqrt{1+D_1^{\rm sz}}\bigl(U^2+U\sqrt{D_2^{\rm sz}}\bigr).
+\end{equation}
+
+The first square root is at most \(U\sqrt{1+D_1^{\rm sz}}\), and the second is at most \(U+\sqrt{D_2^{\rm sz}}\). Equality at \(D_1^{\rm sz}=D_2^{\rm sz}=0\) shows that the constant \(1\) is optimal. In the four-term expansion of the alternative upper bound \((U+\sqrt{D_1^{\rm sz}})(U+\sqrt{D_2^{\rm sz}})\), the terms \(U^2\) and \(U\sqrt{D_1^{\rm sz}}\) belong to the common diagonal. The terms \(U\sqrt{D_2^{\rm sz}}\) and \(\sqrt{D_1^{\rm sz}D_2^{\rm sz}}\) belong to the density contribution. The first pair is bounded by \(\sqrt2 U^2\sqrt{1+D_1^{\rm sz}}\), and the second by \(\sqrt2 U\sqrt{1+D_1^{\rm sz}}\sqrt{D_2^{\rm sz}}\). In~\eqref{eq:constant-one-split} the common diagonal and the density contributions are bounded by \(U^2\sqrt{1+D_1^{\rm sz}}\) and \(U\sqrt{1+D_1^{\rm sz}}\sqrt{D_2^{\rm sz}}\), respectively.
+
+Use the full cutoff \(U=Z\) for \(T_*\le Z\) and cutoffs comparable to \(2^mZ\) on the higher dyads. Equivalently one may sum dyadic bounds below \(Z\). For the layer exponent \(p_{\rm lay}=1,2\) and \(0<\varepsilon<1\),~\eqref{eq:regular-bessel} with \(B=0,4\) gives
+
+\begin{equation}\label{eq:layer-sum}
+\begin{aligned}[b]
+&\frac1Z\sum_{U\ {\rm dyadic}}U^{p_{\rm lay}+\varepsilon}
+             \min\{1,(Z/U)^4\}\\
+ &\qquad\ll \frac{Z^{p_{\rm lay}+\varepsilon}+
+          Z^4\sum_{m\ge0}(2^mZ)^{p_{\rm lay}-4+\varepsilon}}{Z}\\
+ &\qquad\ll_\varepsilon Z^{p_{\rm lay}-1+\varepsilon}.
+\end{aligned}
+\end{equation}
+
+The factor \(M_{\phi,4}(1+|\log Y|)\) is common. The length bounds \(V\ll JD_s/g_0\), \(K'\ll (C/A')q^\chi\) and \(Q_c\asymp D_s^2/g_0\) give
+
+\begin{equation}\label{eq:bessel-size}
+Y^2\ll q^{j-c_*+\chi}\ll q^{h+O(\chi)} .
+\end{equation}
+
+The retained \(Y\) and \(Y^{-1}\) are both polynomially bounded, so \(Z^\varepsilon(1+|\log Y|)\) is absorbed after reducing the divisor-loss exponent. The \(p_{\rm lay}=1\) sum therefore costs \(q^\varepsilon\), while \(p_{\rm lay}=2\) costs \(q^\varepsilon Z\). The exceptional bound~\eqref{eq:exceptional-bessel} at \(U=1\) applies to the unit and length terms individually. In particular their combined discrete bound, apart from~\eqref{eq:oldform-lift}, is
+
+\begin{equation}\label{eq:combined-discrete}
+\ll_\varepsilon q^\varepsilon M_{\phi,4}
+       (K'/v_0)^{1/2}\|A_{u_0r_M\cdot}\|_2
+       \sqrt{1+D_1^{\rm sz}}\,(1+Y^{-2\nu})
+       \bigl(Z+\sqrt{D_2^{\rm sz}}\bigr).
+\end{equation}
+
+The \(Z\) term pays \(h/4\) after the external Type II square root, up to padding and arbitrarily small powers. The continuous estimate~\eqref{eq:continuous-sieve} uses \(p_{\rm lay}=2\) in~\eqref{eq:layer-sum} and pays the same \(h/4\). Equation~\eqref{eq:fourier-seminorm} permits integration of these bounds over both Fourier variables.
+
+\subsection{The spectral exponents}\label{sec:spectral-exponents}
+
+Write \(S,G,Q,Q_0^\flat,U_0,V_0,R_M,X_V,K_V\) for the base-\(q\) logarithms of \(s,g_0,Q_c,Q_0,u_0,v_0,r_M,V,K'\), respectively. Use exact exponent inequalities first, with fixed support constants, padding and divisor losses restored at the end. The constraints are
+
+\begin{equation}\label{eq:raw-constraints}
+\begin{gathered}[b]
+ Q=2t-2S-G,\qquad S+G\le t,\\
+ 0\le X_V\le X_0=j+t-S-G,\\
+ 0\le K_V\le K_0+\chi,\qquad K_0=b'+t-a'-2S-G,\\
+ Q_0^\flat+U_0,\ Q_0^\flat+V_0\le Q,\qquad R_M\ge0.
+ \end{gathered}
+\end{equation}
+
+For \(B_1'\) measuring the power of \(Y^{-2}\), put the following bounds. In particular \(D_1\) is an exponent upper bound for \(1+D_1^{\rm sz}\). The exact positive-part exponent is \(((1-S)/2-R_M/2-Q_0^\flat)_+\), which is at most \(D_1\) since \(R_M\ge0\).
+
+\begin{equation}\label{eq:fibre-exponents}
+\begin{gathered}[b]
+ R_{\rm fib}=(j-t+S+G)_+,\\ m_2=\min(2j+R_{\rm fib},X_V+2R_{\rm fib}),\\
+ D_1=((1-S)/2-Q_0^\flat)_+,\\
+ B_1'=(2(Q+b'-t)-(1-S)-X_V-K_V)_+,\\
+ \alpha_0=(j-t)_+,\qquad \mathfrak B=2(t-b'-2S-G).
+ \end{gathered}
+\end{equation}
+
+The fibre estimate of \S~\ref{sec:denominator} gives \(\|A\|_2^2\ll q^{m_2+\varepsilon}\). Here \(R_{\rm fib}\le S+G+\alpha_0\), and \(X_0-Q=j-t+S\) gives \((X_0-Q)_+\le S+\alpha_0\). The product of the Cauchy--Schwarz, Poisson and separation prefactors after squared normalization is
+
+\begin{equation}\label{eq:squared-normalization}
+\frac{A'M_0(A'/C)C}{(A'B')^2}=\frac1{D_0 B'}.
+\end{equation}
+
+On a \(g_0\)-dyad there are \(O(D_0^2/(s^2q^G))\) short-factor pairs. Equation~\eqref{eq:squared-normalization} and this count give \(\mathfrak B\) in four times the final exponent, before the Bessel scale factor and the moment normalization. We use four times the exponent because of the square roots in the sieves and the external Type II square root. The factor \(d^{-1}\) stays outside every exponent.
+
+For either discrete term the additional common part is
+\(2(Q_0^\flat-Q)+U_0+V_0+D_1+2\nu B_1'\).
+The further additions from the unit and length terms of~\eqref{eq:combined-discrete} are respectively
+
+\begin{equation}\label{eq:discrete-additions}
+K_V-V_0+m_2,\qquad
+ 2K_V+X_V+m_2-U_0-2V_0-R_M-Q_0^\flat .
+\end{equation}
+
+For the unit term,
+
+\begin{equation}\label{eq:oldform-exponent}
+2(Q_0^\flat-Q)+U_0+D_1
+ \le ((1-S)/2-Q)_+
+ \le (1/2-2t)_++3S/2+G.
+\end{equation}
+
+For the first inequality set \(z=Q-Q_0^\flat\ge0\), use \(U_0\le z\), and apply \(-z+(w+z)_+\le w_+\) with \(w=(1-S)/2-Q\). The second follows from~\eqref{eq:raw-constraints}. Move \(K_V\) to \(K_0+\chi\), since its net slope is at least \(1-2\nu>0\). Replacing \(K_0+\chi\) by \(K_0\) in the resulting expression costs at most \(O(\chi)\), including when \(K_0\) is negative. At \(K_0\) one has \(B_1'=(c_*-j+X_0-X_V)_+\).
+
+The maximum of \(m_2+2\nu B_1'\) is at \(X_V=2j-R_{\rm fib}\) by the slopes on the two sides of this point. To check its feasibility for all \(j,t\), put \(w=t-S-G\ge0\). Then \(X_0=j+w\), \(R_{\rm fib}=(j-w)_+\), and \(2j-R_{\rm fib}=\min(2j,j+w)\) lies in \([0,X_0]\) for \(j\ge0\). At this point \(X_0-X_V=(w-j)_+\le(t-j)_+\). Substitution of~\eqref{eq:oldform-exponent} and \(R_{\rm fib}\le S+G+\alpha_0\) leaves \(-7S/2-G\) in addition to the common diagonal bound below.
+
+For the length term, use \(Q_0^\flat+D_1\le Q+((1-S)/2-Q)_+\) and \(m_2\le2j+S+G+\alpha_0\). Move both \(X_V,K_V\) to their upper endpoints. The net slopes from \(X_V+2K_V+2\nu B_1'\) are at least \(1-2\nu\) and \(2-2\nu\) and \(m_2\) is nondecreasing. At the unpadded endpoints \(B_1'=(c_*-j)_+\). The second bound of~\eqref{eq:oldform-exponent} now leaves the nonpositive terms \(-9S/2-2G-V_0-R_M\).
+
+For the continuous spectrum,~\eqref{eq:continuous-sieve} and the fibre bound give
+
+\begin{equation}\label{eq:continuous-raw}
+\mathfrak B+2j+R_{\rm fib}+K_V+(X_V-Q)_++(K_V-Q)_+.
+\end{equation}
+
+This is nondecreasing in both endpoint variables. We use \((K_0-Q)_+=(b'-a'-t)_+\), \((X_0-Q)_+\le S+\alpha_0\), and the bound for \(R_{\rm fib}\) above. The terms \(-4S-2G\) remaining after substitution are nonpositive. Thus the three estimates before the Bessel scale and the moment normalization are
+
+\begin{equation}\label{eq:raw-rows}
+\begin{array}[b]{@{}l@{\quad}l@{}}
+ \text{Contribution}&\text{bound in four times the exponent}\\ \hline
+ \text{Discrete density}
+   &\begin{aligned}[t] &3j+3t-2a'+(1/2-2t)_+\\
+       &\quad+2\nu(c_*-j)_++\alpha_0\end{aligned}\\
+ \text{\shortstack[l]{Discrete common\\diagonal}}
+   &\begin{aligned}[t] &2j+3t-a'-b'+(1/2-2t)_+\\
+       &\quad+2\nu(c_*-j)_++2\nu(t-j)_++\alpha_0\end{aligned}\\
+ \text{Continuous spectrum}
+   &\begin{aligned}[t] &2j+3t-a'-b'+(b'-a'-t)_+\\
+       &\quad+2\alpha_0\end{aligned} .
+ \end{array}
+\end{equation}
+
+At fixed \(t\), these expressions increase in \(j\) with slope at least \(2-4\nu\). At fixed \(j\), they are nondecreasing in \(t\). In the first two rows the slope before the \(\alpha_0\) addition is at least \(1\), and in the last it is at least \(2\). The \(\alpha_0\) terms can reduce these slopes by at most \(1,1,2\), respectively. This permits \(t=b'/2\) over the entire Type II range. Using the upper frequency bound \(j\le c_*+h\) gives at this endpoint
+
+\begin{equation}\label{eq:endpoint-gap}
+j-b'/2
+ \le \frac32\kappa-1-\frac32(y+\delta_d)+r
+ \le -\frac1{11}
+\end{equation}
+
+in the unpadded spectral region, since \(r\le4e\le1/11\) and \(\kappa\le6/11\). Hence \(\alpha_0=0\) at the endpoint. This upper bound still has a fixed negative margin after the small enlargement by \(\lambda\) and the frequency padding. The \(j\) endpoint can be written \(\max(0,c_*+h)\), after paying \(O(\chi)+o(1)\). If \(c_*+h<0\) on a retained block, its absolute size is already \(O(\chi)+o(1)\). At \(t=b'/2\) the terms \((c_*-j)_+\) and \((b'-a'-t)_+\) vanish, using \(h\ge0\) and \(a'>b'/2\). Also \((t-j)_+\le b'/2\).
+
+Add the moment normalization \(-h/2-|r|/2\). The unit and continuous terms also pay \(h/4\) from~\eqref{eq:bessel-size}. Writing \(F\) for the final exponent, the bounds at the endpoints become
+
+\begin{equation}\label{eq:spectral-intermediate}
+\begin{aligned}[b]
+ F_{\rm dens}&\le \frac{a'}4+\frac{9b'}8-\frac34+
+       \frac{(1/2-b')_+}{4}+\frac h4-\frac{|r|}2,\\
+ F_{\rm diag}&\le \frac{a'}4+\frac{5b'}8-\frac12+
+       \frac{(1/2-b')_+}{4}+\frac h4-\frac{|r|}2+\frac{\nu b'}4,\\
+ F_{\rm cont}&\le \frac{a'}4+\frac{5b'}8-\frac12+
+       \frac h4-\frac{|r|}2 .
+ \end{aligned}
+\end{equation}
+
+In the spectral region \(b\ge\kappa-e\ge23/44\) at zero allowance, and this remains \(>1/2\) with the small allowance. Hence \((1/2-b')_+\le\delta_d\). Substitute \(a'=\kappa-x-\delta_d\), \(b'=\kappa-y-\delta_d\) and \(h=x-y+r\) in~\eqref{eq:spectral-intermediate} to obtain
+
+\begin{equation}\label{eq:spectral-final}
+\begin{aligned}[b]
+ F_{\rm dens}&\le
+    \frac{11\kappa-6}{8}
+    -\frac{11y}{8}+\frac r4-\frac{|r|}{2}-\frac{9\delta_d}{8},\\
+ F_{\rm diag}&\le
+    \frac{7\kappa-4}{8}+\frac{\nu\kappa}{4}
+    -\left(\frac78+\frac{\nu}{4}\right)y
+    +\frac r4-\frac{|r|}{2}
+    -\left(\frac58+\frac{\nu}{4}\right)\delta_d,\\
+ F_{\rm cont}&\le
+    \frac{7\kappa-4}{8}
+    -\frac{7y}{8}+\frac r4-\frac{|r|}{2}-\frac{7\delta_d}{8}.
+ \end{aligned}
+\end{equation}
+
+The \(x\)-terms cancel in all three bounds. Each displayed remainder is nonpositive. At \(\kappa=6/11\) the resulting upper bounds are \(0,-1/128,-1/44\), respectively. The derivation uses only piecewise affine operations with finitely many slopes, so the fixed support constants give \(o(1)\) and the endpoint padding gives \(O(\chi)\) in the exponents. The number of dyads is logarithmic, the remaining discrete choices in~\eqref{eq:oldform-lift}--~\eqref{eq:discrete-sieves} are divisor-bounded, and \(\sum_{d\le X}d^{-1}\ll\log q\). These costs are absorbed for each fixed \(\kappa<6/11\).
+
+A sharper zero-loss common diagonal bound follows by retaining \(t-j=1-3b'/2-r>0\) in~\eqref{eq:raw-rows} at \(t=b'/2,\ j=c_*+h\). In the common diagonal inequality of~\eqref{eq:spectral-intermediate}, replace \(\nu b'/4\) by \((\nu/2)(1-3b'/2-r)\). Substitution as in~\eqref{eq:spectral-final} then gives
+
+\begin{equation}\label{eq:refined-diagonal}
+\begin{aligned}[b]
+F_{\rm diag}&\le\frac{7\kappa-4}{8}
+     +\frac{\nu}{2}(1-3\kappa/2)
+     -\left(\frac78-\frac{3\nu}{4}\right)y\\
+ &\quad+\left(\frac14-\frac{\nu}{2}\right)r-\frac{|r|}{2}
+     -\left(\frac58-\frac{3\nu}{4}\right)\delta_d .
+\end{aligned}
+\end{equation}
+
+The residual terms are nonpositive. At \(6/11\), the resulting upper bound is \(-9/704\).
+
+\section{Recombination and the window theorem}\label{sec:recombination}
+
+\subsection{Recombination at real height}\label{sec:real-height}
+
+We work on \(|z|=\ell^{-1}\) at real \(|t|\le q^\xi\). Return the exact first zero frequencies of~\eqref{eq:exact-poisson} to the original orientation. In each block and each approximate-functional-equation branch let \(\mathfrak C\) denote the unrestricted integer sum with both original coefficient windows, both moment windows, and the branch weight. Let \(\mathfrak C_{\rm cont}\) replace the sums over \(m,n\) in \(\mathfrak C\) by the corresponding integrals. We show that the signed zero frequency on \(\mathcal A_3\) is
+
+\begin{equation}\label{eq:continuum-recombination}
+\frac{1+\epsilon_p}{q}\mathfrak C_{\rm cont}+\mathfrak Z_{\rm reg},
+\end{equation}
+
+and evaluate the sum of \(\mathfrak Z_{\rm reg}\) together with the true diagonal. We give the calculation for the direct branch. Substituting \((-\beta,-\alpha)\) and multiplying by \(X_p(\alpha,\beta)\) gives the other branch.
+
+Let \(\phi(y)\) be the fixed smooth partition function for the moment variables and \(\widetilde\phi(u)=\int_0^\infty\phi(y)y^u\,dy/y\). For \(\gcd(a_0,b_0)=1\) write the original coefficients at \(da_0,db_0\). In the exact Poisson zero term use \(m=b_0 x\), \(n=\sigma(a_0x-qr_0/b_0)\), and then \(x=q|r_0|y/(a_0b_0)\). With \(u,v\) the Mellin variables of the two moment windows, put
+
+\[
+U=\tfrac12+\alpha+s+u,\qquad
+V=\tfrac12+\beta+s+v,\qquad Z=U+V-1.
+\]
+
+The pairs \((\sigma,\operatorname{sgn}r_0)=(1,1),(1,-1),(-1,1)\) give the beta integrals of \(y^{-U}(y-1)^{-V}\) on \((1,\infty)\), \(y^{-U}(1+y)^{-V}\) on \((0,\infty)\), and \(y^{-U}(1-y)^{-V}\) on \((0,1)\), respectively. There is no positive support for the fourth pair. The three beta factors are
+
+\begin{equation}\label{eq:beta-factors}
+\begin{gathered}[b]
+B_+=\frac{\Gamma(Z)\Gamma(1-V)}{\Gamma(U)},\qquad
+B_-=\frac{\Gamma(Z)\Gamma(1-U)}{\Gamma(V)},\\
+B_0=\frac{\Gamma(1-U)\Gamma(1-V)}{\Gamma(1-Z)}.
+\end{gathered}
+\end{equation}
+
+Set \(H_1=B_++\epsilon_p B_0/2\) and \(H_2=B_-+\epsilon_p B_0/2\). The common factor of the two Mellin integrands, with the coefficient windows implicit, is
+
+\begin{equation}\label{eq:mellin-arithmetic}
+\begin{aligned}[b]
+\mathcal A(s,u,v)&=
+\frac{\omega_1(da_0)\overline{\omega_2(db_0)}}{da_0b_0}
+\widetilde\phi(u)\widetilde\phi(v)M^uN^v
+\frac{\mathcal G_p(s;\alpha,\beta)}{s}\\
+ &\quad \left(\frac q\pi\right)^s
+\left(\frac q{a_0}\right)^{-(U-1/2)}
+\left(\frac q{b_0}\right)^{-(V-1/2)}.
+\end{aligned}
+\end{equation}
+
+Each term of displacement magnitude \(m_0\ge1\) contributes \(\mathcal A H_j m_0^{-Z}\) integrated with the measures \(ds\,du\,dv/(2\pi i)^3\). On the initial lines \((\Re s,\Re u,\Re v)=(\eta,0,\eta)\) for \(H_1\) and \((\eta,\eta,0)\) for \(H_2\), we have \(\Re U,\Re V<1\) and \(\Re Z>0\). Hence the beta integrals and the window inversions are valid. For each branch and sign the original window integral vanishes for all sufficiently large displacements. Stirling bounds the beta factors by powers of their arguments on the chosen lines, since the exponential terms are bounded by the triangle inequality. Together with the Gaussian and the rapid decay of \(\widetilde\phi\) this justifies the contour integrals and their rearrangements, with fixed powers of \(1+|t|\).
+
+Consider \(H_1\). Move \(s\) to \(\Re s=1/2-\eta/3\) separately for each displacement magnitude. The crossed pole \(V=1\) has \(s\)-residue factor \(-c\), with \(c=1+\epsilon_p/2\). At this pole \(Z=U\), so the other beta factors in the residue cancel identically and the residue is holomorphic in \(u\) between \(0\) and \(2\eta\) before the displacement sum. Move its \(u\)-line to \(2\eta\). Now both right-contour expressions have \(\Re Z>1\). Sum the resulting right contour and residue over all displacements, including the ones whose initial window integrals vanish. This inserts \(\zeta(Z)\) by absolute convergence. Move the right \(s\)-line back to \(\eta\) with \(\zeta(Z)\) present. The new \(V=1\) residue uses \(\Re u=0\), and the pole \(Z=1\) is also crossed. In particular the difference of the two gamma-residue terms is \(c\) times the integral on \(\Re u=2\eta\) minus the one on \(\Re u=0\), at \(s=1/2-\beta-v\), with the factor \(\zeta(U)\) in both. The signs follow from \(\int_{\rm right}-\int_{\rm left}=2\pi i\sum\operatorname{Res}\) for upward-oriented lines.
+
+The \(u\)-pole of this difference is at \(u=v-\alpha+\beta\). At its residue both \(U\) and \(V\) equal one, and the arithmetic factor in~\eqref{eq:mellin-arithmetic} becomes \(\omega_1(da_0)\overline{\omega_2(db_0)}/(dq\sqrt{a_0b_0})\). The remaining factors are exactly the Mellin integrand of the unrestricted double integral divided by \(q\). Indeed its two moment integrals at fixed \(s\) are
+
+\[
+M^{1/2-\alpha-s}\widetilde\phi(1/2-\alpha-s)\,
+N^{1/2-\beta-s}\widetilde\phi(1/2-\beta-s),
+\]
+
+and \(v=1/2-\beta-s\) identifies the remaining measure after reversing the line. One may move the continuum integral in \(s\) to \(\Re s=\eta\) since its other factors are regular in the intervening positive strip. Therefore this difference contributes \(c\,\mathfrak C_{\rm cont}/q\). Exchanging \(u,v\) and \(\alpha,\beta\) in this contour argument gives a second copy of the same continuum term from \(H_2\).
+
+On \(Z=1\), the beta factors reduce to \(H_1=2/(\alpha-\beta+u-v)\) and \(H_2=-2/(\alpha-\beta+u-v)\) away from the common pole at \(U=V=1\). The \(s\)-residue of \(\zeta(Z)\) is \(1/2\). Put \(w=u+v\), so \(\Re w=\eta\) in both residues. At each \(w\) the difference of the two \(u\)-lines is the line \(\Re u=0\) minus the line \(\Re u=\eta\), across \(u=(w-\alpha+\beta)/2\). Its residue has the negative sign and the factor \(1/2\) from \((\alpha-\beta+2u-w)^{-1}\). The change \(dw=2\,dv\) at the pole cancels that factor. The \(Z=1\) residues combined thus contribute \(-\mathfrak C_{\rm cont}/q\). The multiplier is \(2c-1=1+\epsilon_p\), proving~\eqref{eq:continuum-recombination}. The term \(\mathfrak Z_{\rm reg}\) consists of the two integrals of \(\mathcal A H_j\zeta(Z)\) back on the initial lines.
+
+To cancel the principal subtraction, compare the continuum and integer terms on \(\Re s=\eta\) by Euler summation. A fixed smooth normalized cutoff in a variable of scale \(M\) incurs one relative scale factor \(M^{-1}\) in the absolute bound, with a constant depending on a first derivative of the smooth weight. For example \(\sum_m m^{u-1}\phi(m/M)=M^u\widetilde\phi(u)+O((1+|u|)M^{\Re u-1})\). In the unrestricted term all such derivatives have a fixed polynomial cost in \(1+|t|+|\Im s|\). Consequently, on \(\mathcal A_3\),~\eqref{eq:hard-geometry} gives
+
+\begin{equation}\label{eq:euler-comparison}
+\begin{aligned}[b]
+\frac{|\mathfrak C_{\rm cont}-\mathfrak C|}{q}
+&\ll (1+|t|)^C q^{\kappa-1/2+O(\eta_1)+\varepsilon}(M^{-1}+N^{-1})\\
+&\ll (1+|t|)^C q^{4\kappa-5/2+8\delta+O(\eta_1)+\varepsilon}.
+\end{aligned}
+\end{equation}
+
+On \(\mathcal A_{2,<}\) the zero term from~\eqref{eq:bprz-error} only replaces the \(n\)-sum. Its Euler error is \(O((1+|t|)^C q^{-1+O(\eta_1)+\varepsilon}\sqrt{ABM/N})\), which is \(O((1+|t|)^C q^{-1/2-4\delta+O(\eta_1)+\varepsilon})\) by the easy-region inequalities. The exchanged bound holds on \(\mathcal A_{2,>}\). On \(\mathcal A_1\) the principal subtraction itself is \(O((1+|t|)^C q^{-\delta+O(\eta_1)+\varepsilon})\) by the product bound. Thus~\eqref{eq:continuum-recombination} and the two easy-region zero frequencies cancel the principal subtraction up to power-saving errors.
+
+We extend the sum of \(\mathfrak Z_{\rm reg}\) to the full geometric grid of \(M,N\). On lines of real parts \((\lambda,\mu,\nu)=(\Re s,\Re u,\Re v)\) with \(\Re U,\Re V<1\), \(0<\Re Z<1\), and \(\lambda>0\), its absolute scale bound is
+
+\begin{equation}\label{eq:mellin-bound}
+(1+|t|)^C q^{-\lambda-\mu-\nu+\varepsilon}
+A^{\lambda+\mu}B^{\lambda+\nu}M^\mu N^\nu.
+\end{equation}
+
+Here the \(O(\ell^{-1})\) shifts in the coefficient and conductor powers have bounded cost. The sum over \(d\) is convergent uniformly on the fixed lines below since the \(d\)-exponent apart from \(-1\) is \(-\Re Z<0\). Each coefficient block has polynomial size and bounded coefficient profile. Move the initial lines to each of the following triples within the same region of regularity.
+
+\begin{equation}\label{eq:mellin-triples}
+(\eta,\tfrac12-2\eta,\tfrac12-2\eta),\qquad
+(\tfrac12-2\eta,0,-\tfrac12+3\eta),\qquad
+(\tfrac12-2\eta,-\tfrac12+3\eta,0).
+\end{equation}
+
+They yield, for scales of polynomial size and bounded below by a positive constant, the bound
+
+\begin{equation}\label{eq:easy-grid-bound}
+(1+|t|)^C q^{O(\eta)+\varepsilon}
+\min\!\left(\frac{\sqrt{ABMN}}q,\sqrt{A/N},\sqrt{B/M}\right).
+\end{equation}
+
+In particular the added easy regions have an error of size \(O((1+|t|)^C q^{-\delta+O(\eta)+\varepsilon})\) by~\eqref{eq:easy-regions}. For \(M,N\) bounded below and \(MN>Cq^{1+\eta_1}\), translate the first triple by \((L,-L,-L)\), \(L>0\). This leaves \(U,V,Z\) fixed and supplies \((q/(\pi MN))^L\) at the cost \(O_L((1+|t|)^{L+C_0})\) in the gamma factors. Since \(\eta_1>\xi\), a sufficiently large fixed \(L\) gives arbitrary power accuracy after summing the geometric tails.
+
+For small \(M\), keep the exact powers of the first two choices in~\eqref{eq:mellin-triples}. The two \(N\)-factors are \(N^{a_1}\) and \(N^{-a_2}\) with \(a_1=1/2-2\eta\) and \(a_2=1/2-3\eta\). Their respective prefactors in~\eqref{eq:mellin-bound} are
+
+\[
+P_1=q^{-1+3\eta}A^{1/2-\eta}B^{1/2-\eta}M^{a_1},\qquad
+P_2=q^{-\eta}A^{1/2-2\eta}B^\eta.
+\]
+
+On either side of the crossing, the minimum of \(P_1N^{a_1}\) and \(P_2N^{-a_2}\) sums geometrically over \(N\). The bound is \(O(P_1^{a_2/(a_1+a_2)}P_2^{a_1/(a_1+a_2)})\). Its \(M\)-exponent is \(a_1a_2/(a_1+a_2)>0\), and its remaining powers are \(q^{-1/2+O(\eta)} A^{1/2+O(\eta)}B^{1/4+O(\eta)}\). Hence the entire small-\(M\) tail is
+
+\begin{equation}\label{eq:small-grid-tail}
+O\big((1+|t|)^C q^{3\kappa/4-1/2+O(\eta)+\varepsilon}\big).
+\end{equation}
+
+The third choice in~\eqref{eq:mellin-triples} gives the exchanged estimate for small \(N\). These bounds prove absolute convergence of the sum over the extended grid and give its two reconstruction error exponents in~\eqref{eq:euler-comparison} and~\eqref{eq:small-grid-tail}.
+
+For completeness, the full geometric sum can be evaluated by Poisson summation in the logarithmic grid, as in~\cite[Lemma~4.3]{BPRZ}. The \(s\)-integrals of \(\mathcal A H_j\zeta(Z)\) without \(M^uN^v\) are holomorphic as \(u,v\) move in small strips from the initial lines to the imaginary axes with \(\Re s=\eta\). The beta factors stay regular since \(0<\Re Z<1\), \(\Re U,\Re V<1\). The Gaussian and the two Mellin windows give a Schwartz integrand in the two imaginary coordinates. If \(\lambda_0\) is the logarithmic grid step, the partition of unity implies \(\widetilde\phi(2\pi i k/\lambda_0)=0\) for \(k\ne0\) and \(\widetilde\phi(0)=\lambda_0\), by integrating the Fourier coefficients of the periodization of \(\phi(e^x)\). Thus Poisson in the two grid variables selects \(u=v=0\) and cancels the lattice density factors. The coefficient partitions sum to one on integers, including the cutoff endpoints.
+
+At \(u=v=0\), the reflection and duplication formulas give
+
+\begin{equation}\label{eq:gamma-identity}
+H_1+H_2=\sqrt\pi\,
+\frac{\Gamma(Z/2)}{\Gamma((1-Z)/2)}
+\frac{\Gamma((1-U+p)/2)\Gamma((1-V+p)/2)}
+{\Gamma((U+p)/2)\Gamma((V+p)/2)}.
+\end{equation}
+
+Indeed, after reflection the trigonometric numerator is \(\sin(\pi U)+\sin(\pi V)+\epsilon_p\sin(\pi Z)\). Using \(U+V=1+Z\), this is \(4\cos(\pi Z/2)f_p(U)f_p(V)\), where \(f_0(y)=\sin(\pi y/2)\) and \(f_1(y)=\cos(\pi y/2)\). Applying duplication to the resulting gamma factors gives~\eqref{eq:gamma-identity}. Multiplying its first gamma ratio and \(\sqrt\pi\) by \(\zeta(Z)\) gives \(\pi^Z\zeta(1-Z)\) by the zeta functional equation.
+
+For any shift pair \(\gamma=(\gamma_1,\gamma_2)\) in the two branches write
+
+\begin{equation}\label{eq:diagonal-integral}
+\begin{aligned}[b]
+\mathcal J_\rho(\gamma)&=\frac1{2\pi i}\int_{(\rho)}
+\mathcal G_p(s;\gamma)\zeta(1+\gamma_1+\gamma_2+2s)\\
+ &\quad \sum_{d,(a_0,b_0)=1}
+\frac{\omega_1(da_0)\overline{\omega_2(db_0)}}{da_0^{1+\gamma_2}b_0^{1+\gamma_1}}
+\left(\frac{q}{\pi a_0b_0}\right)^s\frac{ds}{s}.
+\end{aligned}
+\end{equation}
+
+The true diagonal on the direct branch is \(\mathcal J_\eta(\alpha,\beta)\) by \(m=b_0k\), \(n=a_0k\) and summation over \(k\). Restoring the large-product tail to this diagonal is valid by the same approximate-functional-equation bound as in \S~\ref{sec:afe-geometry}. In the direct \(\mathfrak Z_{\rm reg}\) integral, the denominator gamma factors in~\eqref{eq:gamma-identity} cancel those in the numerator of \(\mathcal G_p\). The conductor factor after multiplying by \(\pi^Z\) is \((q/\pi)^{-\alpha-\beta}a_0^\alpha b_0^\beta(\pi a_0b_0/q)^s\). Thus changing \(s\) to \(-s\) makes the direct \(\mathfrak Z_{\rm reg}\) sum equal to \(-X_p(\alpha,\beta)\mathcal J_{-\eta}(-\beta,-\alpha)\), where the minus sign comes from the factor \(1/s\) on the upward-oriented reflected line. The reflected diagonal and zero-term sum are \(X_p(\alpha,\beta)\mathcal J_\eta(-\beta,-\alpha)\) and \(-\mathcal J_{-\eta}(\alpha,\beta)\) since \(X_p(\alpha,\beta)X_p(-\beta,-\alpha)=1\).
+
+The two differences of lines in~\eqref{eq:diagonal-integral} pick up only the residues at \(s=0\). The potential zeta poles at \(s=\pm z\) are cancelled by \(G_z\), and the gamma arguments stay away from their poles on this real-height strip. The residues give \(\mathcal D_p(\omega;\alpha,\beta)\) exactly. All real-height errors are uniform after choosing \(\xi\) small relative to the fixed savings, since the preceding estimates involve only finitely many seminorms and fixed powers of \(1+|t|\).
+
+\subsection{The exponent budget and the entire-window theorem}\label{sec:power-saving}
+
+The table gives the ten bounds with frequency and geometric allowances set to zero. The last column is an evaluation of these bounds at \(\kappa=6/11\), where \(e=1/44\) and \(\nu=7/64\). The Type I zero completion is included, since \(\kappa-1+4e\le\kappa-1+4/44\le-4/11\) in the spectral range. The Type II row includes both the equal difference and the zero frequency of the second Poisson summation.
+
+\par\medskip\begingroup\small\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+Contribution & \shortstack{Exponent or\\admissibility bound} & \shortstack{Value at\\\(\kappa=6/11\)} \\
+\midrule
+Type I & \((7\kappa-4)/6+2e-1/44\) & \(-1/132\) \\
+Type II equal difference and second Poisson zero & \((c_*-t_0')/2\) & \(\le-1/264\) \\
+Complete old spectral density & \((11\kappa-6)/8\) & \(0\) \\
+Discrete common diagonal & \((7\kappa-4)/8+\nu\kappa/4\) & \(-1/128\) \\
+Continuous spectrum & \((7\kappa-4)/8\) & \(-1/44\) \\
+Numerator Weil & \(W-W_+-\rho_0\) & \(\le-\rho_0\) \\
+Numerator Ramanujan & \(\kappa-1\) & \(-5/11\) \\
+Fourth-moment collision condition & \(11\kappa/2-3\) & \(0\) \\
+Main-term recombination, Euler error & \(4\kappa-5/2\) & \(-7/22\) \\
+Main-term recombination, small scales & \(3\kappa/4-1/2\) & \(-1/11\) \\
+\bottomrule
+\end{tabularx}
+\par\endgroup\medskip
+
+The collision row controls the ratio in~\eqref{eq:collision-ratio}. The balanced fourth-moment estimate itself is bounded by \(q^{-\lambda+\rho_0/4}\) on its branch of the partition, before the remaining analytic losses.
+
+Here is a quantitative accounting in the centered scale model. In~\eqref{eq:raw-rows} the additions to \(4F\) upon moving \(K_V\) to \(K_0+\chi\) are bounded above by \(2\chi,\chi,2\chi\) for density, common diagonal and continuous spectrum. For the discrete rows the positive part containing \(K_V\) decreases in \(K_V\). Take \(j=c_*+h+\chi\), which is nonnegative on retained dyads. The \(\alpha_0\) terms at \(t=b'/2\) vanish when \(4\lambda+\chi<1/11\). At this endpoint the linear \(j\)-terms add \(3\chi,2\chi,2\chi\) to the three bounds for \(4F\). The \((c_*-j)_+\) term is zero, and \((t-j)_+\le b'/2\) still holds. Since \(Y^2\ll q^{h+2\chi}\), the external Bessel cost adds at most another \(\chi/2\) to each of the common diagonal and continuous exponents. The three spectral bounds in the table consequently increase by at most \(5\chi/4,5\chi/4,3\chi/2\), respectively, apart from the arbitrarily small analytic and scale losses. Conditions~\eqref{eq:padded-geometry} also preserve the absorption of \((1/2-b')_+\). Equations~\eqref{eq:type-i-margin} and~\eqref{eq:type-ii-margin} give the explicit Type I and Type II allowances.
+
+For each fixed \(\kappa<6/11\), the density and collision margins are \((6-11\kappa)/8>0\) and \(3-11\kappa/2>0\). First take \(\lambda>0\) small compared with the fixed spectral margins and take \(0<\rho_0<2\lambda\). Then choose the geometric loss parameter \(\delta\) and the frequency padding \(\chi\) sufficiently small compared with these margins, \(\lambda\) and \(\rho_0\). Take the contour loss \(\eta\) and the product allowance \(\eta_1\) small compared with \(\delta\), with \(\eta_1\) also large enough relative to the contour and real-height size losses for the product truncation in \S~\ref{sec:poisson-reduction}. Fix the finite derivative orders for all frequency truncations and Fourier separations, then take the height exponent \(\xi>0\) small enough for every derivative bound and \(\xi<\eta_1\). Divisor powers and the \(o(1)\) scale changes are absorbed in the same strict margins. The exponent \(D\) of the window decay can now be chosen large enough for the outer height tails and the ends of the displaced rectangles. For \(\kappa<9/17\) the elementary branch described after~\eqref{eq:numerator-exponents} suffices, and the easy regions and the real-height reconstruction have their independent savings.
+
+The remainder in~\eqref{eq:contour-shift}--~\eqref{eq:poisson-normalization}, summed over all blocks, is now \(O(q^{-\Delta})\) for some fixed \(\Delta>0\), uniformly for \(|z|=1/\ell\) after height integration. Indeed the dyads and the external \(\sum_{d\le X}d^{-1}\) are logarithmic. The strip bound~\eqref{eq:entire-window} gives a \(q^{o(1)}\) height \(L^1\)-norm on every chosen contour because \(\tau^{-1}=o(\ell)\) and \(B_{\rm win}/\tau=o(\ell)\). Section~\ref{sec:real-height} supplies~\eqref{eq:moment-and-main-term} with the same power accuracy, reducing \(\Delta\) if necessary. The difference of the two entire-window integrals, with shifts \((z+it,z-it)\), is holomorphic for \(|z|\le1/\ell\). For the finite character sum this follows by locally uniform integration using the real-height polynomial bounds of \S~\ref{sec:poisson-reduction}. For the main term use cancellation at \(z=0\) in~\eqref{eq:moment-and-main-term} and the same locally uniform integration on a slightly larger circle. The maximum-modulus principle gives the bound at \(z=0\). This proves Theorem~\ref{thm:height}(a), including the stated uniformity in the window family.
+
+\subsection{Transfer to compactly supported windows}\label{sec:compact-transfer}
+
+Use the angular-frequency Fourier transform \(\widehat w(\xi)=\int w(u)e^{-iu\xi}\,du\) in this subsection. Choose a real even \(\vartheta\in C_c^\infty(\mathbb R)\) with \(\operatorname{supp}\vartheta\subseteq[-2,2]\) and \(\vartheta=1\) on \([-1,1]\). Set
+
+\begin{equation}\label{eq:low-pass}
+L_0=\ell^{(1-b_{\rm win})/2},\qquad
+ w_{L_0}(u)=\frac1{2\pi}\int_{\mathbb R}
+     \widehat w(\xi)\vartheta(\xi/L_0)e^{iu\xi}\,d\xi ,
+\end{equation}
+
+using \(b_{\rm win}=0\) for fixed width. The first \(D\) derivatives of the truncated transform have uniformly bounded \(L^1\) norms. Integration by parts in \(\xi\) gives
+
+\[
+|w_{L_0}(u+iv)|\ll_{w,D}
+       (1+|v|)^D e^{2L_0|v|}(1+|u|)^{-D}.
+\]
+
+The exponential type satisfies \(2L_0/\tau=2\ell^{(1+b_{\rm win})/2}=o(\ell)\). Thus part (a) applies to the entire approximation, uniformly in \(q\).
+
+Put \(\operatorname{sinc}(u)=\sin(u)/u\), with its continued value at zero. For a positive integer \(K\) let
+
+\begin{equation}\label{eq:positive-envelope}
+E_K(u)=\operatorname{sinc}(u-\pi/4)^{2K}
+            +\operatorname{sinc}(u+\pi/4)^{2K}.
+\end{equation}
+
+This function is real, even, entire, and strictly positive on the real axis. Its two terms have disjoint zero sets, with the removable zeros filled in. For large real \(|u|\) the identity \(\sin^2(u-\pi/4)+\sin^2(u+\pi/4)=1\) gives the lower bound, and the denominators give the upper bound, in \(E_K(u)\asymp_K(1+|u|)^{-2K}\). The same equivalence on compact intervals follows from positivity and continuity. The sine bound and the integral representation of the sinc function near the removable points give~\eqref{eq:entire-window} with \(D=2K\) and \(B_{\rm win}=2K\). Fix \(K\) large enough for part (a).
+
+For each fixed \(J_0>0\), the derivatives through order \(2K\) of \(\widehat w(\xi)(1-\vartheta(\xi/L_0))\) have \(L^1\) norms \(O_{w,J_0,K}(L_0^{-J_0})\) by rapid decay. Fourier inversion and integration by parts give
+
+\begin{equation}\label{eq:window-difference}
+|w(u)-w_{L_0}(u)|\ll_{w,J_0,K} L_0^{-J_0}E_K(u)
+ \quad (u\in\mathbb R).
+\end{equation}
+
+For original coefficient indices \(n_1,n_2\), formula~\eqref{eq:continued-main-term} bounds the main-term kernel by
+
+\[
+O_\kappa\!\left((\ell+\log(2+|t|))\frac{(n_1,n_2)}{n_1n_2}\right).
+\]
+
+Indeed the digamma function on \(\Re s=c_p>0\) is \(O(1+\log(2+|\Im s|))\), and the reduced parts of \(n_i\) are \(\le X\). Summing the gcd weight gives \(O((1+\log X)^3)\) by grouping by \((n_1,n_2)\) and using the harmonic sums of the two reduced indices. Hence the integral of the absolute main term against \(\tau^{-1}E_K(t/\tau)\) is \(O(\ell^4)\), uniformly for \(0<\tau\le1\).
+
+At \(z=0\) an equal-coefficient moment is nonnegative on the real axis. Applying part (a) to \(E_K\) and to each equal pair, the integral of each such moment against the positive envelope is \(O(\ell^4)\). The pointwise inequality \(|M_1\overline{M_2}|\le (|M_1|^2+|M_2|^2)/2\) gives the same bound for the integrated absolute mixed moment. Consequently~\eqref{eq:window-difference} replaces \(w_{L_0,\tau}\) by \(w_\tau\) in both integrals with total error \(O(L_0^{-J_0}\ell^4)\). Choose \(J_0\) with \(J_0(1-b_{\rm win})/2>A+4\). Together with part (a) this proves Theorem~\ref{thm:height}(b).
+
+\section{The upper end of the range}\label{sec:upper-range}
+
+The regular spectral estimate that uses \(Z^{1+\varepsilon}\) for both sieve terms carries an extra \(h/4\) in the density row. Adding it back in~\eqref{eq:spectral-final} gives
+
+\[
+\frac{11\kappa-6}{8}+\frac{x}{4}-\frac{13y}{8}
+      +\frac{r-|r|}{2}-\frac{9\delta_d}{8}.
+\]
+
+Under the former condition \(L\le e\) in~\cite{P20}, \(x\le6e\). This gives the former density envelope \((11\kappa-6)/8+3e/2=(28\kappa-15)/8\). The separated layer sum in~\eqref{eq:layer-sum} removes the extra \(h/4\) and gives \((11\kappa-6)/8\) under the enlarged geometry. The common diagonal and continuous spectrum retain their spectral-layer cost. The gain is for the height-averaged moment with the two hard cutoffs in Theorem~\ref{thm:height}.
+
+The gap \(5/9-6/11=1/99\) remains. As a test of the density bound at \(\kappa=5/9\), take the balanced formal scales \(a=b=\kappa,\ r=0,\ d=1,\ t=b'/2,\ j=c_*\). The density row in~\eqref{eq:raw-rows}, divided by four and with the moment normalization, gives \(1/72\). At \(\kappa=6/11\) the same test gives zero. Independently, the global collision condition~\eqref{eq:collision-ratio} reaches zero at \(6/11\), and its exponent is \(1/18\) at \(5/9\). At \(6/11\) the proof therefore loses both of these strict margins simultaneously. The theorem quantifies over fixed \(\kappa\) in the open range.
+
+\appendix
+\section{Frozen Lean certificate and audit}\label{app:lean-audit}
+
+The Lean 4.36.0 certificate is frozen on branch \texttt{route-o} at commit
+\begin{flushleft}
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/d195a8c2515e76468a7fb6a1d942468454c68604}%
+{\texttt{d195a8c2515e76468a7fb6a1d942468454c68604}}
+\end{flushleft}
+The three permalinks will resolve once that branch is published.
+
+\begin{flushleft}
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/blob/d195a8c2515e76468a7fb6a1d942468454c68604/lean/FareyGoldbach/TwistedMomentSixElevenths.lean}{\texttt{TwistedMomentSixElevenths.lean}}
+(9,928 lines), SHA-256\par
+{\footnotesize\ttfamily
+46580ec4068f5137\allowbreak{}a7943b323b678ce3\allowbreak{}d6d7db50143ed57e\allowbreak{}d25e362e33e8ed33\par}
+\smallskip
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/blob/d195a8c2515e76468a7fb6a1d942468454c68604/lean/tests/RouteO21Audit.lean}{\texttt{RouteO21Audit.lean}}
+(651 lines), SHA-256\par
+{\footnotesize\ttfamily
+a1a660ccdc2b3c55\allowbreak{}4e1e9602d8ea4741\allowbreak{}850733ca4f0baef6\allowbreak{}9dfcfd28022fd17d\par}
+\end{flushleft}
+
+\subsection{Reproduction and declaration census}
+
+Run the following commands from the repository's \texttt{lean/} directory.
+\begin{flushleft}
+\fontsize{7.5}{9.5}\selectfont\ttfamily
+\mbox{lake --log-level=error build FareyGoldbach.TwistedMomentSixElevenths}\par
+\mbox{lake --log-level=error env lean -DwarningAsError=true --trust=0 tests/RouteO21Audit.lean}\par
+\mbox{lake --log-level=error env leanchecker FareyGoldbach.TwistedMomentSixElevenths}
+\end{flushleft}
+The main source also passed direct Lean checking with both flags from the audit command.
+All four checks completed with exit code zero and no warnings.
+The table counts module-owned declarations. Each parenthesized triple gives public, private, and generated counts in that order.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X rr@{}}
+\toprule
+Audit group & Declarations & Theorems \\
+\midrule
+Residual geometry and budgets & 214 (164/9/41) & 138 (99/4/35) \\
+Spectrum and normalization & 107 (92/11/4) & 58 (48/10/0) \\
+Finite arithmetic and alias bounds & 45 (41/4/0) & 35 (31/4/0) \\
+Analytic interfaces and assembly & 1,969 (1,667/34/268) & 873 (701/31/141) \\
+\midrule
+Total & 2,335 (1,964/58/313) & 1,104 (879/49/176) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The audit checks 208 core public theorems, 10 analytic contracts returning \texttt{Prop}, and 22 further predicates returning \texttt{Prop}.
+It checks 183 transitive dependency reachability obligations across 52 declaration bodies (51 theorems and the definition \texttt{HardReductionContext.\allowbreak{}withSpectralSubdyad}).
+The dependency closure of
+\texttt{entireHeightMoment} contains 1,137 declarations owned by the module.
+The transitive axiom set is exactly
+\texttt{[propext, Classical.choice, Quot.sound]}.
+The two sources contain no \texttt{sorry}, \texttt{admit}, or custom axiom declarations and no use of \texttt{ContDiff} at order $\top$ over $\mathbb R$.
+
+\subsection{Kernel-checked proofs}
+
+The finite certificates include the rational endpoint budget and the strict margins below $6/11$, the raw and residual block geometry, the parity and finite divisor identities, and the short-numerator M\"obius grouping identity. They check the denominator M\"obius split and its Type~I and four Type~II channels after the single short term vanishes. They bound short-factor ranges and count canonical dyadic groups under the stated geometric inequalities. The completed Type~I argument checks the lattice interpolation and the sums of nonzero reciprocal-phase aliases from their analytic bounds. The Type~II proofs check the splitting of equal differences and second zero modes from the retained nonzero modes, using the supplied Poisson identity.
+
+The spectral proofs check exact finite regrouping by the physical subdyads and by the primitive level, dilation indices and Hecke divisor. Continuous terms remain at the original level. The support reduction is proved from the supplied inverse trace and discrete vanishing identities. The proofs match the trace slots with the actual difference and frequency, split the additive sieve bounds and sum their dyadic layers. The grouped estimates and scale hypotheses feed the density, common-diagonal and continuous budgets separately. The outer sums retain the gcd weights.
+
+The audit includes numerical support regressions. For $(Q,P,m,n)=(17,5,5,1)$, the component $(1,1,1,5)$ is an enumerated candidate and its contribution has to vanish in every branch of the supplied spectral trace. For $(P,Q)=(2,2)$, the unramified component input is impossible. Other regressions include denominator splits at $v=4,6$, multiple active dyads at $v=30$, and the Type~I endpoint and zero-input tests.
+The short factors $17$ and $19$, paired with long factor $23$ in channel $0$, have the same Type~II dyad key,
+\texttt{typeIIDyadKey 17 23 0 = typeIIDyadKey 19 23 0}.
+Within that Type~II dyad, the spectral regression places the pairs $(17,17)$ and $(17,19)$, with gcds $17$ and $1$ respectively, in distinct spectral subdyads.
+
+\subsection{Analytic contracts and assembly}
+
+The finite identities and estimates are kernel-checked under their stated arithmetic or geometric hypotheses. The moment statements are implications from explicit analytic hypotheses. The ten audited contracts specify the following inputs.
+
+\begin{flushleft}
+\texttt{ProductAFESpec}. The real-height direct and reflected product approximate functional equation for characters in the parity family, strip holomorphy of the two weights, scaled profile bounds and Gaussian bounds before Mellin integration, and polynomial growth bounds for the $L$-values, the real-height difference on the shift circle (\texttt{RealHeightGrowth}), and the Mellin weights on the height strip (\texttt{StripMellinGrowth}).\par\smallskip
+\texttt{PoissonRemainderSpec}. A valid integer line with its gcd, smooth compact spatial profiles, summability, first Poisson and its zero mode, truncation and tail bounds, and the holomorphic contour identity with its two vertical sides. The moment normalization with the line gcd is a theorem derived using the contract.\par\smallskip
+\texttt{EasyBlocksSpec}. Localized hard-cutoff coefficients and smooth weights, the exact signed block and continuum zero terms, and the small-product and both unbalanced estimates.\par\smallskip
+\texttt{NumeratorCompletionSpec}. Sharp interpolation with Fourier $L^1$ control, the fourth-moment, Weil and Ramanujan bounds, the short-factor M\"obius identity, and the raw fourth-moment and collision bounds uniform over the indicated scales. The module also proves the finite short-factor identity using the Paper~20 development.\par\smallskip
+\texttt{OscillatoryCompletionSpec}. Smooth interpolation matching the lattice samples inside the hard-cutoff interval and taking zero values at lattice points outside it, the near and far oscillatory integral estimates, and the summable alias identity.\par\smallskip
+\texttt{TypeIICompletionSpec}. The fibre estimate, separation and scaled two-frequency Fourier bounds, and the second Poisson identity.\par\smallskip
+\texttt{FullSpectrumSpec}. The exact inverse Kuznetsov identity, level placement and discrete support vanishing, Bessel bounds, discrete and continuous sieve squares, and oldform lift and local component comparisons. The Deshouillers--Iwaniec and Pascadi estimates enter as analytic inputs.\par\smallskip
+\texttt{RecombinationSpec}. The error-source data, the exact local identity for the difference of the shifted kernels, and the punctured limit of the unmerged shifted main term at zero shift, equal to the merged main term at zero shift.\par\smallskip
+\texttt{MainTermKernelSpec}. The pointwise kernel bound, the two envelope integrability statements, bounded coefficients and the gcd harmonic sum.\par\smallskip
+\texttt{WindowTransferSpec}. The low-pass cutoff, the positive entire envelope and its strip and comparison bounds, and existence of an entire low-pass family with uniform strip control and envelope-dominated approximation.
+\end{flushleft}
+
+The audit checks the following 22 additional predicates and interface types.
+
+\begin{flushleft}
+\textbf{Windows and growth.} \texttt{CompactWindow} is a real even compactly supported smooth window, with smoothness order $\infty$ in Lean. \texttt{EntireWindow}, \texttt{StripBound}, and \texttt{EntireWindowFamily} specify the real-even entire windows, their strip bounds, and the common bound and two little-oh conditions for the family. \texttt{HeightIntegrable} requires integrability of both weighted kernels separately inside the shift disk. \texttt{HeightDecay} records the cutoff and decay-order inequalities. \texttt{RealHeightGrowth} bounds the difference \texttt{shiftedMoment} minus \texttt{unmergedMainTerm} polynomially in $q$ and $1+|t|$ for real heights $t$ and shifts $z$ on the circle $\|z\|=1/\ell$, where $\ell=\log q$. \texttt{StripMellinGrowth} instead bounds the Mellin weights on the height strip.\par\smallskip
+\textbf{Height reduction.} \texttt{HeightInputSpec} supplies admissible profiles and local analytic data after the choice of losses. \texttt{LocalHeightSpec} packages the recombination, cutoff, integrability, pointwise holomorphy and domination, block geometry, Poisson and reduction hypotheses for these data.\par\smallskip
+\textbf{Spectral origins and estimates.} \texttt{SpectralComponentInput} imposes the spectral input conditions, a positive numerator coprime to the level and dividing the first slot, and membership among the candidates. The predicate \texttt{SpectralArithmeticComponent.\allowbreak{}supportedAt} tests the two divisibilities for a discrete component. The predicates
+\texttt{SecondPoissonSpectralTerm.\allowbreak{}fromFirstPoisson} and
+\texttt{SecondPoissonSpectralTerm.\allowbreak{}FourierReconstruction} tie the retained term to its first-Poisson origins and give the integrability and exact Fourier reconstruction of that term.
+\texttt{SpectralHardSource} collects these data, the full-trace Cauchy--Schwarz comparison and the separate dyadic hypotheses.
+\texttt{SpectralComponentPowers} specifies the individual scale bounds. \texttt{GroupedSpectralComparison} supplies grouped sieve comparisons for the signed branch traces.\par\smallskip
+\textbf{Displaced profiles.} \texttt{HardDisplacementReduction} dispatches the physical displaced integral by its reduction branch. For the denominator branch, \texttt{DenominatorDisplacementReduction} gives the Type~I zero and nonzero splitting and the individual Type~II dyad data. \texttt{DisplacedProfileIntegrable} requires summable samples, integrable spatial profiles and interval integrability of the weighted height integrand. \texttt{TypeIIDyadDisplacementReduction} supplies the elementary term and the spectral subdyad terms with their separate boxes. \texttt{TypeIIDyadSourceCoverage} specifies the active factors and short and long scales covered by a dyad.
+\end{flushleft}
+
+From these hypotheses \texttt{entireHeightMoment} chooses a minimum window decay order, assembles the displaced blocks, vertical integrals, local recombination errors and real-height tails, and proves power saving. Its holomorphy proof uses the supplied pointwise continuations and majorants to apply differentiation under the integral and remove the singularity at zero before the maximum-modulus argument.
+The theorem \texttt{envelopeMomentBound} converts the equal-pair entire estimates and the main-term kernel inputs into the absolute mixed-pair envelope bound. With the low-pass family and the compact-transfer analytic inputs for the two equal pairs and the mixed pair, \texttt{compactHeightMoment} proves arbitrary logarithmic saving for the stated compact window widths.
+
+\begin{thebibliography}{BPRZ}
+
+\bibitem[BHM]{BHM}
+V.~Blomer, G.~Harcos, and P.~Michel,
+\emph{Bounds for modular \(L\)-functions in the level aspect},
+Ann. Sci. \'{E}cole Norm. Sup. (4) \textbf{40} (2007), no.~5, 697--740.
+\href{https://doi.org/10.1016/j.ansens.2007.05.003}{\nolinkurl{10.1016/j.ansens.2007.05.003}}.
+
+\bibitem[BM]{BM}
+V.~Blomer and D.~Mili\'{c}evi\'{c},
+\emph{The second moment of twisted modular \(L\)-functions},
+Geom. Funct. Anal. \textbf{25} (2015), no.~2, 453--516.
+\href{https://doi.org/10.1007/s00039-015-0318-7}{\nolinkurl{10.1007/s00039-015-0318-7}}.
+\href{https://arxiv.org/abs/1404.7845}{arXiv:1404.7845}.
+
+\bibitem[BPRZ]{BPRZ}
+H.~M. Bui, K.~Pratt, N.~Robles, and A.~Zaharescu,
+\emph{Breaking the \(1/2\)-barrier for the twisted second moment of Dirichlet \(L\)-functions},
+Adv. Math. \textbf{370} (2020), article 107175, 40~pp.
+\href{https://doi.org/10.1016/j.aim.2020.107175}{\nolinkurl{10.1016/j.aim.2020.107175}}.
+
+\bibitem[DI]{DI}
+J.-M.~Deshouillers and H.~Iwaniec,
+\emph{Kloosterman sums and Fourier coefficients of cusp forms},
+Invent. Math. \textbf{70} (1982), no.~2, 219--288.
+\href{https://doi.org/10.1007/BF01390728}{\nolinkurl{10.1007/BF01390728}}.
+
+\bibitem[Est]{Est}
+T.~Estermann,
+\emph{On Kloosterman's sum},
+Mathematika \textbf{8} (1961), no.~1, 83--86.
+\href{https://doi.org/10.1112/S0025579300002187}{\nolinkurl{10.1112/S0025579300002187}}.
+
+\bibitem[KS]{KS}
+H.~H. Kim,
+\emph{Functoriality for the exterior square of \(\mathrm{GL}_4\) and the symmetric fourth of \(\mathrm{GL}_2\)},
+with Appendix~2 by H.~H. Kim and P.~Sarnak,
+J. Amer. Math. Soc. \textbf{16} (2003), no.~1, 139--183.
+\href{https://doi.org/10.1090/S0894-0347-02-00410-1}{\nolinkurl{10.1090/S0894-0347-02-00410-1}}.
+
+\bibitem[KY]{KY}
+E.~M. K{\i}ral and M.~P. Young,
+\emph{The fifth moment of modular \(L\)-functions},
+J. Eur. Math. Soc. \textbf{23} (2021), no.~1, 237--314.
+\href{https://doi.org/10.4171/JEMS/1011}{\nolinkurl{10.4171/JEMS/1011}}.
+\href{https://arxiv.org/abs/1701.07507}{arXiv:1701.07507}.
+
+\bibitem[P6]{P6}
+KenRui Lin,
+\emph{The spectral \(4/9\) threshold for unconditional sharp-cutoff Goldbach correlations},
+Zenodo preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24645295}{\nolinkurl{10.5281/zenodo.24645295}}.
+
+\bibitem[P20]{P20}
+KenRui Lin,
+\emph{Hard-Cutoff M\"obius Twists of the Dirichlet Second Moment at and Near the Central Point},
+Zenodo preprint, \texttt{v8.0.0-route-n} (2026).
+\href{https://doi.org/10.5281/zenodo.24677002}{\nolinkurl{10.5281/zenodo.24677002}}.
+
+\bibitem[Pas]{Pas}
+A.~Pascadi,
+\emph{Large sieve inequalities for exceptional Maass forms and the greatest prime factor of \(n^2+1\)},
+Forum Math. Pi \textbf{14} (2026), e8, 1--54.
+\href{https://doi.org/10.1017/fmp.2026.10025}{\nolinkurl{10.1017/fmp.2026.10025}}.
+\href{https://arxiv.org/html/2404.04239v3}{arXiv:2404.04239v3, Lemmas G--H}.
+
+\end{thebibliography}
+
+\end{document}

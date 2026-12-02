@@ -6,7 +6,37 @@
 
 **Author:** KenRui Lin (Independent Researcher, Guangzhou, China — `longinuslkr@gmail.com`)
 
-This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, reflected Möbius/prime/Liouville correlations, parity-resolved Dirichlet $L$-function ratios and single-piece Möbius twisted second moments at prime moduli, one-sided prime marking for binary Goldbach, mod-$p^2$ seesaw short-support contraction and supercontraction at $N=2p$, major-arc stripping and incomplete Eisenstein / Schatten-4 bounds, fixed-twist closed-horocycle Möbius cancellation and fixed-level Kuznetsov bilinear estimates, unconditional sharp-cutoff one-sided and two-sided Möbius twisted second moments at and near the central point, and the global $[0,1]^2$ divisor-block coverage map and residual criterion for Goldbach at $N=2q$. The `route-n` (`v8.0.0`) release extends `route-m` (`v7.0.0`), `route-l` (`v6.0.0`), `route-k` (`v5.0.0`), `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with six further preprints (180 pages) and six additional Lean 4.36.0 modules (**904** newly audited explicit public theorems / **1,350** newly audited public declarations under `--trust=0`, pushing the cumulative audited extension suite past 2,000 to **2,131** explicit public theorems / **2,742** audited public declarations across 18 audit files).
+This repository contains a Lean 4 / Mathlib formalization and accompanying manuscripts on the binary Goldbach exceptional set in arithmetic progressions under Dirichlet GRH, asymmetric binary and ternary Goldbach problems with small prime summands, trilinear Möbius–Kloosterman sums and truncated Goldbach correlations, reflected Möbius/prime/Liouville correlations, parity-resolved Dirichlet $L$-function ratios and single-piece Möbius twisted second moments at prime moduli, one-sided prime marking for binary Goldbach, mod-$p^2$ seesaw short-support contraction and supercontraction at $N=2p$, major-arc stripping and incomplete Eisenstein / Schatten-4 bounds, fixed-twist closed-horocycle Möbius and semiprime cancellation and fixed-level Kuznetsov bilinear estimates, unconditional sharp-cutoff one-sided and two-sided Möbius twisted second moments at and near the central point (up to $\kappa < 6/11$ under height averages), and the global $[0,1]^2$ divisor-block coverage map and residual criterion for Goldbach at $N=2q$. The `route-o` (`v9.0.0`) release extends `route-n` (`v8.0.0`), `route-m` (`v7.0.0`), `route-l` (`v6.0.0`), `route-k` (`v5.0.0`), `route-j` (`v4.0.0`), `route-ghi` (`v3.0.0`), and `route-f` (`v2.0.0`) with two further preprints (67 pages) and two additional Lean 4.36.0 modules (**1,160** newly audited public theorems / **2,659** newly audited public declarations — **1,545** owned theorems / **3,224** owned declarations — under `-DwarningAsError=true --trust=0` and `leanchecker`, pushing the cumulative audited extension suite past 3,000 to **3,291** audited public theorems / **5,401** audited public declarations across 20 audit files).
+
+## Route O Preprints (`v9.0.0`)
+
+1. **The Six-Elevenths Threshold for Height Averages of Hard-Cutoff Möbius-Twisted Second Moments** ([PDF](paper/TwistedMoment_SixElevenths_Prime.pdf), [TeX](paper/TwistedMoment_SixElevenths_Prime.tex), 35 pages). Unconditionally advances single-piece two-sided **hard-cutoff** Möbius-twisted second moments of primitive Dirichlet $L$-functions modulo odd primes $q$ under height averaging past Paper 20's $15/28$ to **$\kappa < 6/11 \approx 0.54545$** ($+3/308$ past $15/28$, $+45/1111$ past [BPRZ]'s $51/101$) for each parity and independent sharp cutoffs $2\le X_1, X_2\le q^\kappa$. Proves $q$-power saving for real even entire windows of controlled exponential type ($\tau^{-1}=o(\log q)$, $B_{\rm win}/\tau=o(\log q)$) and arbitrary logarithmic power saving $O_A((\log q)^{-A})$ for any fixed even $w\in C_c^\infty(\mathbb R)$ at $\tau=(\log q)^{-b_{\rm win}}$ ($1/2<b_{\rm win}<1$) or $\tau=1$, by separating the two length contributions of the inverse spectral large sieve before summing the spectral parameter, completing the reciprocal phase at exact integer endpoints, and pairing a per-block adaptive numerator threshold with local denominator Möbius splitting.
+2. **Semiprime Cancellation on Expanding Closed Horocycles and Spectral Estimates for a Balanced Kernel** ([PDF](paper/HorocycleSemiprime_Spectrum_Prime.pdf), [TeX](paper/HorocycleSemiprime_Spectrum_Prime.tex), 32 pages). Proves unconditional $o(q^{3/2}/\log q)$ cancellation for both $K(p_1p_2)$ and stripped $J_D(p_1p_2)$ across the closed semiprime exponent band **$[25/167, 3/19]$** on sharp proportional intervals $I_q$, together with weighted rough-number bounds giving $O_{\xi,c}(q^{3/2}/(\log q)^{3/2})$ on fixed-ratio semiprime bands ($O(\sqrt m\,q^{3/2}/(\log q)^{3/2})$ on $m=o(\log q)$ bands). Refines fixed-level Kuznetsov via conductor-wise Young orthogonal Eisenstein aggregation ($|\mathcal E_{\rm cont}|\ll_\varepsilon q^{3/2+\varepsilon}B^{5/2}$, $\gamma<1/3$) and modulus-divisibility zero-mode estimates ($|\mathcal E_{\ell=0}|\ll_\varepsilon q^{3/2+\varepsilon}B^2$, $\gamma<1/2$), plus an arbitrary-scale sharp variable-interval Type I estimate ($\gamma>1/2$) and joint cuspidal budget $3\gamma+\lambda<1$. Analyzes the incomplete Eisenstein pairing $H$ (sharp cusp projection scale $\|P_{\rm cont}H\|_2\asymp R^{-1/2}$ for nonzero weights, continuous nonzero-frequency bound $O_\varepsilon(q^{-1/2+\varepsilon}R)$, old cuspidal bound $O_\varepsilon(q^{-3/8+\varepsilon}R^{15/8})$, full cuspidal mass $\|P_{\rm cusp}H\|_2^2=\|F_D\|_2^4+o(1)$), quantitative conditions for crossing $1/6$, fixed-twist rough-sector Möbius reductions, and Khalil–Luethi / Ford–Maynard comparisons.
+
+### Route O Formal Verification Scope (1,160 Newly Audited Public Theorems / 2,659 Audited Public Declarations)
+
+Both Route O modules are imported by [FareyGoldbach.lean](lean/FareyGoldbach.lean) (`lake --log-level=error build +FareyGoldbach:olean`: 78 modules, 19,384 jobs, exit code 0) alongside all earlier formalizations.
+
+| Module | Public / Owned theorems (Declarations) | Frozen `route-o` commit | Kernel-checked content |
+| :--- | ---: | :--- | :--- |
+| [TwistedMomentSixElevenths](lean/FareyGoldbach/TwistedMomentSixElevenths.lean) | 879 / 1,104 (1,964 / 2,335) | [`d195a8c`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/d195a8c2515e76468a7fb6a1d942468454c68604) | Strict chain & $6/11$ endpoint geometry / balanced $5/9$ obstruction (`1/72`, `1/18`), denominator Möbius split (`v=4,6`) & four Type II channels, dyadic factor & spectral subdyad grouping (`v=30`, `(17,17)` vs `(17,19)`), unramified `(P,Q)=1` and exact discrete support vanishing (`(17,5,5,1)` vs `(2,2)`), separated dyadic spectral layer summation, Type I sharp-interval endpoint & zero-input regressions, `gcd⁻¹`-weighted block assembly, punctured-disk holomorphy via Mathlib differentiation under the integral, and `entireHeightMoment` $\to$ `envelopeMomentBound` $\to$ `compactHeightMoment` (`208` core public theorems, `10` `Prop` contracts, `22` predicates, `183` transitive dependency obligations across `52` declaration bodies, `1,137` declarations reached by `entireHeightMoment`, `0` `ContDiff ℝ ⊤`). |
+| [HorocycleSemiprimeSpectrum](lean/FareyGoldbach/HorocycleSemiprimeSpectrum.lean) | 281 / 441 (695 / 889) | [`44ea9b8`](https://github.com/longinuslkr-collab/farey-goldbach-grh/commit/44ea9b8206f23709863f903c2bf145bea283100e) | All 12 finite algebraic/counting certificates ($\mathrm{SL}_2$ conjugacy, cover dilation, primitive rays, Selberg density, gcd completion, Ramanujan divisibility, coprime-allocated conductor divisors, centered residue fibres, four-cover traces, alias counts, prime-pair variance, rough-sector factorization), 13 rational exponent certificates (`25/167 < 3/19 < 1/6 < 1/3 < 1/2`, Sarnak–Ubis, Kim–Sarnak, joint loss `3\gamma+\lambda<1`, continuous/old-cusp/principal-cover/rough-sieve budgets), Poisson & Kuznetsov non-degeneracy regressions, and `routeO22_assembly` (`86` core theorems, `29` analytic contracts, `28` predicates, `207` same-module theorem dependencies, `ContDiff ℝ ∞` = 4 / `⊤` = 0). |
+
+[RouteO21Audit.lean](lean/tests/RouteO21Audit.lean) and [RouteO22Audit.lean](lean/tests/RouteO22Audit.lean) verify all owned declarations and transitive axioms with `-DwarningAsError=true --trust=0` alongside `leanchecker`; every audited declaration depends strictly on `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `admit`, zero custom axioms, zero `ContDiff ℝ ⊤`).
+
+```powershell
+cd lean
+$env:LEAN_NUM_THREADS="3"
+lake --log-level=error build +FareyGoldbach:olean
+lake --log-level=error env lean -DwarningAsError=true --trust=0 tests/RouteO21Audit.lean
+lake --log-level=error env lean -DwarningAsError=true --trust=0 tests/RouteO22Audit.lean
+lake --log-level=error env leanchecker FareyGoldbach.TwistedMomentSixElevenths
+lake --log-level=error env leanchecker FareyGoldbach.HorocycleSemiprimeSpectrum
+```
+
+See [ROUTE_O_SUMMARY.md](notes/ROUTE_O_SUMMARY.md) for the Route O summary and links to the proof drafts.
+
+---
 
 ## Route N Preprints (`v8.0.0`)
 
@@ -351,7 +381,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 tectonic main.tex
 ```
 
-The Route F, Route GHI, Route J, Route K, Route L, and Route M preprints use inline bibliographies. From `paper/`, compile them with:
+The Route F through Route O preprints use inline bibliographies. From `paper/`, compile them with:
 
 ```bash
 tectonic Target3B_TrilinearKloostermanMoebius.tex
@@ -368,6 +398,14 @@ tectonic SinglePieceMoebiusTwistedMoment_Prime.tex
 tectonic OneSidedPrimeMarking_BinaryGoldbach.tex
 tectonic Spectral3422_UnconditionalTruncatedGoldbach.tex
 tectonic ModP2SeesawContraction_Prime.tex
+tectonic ModP2SeesawSupercontraction_Prime.tex
+tectonic MajorArcStripping_Schatten4_Prime.tex
+tectonic HorocycleMoebius_BalancedKernel_Prime.tex
+tectonic OneSidedMoebiusMoment_VanishingHeight_Prime.tex
+tectonic GoldbachTwicePrime_CoverageResidual.tex
+tectonic HardCutoffTwistedMoment_1529_1528_Prime.tex
+tectonic TwistedMoment_SixElevenths_Prime.tex
+tectonic HorocycleSemiprime_Spectrum_Prime.tex
 ```
 
 ---
