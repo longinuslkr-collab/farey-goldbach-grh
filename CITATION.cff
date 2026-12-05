@@ -7,8 +7,8 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "9.0.0"
-date-released: "2026-12-02"
+version: "10.0.0"
+date-released: "2026-12-06"
 license: Apache-2.0
 keywords:
   - binary Goldbach problem
@@ -49,6 +49,13 @@ keywords:
   - six-elevenths threshold
   - semiprime cancellation
   - Eisenstein series
+  - prime-power Weil representations
+  - Marchenko-Pastur moments
+  - Poisson-Dirichlet distribution
+  - odd-order Chowla correlations
+  - Bombieri-Vinogradov bounds
+  - determinant moments
+  - dynamical extremals
 abstract: >-
   Assuming the Generalized Riemann Hypothesis (GRH) for all primitive Dirichlet
   L-functions, we prove a uniform upper bound on the exceptional set E_r(X; b_1, b_2)
@@ -187,4 +194,45 @@ abstract: >-
   sharp R^(-1/2) incomplete Eisenstein projection bounds and full cuspidal L^2
   mass, crossing-1/6 conditions, and fixed-twist rough-sector Möbius reductions
   (281 public / 441 owned theorems, 695 public / 889 owned declarations, 86 core
-  theorems, 207 assembly dependencies).
+  theorems, 207 assembly dependencies). The route-p v10.0.0 release adds six
+  further independently blind-refereed preprints (221 pages) and seven Lean
+  4.36.0 modules (693 newly audited public theorems / 975 audited public
+  declarations across seven strict --trust=0 audit files, bringing the full
+  library to 85 modules and pushing the cumulative audited extension suite to
+  3,984 audited public theorems / 6,376 audited public declarations across 27
+  audit files under --trust=0 and leanchecker): (i) unconditional sieve-free
+  prime-power Weil compressions modulo p^k establishing conductor onion
+  splitting, depth k >= 3 short-window identity recovery vs synchronous-window
+  rigidity, balanced even-depth q^(-9/16+eps) compression, top-two-digit
+  Marchenko-Pastur second moment 2+O(sqrt(log p/p)), squarefree CRT tensoring
+  and adelic congruence depth, and the unconditional depth-3 fixed-frequency
+  bound ||P T_b P|| << p^(1-1/15)/p^3 uniformly over all p nmid b from
+  E_3(W) << p^(17/5) (273 audited public theorems / 362 audited public
+  declarations / 803 owned constants across two modules); (ii) the pointwise
+  ell^1 Poisson-Dirichlet PD(1) law for unweighted Goldbach complements N-p
+  uniformly in the factorization of even N under Aquila Theorem A inputs and a
+  zero-free half-plane Re s > 7/8 (or 11/12 via radius-1/64 shift) without
+  RE1/RE2 (202 public theorems / 298 public declarations); (iii) unconditional
+  uniform O((log log R)^(-c_k)) bad-scale window bounds (from published JEMS
+  2025 von Mangoldt uniformity alone) and one-sided doubling-drift equivalence
+  for all fixed odd-order Chowla correlations (113 theorems / 148 declarations);
+  (iv) zero-GRH subexponential prime-modulus Bombieri-Vinogradov bounds up to
+  exp(c (log X)^theta) (1/2 <= theta < 1) with worst nondegenerate residue
+  class per prime and saving (log X)^(-2(1-theta)+eps) via exterior-congruence
+  determinant moments and rectangular matrix Bernstein contraction (35 theorems
+  / 49 declarations / 174 owned constants); (v) pointwise quantitative reflected
+  Chowla bounds O(N (log N)^(-c)) (0 < c < 1) for lambda*lambda, mu*mu,
+  lambda*mu, fixed affine reflections, and Corradi-Katai four-sign
+  equidistribution, plus pointwise prime-reflection bounds O(N (log N)^(-1-c))
+  (0 < c < 1/2) for both even and odd N using only the independently
+  kernel-checked Dirichlet zero-free half-plane Re s > 7/8 (33 theorems / 60
+  declarations / 181 owned constants); and (vi) an unconditional pure
+  mathematics theory of non-stationary odd-order Chowla dynamical extremals
+  alpha_m(S) establishing compactness equivalence to consecutive 3-point Chowla,
+  stationary collapse, the universal odd-order single-prime law with sharp
+  sporadic bound p <= m(m-3)+1 and short-tile deficit formula, exact all-depth
+  dyadic evaluation alpha_3({2}) = 4/7, alpha_3({3}) = 5/6, alpha_3({p}) =
+  (2p-1)/(2p+1) (p >= 5), the exact divisible 5-point value alpha_5({5}) =
+  1847/1950, strict 5-point coupling alpha_5({7,11}) <= 10/11 - 2/8397081, and
+  a four-level strictly decreasing 3-point certificate ladder (37 theorems / 58
+  declarations / 336 owned constants).

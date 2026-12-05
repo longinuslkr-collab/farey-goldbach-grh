@@ -76,3 +76,10 @@ import FareyGoldbach.N2QCoverageResidual
 import FareyGoldbach.TwistedMoment1528
 import FareyGoldbach.HorocycleSemiprimeSpectrum
 import FareyGoldbach.TwistedMomentSixElevenths
+import FareyGoldbach.GoldbachComplementsPD1
+import FareyGoldbach.QuantitativeOddChowlaScales
+import FareyGoldbach.SubexponentialChowlaBV
+import FareyGoldbach.PrimePowerWeilCompressions
+import FareyGoldbach.PrimePowerWeilPointwise
+import FareyGoldbach.OddChowlaDynamicalExtremals
+import FareyGoldbach.QuantitativeReflectedChowla
