@@ -1,0 +1,1994 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2.3em}
+\hfuzz=0pt
+\vfuzz=0pt
+\raggedbottom
+\allowdisplaybreaks[2]
+\hypersetup{
+  pdftitle={Odd-Order Ordinary Chowla Extremals},
+  pdfauthor={KenRui Lin},
+  pdfsubject={Effective gaps, rational certificates, and signed extraction models}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\C}{C}
+\newcommand{\alphaS}{\alpha_{m,\mathrm{pref}}^\perp}
+\newcommand{\dyadgap}{\dfrac{27947}{11221119573450\cdot 2^{1383}}}
+\newcommand{\certthree}{\dfrac{64355458109477}{136080000000000}}
+\newcommand{\certfive}{\dfrac{1188188556555947}{2381265810000000}}
+\newcommand{\certseven}{\dfrac{23918715411137303}{47878689501315000}}
+\DeclareMathOperator{\supp}{supp}
+
+\title[Odd-Order Chowla Phase Transition and Certificates]{Odd-Order Ordinary Chowla Extremals: The Single-Prime Phase Transition, Effective All-Order Gaps, Explicit Rational Certificates, and Countermodels}
+\author{KenRui Lin}
+\address{Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\thanks{Program repository
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh}{\texttt{farey-goldbach-grh}},
+branch \texttt{route-q}. Zenodo concept DOI
+\href{https://doi.org/10.5281/zenodo.24630114}{10.5281/zenodo.24630114}.}
+\subjclass[2020]{11N37, 11K65, 37A44, 90C05}
+\keywords{Liouville function, ordinary Chowla correlations, signed extraction, rational certificates, prefix extremals}
+
+\begin{document}
+\begin{abstract}
+We study ordinary odd-order Liouville correlations and the extremal problem
+obtained by retaining affine one- and two-point cancellation and signed
+extraction at specified primes. For the consecutive three-point model the
+single-prime extremal is \(1/2\) at every odd prime, whereas at \(2\) an
+integer separation on a width-\(49\) deep equality face gives an explicit
+strict gap. Telescoping transfers this separation to the ordinary prefix and
+to infeasibility at a finite width for the original dyadic word system.
+An effective moving-window theorem gives a gap below \(1/2\) for every fixed
+odd-order arithmetic progression of shifts, and polynomial division over
+\(\Ftwo\) gives a shape-dependent bound for arbitrary odd shift sets.
+With ordinary affine two-point cancellation as an analytic input, finite
+integer certificates yield consecutive three-, five-, and seven-point
+bounds below \(0.473\), \(0.499\), and \(0.5\), respectively.
+Explicit sign processes give sharp single-interval projection, a
+stride-five value of \(13/30\), and a positive barrier for every summable
+extension of the prime set \(\{2,3\}\).
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+For a sign sequence \(x=(x_n)_{n\ge1}\) and a fixed finite set \(H\subset\Z\),
+write
+\[
+ G_H(x;n)=\prod_{h\in H}x_{n+h},
+ \qquad C_H(x;X)=\frac1X\sum_{1\le n\le X}G_H(x;n).
+\]
+Terms involving a nonpositive index may be omitted. Translating \(H\)
+changes a prefix by \(O_H(X^{-1})\). For \(q\ge1\), write \(G_{m,q}\)
+and \(C_{m,q}\) for \(H=\{0,q,\ldots,(m-1)q\}\), and omit \(q\) when
+it is \(1\). We use \(\lambda(n)=(-1)^{\Omega(n)}\).
+
+For a set \(S\) of primes let \(\mathcal X(S)\) consist of the sign
+sequences satisfying \(x_{pn}=-x_n\) for every \(p\in S\) and \(n\ge1\),
+and the following ordinary cancellation conditions:
+\begin{align}
+ \frac1X\sum_{n\le X}x_{an+b}&\longrightarrow 0,
+ \label{eq:onepoint}\\
+ \frac1X\sum_{n\le X}x_{an+b}x_{cn+d}&\longrightarrow 0
+ \quad\text{if } ad-bc\ne0 .
+ \label{eq:twopoint}
+\end{align}
+Here the coefficients are fixed integers with \(a,c>0\).
+Define the signed-extraction prefix extremal by
+\[
+ \alphaS(S;q)=\sup_{x\in\mathcal X(S)}
+       \limsup_{X\to\infty}|C_{m,q}(x;X)|.
+\]
+We omit \(q\) for consecutive shifts. In this model, restriction to
+multiples of an \(S\)-smooth integer \(d\) followed by reindexing and
+multiplication by \((-1)^{\Omega(d)}\) reads the prefix at \(X/d\).
+The model therefore carries joint extraction laws and nonnegative prefix
+counts without any scale-stationarity hypothesis. Our supremum is over
+ordinary paths with these conditions. The Haar-marked scale-increment
+extremals in \cite{Lin30} supply related background.
+
+We use three levels of input. Theorems~\ref{thm:effective}
+and~\ref{thm:arbitrary} use the moving-window theorem of \cite[Theorem~1]{Lin27},
+whose quantitative ingredient is \cite[Theorem~1.4]{TTGowers}, and ordinary
+two-point cancellation for the indicated endpoints. Theorems~\ref{thm:three}
+and~\ref{thm:odd-numeric} use \cite[Theorem~1.1]{Affine26} and, for
+the one-point rows in Theorem~\ref{thm:three}, the classical fixed-progression
+one-point estimate. Their remaining inputs are fully specified finite integer
+certificates. Theorem~\ref{thm:projection} and
+Theorems~\ref{thm:ap-model}--\ref{thm:two-model} are unconditional
+model theorems whose proofs use no external analytic cancellation theorem.
+
+\begin{theorem}[Effective gap for arithmetic progressions]\label{thm:effective}
+Let \(H=\{a,a+q,\ldots,a+(m-1)q\}\), where \(m\ge3\) is odd and \(q\ge1\).
+There is an effectively computable \(c_H>0\) such that
+\[
+ \limsup_{X\to\infty}|C_H(\lambda;X)|\le \tfrac12-2c_H.
+\]
+For either sign, the ordinary lower density of starts at which
+\(G_H(\lambda;n)\) and \(G_H(\lambda;n+q)\) both have that sign is at least
+\(c_H\). Explicit choices, including a rational one, are given in
+Section~\ref{sec:effective}.
+\end{theorem}
+
+\begin{theorem}[Effective gap for arbitrary odd shift sets]\label{thm:arbitrary}
+Let \(H\) have odd cardinality at least \(3\). Put
+\(P_H(z)=\sum_{h\in H}z^{h-\min H}\) over \(\Ftwo\), choose \(T>0\) and
+\(Q\) with \(P_H Q=1+z^T\), and put \(\ell=|\supp Q|\).
+Then \(\ell\) is even, and
+\(\limsup_{X\to\infty}|C_H(\lambda;X)|<1-1/\ell\)
+with an explicit effective gap. A quotient with \(\ell=2\) exists
+exactly for arithmetic-progression shift sets.
+\end{theorem}
+
+\begin{theorem}[Three-point certificate]\label{thm:three}
+The ordinary consecutive three-point Liouville correlation satisfies
+\[
+ \limsup_{X\to\infty}|C_3(\lambda;X)|\le\certthree<0.473.
+\]
+The same upper bound holds for \(\alpha_{3,\mathrm{pref}}^\perp(S)\)
+whenever \(S\) contains \(\{2,3,5\}\).
+\end{theorem}
+
+\begin{theorem}[Five- and seven-point certificates]\label{thm:odd-numeric}
+\begin{align*}
+ \limsup_{X\to\infty}|C_5(\lambda;X)|&\le\certfive<0.499,\\
+ \limsup_{X\to\infty}|C_7(\lambda;X)|&\le\certseven<0.5.
+\end{align*}
+\end{theorem}
+
+\begin{theorem}[Exact single-interval projection]\label{thm:projection}
+For \(m\ge3\) and even \(Q\ge2\), the simultaneous phase limits
+\[
+ u_r=\lim_{X\to\infty}\frac QX
+      \sum_{\substack{n\le X\\ n\equiv r\ (\mathrm{mod}\ Q)}}G_m(x;n),
+ \qquad r\in\Z/Q\Z,
+\]
+among sign sequences satisfying \eqref{eq:onepoint} and \eqref{eq:twopoint}
+fill precisely the polytope \(\{|u_r|+|u_{r+1}|\le1\text{ for all }r\}\).
+The same phase vector is attained on every fixed proportional subinterval
+of the ordinary prefix.
+\end{theorem}
+
+\begin{theorem}[Odd-prime models for arithmetic progressions]\label{thm:ap-model}
+Let \(m\ge3\) be odd, let \(p>m\) be prime, and let \(q\ge1\).
+If \(p\nmid q\), then \(\alphaS(\{p\};q)=1/2\). If \(p\mid q\), then
+\((p-1)/(2p)\le\alphaS(\{p\};q)\le1/2\).
+For \(m=3\) and \(p=q=5\), a single sequence in \(\mathcal X(\{5\})\)
+has \(C_{3,1}\to-1/6\) and \(C_{3,5}\to13/30\).
+\end{theorem}
+
+\begin{theorem}[The single-prime phase transition]\label{thm:phase}
+For each odd prime \(p\),
+\(\alpha_{3,\mathrm{pref}}^\perp(\{p\})=1/2\). At the prime \(2\),
+\[
+ \frac{5975844683}{12600000000}
+ \le\alpha_{3,\mathrm{pref}}^\perp(\{2\})
+ \le\frac12-\dyadgap .
+\]
+The original dyadic forbidden-word and pair-moment system is infeasible
+at width \(3\cdot 2^{1383}+1\).
+\end{theorem}
+
+\begin{theorem}[Two-prime and infinite-set barriers]\label{thm:two-model}
+One has \(\alpha_{3,\mathrm{pref}}^\perp(\{2,3\})\ge68179/209952\).
+For every set \(T\) of primes disjoint from \(\{2,3\}\) with
+\(\sum_{p\in T}p^{-1}<\infty\), one also has
+\[
+ \alpha_{3,\mathrm{pref}}^\perp(\{2,3\}\cup T)
+ \ge \tfrac16\prod_{p\in T}(1-p^{-1})>0 .
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & Certified value or bound & Reference\\
+\midrule
+Ordinary \(C_3(\lambda;X)\) & \(\le\tfrac{64355458109477}{136080000000000}\) & \ref{thm:three}\\
+Ordinary \(C_5(\lambda;X)\) & \(\le\tfrac{1188188556555947}{2381265810000000}\) & \ref{thm:odd-numeric}\\
+Ordinary \(C_7(\lambda;X)\) & \(\le\tfrac{23918715411137303}{47878689501315000}\) & \ref{thm:odd-numeric}\\
+Odd-prime consecutive model & \(1/2\) & \ref{thm:phase}\\
+Dyadic consecutive model & \(\le\tfrac12-\tfrac{27947}{11221119573450\cdot2^{1383}}\) & \ref{thm:phase}\\
+Model \(m=3,\ p=q=5\) & \(\ge13/30\) & \ref{thm:ap-model}\\
+Model \(m=3,\ S=\{2,3\}\) & \(\ge68179/209952\) & \ref{thm:two-model}\\
+\bottomrule
+\end{tabular}
+\caption{Ordinary correlation bounds concern the absolute upper limit.
+Rows labelled model concern the indicated prefix extremal.}
+\label{tab:results}
+\end{table}
+
+\section{Effective ordinary gaps from moving windows}\label{sec:effective}
+
+For a fixed odd shift set \(H\) of cardinality \(m\ge3\), the input from
+\cite[Theorem~1]{Lin27} is the following moving-window estimate. There are
+effective \(K_H>0\), \(R_0(H)\), and \(c_m>0\) such that, for each
+\(R\ge R_0(H)\) and each interval \(I\subset[0,\infty)\) of length \(R\),
+\begin{equation}\label{eq:moving}
+ \int_I |C_H(\lambda;e^t)|\,dt
+ \le R\eta_H(R),\qquad
+ \eta_H(R)=K_H(\log\log R)^{-c_m}.
+\end{equation}
+The quantitative von Mangoldt uniformity used in that theorem is
+\cite[Theorem~1.4]{TTGowers}. The constants below depend on the normalized
+shape \(H-\min H\) and on these effective parameters. Translating the
+shape changes a prefix by \(O_H(X^{-1})\).
+
+\subsection{Arithmetic progressions}
+Let \(G(n)=G_H(\lambda;n)\), and let \(B_s(X)\) count the starts \(n\le X\)
+with \(G(n)=G(n+q)=s\), where \(s\in\{-1,1\}\).
+For a progression \(H\), the product \(G(n)G(n+q)\) is
+\(\lambda(n+a)\lambda(n+a+mq)\). Expanding the indicator and applying
+ordinary two-point cancellation to this endpoint pair gives
+\begin{equation}\label{eq:apbad}
+ \frac{4B_s(Y)}Y=1+2s C_H(\lambda;Y)+o(1).
+\end{equation}
+At fixed \(R\) the error is uniform for \(Y\in[Xe^{-R},X]\) as \(X\to\infty\).
+For any \(0<U\le R\), integrate \eqref{eq:apbad} over
+\([\log X-U,\log X]\). The integral of \(|C_H|\) there is bounded by the
+right side of \eqref{eq:moving} over the full terminal window of length
+\(R\). Since \(B_s\) is nondecreasing,
+\begin{align*}
+ \int_{\log X-U}^{\log X} B_s(e^t)e^{-t}\,dt
+ &\le (e^U-1)\frac{B_s(X)}X,\\
+ \liminf_{X\to\infty}\frac{B_s(X)}X
+ &\ge \frac{U-2R\eta_H(R)}{4(e^U-1)} .
+\end{align*}
+For \(R\ge\max\{3,R_0(H),\exp(\exp((4K_H)^{1/c_m}))\}\) one has
+\(\eta_H(R)\le1/4\). Taking \(U=R\) yields the explicit choice
+\(c_{\mathrm{eff}}=R/[8(e^R-1)]\). Substituting either sign in
+\eqref{eq:apbad} gives Theorem~\ref{thm:effective}.
+
+A rational choice uses integers
+\[
+ A\ge\max\{1,K_H\},\quad
+ u\ge\max\{1,1/c_m\},\quad R_*\ge\max\{3,R_0(H)\}.
+\]
+Put \(b=(4A)^u\) and \(L=\max\{2R_*,2^{2^{2b+2}}\}\), an even integer.
+Take \(R=L\log 2\), \(U=(L/2+2)\log 2\). Since \(\log 2\ge1/2\),
+one has \(\log R\ge2^{2b}\) and \(\log\log R\ge b\). Hence
+\(R\ge R_0(H)\) and \(\eta_H(R)\le1/4\).
+Also \(U\le R\) and \(U-2R\eta_H(R)\ge2\log 2\ge1\). Thus one can take
+\begin{equation}\label{eq:tailrational}
+ c_H=\frac{1}{4(2^{L/2+2}-1)} .
+\end{equation}
+These expressions specify the limiting constant in terms of the effective
+parameters in \eqref{eq:moving}. An effective starting cutoff would in
+addition require an explicit ordinary two-point error bound for
+\eqref{eq:apbad}.
+
+\subsection{Polynomial endpoint reduction}
+Normalize \(\min H=0\). The element \(z\) is a unit of the finite ring
+\(\Ftwo[z]/(P_H)\). Iterating its powers until the first return to \(1\)
+and dividing by \(P_H\) computes \(T,Q\) as in Theorem~\ref{thm:arbitrary}.
+Since \(P_H(1)=1\), \(Q(1)=0\), so the support length \(\ell\) is positive
+and even. For \(J=\supp Q\), cancellation of even exponents gives
+\[
+ \prod_{j\in J}G_H(\lambda;n+j)=\lambda(n)\lambda(n+T).
+\]
+Let \(N_s(n)\) count the factors on the left equal to \(s\), and put
+\(D_s(n)=N_s(n)-\mathbf1_{\{N_s(n)\text{ odd}\}}\ge0\).
+Because \(\ell\) is even, the parity indicator for either sign has
+ordinary mean \(1/2+o(1)\) by endpoint two-point cancellation. On summing
+the \(N_s\) terms and discarding the bounded shifts at the endpoints,
+\[
+ \frac1Y\sum_{n\le Y}D_s(n)
+ =\frac{\ell-1+\ell s C_H(\lambda;Y)}2+o(1).
+\]
+Its numerator is nondecreasing. Integrating over the terminal window
+of length \(R\) as above gives a lower bound on its ordinary lower
+density of
+\[
+ \frac{R(\ell-1-\ell\eta_H(R))}{2(e^R-1)}.
+\]
+Taking both signs shows that
+\begin{equation}\label{eq:shape}
+ \limsup_{X\to\infty}|C_H(\lambda;X)|
+ \le 1-\frac1\ell-\frac{R}{e^R-1}
+       \left(1-\frac1\ell-\eta_H(R)\right).
+\end{equation}
+Choose \(R\) with \(\eta_H(R)\le1/4\) for a strictly positive gap.
+For example, \((1+z+z^3)(1+z+z^2+z^4)=1+z^7\), which gives a
+strict gap below \(3/4\) for \(H=\{0,1,3\}\).
+
+If \(\ell=2\), then \(Q(0)=1\) forces \(Q=1+z^q\) for \(q>0\).
+Reducing \(z^T+1\) modulo \(z^q+1\) shows \(q\mid T\). The quotient
+\((1+z^T)/(1+z^q)\) has arithmetic-progression support, and the converse
+follows by taking \(T=mq\). Equivalently, \(|H\triangle(H+q)|=2\) holds
+precisely when \(H\) is one complete \(q\)-chain. Each maximal \(q\)-chain
+contributes two boundary points to this symmetric difference.
+
+\section{The dyadic phase transition}\label{sec:phase}
+
+For a word \(x_0,\ldots,x_{L-1}\), let
+\[
+ g_{k,j}=(-1)^k x_{2^kj}x_{2^k(j+1)}x_{2^k(j+2)}
+\]
+whenever all indices lie in the word. The original dyadic system requires
+that \(g_{k,j}\) and \(g_{k,j+1}\) never both be negative, at all
+available \(k,j\), and that distinct coordinates have zero pair moment.
+The deep equality face adds the condition that \(g_{k,j}\) and
+\(g_{k,j+2}\) cannot both be negative when \(j\equiv2\pmod4\).
+With the original adjacent condition, this additional restriction
+excludes the three-sign word \((-,+,-)\) at the specified starts.
+
+\begin{lemma}[Width-\(49\) separation]\label{lem:dyad-price}
+Let \(F(x)=\sum_{i>j}c_{ij}x_ix_j\), with the coefficients in
+Appendix~\ref{sec:coefficients}. This sum has 376 nonzero terms. On the
+canonical width-\(49\) deep face there are \(8{,}148{,}910\) words and
+\[
+ \min F=18{,}978,\qquad \sum_{i>j}|c_{ij}|=21{,}985{,}842 .
+\]
+For every pair-orthogonal law on width-\(49\) words, the probability of
+violating at least one deep-face restriction is at least
+\[
+ \rho=\frac{18{,}978}{21{,}985{,}842+18{,}978}
+      =\frac{3163}{3667470}.
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplication by the period-three sign pattern \((A,B,AB)\) leaves all
+\(g_{k,j}\) unchanged, since their positions represent three distinct
+residue classes modulo \(3\). Every coefficient uses \(i\equiv j\pmod3\),
+so this multiplication preserves \(F\). We can choose \(A,B\) uniquely
+so that \(x_0=x_1=1\).
+
+The exhaustive certificate appends one sign at a time to that canonical
+prefix. On appending position \(v\), consider each \(d=2^k\) dividing
+\(v\), and put \(r=v/d\). When \(r\ge3\), the new adjacent constraint
+excludes the choice \(x_v=x_{v-3d}\) if
+\((-1)^kx_{v-3d}x_{v-2d}x_{v-d}=-1\). When \(r\ge6\) and
+\(r\equiv2\pmod4\), it also excludes a choice if both
+\((-1)^kx_{v-4d}x_{v-3d}x_{v-2d}\) and
+\((-1)^kx_{v-2d}x_{v-d}x_v\) are negative. These are exactly the
+constraints whose last coordinate is \(v\). Thus induction on \(v\)
+shows that the enumeration is exhaustive and has no repetitions.
+The final word count and minimum are obtained by evaluating \(F\) on
+this recursion. For a shorter replay of the price, each residue class
+modulo \(3\) may be compressed separately and its quadratic coefficient
+vector Walsh-transformed so the value is a sum of three integer lookups.
+The independent verifier in Appendix~\ref{sec:certificates} checks this
+recursion, the number of words, the exact minimum, and the absolute
+coefficient sum.
+
+If \(b\) is the probability of a violation, pair orthogonality gives
+\(0=\E F\ge18{,}978(1-b)-21{,}985{,}842b\). Rearranging proves
+the claimed bound.
+\end{proof}
+
+\subsection{A finite drift inequality}
+Put \(T=1378\), \(K=T+5\), and \(W=3\cdot2^K+1\). Consider a
+pair-orthogonal law on \(X_0,\ldots,X_{W-1}\) in which each ordinary
+adjacent negative event on an aligned dyadic mesh has probability at
+most \(\epsilon\). Write
+\[
+ g_{s,i}=(-1)^s X_{2^si}X_{2^s(i+1)}X_{2^s(i+2)},
+ \qquad a_s=\E g_{s,0}.
+\]
+All assertions below use only indices inside this word. For instance,
+the coarsest adjacent pair used reaches position \(3\cdot2^K\).
+The overlap of adjacent triples gives
+\begin{equation}\label{eq:adj-dyadic}
+ \E g_{s,i}+\E g_{s,i+1}
+ =1-4\Pp(g_{s,i}=g_{s,i+1}=-1).
+\end{equation}
+Thus \(\E g_{s,i}\) differs by at most \(4i\epsilon\) from \(a_s\) for
+even \(i\), and from \(1-a_s\) for odd \(i\).
+
+For \(i=2j\), put \(E=g_{s,i+1}g_{s,i+2}\).
+The identities \(\E E=0\) and \(g_{s+1,j}=-g_{s,i}E\) give
+\begin{equation}\label{eq:drift-id}
+ 4\Pp(g_{s,i}=-1,E=-1)
+ =1-\E g_{s,i}-\E g_{s+1,j}.
+\end{equation}
+At \(i=j=0\) this gives \(a_s+a_{s+1}\le1\).
+At \(i=2,j=1\), using \eqref{eq:adj-dyadic} at both scales gives
+\(a_{s+1}\ge a_s-12\epsilon\). Thus \(a_s\le1/2+6\epsilon\)
+at all intermediate depths.
+
+For the lower bound put \(Y_j=(-1)^s X_{2^s j}\). Direct expansion
+gives \(-g_{s+1,1}=Y_1Y_7g_{s,1}g_{s,3}g_{s,5}\).
+The endpoint product has mean zero, so
+\[
+ |\E g_{s+1,1}|
+ \le 2\sum_{l\in\{1,3,5\}}\Pp(g_{s,l}=-1)
+ \le 3a_s+36\epsilon .
+\]
+On the other hand \(\E g_{s+1,1}\ge1-a_{s+1}-4\epsilon\).
+Hence \(a_{s+1}\ge1-3a_s-40\epsilon\). Add this inequality to three
+copies of \(a_{s+1}\ge a_s-12\epsilon\), and divide by \(4\). Together
+the two estimates give
+\begin{equation}\label{eq:a-interval}
+ \tfrac14-19\epsilon\le a_s\le\tfrac12+6\epsilon
+ \qquad(1\le s\le K-1).
+\end{equation}
+
+If \(i\equiv2\pmod4\), then \(j=i/2\) is odd. If \(g_{s,i}\) and
+\(g_{s,i+2}\) are both negative, either their middle sign is positive,
+in which case \(g_{s,i}=-1,E=-1\), or an adjacent negative event has
+occurred. By \eqref{eq:drift-id} and the alternating-mean error bound,
+\begin{equation}\label{eq:additional-violation}
+ \Pp(g_{s,i}=g_{s,i+2}=-1)
+ \le\frac{a_{s+1}-a_s}{4}+(i+i/2+1)\epsilon .
+\end{equation}
+
+For each \(t=1,\ldots,T\) apply Lemma~\ref{lem:dyad-price} to
+\(\big((-1)^tX_{2^ti}\big)_{i=0}^{48}\). The adjacent-event counts
+at relative depths \(0,\ldots,4\) are \(46,22,10,4,1\).
+The additional-event counts at relative depths \(0,\ldots,3\)
+are \(11,5,2,1\). The latter starts have the form
+\(i=2,6,\ldots\) with \(i+4\le48/2^k\). Summing \(i+i/2+1\) over
+these starts gives \(374+80+14+4=472\).
+The union bound and \eqref{eq:additional-violation}, summed over \(t\),
+therefore give
+\begin{align}
+ T\rho
+ &\le 555T\epsilon+
+    \tfrac14\sum_{k=0}^3 n_k(a_{T+1+k}-a_{1+k})\notag\\
+ &\le (555T+475/4)\epsilon+19/16 ,
+ \label{eq:budget}
+\end{align}
+where \((n_0,n_1,n_2,n_3)=(11,5,2,1)\). Both endpoints of every
+telescoped difference are in \eqref{eq:a-interval}. Since
+\(T\rho>19/16\), this also rules out \(\epsilon=0\), proving
+infeasibility at the stated width for the original system.
+
+\subsection{Transfer to ordinary prefixes}
+Let \(x\in\mathcal X(\{2\})\). Choose a subsequence attaining the absolute
+upper limit \(M\) of \(C_3(x;X)\), and apply a single global sign if needed
+so that the three-point means converge to \(M\). This preserves all
+conditions defining \(\mathcal X(\{2\})\). Equation~\eqref{eq:apbad},
+now using \eqref{eq:twopoint} for \(x\), gives \(B_-(X)/X\to\beta\)
+on this subsequence, where \(\beta=(1-2M)/4\).
+
+Choose \(n\) uniformly with \(1\le n\le\lfloor X/2^K\rfloor\), and read
+the word \(X_i=x_{2^Kn+i}\), \(0\le i<W\). Pass to a subsequential
+limit of this finite word law. All distinct coordinate pairs have
+expectation zero by \eqref{eq:twopoint}. By signed extraction,
+\(g_{s,i}\) is the ordinary consecutive three-product at
+\(2^{K-s}n+i\). The number of adjacent negative events for any fixed
+\(s,i\) is at most \(B_-(X)+O_W(1)\), since the map in \(n\) is
+injective and uses starts at most \(X+O_W(1)\). Thus the limiting law
+satisfies the hypotheses above with \(\epsilon=2^K\beta\). Substituting
+in \eqref{eq:budget} and reducing the rational factor gives
+\[
+ \tfrac12-M=2\beta
+ \ge\frac{2(T\rho-19/16)}{(555T+475/4)2^K}
+ =\dyadgap .
+\]
+This estimate is uniform over the prefix model. It also applies to joint
+prefix limits of residue subcounts along a common subsequence of the
+same admissible path, by the same signed reindexing.
+
+The original finite system admits a rational law at width \(96\),
+with \(124{,}057\) positive representatives and all \(4{,}560\) pair
+moments zero. A separate law on width \(129\), with \(15{,}262\) positive
+representatives, restricts to width \(128\) with all original forbidden-word
+constraints and \(8{,}104\) of the \(8{,}128\) pair moments zero.
+The decision at width \(128\) remains open. These laws permit patterns
+excluded by the deep equality face.
+
+\subsection{A dyadic lower construction}\label{sec:dyad-lower}
+We describe the rational block certificate and its realization on one
+ordinary path. A certified atom consists of a \(64\)-bit word and three
+sign labels. Its mass is a positive rational number. With independent
+fair signs \(A,B\), apply the period-three pattern \((A,B,AB)\) to the
+word, obtaining coordinates \(U_i\), \(0\le i<64\). Multiply the three
+labels respectively by \(B,A,AB\) to obtain \(h,r,H'\). Let \(\varrho\)
+denote this extended law, and \(\varrho_a\) its conditional law given
+\(U_{16}=a\). The pair moments within \(\varrho\) are zero and its
+coordinate signs are centered.
+
+A block \(b\) occupies \([64b-16,64b+47]\). Given a sequence of coarse
+anchors \(a_b\), make \(U_{16}=a_b\) in block \(b\) using the transitions
+\[
+ K_a(U,dV)=\varrho_a(dV)(1+h(U)V_0)(1+r(U)H'(V)).
+\]
+Put \(\mathcal L=(h,r,hr)\) and \(\mathcal R=(U_0,H',U_0H')\).
+The certificate checks the vanishing of \(\E f\) and \(\E(fU_{16})\)
+for the six entries of \(\mathcal L,\mathcal R\) and the nine products
+\(\mathcal L_i\mathcal R_j\). This normalizes \(K_a\), preserves the
+specified marginal, and gives \(K_aK_b(U,dW)=\varrho_b(dW)\) by
+expansion. Thus the finite conditional block laws are compatible.
+If the coarse process is centered and pair-orthogonal, adjacent coarse
+anchors are jointly uniform, and for adjacent fine blocks the joint
+moment of \(f(U)\) and \(g(V)\) is
+\[
+ \mathcal J(f,g)=\E f\,\E g+
+    \sum_{j=1}^3 \E(f\mathcal L_j)\E(g\mathcal R_j).
+\]
+Every single-coordinate cross-block pair vanishes. For blocks at distance
+at least two, the two-step reset gives independence conditional on the
+coarse process. Non-anchor coordinates have zero conditional mean at
+a fixed anchor, and pairs of anchors are orthogonal by assumption.
+This proves that the refinement preserves pair orthogonality and gives
+the old process exactly at the \(64\)-spaced anchors.
+
+In the six finest signed dyadic meshes the block-interior expectation
+sums to \(57=31+15+7+3+1\) by the adjacent identity and the finite
+forbidden-word checks. The twelve interface triples have total
+expectation \(F_0+\mathbf p\cdot\mathbf q\). In the certificate,
+\[
+ 10^4(F_0,\mathbf p,\mathbf q)
+   =(21083;\,6793,3207,3007;\,6793,3207,2855).
+\]
+Explicitly,
+\begin{align*}
+ F_0&=\sum_{k=0}^4(-1)^k\E(hU_{64-2^{k+1}}U_{64-2^k}),\\
+ \mathbf p&=(\E(rU_{63}),\E(rU_{60}),\E(rU_{48})),\\
+ \mathbf q&=(\E(H'U_0U_1),\E(H'U_0U_4),-\E(H'U_{16}U_{48})).
+\end{align*}
+The verifier also computes all the interface products directly with
+\(\mathcal J\). With the geometric prefix weights of the signed meshes,
+the refined weighted mean satisfies
+\[
+ S_j=\frac{57+F_0+\mathbf p\cdot\mathbf q}{128}+\frac{S_{j-1}}{64}.
+\]
+Indeed, the mean on mesh \(2^k\) has weight \(2^{-k-1}\) and there
+are \(64/2^k\) starts per block for \(k<6\). The coarser meshes read
+only the old anchors and the sign over six levels is \(+1\). Starting
+with independent fair coarse signs gives \(S_0=0\); the fixed point is
+\((57+F_0+\mathbf p\cdot\mathbf q)/126\), the lower fraction in
+Theorem~\ref{thm:phase}.
+
+To realize these refinements on one path put \(J_b=2^b\). For odd roots
+in \([2^{J_{b-1}},2^{J_b})\), fill the top dyadic interval
+\([2^{J_b-1},2^{J_b})\) by independent macroscopic blocks of length
+\(M_b=64^{2j}\), where \(j=\lfloor\log_{64}J_b\rfloor\).
+Each block is a restriction of the depth-\(j\) refinement with the
+grid aligned modulo \(64^j\). For a root \(t\) put
+\(k(t)=J_b-1-\lfloor\log_2 t\rfloor\), and, using the filled
+top-level word \(V\), set
+\[
+ x(t)=(-1)^{k(t)}V_{2^{k(t)}t},\qquad
+ x(2^vt)=(-1)^v x(t).
+\]
+Different odd roots use different top-level coordinates. For a fixed
+nonproportional affine pair, coincidence of roots requires the ratio of
+the two forms to be a power of \(2\). The ratio is eventually bounded
+away from zero and infinity and each power gives at most one solution.
+The expected affine means consequently vanish.
+
+At cutoff \(2^{J_b}\), old root intervals influence at most
+\(O(J_b2^{J_{b-1}})\) inputs. Dyadic shell endpoints contribute
+\(O(J_b)\) exceptional starts. Crossings of macroscopic boundaries
+in the retained meshes have total normalized loss \(O(j/M_b)\), since
+a given mesh contributes at most two starts per boundary. The tail of
+the mesh weights is at most \(64^{-j}\). Thus the expected prefix mean
+on these cutoffs tends to the fixed point above. At a general cutoff
+\(X\), each independent macroscopic block influences \(O(\log^4(2X))\)
+terms in any fixed affine average. Two logarithmic factors account for
+the root shell and the input valuation, and \(M_b\le J_b^2=O(\log^2(2X))\)
+on the relevant blocks. Boundedly many such blocks enter each summand.
+The normalized variance is \(O(\log^4(2X)/X)\). Chebyshev's inequality
+and Borel--Cantelli along fourth powers, with bounded interpolation to
+intermediate cutoffs, give the desired limits on one path, simultaneously
+for the countable collection of affine conditions. This completes the
+dyadic lower bound.
+
+\subsection{The odd-prime side of Theorem~\ref{thm:phase}}
+\label{sec:odd-prime-construction}
+
+Fix an odd prime \(p=2h+1\). We construct a tower of rows
+\(w^{(j)}=(w^{(j)}_v)_{v\in\mathbb Z}\), indexed by \(j\in\mathbb Z\).
+The row has phase \(e_j=j\bmod 2\), and its consecutive triple product
+equals \(1\) whenever the initial index is congruent to \(e_j\bmod 2\).
+Its single coordinates are fair, its distinct coordinates are pairwise
+independent, and every triple of consecutive coordinates in the other
+phase is uniform on \(\{-1,1\}^3\).
+
+Suppose the parent row has been constructed. For every
+\(N\equiv e_j\bmod 2\) put
+\((A,B,C)=(w^{(j-1)}_N,w^{(j-1)}_{N+1},w^{(j-1)}_{N+2})\).
+This triple is uniform by the phase change. On the interval
+\([pN,p(N+2)]\) put the following sequence into row \(j\):
+\begin{equation}\label{eq:odd-refinement}
+ U_0,\ U_0U_1,\ U_1,\ U_1U_2,\ \ldots,\ U_{p-1}U_p,\ U_p,
+\end{equation}
+where
+\[
+ U_0=-A,\quad U_p=-C,\quad U_h=Z,\quad U_{h+1}=-BZ .
+\]
+Here \(Z\) and the remaining internal \(U_i\)'s are new independent
+fair signs. All new signs from distinct intervals are independent of
+one another and of the parent row. The endpoints agree where intervals
+meet. The three \(p\)-multiples in \eqref{eq:odd-refinement} read
+\(-A,-B,-C\), so
+\begin{equation}\label{eq:odd-tower-covariance}
+ w^{(j)}_{pv}=-w^{(j-1)}_v .
+\end{equation}
+Within an interval the \(U_i\)'s are jointly uniform because
+\((B,Z)\mapsto(Z,-BZ)\) is bijective. All displayed coordinates are
+distinct nonconstant Walsh characters of these \(U_i\)'s. Across
+intervals a nonmultiple of \(p\) has a fresh factor with conditional
+mean zero, and a pair of multiples reduces to the parent. The prescribed
+phase of triples has product \(1\). A triple in the other phase has
+product of three successive \(U_i\)'s, with expectation zero. If these
+straddle a common endpoint, the expression is
+\(U_{p-1}U_pU'_1\), whose first and last factors use independent
+fresh signs. Thus all nontrivial moments of an unprescribed triple
+vanish, including for \(p=3\).
+
+There is a compatible double-infinite tower. A coordinate \(v\) uses
+only fresh signs and the two parent indices
+\(\lfloor v/p\rfloor,\lceil v/p\rceil\). For a given finite collection
+of coordinates and layers, trace its ancestors far enough down so that
+all their indices are in \(\{-1,0,1\}\). Their joint distribution on
+these three indices is prescribed by the phase, and is the same for
+any earlier initialization with the row properties above. One such
+initialization is to take independent fair signs on the prescribed
+parity and fill intermediate places by the products of their
+neighbors. This proves consistency of the finite-dimensional laws
+with the fresh sign arrays included.
+
+Define \(x_n=w^{(\lfloor\log_p n\rfloor)}_n\) for \(n\ge1\).
+Equation~\eqref{eq:odd-tower-covariance} gives \(x_{pn}=-x_n\)
+pointwise. For a pair of positive integral affine inputs, first remove
+their \(p\)-powers by this equality. If their resulting layers differ,
+the higher coordinate is a nonmultiple of \(p\) and has conditional
+mean zero given all lower layers. At the same layer, distinct indices
+are orthogonal. When the forms are nonproportional, coincident reduced
+indices occur at most finitely often. Their ratio tends to a positive
+constant, so only finitely many powers of \(p\) can be involved, and
+each corresponding affine equation has at most one solution.
+
+We give the concentration argument because the row tower has
+dependence across scales. The adjacent pair at \(v,v+1\) uses, apart
+from fresh signs, only the adjacent parent pair at
+\(\lfloor v/p\rfloor,\lfloor v/p\rfloor+1\). This follows from the
+coordinate formula, with a multiple of \(p\) using just its single
+parent. There is a two-step reset. In layer \(j\) choose an interval
+with left anchor \(N\) as above such that
+\[
+ N+1=pM+p-1,\qquad M\equiv e_{j-1}\pmod2.
+\]
+The pairs starting at \(p(N+1)-1\) and \(p(N+1)\) are, respectively,
+\((Z,-B)\) and \((-B,-BZ)\), with \(B\) a fresh sign in layer \(j-1\)
+by its position \(pM+p-1\). Thus these pairs depend only on the newest
+two layers. Their starting indices give one residue class of each
+parity modulo \(2p^2\). For a fixed parity and fixed lower \(p\)-adic
+digits, successive blocks of two further digits are equidistributed
+over their \(p^2\) possibilities. The current quotient parity is
+already fixed by the residue preceding the next digit block. It follows
+that avoiding the reset through \(D\) levels occupies proportion
+at most \(O_p((1-p^{-2})^{\lfloor D/2\rfloor})\) of the complete
+residue period. For an input \(av+b\) with \(a>0\), split \(v\) by
+parity and omit the first \(O_a(1)\) fixed digits. In each resulting
+\(p\)-adic shell, counting complete periods modulo \(2p^D\) and their
+end intervals bounds the exceptional proportion for \(v\le X\) by
+\begin{equation}\label{eq:tower-reset}
+ O_{a,b,p}\left((1-p^{-2})^{(D-O_a(1))/2}
+       +\frac{p^D\log(2X)}{X}\right).
+\end{equation}
+
+Replace the depth-\(D\) inputs by fixed signs. The resulting average
+of any fixed finite product of affine coordinates differs by a
+quantity bounded in absolute value by a constant times
+\eqref{eq:tower-reset}. Each truncated summand depends on fresh
+signs at at most \(D\) layers with location within bounded distance
+of the successive quotients. For two summands to share a sign there
+must be depths \(s,t<D\) and two of their input forms \(A,A'\) such
+that \(|A(v)/p^s-A'(v')/p^t|=O_p(1)\). For fixed \(v,s,t\)
+there are \(O(p^t)\) possibilities for \(v'\). Consequently the
+variance of the truncated average is \(O(D^2p^D/X)\).
+With \(D\) an even integer asymptotic to \(\log_p(X)/3\), the error
+and variance have power decay. Chebyshev's inequality and the
+Borel--Cantelli lemma along \(X=\lfloor l^A\rfloor\) for a sufficiently
+large fixed \(A\), followed by bounded interpolation, give convergence
+to the expectations. The countable intersection over the affine
+conditions has full probability.
+
+In addition, on every sample path there are only \(O_p(\log(2X))\)
+starts below \(X\) at which a pair of adjoining triples can both be
+negative, since any such start lies within a bounded distance of a
+layer boundary. The adjacent-triple identity with the endpoint
+correlation therefore yields the ordinary limit \(1/2\) on a path
+with affine orthogonality. The general upper bound from that identity
+gives equality for every odd \(p\), completing its part of
+Theorem~\ref{thm:phase}.
+
+\section{Integer certificates for the three-point bound}
+\label{sec:three-certificate}
+
+Write \(g(n)=x_nx_{n+1}x_{n+2}\). Put \(M=\limsup_X|C_3(X)|\) and
+choose a subsequence on which the absolute value tends to \(M\). A
+fixed global sign change, after passing to a further subsequence,
+allows us to take \(x_n=\pm\lambda(n)\) with
+\((12N)^{-1}\sum_{n\le 12N}g(n)\to M\). Replacing each cutoff by
+a nearby multiple of \(12\) changes the average by \(o(1)\).
+The sign change preserves \(x_{dn}=\lambda(d)x_n\). The same
+argument applies to a path satisfying the affine zero-moment and
+extraction conditions of the prefix model.
+
+\subsection{Physical shells and valid rows}
+
+Let \(0=e_0<e_1<\cdots<e_A=12u\) be a partition with integer
+endpoints and let \(h_i=e_i-e_{i-1}\). Shell \(i\) consists of
+the starting points in \((e_{i-1}N/u,e_iN/u]\). For a modulus \(q\),
+let \(Z_{i,r,J}\) denote the limiting conditional mean in this
+shell, at residue \(r\bmod q\), of
+\(\chi_J(n)=\prod_{j\in J}x_{n+j}\). The finite list of means
+used below exists after an additional subsequence extraction.
+For distinct offsets \(j,k\), the mean of \(x_{n+j}x_{n+k}\)
+in each shell and residue class is zero. Indeed, subtraction of
+two ordinary affine prefix sums gives the shell sum. The
+coefficients of the two resulting affine forms have nonzero
+determinant. One-point cancellation follows in the same way
+from the classical progression input.
+
+Suppose \(d\mid q\) and \(a,b,da,db\) are partition endpoints.
+Let \(\mathcal I\) and \(\mathcal K\) be the shells in the
+intervals \((a,b]\) and \((da,db]\), respectively, in endpoint
+coordinates. Changing variables \(n=dm\) in the high-shell
+sum gives
+\begin{equation}
+\label{eq:certificate-rescale}
+\begin{split}
+\sum_{i\in\mathcal K} h_i Z_{i,dr,dJ}
+  = \lambda(d)^{|J|}
+    \sum_{i\in\mathcal I}h_i
+       \sum_{\substack{v\bmod q\\v\equiv r\;(\bmod q/d)}} Z_{i,v,J}.
+\end{split}
+\end{equation}
+Here \(0\le r<q/d\), and both sides carry the density factor \(N/(uq)\) before
+normalization. Fixed translations of the endpoints cost \(O(1)\).
+A row at modulus \(q\) can be embedded in any common period
+\(Q\) divisible by \(q\) by repeating its coefficient in each lift
+of the original residue.
+
+Write \(G_i=q^{-1}\sum_r Z_{i,r,\{0,1,2\}}\). Then
+\(\sum_i h_i G_i=e_A M\). For each interior endpoint \(e\)
+and \(\sigma\in\{-1,1\}\), the extremal subsequence gives the
+valid inequality
+\begin{equation}
+\label{eq:certificate-prefix}
+\sum_i h_i\bigl(\sigma e_A\mathbf 1_{e_i\le e}-e\bigr)G_i\le0 .
+\end{equation}
+In fact the signed mean up to \(eN/u\) has upper limit at most
+\(M\), including along the chosen subsequence.
+
+Start the local cost with \(-D\chi_{\{0,1,2\}}\), where
+\(D=200000000\). Add integer multiples of the zero-moment
+and signed extraction rows and nonnegative integer multiples of
+\eqref{eq:certificate-prefix}. In a residue-specific equality at
+modulus \(q\), its local coefficient includes a factor of \(q\)
+because the aggregate averages all \(q\) residues. The resulting
+integer local costs \(V_{i,r}\) obey
+\begin{equation}
+\label{eq:certificate-total}
+\sum_i \frac{h_i}{Q}\sum_{r\bmod Q}
+      \mathbb E_{i,r} V_{i,r}
+  \le -D e_A M .
+\end{equation}
+Here \(Q\) is the common period, and \(\mathbb E_{i,r}\) is the
+limiting conditional mean for that period.
+
+\subsection{Bellman lower bounds}
+
+For a word length \(L\), use \(L-1\) consecutive signs as the
+state. A length-\(L\) word defines an edge from its initial to its
+terminal \(L-1\) signs and has the cost of its starting phase.
+Fix one shell and let \(T\) be the minimum-cost transfer through
+one complete phase period, acting on terminal costs. With
+\(F_v=T^v0\), choose integers \(0\le a<b\) and put
+\(\delta=\min_\omega(F_b(\omega)-F_a(\omega))\).
+Since \(F_b=T^{b-a}F_a\), every path across \(b-a\) periods costs
+at least its initial \(F_a\) value minus its terminal \(F_a\)
+value plus \(\delta\). Summing over successive such paths
+cancels the intermediate potentials. All states and costs form
+finite sets. The terminal error and the incomplete end blocks
+therefore contribute \(O(1)\) in a shell as \(N\to\infty\).
+Thus \(\delta/(b-a)\) is a valid lower cost per period.
+Reading the phases and edge words in reverse provides a second
+lower cost for the same physical path.
+
+For the main certificate take \(u=2520\), \(A=98\), \(Q=60\),
+and \(L=18\). The data contain one-point rows, the two-point
+lags \(1,\ldots,17\), and extraction pairs
+\((d,\ell)=(2,9),(3,6),(4,5),(6,3),(5,4)\).
+For each such pair use all subsets of \(\{0,\ldots,\ell-1\}\)
+containing zero and having cardinality at least three.
+The partition endpoints and integer row multipliers are
+part of the certificate. The verification reconstructs the
+signed rows from \eqref{eq:certificate-rescale}, checks the
+nonnegativity in \eqref{eq:certificate-prefix}, and computes
+the phase transfers by minimizing over each appended sign.
+Each selected \(a,b\) has \(b\le20\).
+Taking the larger of the forward and reverse values on shell
+\(i\) gives a rational lower cost \(f_i\) per period. The
+integer recurrences and a rational summation give
+\begin{align*}
+\sum_i h_i f_i&=-\frac{514843664875816}{3},\\
+-\frac{\sum_i h_i f_i}{D e_A Q}
+  &=\frac{64355458109477}{136080000000000}.
+\end{align*}
+Equation \eqref{eq:certificate-total} yields
+Theorem~\ref{thm:three}. For the prefix model the proof uses
+extraction by \(2,3,5\) and the same affine zero moments.
+The certificate upper bound for that model is below the
+dyadic witness value of Theorem~\ref{thm:phase} by
+\(26237780989/19440000000000\).
+
+\subsection{Fixed-cost prime comparisons}
+
+The following comparison uses the same \(33\) shells,
+phase period \(420\), two-period pricing, and initial integer
+cost, with the indicated additional extraction rows. The
+displayed masks are on the low side of
+\eqref{eq:certificate-rescale}.
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}l@{}}
+\toprule
+Additional rows & Certified upper bound\\
+\midrule
+None & \(16752599573819/35280000000000\)\\
+\(d=5\), masks \(\{0,1,4\},\{0,3,4\},\{0,2,4\}\)
+  & \(2094073418249/4410000000000\)\\
+Also \(d=7\), masks \(\{0,1,3\},\{0,2,3\}\)
+  & \(8376293450201/17640000000000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reductions are \(12227827/35280000000000\) and
+\(4951/392000000000\), respectively.
+An independent \(66\)-shell comparison holds the modulus-\(60\)
+cost fixed and opens the extraction mask \(\{0,1,2\}\) at \(d=7\).
+In common period \(420\) and with two periods of forward pricing,
+the two bounds are
+\begin{align*}
+\text{original rows}\quad &\frac{625991406701}{1323000000000},\\
+\text{with the prime-\(7\) rows}\quad
+ &\frac{195621855491}{413437500000}.
+\end{align*}
+The exact reduction is \(7345649/6615000000000\).
+
+Long masks can share retained coordinates. Specifically,
+for a low-side mask \(J\) with largest offset \(j_*\), impose
+the extraction row on \(r\equiv -j_*\pmod {q/d}\).
+Then the most distant high-side sign, at phase \(dr+dj_*\),
+has residue zero modulo \(q\). At a cut retain the ordinary
+\(L-1\) signs and every future sign from an earlier sparse mask
+that still crosses the cut. Adjoining the next cut's retained
+coordinates gives the bag used to price the edge. The recurrence
+minimizes over the newly introduced signs and carries the
+shared signs forward, so it prices the same physical cost.
+On the \(98\)-shell partition, twelve additional masks with
+dilations \(2,3,5,7\) have maximal physical offset \(35\),
+period \(420\), and maximal bag width \(20\). With two periods
+of pricing the frozen cost yields
+\(15016282533941/31752000000000\), and enabling the masks
+yields \(50054249082367/105840000000000\).
+These comparisons exhibit strict reductions of the specified
+certificates. The strict comparison of two prefix-model
+suprema above also uses the constructive dyadic lower bound.
+Section~\ref{sec:certificates} gives the certificate entry points.
+
+\section{Local logical obstructions and residue-cycle pricing}
+\label{sec:grid-certificate}
+
+Put \(G_m(t)=\prod_{h=0}^{m-1}\lambda(t+h)\) and, for
+\(s\in\{-1,1\}\), let
+\[
+B_{m,s}(X)=\#\{1\le t\le X:G_m(t)=G_m(t+1)=s\}.
+\]
+The endpoint identity \(G_m(t)G_m(t+1)=\lambda(t)\lambda(t+m)\)
+and ordinary two-point cancellation give
+\begin{equation}
+\label{eq:certificate-bad-density}
+4B_{m,s}(X)/X=1+2sC_m(X)+o(1).
+\end{equation}
+
+\subsection{Signed local grids}
+
+Fix \(m\in\{5,7\}\), a positive modulus \(M_0\), a center offset
+\(c\), and radius \(R\). Work with arbitrary signs at the offsets
+in \([c-R,c+R]\) from the physical center \(M_0k\).
+For \(d\mid M_0\), a grid \((d,j)\) lies inside this window if
+all the offsets \(dj,d(j+1),\ldots,d(j+m)\) do. The grid is
+hit when both length-\(m\) products starting at \(dj\) and
+\(d(j+1)\), each multiplied by \(\lambda(d)\), are negative.
+The local data list grids and a guaranteed number of their
+hits for every sign assignment.
+
+For soundness of the finite check, encode negative signs by
+bits and denote the signed product bit at \(dj\) by \(y_{d,j}\).
+It is determined by the parity of the \(m\) sign bits and
+\(\Omega(d)\bmod 2\). The relations
+\[
+y_{d,j}\oplus y_{d,j+1}=x_{dj}\oplus x_{d(j+m)}
+\]
+are the endpoint identities in Boolean form, with \(x_i\)
+now denoting the sign bits. They propagate each directly
+specified product bit along its row. Parity relations can
+be written as clauses by excluding their false truth-table
+rows or by introducing intermediate XOR variables. All such
+auxiliary variables can be assigned consistently for every
+underlying sign word. Where used, the cross-row identity
+\[
+y_{2d,j}=1\oplus\bigoplus_{h=0}^{m-1} y_{d,2j+h}
+\]
+follows because squaring \(1+z+\cdots+z^{m-1}\) in
+\(\mathbb F_2[z]\) retains only even exponents, and the
+doubled step changes the Liouville sign.
+
+The symmetry used to normalize bits is multiplication by a
+sign sequence \(\tau\) of period \(m\) with
+\(\tau_0=1\) and \(\prod_{r=0}^{m-1}\tau_r=1\).
+As \(m\) is prime, the positions in each product either
+run through all residues modulo \(m\) or are all zero
+modulo \(m\) in center-relative offsets. The symmetry
+preserves the signed products. One can therefore fix a
+representative sign in each residue \(1,\ldots,m-2\) and
+use the last residue to enforce the product constraint.
+This also holds when \(c\ne0\).
+
+To prove a one-hit assertion, add a clause forbidding each
+listed hit. To prove a two-hit assertion, let a marker be
+forced whenever the corresponding grid is hit, and encode
+that at most one marker is true by a running prefix OR.
+An assignment with at most one of the retained hits extends
+to these marker and prefix variables. In each case a guided
+reverse unit propagation proof derives the empty clause.
+For a proposed derived clause, the checker falsifies its
+literals and follows the supplied earlier-clause references.
+Every nonfinal reference forces one new literal, and the
+final reference is false. It therefore verifies that every
+derived clause is implied by its predecessors. The terminal
+empty clause establishes the required number of hits. The
+checker reconstructs the initial clauses and their grid tags
+directly from the window parameters, including the
+multiplicity and the subset of initial clauses actually used.
+Reflection of a window sends \((d,j)\) to \((d,-j-m)\)
+and preserves its assertion.
+
+\subsection{From local demand to physical load}
+
+On inserting \(x_i=\lambda(M_0k+i)\) as signs, the signed
+products on \((d,j)\) are \(G_m(t),G_m(t+1)\), where
+\[
+t=(M_0/d)k+j .
+\]
+Indeed complete multiplicativity and odd \(m\) cancel the
+two factors of \(\lambda(d)\). The global sign change gives
+the same local demand for positive hits. All sufficiently
+small centers with a nonpositive argument can be omitted
+at a cost \(O(1)\).
+
+Each pricing group \(h\) has common modulus \(M_h\) and
+guaranteed total multiplicity \(v_h\) across its local
+assertions. Assign an integer weight \(w_{h,i,r}\ge0\)
+to every center \(M_hk\) in the \(i\)-th of \(K\) equal
+subintervals of \((0,X]\) and with \(k\equiv r\bmod q\).
+Weights specified by a function of \(r\) are expanded over
+all \(q\) residues. Counting centers gives the demand \(DX+o(X)\)
+with
+\begin{equation}
+\label{eq:certificate-demand}
+D=\sum_h\frac{v_h}{KqM_h}
+          \sum_{i=0}^{K-1}\sum_{r=0}^{q-1}w_{h,i,r}.
+\end{equation}
+For a fixed \(t\) and grid \((d,j)\), the corresponding
+center exists exactly when \(t\equiv j\pmod{M_h/d}\), and
+its index is \(k=(t-j)/(M_h/d)\). Its weight is consequently
+determined by \(t\bmod Q\) and \(t/X\), away from finitely
+many bounded neighborhoods of interval endpoints, where
+\(Q=q\operatorname{lcm}_h M_h\). Partition \([0,1]\) at
+the points \(i/(Kd)\) for all grid steps. In a resulting
+interval \(I\) and residue \(r\), write \(L_I(r)\) for the
+total load, counting a grid separately for each assertion
+whose demand includes it. Every center weight charged on a
+hit is included in this load. If \(b_r\) denotes the limiting
+conditional density of a bad start of sign \(s\) in \(I,r\),
+summing the local demands gives
+\begin{equation}
+\label{eq:certificate-load}
+D\le \sum_I\frac{|I|}{Q}\sum_{r\bmod Q} L_I(r)b_r .
+\end{equation}
+One takes the finite list of conditional limits along a
+subsequence attaining \(\beta_s=\liminf_X B_{m,s}(X)/X\).
+
+\subsection{Optimal pricing on the even residue cycle}
+
+Let \(u_r\) be the conditional mean of \(G_m(t)\) in \(I,r\).
+Translating by one position changes only \(O(1)\) of the
+interval's endpoints, so the next mean is \(u_{r+1}\).
+The endpoint two-point moment vanishes on each residue class.
+The joint probability for the two signs \(a,b\) is thus
+\((1+au_r+bu_{r+1})/4\). Nonnegativity gives
+\[
+|u_r|+|u_{r+1}|\le1,\qquad 4b_r=1+s(u_r+u_{r+1}).
+\]
+Choose a positive threshold \(H_I\) for interval \(I\) and set
+\[
+W_I(H_I)=
+  \max_{\substack{J\subseteq \mathbb Z/Q\mathbb Z\\
+                  J\text{ independent}}}
+    \sum_{r\in J}\bigl|L_I(r)+L_I(r-1)-H_I\bigr|.
+\]
+Independence means no neighboring cycle residues. The
+maximum applies to the variable part of
+\(4\sum_r(L_I(r)-H_I/2)b_r\).
+Indeed let \(z_r=|u_r|\) and take a uniform \(U\in[0,1]\).
+Choose each even index if \(U<z_r\) and each odd index if
+\(U>1-z_r\). Because \(Q\) is even and neighboring
+\(z\)'s sum to at most one, the selected set is independent
+and includes each index with probability \(z_r\). An optimal
+independent set and the signs of its coefficients attain the
+linear upper bound on the projected feasible set.
+
+Choose \(H_I\) nondecreasing from left to right. Write the
+ordered endpoints as \(t_0=0<t_1<\cdots<t_J=1\) and the
+corresponding thresholds as \(H_1,\ldots,H_J\).
+For each \(t_i>0\), the lower limit of \(B_{m,s}(t_iX)/X\)
+is at least \(t_i\beta_s\). Along the chosen subsequence,
+summation by parts gives
+\begin{align*}
+\limsup_X\frac1X\sum_{i=1}^J
+     &H_i\bigl(B_{m,s}(t_iX)-B_{m,s}(t_{i-1}X)\bigr)\\
+ &\le \beta_s\left(H_J-\sum_{i=1}^{J-1}
+                  (H_{i+1}-H_i)t_i\right)\\
+ &=\beta_s \sum_I |I|H_I .
+\end{align*}
+Writing \(A_0=\sum_I|I|H_I\), the cycle bound in
+\eqref{eq:certificate-load} becomes
+\[
+4D \le (2\beta_s-\tfrac12) A_0+
+      \sum_I \frac{|I|}{Q}
+             \left(\sum_r L_I(r)+W_I(H_I)\right).
+\]
+Using \eqref{eq:certificate-bad-density} for both signs, we obtain
+\begin{equation}
+\label{eq:certificate-final-price}
+\begin{split}
+\limsup_X |C_m(X)| &\le\frac{P-4D}{A_0},\\
+P &=\sum_I\frac{|I|}{Q}\left(\sum_r L_I(r)+W_I(H_I)\right).
+\end{split}
+\end{equation}
+The computation of \(W_I\) separates the cases in which
+residue zero is included or excluded. The remaining path
+uses the integer recurrence \(v_i=\max\{v_{i-1},v_{i-2}+a_i\}\)
+for its nonnegative weights \(a_i\).
+
+\subsection{Finite evaluation}
+
+The data use a common physical modulus \(2520\).
+At order five, there are \(K=60\) center intervals,
+\(q=1\), and \(Q=2520\). There are \(25\) certified windows
+used together with their reflections, including two
+two-hit windows of radii \(145,163\) at offsets \(0,420\).
+Their retained grid counts are \(779,815\), and their
+proofs contain \(324101,295830\) derived clauses.
+The \(752\) load intervals use three different thresholds.
+At order seven, \(K=36\), \(q=30\), and \(Q=75600\).
+Five one-hit windows and their reflections supply four
+pricing groups. The radius-\(190\) window at offset zero
+has \(888\) priced grids and \(206784\) derived clauses.
+The \(432\) load intervals use four different thresholds.
+
+The finite sums in \eqref{eq:certificate-final-price} are
+as follows. The displayed entries follow from enumerating
+the center residue and every compatible grid, and applying
+the cycle recurrence to every load interval.
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+\(m\) & \(D\) & \(A_0\) & \(P\)\\
+\midrule
+5 & \(987219899/37800\) & \(6299645000/63\)
+  & \(1190676350701427/23814000\)\\
+7 & \(242385509/11340\) & \(591094932115/3024\)
+  & \(23939657519114903/244944000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution gives the two exact bounds in
+Theorem~\ref{thm:odd-numeric}. Keeping the load and using a
+constant threshold gives the strictly larger bounds
+\begin{align*}
+&\frac{475302259354547}{952560000000000}
+       &&\text{at order five},\\
+&\frac{14826382909484719}{29678320723161600}
+       &&\text{at order seven}.
+\end{align*}
+The finite verifiers reconstruct every
+used local assertion, check the residue and interval
+arithmetic and the integer overflow budgets, and construct
+the final fractions. See Section~\ref{sec:certificates}.
+
+\section{Exactness of the phase projection}
+\label{sec:sharp-model}
+
+We prove Theorem~\ref{thm:projection}. Let \(m\ge3\), let \(Q\) be
+even, and write \(G(n)=\prod_{i=0}^{m-1}x_{n+i}\). The assumed
+two-point orthogonality gives
+\(\mathbb E_r[G(n)G(n+1)]=0\) in any limiting residue-class law
+at phase \(r\bmod Q\), because the product reduces to \(x_nx_{n+m}\).
+If \(u_r=\mathbb E_r G(n)\), nonnegativity of
+\(\mathbb E_r[(1+aG(n))(1+bG(n+1))]\) for \(a,b\in\{-1,1\}\)
+gives \(|u_r|+|u_{r+1}|\le1\).
+
+For the converse, first prescribe \(u_r\) to be a fixed sign on an
+independent set \(J\) of the cycle and zero off \(J\). In a finite
+block beginning at \(v\), prescribe \(Y_n=u_{n\bmod Q}\) on its
+selected phases and take the other \(Y_n\)'s independent and fair.
+Take independently \(m-1\) fair initial coordinates at
+\(v,\ldots,v+m-2\), and then set
+\[
+ x_{n+m-1}=Y_n\prod_{i=0}^{m-2}x_{n+i}
+\]
+to the end of the block. Every internal \(m\)-fold product is \(Y_n\).
+Conditional on the \(Y_n\)'s, the law is invariant under multiplying
+the coordinates by a uniform \(m\)-periodic sign word of product
+one. A single coordinate, or the product of two coordinates in
+different classes modulo \(m\), transforms by a nontrivial character
+of this group. If the distance is \(km\) with \(k\ge1\), use
+\[
+ x_nx_{n+km}=\prod_{i=0}^{k-1}Y_{n+im}Y_{n+im+1}.
+\]
+The pairs of \(Y\)-positions here are disjoint, and each includes
+a fair sign by independence of \(J\) in the cycle. Thus every
+distinct pair is orthogonal and every single coordinate is fair.
+
+For a general feasible \(u\), draw a uniform \(V\) in \([0,1]\) for
+the block. Select each even phase \(r\) if \(V<|u_r|\) and each odd
+phase if \(V>1-|u_r|\). Adjacent phases cannot both be selected.
+Their selection probabilities are \(|u_r|\), so assigning
+\(\operatorname{sgn}(u_r)\) at selected phases constructs the
+desired expectations and preserves all one- and two-point
+identities just established.
+
+Concatenate independent blocks of lengths
+\(Q\lceil\log_2(j+1)\rceil\), \(j\ge1\). Their boundary windows
+have density zero, and their maximum length up to \(X\) is
+\(O_Q(\log(2X))\). For a sum of a fixed one-point, two-point, or
+phase-tested \(m\)-point quantity, each summand meets only boundedly
+many blocks and any given block meets at most \(O(\log(2X))\)
+summands. This last assertion uses injectivity of each positive
+affine form. Thus the variance of the sum is \(O(X\log(2X))\).
+Distinct affine inputs coincide at most finitely often in a
+nonproportional pair. Chebyshev's inequality and Borel--Cantelli
+along the squares, followed by bounded interpolation, give the
+asserted limits almost surely. The countable intersection for
+all affine tests and all phases has full measure. Differences of
+two prefix sums give the same phase means in every fixed
+positive-length proportional subinterval.
+
+In particular, the support function of the feasible set in
+direction \(w\in\mathbb R^Q\) is
+\[
+ \max_{J\ \mathrm{independent}}\sum_{r\in J}|w_r|.
+\]
+Indeed, a feasible \(u\) is a convex combination of the signed
+independent-set vectors by the threshold construction, and a
+maximizing independent set can be assigned the signs of \(w\).
+This gives the precise scope of the single-interval pricing formula.
+The exactness statement uses affine orthogonality and the
+single-interval phase data as its hypotheses.
+
+\section{Single-prime constructions for arithmetic progressions}
+\label{sec:ap-model-proof}
+
+Write \(m=2r+1\ge3\), let \(q\ge1\) be the spacing, and let
+\(G_q(n)=\prod_{i=0}^{m-1}x_{n+iq}\). The adjacent-product identity
+\(G_q(n)G_q(n+q)=x_nx_{n+mq}\) yields an upper bound \(1/2\)
+for the absolute limiting mean in any admissible path.
+We first prove attainment when \(p>m\) and \(p\nmid q\).
+
+\subsection{The coprime spacing}
+
+For each residue chain \(b\bmod q\), use vertices with signs \(Z_{b,k}\).
+Represent the symbol at \(n=q(2k+i)+b\), \(i\in\{0,1\}\), by the edge
+\begin{equation}\label{eq:ap-edges}
+ x_n=Z_{b,k}Z_{b,k+r+i}.
+\end{equation}
+The product of the \(m\) consecutive chain edges starting at an even
+position is \(1\). In fact the first \(2r\) edges contribute
+\(\prod_{j=0}^{r-1}Z_{b,k+r+j}Z_{b,k+r+j+1}
+=Z_{b,k+r}Z_{b,k+2r}\), which is the last edge as well.
+
+For \(0\le b<q\), write \(pb=q(2a+h)+b'\), where \(h\in\{0,1\}\)
+and \(0\le b'<q\), and put \(v=(p-1)/2\). The two child edges
+corresponding to the parent positions \(i=0,1\) in \eqref{eq:ap-edges}
+have respective left endpoints and lengths
+\[
+ (pk+a,r+h),\qquad (pk+a+v+h,r+1-h).
+\]
+The distance from one left endpoint to the next alternates between
+\(v+h\) and \(v+1-h\). Both exceed the respective edge lengths.
+Since \(b\mapsto b'\) is a permutation, the prescribed children
+form a matching in each child chain. Give each matched group
+one fresh fair sign, and each singleton its own fresh fair sign.
+The left vertex of a matched group takes this sign. Its right
+vertex takes the same sign times the negative parent edge product.
+On discarding finitely many low-index requests, parent vertices
+have lower indices in the order \(2qk+b\), so these rules define all
+signs recursively. They give \(x_{pn}=-x_n\) for the remaining
+requests. Altering the finitely many affected \(p\)-free rays
+restores all requests and changes \(O_{p,q,m}(\log(2X))\)
+coordinates in any prefix of length \(X\).
+
+Here are details of orthogonality and realization for this matching.
+Each calibration of a right vertex uses two parent vertices whose
+indices are the child index divided by \(p\), up to \(O_{m,q}(1)\).
+A vertex belongs to at most four source edges. Thus the number of
+vertices of index at most \(X\) admitting an ancestry path of length
+\(D\) is \(O_{m,q}(4^D(X/p^D+1))\). For any fixed affine input,
+the upper density of the exceptional inputs from such vertices is
+\(O((4/p)^D)\), using the bounded number of edge positions incident
+to a vertex.
+
+For a fixed pair of affine inputs, first strip their \(p\)-powers.
+Valuations above a fixed cutoff have small upper density. For the
+remaining finitely many valuation choices, coincident \(p\)-free
+indices occur only finitely often by nonproportionality. Discard also
+the negligible case of bounded reduced indices. In a \(p\)-free edge
+the two top vertex-group signs are distinct, because an edge inside
+a matched group is exactly a prescribed child edge. For two
+\(p\)-free edges, distinct top supports leave an uncancelled top
+sign. More explicitly, at bounded distance both supports lie above
+all parent labels for large indices, whereas at unbounded distance
+the larger edge has a top sign outside the other support and outside
+both parent label sets. If their top supports are equal, the edges
+are in one chain at bounded distance and are distinct. Expanding
+their product cancels the two top signs and leaves the parent edge
+of each matched group in which the endpoints differ. There is one
+or there are two such edges. In the latter case they are distinct
+and their source positions have bounded distance. As long as
+ancestry depth and stripped valuations are bounded, distinct source
+positions at bounded distance cannot become equal upon division
+by different powers of \(p\) at arbitrarily large indices.
+If the divisions differ, the sources separate and the top-support
+test ends the descent. With equal divisions they stay distinct.
+This cancellation and descent exhaust the bounded ancestry, leaving
+a fresh sign with mean zero. Hence the required affine products
+have mean zero outside the arbitrarily small density exceptions.
+The same argument with a single edge gives centering.
+
+For fixed cutoffs on depth and valuations, each product uses
+boundedly many fresh signs, each influencing boundedly many
+inputs to a fixed affine sum, because the direct influence has
+outdegree at most four and the retained root maps are injective
+on their residue classes. Its variance is \(O_D(X)\) when both
+cutoffs are \(D\). Chebyshev and Borel--Cantelli at the
+squares, bounded interpolation and removal of the exceptional
+sets give all required ordinary limits on one path. The even chain
+starts retain their prescribed products outside a density-zero
+set. Hence the density of adjoining negative \(q\)-triples is
+zero and the adjacent-product identity gives the limit \(1/2\).
+
+\subsection{Spacing divisible by the extraction prime}
+
+Suppose \(p>m\) and \(e=v_p(q)\ge1\). At all \(p\)-free indices use
+the edge rule \eqref{eq:ap-edges} with independent vertex signs
+on the unit residue chains modulo \(q\). Extend by
+\(x_{p^a n}=(-1)^a x_n\) for \(p\nmid n\). Distinct root indices give
+distinct nontrivial characters and hence orthogonality. Truncate
+the valuations in every fixed affine test. Each seed then meets
+boundedly many summands, so the variance and interpolation argument
+above applies. In the unit part, the even starts have \(G_q(n)=1\)
+and the odd starts have expectation zero by the endpoint identity
+and orthogonality. If \(0<v_p(n)=j<e\), division by \(p^j\) places
+the \(m\) indices in distinct chains modulo \(q\), since the order of
+\(q/p^j\) modulo \(q\) is \(p^j>m\). If \(p^e\mid n\), divide by
+\(p^e\). All but at most one position now lie in distinct nonzero
+residue classes modulo \(p\). Further division of the one possible
+exception can meet at most one of these classes. At least one
+independent unit chain therefore occurs only once. These two regimes
+have zero limiting mean. The resulting ordinary limit is
+\((p-1)/(2p)\).
+
+There is also a necessary condition for equality at the upper
+endpoint. If \(G_q\) has prefix averages approaching \(s/2\) with
+\(s\in\{-1,1\}\) along \(X_j\), the density of adjoining
+\((-s,-s)\) products tends to zero on that subsequence.
+Take only their starting indices divisible by \(p^a\), for
+\(a\le v_p(q)\). The extracted adjoining products have spacing
+\(q/p^a\) and signs \(-(-1)^a s\). Their nonnegative prefix counts
+are \(o(X_j)\) at every cutoff \(\theta X_j\) with
+\(0<\theta\le p^{-a}\). Another use of the endpoint identity shows
+that the corresponding averages tend to \((-1)^a s/2\).
+Thus a divisible-spacing extremizer would need simultaneous,
+alternating saturation at the extracted spacings.
+
+\subsection{Two-axis refinements in the divisible case}
+
+The elementary divisible-spacing model can be improved uniformly.
+For \(q=pu\) and \(p\nmid u\), split each \(u\)-chain into the
+blocks of \(p-1\) units between consecutive multiples of \(p\).
+Number the blocks by \(k\) and their units from \(i=0\) to \(p-2\).
+For every spatial vertex \(v\), take a temporal process \(Y_{v,k}\)
+given by the edge formula \eqref{eq:ap-edges} on its time chain
+with fully independent vertex signs. Use independent time sources
+for different space vertices and different \(u\)-chains. Put
+\[
+ x_{k,i}=\sigma_kY_{\ell,k}Y_{\ell+r+(i\bmod2),k},
+ \qquad \ell=\lfloor i/2\rfloor,
+\]
+where \(\sigma_k\) is positive exactly for \(k\equiv0\bmod(m+1)\).
+All nonunits are assigned by signed decimation. Two distinct unit
+coordinates are orthogonal. In the same time block the space-edge
+labels are distinct, so their product has an uncancelled centered
+vertex. In different time blocks the product uses at any shared
+vertex two distinct centered, orthogonal time coordinates.
+After bounding the \(p\)-valuations, the previous variance argument
+applies since a given time seed occurs at a bounded number of nearby
+indices in its fixed chain.
+
+At spacing \(q\) each unit chain advances by one time block.
+An even-start temporal window of length \(m\) contains exactly one
+positive \(\sigma_k\), hence its \(\sigma\)-product is positive
+since \(m\) is odd. The two temporal edge products at the relevant
+space vertices are positive as well. Odd starts are centered by
+the endpoint identity. For spacing \(u\), even-position starts
+fully inside the unit blocks cancel all space labels in their
+\(m\)-term product, leaving \(\sigma_k\). There are
+\((p-m)/2\) such starts per block and odd internal starts are
+centered. For a verification of the cancellation, from space index
+\(2\ell\) the product involving \(2h\) or \(2h+1\) successive
+edges leaves vertex pairs
+\((\ell+r,\ell+r+h)\) or \((\ell+r,\ell+h)\), respectively.
+From \(2\ell+1\) the pairs are
+\((\ell,\ell+h)\) or \((\ell,\ell+h+r+1)\).
+Thus every nonempty segment of length below \(m\) retains two
+distinct vertices. When an \(m\)-term window crosses a multiple
+of \(p\), it has one or two such unit segments, each in its own
+time block. A vertex shared across two segments then contributes
+a product of two distinct time edges, which is a nonconstant
+character. A nonempty top time support at index \(k/2+O_m(1)\)
+survives. It cannot be canceled by the factor read at a divided
+argument from the multiple of \(p\), whose seed indices are at
+most \(k/(2p)+O_{p,u,m}(1)\).
+
+The time mean of \(\sigma\) is \(-(m-1)/(m+1)\). Therefore the
+spacing-\(u\) mean is \(-(p-m)(m-1)/(2p(m+1))\).
+The multiples of \(p\) read its negative in the \(q\)-spacing
+average, giving the lower bound
+\[
+ \frac{p-1}{2p}+\frac{(p-m)(m-1)}{2(m+1)p^2}.
+\]
+For \(q\) divisible by \(p^2\), put \(h=q/p\) and use the same
+two-axis formula in each unit residue chain modulo \(h\),
+with \(p\) units \(i=0,\ldots,p-1\) in each time block. The
+spacing-\(h\) mean has \((p-m+2)/2\) internal even starts now.
+Starts crossing a seam of two time blocks are centered by the
+same short-segment calculation. The spacing-\(h/p\) mean is zero.
+To see this, divide out the common \(p\)-power as in the elementary
+divisible-spacing model. Below \(v_p(h/p)\) the roots lie in distinct
+chains modulo \(h\), and from \(v_p(h/p)\) onward the reduced spacing
+is prime to \(p\), so there is a singleton independent unit chain
+among the \(m\ge3\) factors. Thus the multiple part of the
+spacing-\(h\) mean vanishes, and signed division once more gives
+the spacing-\(q\) bound
+\[
+ \frac{p-1}{2p}+
+ \frac{(p-1)(p-m+2)(m-1)}{2(m+1)p^3}.
+\]
+
+\subsection{The stride-five construction for triples}
+
+Take two independent families of fair signs \(Z^F_j\), \(F=A,B\), and
+put \(F_{2j}=Z^F_jZ^F_{j+1}\) and \(F_{2j+1}=Z^F_jZ^F_{j+2}\).
+For \(k\ge4\) define the units by
+\begin{align*}
+ (x_{5k+1},x_{5k+2},x_{5k+3},x_{5k+4})
+     &=(A_k,A_kU_k,B_k,B_kV_k),\\
+ U_{2j}&=x_{2j},&
+ U_{2j+1}&=x_{2j}x_{2j+2},\\
+ V_{2j}&=x_{2j+1},&
+ V_{2j+1}&=x_{2j+1}x_{2j+3}.
+\end{align*}
+Use independent fair signs at smaller units and impose \(x_{5n}=-x_n\).
+All recursive inputs have smaller indices.
+
+After stripping \(5\)-powers in a nonproportional affine pair, the
+remaining roots coincide only on a set of density zero. This follows
+by bounding the valuations and testing the finitely many resulting
+affine equations. At a unit in block \(k\) the top sign pair starts
+at seed index \(\lfloor k/2\rfloor\), while both corrections only
+use seed indices at most \(k/10+O(1)\) in the two \(Z\)-families.
+Distinct top pairs leave an uncancelled sign in the higher block.
+Equal top pairs in distinct coordinates give exactly \(U_k\) or
+\(V_k\). Their single-coordinate versions are fair. In the
+double-coordinate versions the two indices differ by \(2\).
+If both are units, they are in distinct top pairs. If one is divisible
+by \(5\), stripping its power separates the two roots by an
+unbounded distance as \(k\to\infty\). In either case the product
+is centered away from bounded indices.
+
+For concentration, each \(x_n\) affects at most four direct
+descendants and each descendant index \(n'\) obeys
+\(n'-3\ge5(n-3)\) for \(n>3\). Each seed \(Z^F_j\) first affects
+only a bounded number of indices \(10j+O(1)\). Since \(4^{10}<5^9\),
+its influence up to \(X\) is \(O((X/(1+j))^{9/10})\).
+The finitely many initial signs obey the same bound with \(j=0\).
+Bounded differences, summed over independent seeds, show that
+the variance of any fixed affine product sum is \(O(X^{9/5})\).
+After normalization use the cutoffs \(l^6\) in Chebyshev's and
+Borel--Cantelli's inequalities, and then interpolate. This proves
+simultaneous realization of all affine tests and the residual
+averages used below.
+
+For \(d=1,5\), put \(P_d(n)=x_nx_{n+d}x_{n+2d}\) and let \(C_d^x(X)\)
+denote its ordinary average. Three starts in each block of stride
+one, \(5k-1,5k+1,5k+2\), have a nontrivial top character. The other
+two satisfy
+\[
+ P_1(5k-2)+P_1(5k)
+   =-x_k(V_{k-1}+U_k)=-1-P_1(k-1).
+\]
+Thus \(C_1^x(X)=-1/5-C_1^x(X/5)/5+o(1)\). Taking upper limits of
+\(|C_1^x(X)+1/6|\) gives \(C_1^x(X)\to-1/6\).
+In each unit residue class modulo five the even block starts have
+product \(1\) at stride five, since \(A,B,U,V\) each have their even
+triple equal to \(1\). Odd block starts retain a nontrivial top
+character. The four unit classes contribute \(2/5\); the multiples
+of five satisfy \(P_5(5k)=-P_1(k)\) and contribute \(1/30\).
+Consequently \(C_5^x(X)\to13/30\), proving the remaining assertion of
+Theorem~\ref{thm:ap-model}. The finite identities are also checked
+in the exact construction verifier in Section~\ref{sec:certificates}.
+
+\section{Two-prime and infinite-prime countermodels}
+\label{sec:two-prime-proof}
+
+We prove Theorem~\ref{thm:two-model}. For \(n\ge1\), let
+\[
+ s(n)=2^{v_2(n)}3^{v_3(n)},\qquad
+ u(n)=n/s(n),\qquad e(n)=(-1)^{v_2(n)+v_3(n)}.
+\]
+Attach fair signs \(Y_v\) to the \(6\)-free indices and set \(z_n=e(n)Y_{u(n)}\).
+The finite data specify signs at the free roots and the sequence is
+then extended by \(x_n=e(n)x_{u(n)}\). In particular both decimation
+equations are pointwise. We describe the finite laws and the
+reduction of their verification to finitely many ordinary affine
+shapes. The data specify every probability and every residue case
+used below.
+
+\subsection{The finite law at the upper ranges}
+
+Use \(H=27\), \(M=864\), \(T_j=2^{2^{j+5}}\), and the cutoff
+\(HT_j\). In the following local description write \(T=T_j\).
+At a root in \(T<m<HT\), outside a bounded endpoint region, use a
+rule based on its band and residue. A query with free root below
+the current range reads \(z\), and signed decimation resolves
+nonfree queries. Outside all ranges use \(z\) itself at free roots.
+
+For the inner ranges define an auxiliary field \(R\). At \(m\)
+coprime to \(6\), put \(d=1\) for \(m\equiv1\bmod6\) and \(d=-1\)
+otherwise. The five choices in the inner table are
+\[
+\begin{array}{c|l}
+0 & z_m\\
+1 & R(m+d)R(m+2d)\\
+2 & R(m-d)R(m+d)\\
+3 & R(m-d)R(m-3d)R(m-4d)\\
+4 & R(m-d)z_{m-2d}.
+\end{array}
+\]
+The table index uses \(\lfloor m/T\rfloor\) and residue modulo
+\(6\prod_{p=2,3}\max\{p^a:p^a\le\lfloor m/T\rfloor\}\), with
+the initial modulus taken as \(6\). For recursive \(R\)-queries
+the free root decreases by a bounded-scale factor, so the
+depth is bounded in terms of \(H\). In the indicated inner half bands
+the table also permits the nonlinear root value
+\[
+ R(m+d)\operatorname{Maj}\bigl(R(m+2d),R(m-d),-R((2m+d)/3)\bigr),
+\]
+where \(\operatorname{Maj}(a,b,c)=(a+b+c-abc)/2\).
+At six additional residue types
+\(\lfloor6m/T\rfloor\in\{52,53\}\), \(m\equiv11\bmod288\),
+the actual root value instead uses
+\begin{align*}
+\operatorname{Maj}\bigl(&R(m+d)R(m+2d),\,R(m-d)R(m-2d),\\
+                       &-R((3m-1)/2)R((3m+1)/2)\bigr).
+\end{align*}
+Auxiliary inputs for the outer conditional law continue to use
+the unmodified inner field.
+
+In the outer range the two free roots \(c-1,c+1\) with \(6\mid c\)
+are sampled jointly using an independent private random variable
+at each \(c\). Their conditional table depends on the five queried
+signs at \(c-3,c-2,c,c+2,c+3\), whose free roots lie below the
+outer range. Band and \(c\bmod M\) select the table. If these
+five signs read \((A,B,E,F,G)\) and the two outputs read \((L,R')\),
+five of the six consecutive triple starts belonging to a cell have
+sum
+\[
+ B(A+E)L+F(E+G)R'+ELR'.
+\]
+The sixth is the product of the signs queried at \(c+2,c+3,c+4\).
+
+The verification uses Walsh characters of the raw labels. A
+monomial is represented by its finite support, multiplication by
+symmetric difference and signed integer multiplication. The state
+indicator for the five conditioning signs is the Walsh inversion
+of the products of their subsets, divided by \(32\). Thus
+nonuniform state weights, normalization of every conditional row,
+and the joint moment \(\mathbb E[LR']\) are all computed exactly.
+For distinct outer cells one may use their conditional first moments
+because their private variables are conditionally independent.
+
+For the affine pair checks, first restrict the smooth factors in
+the finitely many input and leaf positions. The exceptional upper
+density tends to zero when these cutoffs are removed, since
+\(p^a\mid (An+B)\) has upper density at most
+\(\gcd(p^a,A)/p^a\). Division by a fixed smooth factor on a
+fixed residue class leaves an affine form. Equality of raw roots
+of two such forms outside a finite exceptional set therefore
+requires exact identity of the forms. Within a term, this identifies
+only duplicate Walsh labels. Across two terms, a surviving character
+match has one common positive smooth ratio \(v/w\), since this is
+forced by the leading coefficients of all matching forms.
+On a common grid, write the two physical support lists
+\(2c+I,2c'+J\). Matching means
+\[
+ 2wc'+wJ=2vc+vI .
+\]
+For supports of size at least two, the normalized shape determines
+the candidate ratio and then \(c'\) is affinely determined by \(c\).
+The band intervals must overlap in positive length and the residue
+congruences must be compatible. The factor in the matched coefficient
+is \(e(vw)^{|I|}\). All matching summands on the same affine relation
+are added before testing for zero. On the grid of sixfold
+coordinates the identical argument covers the extra six root types.
+Constant and singleton directions are checked separately. This finite
+test also deals with one affine input that reads a raw sign and the
+other a constructed root. Coinciding free root indices of
+nonproportional forms and overlaps reduced to band endpoints have
+density zero after truncation. Ratios of successive ranges tend to
+infinity, so at a bounded smooth cutoff two comparably scaled
+indices in constructed ranges belong to the same range except
+finitely often.
+
+Under these tests the ordinary expectation contributions on the
+specified cutoffs are \(90677/279936\) before the six extra root
+types, and the extra contribution is \(1/93312\). The calculation
+reads the constant Walsh coefficient of each triple and counts
+the band and residue frequencies. The exact finite checks,
+including the signed affine match sums, are given by the construction
+data and the verifier described in Section~\ref{sec:certificates}.
+
+\subsection{The low-range correction and prefix realization}
+
+Use 588 block types \((b,r_0,N)\) with \(3\le N\le11\). A type
+selects starts \(t\equiv r_0\bmod864\) in
+\((bT/36,(b+1)T/36)\), discarding the starts below \(T^{3/4}\).
+Replace the law of the corresponding raw signs \(z_{t+i}\) by
+the uniform law on the binary affine subspace specified in the
+data. All its one- and two-coordinate projections are uniform.
+For instance, one type at odd \(t\) uses \(N=6\) and the relations
+\[
+ z_tz_{t+1}z_{t+2}=z_{t+2}z_{t+3}z_{t+4}=1,\qquad
+ z_{t+1}z_{t+3}z_{t+5}=-1 .
+\]
+Each nonzero combination of these three support masks has at
+least three coordinates. The last relation contributes a positive
+ordinary triple after signed division by two.
+
+For general types the finite footprint test ensures that all the
+free labels assigned to distinct blocks are distinct. In fact, for
+\(s_i=s(t+i)\) it tests the residue
+\((r_0+i)/s_i\bmod 864/s_i\) and the open interval
+\((b/(36s_i),(b+1)/(36s_i))\) for \(u(t+i)/T\). The smooth part
+\(s_i\) is determined by the prescribed residue, because the table
+excludes uncertainties at the modulus boundary. The actual endpoint
+displacements affect only boundedly many starts per range.
+Different blocks and remaining raw labels are independent. A second
+finite test ensures that any one higher-range output, and the
+sources jointly used by any one higher-range triple, meet at most
+one label of any single new block. It tests equations
+\[
+ Ln+a=(v/w)(t+i),\qquad Ln+b'=(v/w)(t+i+d)
+\]
+on the common grid \(L=2\) or \(6\), with the relevant residue
+constraints. Subtraction fixes \(v/w=(b'-a)/d\); interval overlap
+and compatibility of the two progressions are then finite tests.
+Two higher-range outputs thus meet at most two labels in every
+new block, so their expectation is preserved by pairwise
+independence. An output paired with a raw lower-range coordinate
+is preserved for the same reason. The higher-range triple values
+are preserved by the joint support test. At truncated exceptions
+the same bounds on smooth tails and endpoint densities apply.
+
+In the lower ranges a nonzero triple moment uses three labels
+from the same block. Otherwise one block supplies an independent
+singleton, or a repeated label has reduced the triple to a centered
+product. For three distinct labels of a block to occur in a
+consecutive triple, the preceding affine comparison forces a
+single common smooth ratio. The original three labels therefore
+form a progression of step \(d=2^a3^b\), and \(d\) divides its
+initial index. For a given type, the total contribution summed
+over its starts is consequently obtained from the finite score
+\[
+ \sum_{\substack{d=2^a3^b,\ 0\le i<i+2d<N\\ d\mid r_0+i}}
+       (-1)^{a+b}\,\mathbb E(z_{t+i}z_{t+i+d}z_{t+i+2d}).
+\]
+The sum of the 588 integer scores is \(676\). Each type has
+frequency \(1/(36\cdot864)\) measured per \(T\), and the final
+normalization is \(HT\). It follows that the ordinary expected
+limit on the designated cutoffs is
+\[
+ \frac{90677}{279936}+\frac1{93312}
+       +\frac{676}{27\cdot36\cdot864}
+     =\frac{68179}{209952}.
+\]
+
+For completeness, after any fixed truncation of smooth factors each
+summand uses boundedly many private variables and label-block
+variables. A given variable can enter only boundedly many summands:
+on each of finitely many patterns its label is given by one fixed
+positive-slope affine rule, which is injective, and a low-range block
+has bounded size. The cutoff of previously used ranges contributes
+\(o(T)\) at \(HT\) after truncation because \(T_{j-1}/T_j\to0\).
+The lower cutoff \(T^{3/4}\) keeps the ranges of assigned free labels
+disjoint across \(j\), even after the finitely bounded smooth
+divisions of the listed types. Thus the truncated sums have variance
+\(O(X)\) for arbitrary cutoffs \(X\).
+Chebyshev's inequality, Borel--Cantelli along the squares and
+bounded interpolation imply that the averages agree with their
+expected limits. Removing the smooth cutoffs in order and taking
+the countable intersection over the affine tests proves existence
+of an admissible single path, on which the indicated triple mean
+is achieved along \(HT_j\).
+
+\subsection{Summable prime sets}
+
+For any finite prime set \(S\supset\{2,3\}\), there is a simpler
+construction with ordinary triple limit along \(2T_j\) equal to
+\(\frac12\prod_{p\in S}(1-1/p)\). Now \(u(n)\) is the \(S\)-free
+root, \(e(n)=(-1)^{\Omega(n/u(n))}\), and \(z_n=e(n)Y_{u(n)}\)
+with independent fair \(Y\). In each interval \((T_j,2T_j]\)
+replace the value at every \(S\)-free root \(m\) by
+\(z_{m+d}z_{m+2d}\), with \(d\) chosen by \(m\bmod6\) as before.
+At other free roots use the original sign, and extend by signed
+decimation. The two parents have roots below the current
+interval away from bounded endpoint regions.
+
+With the smooth factors bounded, active root supports have size
+two and inactive ones size one, so a collision between them is
+irrelevant to the pair expectation. If both are active, their
+physical support widths are one. A persistent affine match
+requires ratio one, by the ordered support comparison above.
+With the same orientation the pivots would coincide, which
+requires proportional affine forms once fixed smooth factors have
+been removed. Opposite orientations could match only for pivots
+at distance three, impossible for two odd pivots. Thus all
+affine pair averages vanish, using the same variance argument.
+For \(n\le2T_j\), a triple with either zero or two active pivots
+has an odd number of labels counted with multiplicity, so it
+cannot have empty Walsh support. For exactly one pivot the
+other two positions must be its two parent positions to yield
+a nonzero expectation outside the truncated exceptions.
+Indeed, physical positions of both pairs are at bounded distance
+from \(n\), and equality of each matched root forces equal fixed
+smooth divisors for large \(n\), hence equality of the positions.
+Each pivot accounts for exactly one such positive triple.
+The density of \(S\)-free pivots in the outer interval is the
+Euler product by elementary residue counting. After division by
+the prefix length \(2T_j\) this proves the stated value.
+
+To add an infinite set \(T\) of primes disjoint from \(S\) with
+\(\sum_{p\in T}p^{-1}<\infty\), start with any admissible path \(y\)
+for \(S\), define \(h(n)=\prod_{p\in T}p^{v_p(n)}\), and put
+\[
+ x_n=(-1)^{\Omega(h(n))}y_{n/h(n)}.
+\]
+Then the extraction equations hold on \(S\cup T\).
+For a fixed affine form \(an+b\) and \(P>a\), the proportion
+of inputs \(n\le X\) hit by a prime \(p\in T\), \(p>P\),
+has upper limit at most \(\sum_{p\in T,\ p>P}p^{-1}\).
+The union bound counts at most \(X/p+1\) per prime, and the
+cardinality of \(T\cap[1,aX+|b|]\) is \(o(X)\), since the
+reciprocal sum converges. With only finitely many primes left,
+truncate their valuations and partition into fixed residue
+classes. For each class the extracted indices are affine after
+division by fixed constants and retain nonproportionality.
+Letting the valuation and prime cutoffs grow proves all affine
+orthogonality conditions. On a consecutive triple the modification
+can change the product by at most two and can occur only when
+some prime from \(T\) divides one of its three positions.
+Consequently a subsequential triple mean \(L\) of \(y\) gives a
+lower bound \(L-6\sum_{p\in T}p^{-1}\) for the new model.
+
+Apply the finite construction with
+\(S=\{2,3\}\cup(T\cap[1,P])\), and add \(T\cap(P,\infty)\) by
+the preceding transfer. Letting \(P\to\infty\) in the resulting
+lower bounds gives
+\[
+ \frac16\prod_{p\in T}(1-1/p)>0 .
+\]
+Here positivity follows from convergence of the reciprocal sum
+and \(-\log(1-1/p)\ll1/p\). This completes
+Theorem~\ref{thm:two-model}.
+
+\subsection{An obstruction to simultaneous recursive centering}
+
+One possible rule at a free root \(6k+e\), \(e\in\{-1,1\}\), is
+\(x_{6k+e}=-x_kx_{3k+e}\). It forces one adjoining triple through
+\(6k\) to be positive. If the rule is enabled at \(2k\) and \(4k\)
+for the same \(e\), successive use of \(x_{2n}=-x_n\) gives
+\[
+ x_{12k+e}=x_kx_{6k+e},\qquad
+ x_{24k+e}=-x_kx_{12k+e}=-x_{6k+e}.
+\]
+Thus the pair of determinant \(-18e\) has product \(-1\) on the
+simultaneous enabling set. In the recursive template with independent
+fair labels at disabled roots, the pair expectation is zero off
+that set. If the higher root is disabled its fresh label centers
+the product. If only the higher root is enabled, substitution
+exhibits the fresh label at \(12k+e\). An admissible realization
+therefore requires a density-zero simultaneous enabling set,
+by bounded convergence of the ordinary average. On each
+chain \(k=2^tu\) with odd \(u\), pair depths \((1,2),(3,4),\ldots\).
+Apart from the density-zero double enablings, at most one depth
+per pair is allowed. Counting the lower depth in every pair,
+the density is at most the combined density of the odd \(k\)
+and odd \(v_2(k)\), namely \(1/2+1/3=5/6\) per direction.
+The total density of directly enforced ordinary triple starts
+in this template is at most \(2(5/6)/6=5/18\).
+
+\section{Open problems}
+
+\begin{enumerate}
+\item Decide feasibility of the original width-\(128\) dyadic system.
+  The deep-face separator settles the infinite-prefix equality question
+  and gives a finite upper bound on the first infeasible width. The
+  width-\(128\) primal law leaves 24 pair moments unresolved.
+\item Determine whether \(\alpha_{3,\mathrm{pref}}^\perp(\{2,3\})\)
+  reaches \(1/3\). A construction attaining that threshold would need
+  to accommodate the cross-scale collisions exhibited by the direct
+  recursive center rule.
+\item Determine the exact single-prime value for \(p\mid q\). In
+  particular, the known lower value \(13/30\) at \(m=3,\ p=q=5\)
+  leaves room below the upper bound \(1/2\).
+\item Obtain a uniform gap below \(1/2\) for fixed non-progression odd
+  shift sets. The endpoint reduction gives \(1-1/\ell\) as its
+  starting threshold. The first non-progression example here has
+  \(\ell=4\).
+\end{enumerate}
+
+\appendix
+\section{Certificate data and verification}\label{sec:certificates}
+
+The computational supplement contains the rational laws, integer
+potentials, and local proof streams used in the article. Each finite
+claim can be replayed from its recorded data with Python. The
+three-point and cycle-pricing programs use NumPy integer arrays with
+explicit accumulator bounds and the standard rational type for the
+last divisions. The local clause proof replay, affine collision
+checks, and signed rational laws use standard-library arithmetic.
+The reproduction guide specifies the archive and script for each
+claim. In particular, exact replay performs no numerical optimization.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{.24\textwidth}p{.65\textwidth}@{}}
+\toprule
+Theorems & Finite checks \\
+\midrule
+\ref{thm:effective}, \ref{thm:arbitrary}
+ & Endpoint parity, polynomial arithmetic, and exact rational choice of the
+   terminal-window constant.\\
+\ref{thm:three}
+ & Exact shell potentials, signed extraction and prefix rows, and minima of
+   periodic Bellman differences.\\
+\ref{thm:odd-numeric}
+ & Regenerated local clauses, integer proof hints, physical loads,
+   and independent-set prices on even cycles.\\
+\ref{thm:projection}, \ref{thm:ap-model}
+ & Finite Walsh support, residue carry, alignment, and signed calibrations.\\
+\ref{thm:phase}
+ & Deep-face exhaustion with the coefficients in
+   Appendix~\ref{sec:coefficients}, positive rational free laws,
+   and conditional block moments.\\
+\ref{thm:two-model}
+ & Signed affine seed spaces, disjoint footprints, overlap and collision
+   checks, and exact contributions.\\
+\bottomrule
+\end{tabular}
+\caption{Independent computational checks accompanying the proofs.}
+\end{table}
+
+The companion Lean source uses the Lean \(4.36.0\) \texttt{Init}
+library. It checks the stated finite Boolean and polynomial identities,
+rational comparisons, linear drift and telescoping, and the finite
+potential method. The kernel reports empty dependencies for \(31\)
+declarations. The other \(12\) use native rational arithmetic and
+inherit exactly \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} from \texttt{Init}. The file introduces no axioms.
+The reproduction guide records the complete declaration-level report.
+The Python certificate streams and the analytic and probability
+arguments in the article have their own proof and verification routes.
+
+\section{Coefficients of the dyadic separation}\label{sec:coefficients}
+
+The following tables specify \(F(x)=\sum c_{ij}x_ix_j\) in
+Lemma~\ref{lem:dyad-price}, with zero-based \(i,j\).
+Unlisted coefficients are zero. Entries are in lexicographic order.
+
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrr@{\quad}rrr@{\quad}rrr@{\quad}rrr@{}}
+\toprule
+$i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ \\
+\midrule
+$3$ & $0$ & $-16158$ & $4$ & $1$ & $-6754$ & $5$ & $2$ & $-39303$ & $6$ & $0$ & $-70779$ \\
+$6$ & $3$ & $-13367$ & $7$ & $1$ & $-7067$ & $7$ & $4$ & $-88663$ & $8$ & $2$ & $-40101$ \\
+$8$ & $5$ & $-13335$ & $9$ & $0$ & $32169$ & $9$ & $3$ & $-3707$ & $9$ & $6$ & $-80300$ \\
+$10$ & $1$ & $9425$ & $10$ & $4$ & $-117493$ & $10$ & $7$ & $-37240$ & $11$ & $2$ & $47263$ \\
+$11$ & $5$ & $-52733$ & $11$ & $8$ & $-97207$ & $12$ & $0$ & $-88413$ & $12$ & $3$ & $-1402$ \\
+$12$ & $6$ & $-141688$ & $12$ & $9$ & $-72251$ & $13$ & $1$ & $1433$ & $13$ & $4$ & $-123597$ \\
+$13$ & $7$ & $-13447$ & $13$ & $10$ & $-60023$ & $14$ & $2$ & $-66015$ & $14$ & $5$ & $54829$ \\
+$14$ & $8$ & $-197504$ & $14$ & $11$ & $-49440$ & $15$ & $0$ & $-37494$ & $15$ & $3$ & $2259$ \\
+$15$ & $6$ & $107088$ & $15$ & $9$ & $-41949$ & $15$ & $12$ & $-220204$ & $16$ & $1$ & $199$ \\
+$16$ & $4$ & $-64123$ & $16$ & $7$ & $8649$ & $16$ & $10$ & $-172615$ & $16$ & $13$ & $-143555$ \\
+$17$ & $2$ & $-44913$ & $17$ & $5$ & $31658$ & $17$ & $8$ & $33452$ & $17$ & $11$ & $-67659$ \\
+$17$ & $14$ & $-201452$ & $18$ & $0$ & $29391$ & $18$ & $3$ & $-1595$ & $18$ & $6$ & $-15166$ \\
+$18$ & $9$ & $56404$ & $18$ & $12$ & $-184143$ & $18$ & $15$ & $-125143$ & $19$ & $1$ & $1764$ \\
+$19$ & $4$ & $-67814$ & $19$ & $7$ & $28426$ & $19$ & $10$ & $198009$ & $19$ & $13$ & $-69865$ \\
+$19$ & $16$ & $-234974$ & $20$ & $2$ & $63395$ & $20$ & $5$ & $-16705$ & $20$ & $8$ & $-28454$ \\
+$20$ & $11$ & $-29031$ & $20$ & $14$ & $-178052$ & $20$ & $17$ & $-216086$ & $21$ & $0$ & $-6810$ \\
+$21$ & $3$ & $2400$ & $21$ & $6$ & $40273$ & $21$ & $9$ & $1153$ & $21$ & $12$ & $-70647$ \\
+$21$ & $15$ & $-86951$ & $21$ & $18$ & $-93660$ & $22$ & $1$ & $-1170$ & $22$ & $4$ & $161470$ \\
+$22$ & $7$ & $-1857$ & $22$ & $10$ & $-312509$ & $22$ & $13$ & $159499$ & $22$ & $16$ & $-340443$ \\
+$22$ & $19$ & $-57948$ & $23$ & $2$ & $3653$ & $23$ & $5$ & $5609$ & $23$ & $8$ & $-112505$ \\
+$23$ & $11$ & $-4983$ & $23$ & $14$ & $93738$ & $23$ & $17$ & $-55774$ & $23$ & $20$ & $-217943$ \\
+$24$ & $0$ & $-79896$ & $24$ & $3$ & $1298$ & $24$ & $6$ & $28607$ & $24$ & $9$ & $-55347$ \\
+$24$ & $12$ & $-156553$ & $24$ & $15$ & $93053$ & $24$ & $18$ & $-242471$ & $24$ & $21$ & $-183284$ \\
+$25$ & $1$ & $-2045$ & $25$ & $4$ & $-41894$ & $25$ & $7$ & $-15566$ & $25$ & $10$ & $-44572$ \\
+$25$ & $13$ & $41414$ & $25$ & $16$ & $51881$ & $25$ & $19$ & $-52191$ & $25$ & $22$ & $-163871$ \\
+$26$ & $2$ & $8999$ & $26$ & $5$ & $-3254$ & $26$ & $8$ & $-40878$ & $26$ & $11$ & $30350$ \\
+$26$ & $14$ & $-55930$ & $26$ & $17$ & $123136$ & $26$ & $20$ & $-220414$ & $26$ & $23$ & $-150377$ \\
+$27$ & $0$ & $-45080$ & $27$ & $3$ & $-882$ & $27$ & $6$ & $-2820$ & $27$ & $9$ & $1676$ \\
+$27$ & $12$ & $-13575$ & $27$ & $15$ & $52323$ & $27$ & $18$ & $172830$ & $27$ & $21$ & $-116755$ \\
+$27$ & $24$ & $-206627$ & $28$ & $1$ & $-1445$ & $28$ & $4$ & $-138639$ & $28$ & $7$ & $-15533$ \\
+$28$ & $10$ & $210905$ & $28$ & $13$ & $-91076$ & $28$ & $16$ & $-205717$ & $28$ & $19$ & $-86626$ \\
+$28$ & $22$ & $-232950$ & $28$ & $25$ & $-221402$ & $29$ & $2$ & $1656$ & $29$ & $5$ & $242$ \\
+\bottomrule
+\end{tabular}
+\caption{Integer separating coefficients, entries 
+1--128.}
+\end{table}
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrr@{\quad}rrr@{\quad}rrr@{\quad}rrr@{}}
+\toprule
+$i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ \\
+\midrule
+$29$ & $8$ & $-58579$ & $29$ & $11$ & $-4972$ & $29$ & $14$ & $18875$ & $29$ & $17$ & $2979$ \\
+$29$ & $20$ & $-108492$ & $29$ & $23$ & $-62338$ & $29$ & $26$ & $-57267$ & $30$ & $0$ & $-20029$ \\
+$30$ & $3$ & $-42$ & $30$ & $6$ & $10270$ & $30$ & $9$ & $2186$ & $30$ & $12$ & $160794$ \\
+$30$ & $15$ & $-64996$ & $30$ & $18$ & $-283091$ & $30$ & $21$ & $189750$ & $30$ & $24$ & $-233362$ \\
+$30$ & $27$ & $-148686$ & $31$ & $1$ & $758$ & $31$ & $4$ & $-14144$ & $31$ & $7$ & $-3837$ \\
+$31$ & $10$ & $-14026$ & $31$ & $13$ & $10291$ & $31$ & $16$ & $-32031$ & $31$ & $19$ & $-318$ \\
+$31$ & $22$ & $141552$ & $31$ & $25$ & $-60921$ & $31$ & $28$ & $-234721$ & $32$ & $2$ & $-17878$ \\
+$32$ & $5$ & $-9721$ & $32$ & $8$ & $-11489$ & $32$ & $11$ & $-158$ & $32$ & $14$ & $72787$ \\
+$32$ & $17$ & $-13691$ & $32$ & $20$ & $-213807$ & $32$ & $23$ & $49937$ & $32$ & $26$ & $-373016$ \\
+$32$ & $29$ & $-277794$ & $33$ & $0$ & $13796$ & $33$ & $3$ & $1130$ & $33$ & $6$ & $-2931$ \\
+$33$ & $9$ & $-5187$ & $33$ & $12$ & $-53942$ & $33$ & $15$ & $-27581$ & $33$ & $18$ & $-78344$ \\
+$33$ & $21$ & $49518$ & $33$ & $24$ & $102388$ & $33$ & $27$ & $-120837$ & $33$ & $30$ & $-117019$ \\
+$34$ & $1$ & $1099$ & $34$ & $4$ & $-36450$ & $34$ & $7$ & $-1096$ & $34$ & $10$ & $82582$ \\
+$34$ & $13$ & $-21122$ & $34$ & $16$ & $67146$ & $34$ & $19$ & $16925$ & $34$ & $22$ & $-48668$ \\
+$34$ & $25$ & $116998$ & $34$ & $28$ & $-157913$ & $34$ & $31$ & $-229299$ & $35$ & $2$ & $-5765$ \\
+$35$ & $5$ & $2967$ & $35$ & $8$ & $-16553$ & $35$ & $11$ & $-5403$ & $35$ & $14$ & $-27028$ \\
+$35$ & $17$ & $6203$ & $35$ & $20$ & $-109378$ & $35$ & $23$ & $34791$ & $35$ & $26$ & $194585$ \\
+$35$ & $29$ & $-84407$ & $35$ & $32$ & $-174056$ & $36$ & $0$ & $79515$ & $36$ & $3$ & $1496$ \\
+$36$ & $6$ & $1075$ & $36$ & $9$ & $-23259$ & $36$ & $12$ & $-89053$ & $36$ & $15$ & $-44542$ \\
+$36$ & $18$ & $154428$ & $36$ & $21$ & $-26162$ & $36$ & $24$ & $-70680$ & $36$ & $27$ & $-90580$ \\
+$36$ & $30$ & $-223884$ & $36$ & $33$ & $-266445$ & $37$ & $1$ & $-928$ & $37$ & $4$ & $-4639$ \\
+$37$ & $7$ & $1708$ & $37$ & $10$ & $16189$ & $37$ & $13$ & $-12376$ & $37$ & $16$ & $-1399$ \\
+$37$ & $19$ & $2520$ & $37$ & $22$ & $45378$ & $37$ & $25$ & $927$ & $37$ & $28$ & $-36007$ \\
+$37$ & $31$ & $-87188$ & $37$ & $34$ & $-45843$ & $38$ & $2$ & $2993$ & $38$ & $5$ & $-2328$ \\
+$38$ & $8$ & $-11717$ & $38$ & $11$ & $13517$ & $38$ & $14$ & $88289$ & $38$ & $17$ & $-2819$ \\
+$38$ & $20$ & $249262$ & $38$ & $23$ & $-51003$ & $38$ & $26$ & $-381418$ & $38$ & $29$ & $212090$ \\
+$38$ & $32$ & $-157624$ & $38$ & $35$ & $-90890$ & $39$ & $0$ & $-1686$ & $39$ & $3$ & $-913$ \\
+$39$ & $6$ & $294$ & $39$ & $9$ & $-3217$ & $39$ & $12$ & $-18282$ & $39$ & $15$ & $-3173$ \\
+$39$ & $18$ & $1397$ & $39$ & $21$ & $14120$ & $39$ & $24$ & $-83398$ & $39$ & $27$ & $1144$ \\
+$39$ & $30$ & $63594$ & $39$ & $33$ & $-60314$ & $39$ & $36$ & $-81613$ & $40$ & $1$ & $3162$ \\
+$40$ & $4$ & $122251$ & $40$ & $7$ & $9331$ & $40$ & $10$ & $-17032$ & $40$ & $13$ & $-10071$ \\
+$40$ & $16$ & $9489$ & $40$ & $19$ & $-37081$ & $40$ & $22$ & $-6044$ & $40$ & $25$ & $-106214$ \\
+\bottomrule
+\end{tabular}
+\caption{Integer separating coefficients, entries 
+129--256.}
+\end{table}
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrr@{\quad}rrr@{\quad}rrr@{\quad}rrr@{}}
+\toprule
+$i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ & $i$ & $j$ & $c_{ij}$ \\
+\midrule
+$40$ & $28$ & $-41342$ & $40$ & $31$ & $47318$ & $40$ & $34$ & $-228763$ & $40$ & $37$ & $-138907$ \\
+$41$ & $2$ & $-4579$ & $41$ & $5$ & $-293$ & $41$ & $8$ & $32435$ & $41$ & $11$ & $-1487$ \\
+$41$ & $14$ & $2326$ & $41$ & $17$ & $-12477$ & $41$ & $20$ & $-32232$ & $41$ & $23$ & $-24732$ \\
+$41$ & $26$ & $-11586$ & $41$ & $29$ & $41194$ & $41$ & $32$ & $2277$ & $41$ & $35$ & $-16474$ \\
+$41$ & $38$ & $-30885$ & $42$ & $0$ & $25389$ & $42$ & $3$ & $2274$ & $42$ & $6$ & $9018$ \\
+$42$ & $9$ & $-2893$ & $42$ & $12$ & $4938$ & $42$ & $15$ & $-16739$ & $42$ & $18$ & $12903$ \\
+$42$ & $21$ & $-2783$ & $42$ & $24$ & $45660$ & $42$ & $27$ & $56627$ & $42$ & $30$ & $-11316$ \\
+$42$ & $33$ & $117909$ & $42$ & $36$ & $-127778$ & $42$ & $39$ & $-89530$ & $43$ & $1$ & $-252$ \\
+$43$ & $4$ & $-8454$ & $43$ & $7$ & $2552$ & $43$ & $10$ & $8061$ & $43$ & $13$ & $-1292$ \\
+$43$ & $16$ & $-2199$ & $43$ & $19$ & $-984$ & $43$ & $22$ & $-8874$ & $43$ & $25$ & $6580$ \\
+$43$ & $28$ & $-14186$ & $43$ & $31$ & $39489$ & $43$ & $34$ & $70575$ & $43$ & $37$ & $-60235$ \\
+$43$ & $40$ & $-26758$ & $44$ & $2$ & $5801$ & $44$ & $5$ & $-3275$ & $44$ & $8$ & $180735$ \\
+$44$ & $11$ & $-6996$ & $44$ & $14$ & $-40183$ & $44$ & $17$ & $-15533$ & $44$ & $20$ & $-193591$ \\
+$44$ & $23$ & $-37786$ & $44$ & $26$ & $195246$ & $44$ & $29$ & $-77407$ & $44$ & $32$ & $630$ \\
+$44$ & $35$ & $-146350$ & $44$ & $38$ & $-128748$ & $44$ & $41$ & $-105315$ & $45$ & $0$ & $-534$ \\
+$45$ & $3$ & $703$ & $45$ & $6$ & $6277$ & $45$ & $9$ & $-3129$ & $45$ & $12$ & $6297$ \\
+$45$ & $15$ & $1042$ & $45$ & $18$ & $-4560$ & $45$ & $21$ & $1804$ & $45$ & $24$ & $2726$ \\
+$45$ & $27$ & $6648$ & $45$ & $30$ & $-3735$ & $45$ & $33$ & $1328$ & $45$ & $36$ & $-3008$ \\
+$45$ & $39$ & $-4165$ & $45$ & $42$ & $-21006$ & $46$ & $1$ & $-361$ & $46$ & $4$ & $211$ \\
+$46$ & $7$ & $-2839$ & $46$ & $10$ & $7523$ & $46$ & $13$ & $-3253$ & $46$ & $16$ & $-53831$ \\
+$46$ & $19$ & $-7897$ & $46$ & $22$ & $8896$ & $46$ & $25$ & $1776$ & $46$ & $28$ & $76761$ \\
+$46$ & $31$ & $-48386$ & $46$ & $34$ & $-101421$ & $46$ & $37$ & $70564$ & $46$ & $40$ & $-33231$ \\
+$46$ & $43$ & $-47843$ & $47$ & $2$ & $60$ & $47$ & $5$ & $-996$ & $47$ & $8$ & $6909$ \\
+$47$ & $11$ & $-1343$ & $47$ & $14$ & $2141$ & $47$ & $17$ & $321$ & $47$ & $20$ & $-4382$ \\
+$47$ & $23$ & $-3950$ & $47$ & $26$ & $-3435$ & $47$ & $29$ & $438$ & $47$ & $32$ & $1841$ \\
+$47$ & $35$ & $1309$ & $47$ & $38$ & $14173$ & $47$ & $41$ & $-11491$ & $47$ & $44$ & $-11117$ \\
+$48$ & $0$ & $23735$ & $48$ & $3$ & $-156$ & $48$ & $6$ & $33622$ & $48$ & $9$ & $-12262$ \\
+$48$ & $12$ & $69724$ & $48$ & $15$ & $-2845$ & $48$ & $18$ & $-70487$ & $48$ & $21$ & $-8102$ \\
+$48$ & $24$ & $12017$ & $48$ & $27$ & $-52304$ & $48$ & $30$ & $-16697$ & $48$ & $33$ & $-36348$ \\
+$48$ & $36$ & $-141388$ & $48$ & $39$ & $39937$ & $48$ & $42$ & $-125736$ & $48$ & $45$ & $-23160$ \\
+\bottomrule
+\end{tabular}
+\caption{Integer separating coefficients, entries 
+257--376.}
+\end{table}
+\clearpage
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{Lin27}
+K.~Lin, \emph{Quantitative Bad-Scale Bounds and One-Sided Drift Equivalence
+for Odd-Order Chowla Correlations}, Paper~27, Zenodo.
+\href{https://doi.org/10.5281/zenodo.24868579}{doi:10.5281/zenodo.24868579},
+\href{https://zenodo.org/records/24868579}{Zenodo record 24868579}.
+Deposited \TeX{} SHA-256
+\texttt{0c2fa9b9ca96c4ed4c577916b026276e}\allowbreak
+\texttt{6f33a772c30ce06ba82a0f39e4d625a8}.
+
+\bibitem{Lin30}
+K.~Lin, \emph{Non-Stationary Odd-Order Chowla Dynamical Extremals:
+Universal Single-Prime Laws, Exact All-Depth Dyadic Theory, Divisible
+Exact Values, and Multi-Prime Coupling Gaps}, Paper~30, Zenodo.
+\href{https://doi.org/10.5281/zenodo.24868591}{doi:10.5281/zenodo.24868591}.
+
+\bibitem{Affine26}
+OpenAI, \emph{Ordinary two-point correlations of multiplicative functions},
+preprint, 24 September 2026.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf#page=3}{Public manuscript, Theorem~1.1}.
+
+\bibitem{TTGowers}
+T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative bounds for Gowers uniformity
+of the M\"obius and von Mangoldt functions}, J. Eur. Math. Soc. \textbf{27}
+(2025), 1321--1384.
+\href{https://doi.org/10.4171/JEMS/1404}{doi:10.4171/JEMS/1404}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

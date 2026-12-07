@@ -83,3 +83,6 @@ import FareyGoldbach.PrimePowerWeilCompressions
 import FareyGoldbach.PrimePowerWeilPointwise
 import FareyGoldbach.OddChowlaDynamicalExtremals
 import FareyGoldbach.QuantitativeReflectedChowla
+import FareyGoldbach.OddChowlaSinglePrimePhaseTransition
+import FareyGoldbach.ReflectedSquarePackingAndPretentiousClosure
+import FareyGoldbach.QuadraticCommonRootP3

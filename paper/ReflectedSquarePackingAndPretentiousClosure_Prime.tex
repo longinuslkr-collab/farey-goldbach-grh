@@ -1,0 +1,2004 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\setlength{\emergencystretch}{2.3em}
+\hfuzz=0pt
+\vfuzz=0pt
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\textit{#1}\enspace\ignorespaces}
+
+\title[Reflected Prime Packings and Pretentious Closure]
+  {Uniform Reflected Prime-Cycle Packings, Polylogarithmic Residue-Class
+  Poisson--Dirichlet Laws, and Closure of the Bounded Pretentious Branch}
+\author{KenRui Lin}
+\address{Guangzhou, China}
+\email{longinuslkr@gmail.com}
+\subjclass[2020]{11P32, 11N36, 11B30, 11K65}
+\keywords{Prime patterns, smooth integers, Poisson--Dirichlet distribution,
+  pretentious distance, normalized graph spectrum}
+\thanks{Program repository (branch \texttt{route-q}):
+  \href{https://github.com/longinuslkr-collab/farey-goldbach-grh/tree/route-q}
+  {\texttt{farey-goldbach-grh}}.
+  Zenodo concept DOI:
+  \href{https://doi.org/10.5281/zenodo.24630114}{10.5281/zenodo.24630114}.}
+\hypersetup{
+  pdftitle={Uniform Reflected Prime-Cycle Packings, Polylogarithmic Residue-Class
+    Poisson-Dirichlet Laws, and Closure of the Bounded Pretentious Branch},
+  pdfauthor={KenRui Lin}
+}
+
+\begin{document}
+\begin{abstract}
+For almost every even center, with an arbitrarily large logarithmic
+saving in the exceptional set, we pack label-disjoint pairs consisting of
+a simple triangle and a quadrilateral with one color-one edge. The seven reflected
+prime complements in each pair are smooth and nonsquare, and the color
+prime can be chosen as the least odd prime missing from the center.
+For square centers we obtain a separate quadrilateral packing and
+combine it with algebraic odd relations on a positive proportion of
+even roots having no square complement. We also give a finite obstruction
+to representing an arbitrary algebraic triple by its original labels
+and prove collapse of each fixed bottom eigenvalue of the normalized
+adjacency on fixed cores of the unweighted factor graph.
+Under the analytic hypotheses of the reflected Poisson--Dirichlet theorem,
+we establish its uniform extension to reduced classes of polylogarithmic
+modulus. A marked extension at arbitrary subpower scales then excludes
+all-negative smooth samples for every complete sign assignment at bounded
+observable distance from a real character of such conductor. The
+same hypotheses give the pointwise rank exponent of the smooth
+square-class matrix.
+\end{abstract}
+\maketitle
+
+\section{Introduction and dependence of the results}
+
+Let \(N\) be even, let \(p<N\) be prime, and write \(n=N-p\) for its
+reflected complement. We put \(P^+(1)=1\). For \(y=N^\delta\), \(0<\delta<1\),
+let \(\mathcal S_\delta(N)\) be the set of prime labels with
+\(P^+(N-p)\le y\), and let \(A=A(N,y)\) be the matrix over \(\mathbb F_2\)
+with entries \(v_\ell(N-p)\bmod 2\), indexed by primes \(\ell\le y\)
+and labels \(p\in\mathcal S_\delta(N)\).
+A set of labels is identified with its indicator vector \(z\).
+The equation \(Az=0\) says that the product of the complements is a
+square. For \(t\le y\) prime, \(Az=e_t\) says that the square class of
+that product is \(t\), where \(e_t\) is the row unit vector at \(t\).
+As usual \(e(x)=\exp(2\pi i x)\).
+
+For an odd prime \(t\), the graph \(G_t(N;y)\) has positive odd integer
+vertices, including \(1\), and a color-\(j\) edge \(uv\) with label \(p\)
+when \(u\ne v\), \(j\in\{0,1\}\), \(p=N-t^juv\) is an odd prime,
+and \(t^juv\) is \(y\)-smooth and nonsquare.
+A strict cycle has distinct vertices and distinct prime labels.
+Its signature is \((r\bmod 2,\sum_i j_i\bmod 2)\), where \(r\) is its length.
+Indeed, for a cycle with vertices \(v_i\),
+\begin{equation}
+ \prod_{i=1}^r (N-p_i)
+     = t^{\sum_i j_i}\left(\prod_{i=1}^r v_i\right)^2.
+ \label{eq:cycle-product}
+\end{equation}
+Thus a strict \((1,0)\) cycle produces an odd square relation, and a
+strict \((0,1)\) cycle produces an even relation in the square class \(t\).
+An algebraic odd relation requires only the square-class identity and
+distinct labels. A packing requires the prime labels to be disjoint
+throughout. Vertices can be reused across its members.
+
+For a sign assignment \(f:\mathbb N\to\{-1,1\}\) that is completely
+multiplicative, the vector \(y_f\) with entries \(f(\ell)=(-1)^{(y_f)_\ell}\)
+gives the column signs through \(A^{\mathsf T}y_f\).
+The condition \(\mathbf 1\notin\operatorname{im}(A^{\mathsf T})\)
+is equivalent to an odd square relation, since
+\((\operatorname{im}(A^{\mathsf T}))^\perp=\ker A\).
+We use the observable quotient by \(\ker A^{\mathsf T}\) to formulate
+the bounded-distance result. For an even square \(N=s^2\) with \(s>2\),
+a square complement is possible exactly when \(2s-1\) is prime:
+if \(s^2-a^2\) is prime, the factorization \((s-a)(s+a)\) forces \(a=s-1\).
+We call a root \emph{hard} if it has no square complement.
+
+\begin{table}[htbp]
+\centering
+\caption{Unconditional vs.\ Conditional Dependency Table}
+\label{tab:dependencies}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}
+  >{\raggedright\arraybackslash}p{.57\linewidth}@{}}
+\toprule
+Result & Analytic dependencies\\
+\midrule
+Seven-label packing (Theorem~\ref{thm:uniform})
+ & \textbf{Unconditional.} Quantitative polynomial transference and
+   Gowers uniformity for primes \cite{MTW,GS}.\\[2pt]
+Square centers and hard roots (Theorems~\ref{thm:square} and
+ \ref{thm:xiao}), and five-cycle arms
+ & \textbf{Unconditional.} Polynomial transference, Xiao's prime-norm
+   theorem, and classical sieve and progression estimates
+   \cite{MTW,GS,Xiao,Koukoulopoulos}. The two-prime Type~II estimate
+   for a strict five-cycle remains open.\\[2pt]
+Local obstruction and fixed cores (Proposition~\ref{prop:counterexample}
+ and Theorem~\ref{thm:spectrum})
+ & \textbf{Unconditional.} Finite factorization, the upper-bound sieve,
+   and Bombieri--Vinogradov.\\[2pt]
+Uniform residue-class Poisson--Dirichlet law
+ (Theorem~\ref{thm:residue-pd})
+ & \textbf{Conditional.} All external inputs in Lin \cite{LinPD},
+   including its Dirichlet zero-free hypothesis.\\[2pt]
+Bounded pretentious branch and pointwise rank
+ (Theorems~\ref{thm:bounded} and \ref{thm:rank})
+ & \textbf{Conditional.} The marked transfer and residue-class law
+   under the same hypotheses \cite{LinPD,Aquila}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two groups of results use distribution estimates averaged over
+centers or over square roots. The conditional results hold for every
+sufficiently large even center. The bounded-distance result applies to
+real Dirichlet characters with polylogarithmic conductor, uniformly also
+when the sign assignment and the character vary with \(N\). It leaves
+the unbounded-distance case open.
+
+\section{Uniform seven-prime packings}
+
+
+\begin{theorem}\label{thm:uniform}
+Fix $0<\delta<1$, $B>0$ and an even $d=2D+2\ge4$ with $1/d<\delta$.
+For all but $O_{\delta,d,B}(X/\log^B X)$ even $N$ in $[X/2,X]$, let $t$
+be the smallest odd prime not dividing $N$. There are at least
+$X^{1/d-o(1)}$ pairs consisting of a vertex-simple triangle of signature $(1,0)$
+and a vertex-simple four-cycle of signature $(0,1)$, all of whose prime labels are distinct throughout the packing.
+All seven complements in each pair are $N^\delta$-smooth nonsquares.
+Here a colour-$j$ edge $uv$ has label $N-t^juv$, and the signature is
+(length modulo two, sum of edge colours modulo two). Constants in the
+exceptional bound may be ineffective. \end{theorem}
+
+\begin{proof}
+
+\par\smallskip\noindent\textit{The seven polynomials.}\enspace
+Index the vertices by $v=1,\ldots,7$ and put
+\begin{align*}
+  (b_1,\ldots,b_7)&=(0,1,3,2,4,6,8),\qquad h_v=210tv,\\
+  m&=tr+1,\qquad x_v=t^{b_v}m^D(m+h_v).
+\end{align*}
+Take the edges $12,23,31,45,56,67,74$ in this order. Give the last edge
+colour 1 and all others colour 0. Write
+\[
+ Q_i(r)=t^{e_i}m^{2D}(m+h_u)(m+h_v),\qquad e_i=b_u+b_v+j_i .
+\]
+In order, the $e_i$ are $1,4,3,6,10,14,11$. The leading coefficients of
+$Q_i$ are $t^{d+e_i}$, so all seven polynomials and every pairwise
+difference have degree $d$. The same holds for $N-Q_i$ with $N$ fixed.
+The shifts fed to the two-variable estimate are $-Q_i$, with the translation
+$N$ still free. The shifts span at most three dimensions over $\mathbb Q$,
+since each is a linear combination of $m^{2D},m^{2D+1},m^{2D+2}$.
+The generalized von Neumann estimate of \cite[Proposition~3.1]{MTW}
+depends on the degrees of the differences. The shearing below makes the
+coefficient-comparability hypothesis uniform.
+
+For every $t\nmid N$, the product $\prod_i(N-Q_i(r))$ has no fixed prime
+divisor. At $p=t$ each factor is $N$ modulo $t$. At $p\ne t$ with
+$p\nmid N$, choose $m=0\bmod p$. At $p\mid N$, choose $m$ outside
+$\{0,-h_1,\ldots,-h_7\}\bmod p$. This is possible for $p\ge11$ by
+cardinality, and for $p=2,3,5,7$ because all $h_v$ vanish modulo $p$.
+The map $r\mapsto m\bmod p$ is surjective in these last two cases.
+If $t\mid N$, the prime $t$ divides all seven translated polynomials.
+
+Let $H=\max_{i,j}|[r^j]Q_i|$. The coefficients are nonnegative, so
+\[
+ H\le\max_i Q_i(1)\le 2^{d-2}1472^2t^{d+14}.
+\]
+We prove all ensuing estimates uniformly for odd $t\le K\log\log X$,
+with $K$ fixed. Set $U=\lceil X^{1/d}\rceil$ and
+$R=\lfloor c_d X^{1/d}H^{-1/d}\rfloor$, where the fixed constant
+$c_d>0$ is small enough that $Q_i(r)\le X/4$ for $1\le r\le R$.
+Indeed $Q_i(r)\le(d+1)Hr^d$. Thus each $N-Q_i(r)$ on this range lies
+in $[X/4,X]$. Also $R=X^{1/d}(\log\log X)^{-O_d(1)}$ up to fixed
+multiplicative constants in the lower bound.
+
+\par\smallskip\noindent\textit{Uniform prime replacement.}\enspace
+Let $\Lambda'(v)=(\log v)1_{\{v\ {\rm prime}\}}$ for positive integers,
+$M=\lfloor X\rfloor$, $w=\exp((\log M)^{1/10})$ and
+\[
+ C_w(v)=\prod_{p\le w}(1-1/p)^{-1}1_{p\nmid v}.
+\]
+For every fixed $s\ge2$ and $A>0$, \cite[Proposition~4.4]{GS}
+gives
+\[
+ \|(\Lambda'-C_w)1_{[M]}\|_{U^s[M]}\ll_{s,A}(\log M)^{-A}.
+\]
+This uses \cite[(1.7)]{GS} at the scale $X_{\rm GS}=M^2$, and one can
+increase the exponent in that proposition before taking a $2^s$-th
+root. Its proof, in (4.17)--(4.19), allows an exceptional real
+Dirichlet zero. The Gowers norm of the difference between the Siegel
+and ordinary models is bounded by a negative power of its conductor,
+which exceeds every fixed power of $\log M$ by Siegel's bound.
+This avoids a pointwise claim about the real zero itself. Both Gowers
+norm conventions here differ at most by a factor depending on $s$,
+as is seen from the number of integer cubes in an interval of length $M$.
+
+Let the inner discrepancy be
+\begin{align*}
+ \mathcal E_t(N)
+ &=\sum_{1\le r\le R}\bigg(
+ \prod_i\Lambda'(N-Q_i(r))-\prod_i C_w(N-Q_i(r))\bigg).
+\end{align*}
+For any complex weight $|\theta(N)|\le1$ and every $A>0$,
+the uniform bound is
+\[
+ \frac{1}{XR}\left|\sum_{X/2\le N\le X}\theta(N)
+ \mathcal E_t(N)\right|
+ \ll_{A,d,K}(\log X)^{-A}.
+\]
+To prove this, telescope the seven factors and in each term place its
+unique difference last in \cite[Proposition~3.1]{MTW}. Extend each of the seven
+weights by zero outside $[M]$; their suprema are $O(\log X)$ by Mertens'
+bound. Choose $a=2\lceil H\rceil+2$ and set $z=N+ar^d$. The former
+centre weight becomes an eighth shifted function, on $z-ar^d$.
+The eight shifts are
+\[
+ -ar^d,\quad -Q_1(r)-ar^d,\ \ldots,\ -Q_7(r)-ar^d .
+\]
+All have distinct leading coefficients of modulus between $a$ and $2a$.
+Every coefficient is $O(a)$ and $a\ll_{d,K}(\log\log X)^{d+14}$.
+Use $1_{r\le R}$ as the external $r$ weight and a bounded cutoff on
+$|z|\le C_d U^d$ as the unshifted function. This cutoff loses nothing
+since $aR^d=O_d(X)$. The coefficient-comparison and support constant
+in Proposition~3.1 is thus fixed independently of $t$. The bound on
+the leading coefficient by $U^\eta$ there also holds.
+After normalization by $U^{d+1}$, the losses are
+$O_d((\log X)^7 a^{O_d(1)})$. The Gowers norm is taken on an interval
+$[-C_dU^d,C_dU^d]$ of length comparable to $M$; for our zero-extended
+error its numerator is exactly the same integer cube sum as on $[M]$,
+and its normalization differs by a bounded factor. The orders $s$ and
+roots $1/K'$ in Proposition~3.1 range over bounded sets depending
+only on $d$ and the number of forms (and its proof allows $s\ge2$).
+The preceding Green--Sawhney estimate, with a sufficiently large exponent,
+absorbs all these losses and the normalization ratio
+$U^{d+1}/(XR)\ll_{d,K}(\log\log X)^{O_d(1)}$.
+In particular, taking the sign of the inner discrepancy as $\theta$
+gives the same bound for its mean absolute value. This establishes
+the needed analogue of \cite[(7.25)]{MTW} with common ordinary models and a
+specified uniform height range.
+
+\par\smallskip\noindent\textit{A local lower bound.}\enspace
+Fix any $t\nmid N$ in the dyadic range. Apply \cite[Proposition~6.1]{MTW} to
+the product $P(r)=\prod_i(N-Q_i(r))$ at scale $R$ with
+$f(p,r)=\prod_i1_{p\nmid N-Q_i(r)}$ for $p\le w$ and $f=1$ otherwise.
+The product has degree $7d$, has no fixed prime divisor by the preceding
+local test, and has height $R^{O_d(1)}$. The $f$ are periodic with
+$|f-1|\le1_{p\mid P(r)}$, and $w<\exp(\sqrt{\log R})$. There are no
+integer zeros on the chosen interval. With
+$\nu_p=\#\{r\bmod p:P(r)=0\bmod p\}$ this yields
+\[
+ \frac1R\sum_{r\le R}\prod_i C_w(N-Q_i(r))
+ =
+ \prod_{p\le w}(1-1/p)^{-7}(1-\nu_p/p)
+ +O_d\big((\log w)^7e^{-c_d\sqrt{\log R}}\big).
+\]
+For $p\ne t$ the leading coefficient of $P$ is a signed power of
+$t$, so $\nu_p\le7d$. For $p=t$ one has $\nu_t=0$.
+All local factors are positive. The finitely many $p\le14d$ are
+bounded below in terms of $d$, and for $p>14d$ we may use $1-7d/p$.
+Mertens' theorem, or the logarithm of this product, gives
+\[
+ \frac1R\sum_{r\le R}\prod_i C_w(N-Q_i(r))
+ \gg_d(\log w)^{-7d}.
+\]
+The constants in Proposition~6.1 depend only on the common degree and
+height-exponent bounds, uniformly in $t$ and $N$. Cropping the model
+values to $[M]$ above does not affect this sum.
+
+The mean absolute replacement error and Markov's inequality now
+show, for each allowed $t$ and each $A>0$, outside
+$O_{A,d,K}(X/\log^A X)$ centres, that whenever $t\nmid N$ there are
+$\gg_d R(\log w)^{-7d}(\log X)^{-7}$ parameters giving seven
+primes. This uses $\Lambda'$ directly, so repeated prime powers have
+no weight.
+
+\par\smallskip\noindent\textit{Smoothness, strict cycles and packing.}\enspace
+Each prime factor of $Q_i$ divides $t$, $m$, $m+h_u$, or $m+h_v$.
+These latter three quantities are $O_d(t(R+1)+\max h_v)$, which is
+at most $N^\delta$ for all sufficiently large $X$ since $1/d<\delta$.
+Discard all $r$ with $m\le 2(\max h_v)^2$, at a cost
+$O_d(t+1)$ per centre. Then the $x_v$ are pairwise distinct, since their
+distinct $t$-valuations equal $b_v$. Even $N$ with all seven prime
+labels automatically gives odd $m$ and odd vertices: if $m$ is even
+all labels are even and exceed 2.
+The $Q_i$ themselves have distinct $t$-valuations $e_i$. For odd
+$e_i$ this also shows $Q_i$ is nonsquare. For even $e_i$ use
+\[
+ (m+h_u)(m+h_v)=
+ \left(m+\tfrac12(h_u+h_v)\right)^2-\tfrac14(h_u-h_v)^2 .
+\]
+The positive correction is smaller than the gap to the preceding
+square on the retained range, and the remaining factors of $Q_i$ are
+squares. The first three offsets multiply to $(x_1x_2x_3)^2$, and the
+last four multiply to $t(x_4x_5x_6x_7)^2$.
+For a fixed retained $r$, any collision of a prime label at another
+parameter $r'$ solves $Q_i(r)=Q_j(r')$. Each $Q_j$ is strictly
+increasing on positive integers, so at most $49$ parameters, including
+$r$ itself, are removed per greedy selection. Thus at least
+$X^{1/d-o(1)}$ disjoint pairs remain.
+
+\par\smallskip\noindent\textit{Choosing the smallest prime.}\enspace
+Take $K>B+2$ and $T=K\log\log X$. A union bound over all odd primes
+$t\le T$ costs at most $T$ times the preceding individual exceptional
+bound; start with $A>B+2$. If every odd prime $t\le T$ divides $N$,
+then $\prod_{3\le p\le T}p\mid N$. By the prime number theorem
+this product is $\exp((1+o(1))T)=(\log X)^{K+o(1)}$. Counting its
+multiples costs $O_B(X/\log^B X)$ further centres. For every other
+remaining even $N$ take its smallest missing odd prime. The same
+exceptional estimate holds on $N\le X$ by dyadic summation (and a
+trivial estimate below $\sqrt X$).
+
+\end{proof}
+
+\section{Packings at square centres}
+
+\begin{theorem}\label{thm:square}
+Fix $0<\delta<1$, an integer $k>1/\delta$ and $B>0$.
+For all but $O_{\delta,k,B}(S/(\log S)^B)$ even $s\in[S,2S]$, the graph
+$G_t(s^2;s^{2\delta})$ for the least odd prime $t\nmid s$ contains
+$\gg_{\delta,k,B}S^2/(\log S)^{k+2}$ prime-label-disjoint vertex-simple
+four-cycles of signature $(0,1)$. The complements are nonsquares.
+There is also a prime-label-disjoint family of two-label pairs with
+complements $u,tu$ of the same cardinality order, with both complements
+smooth and nonsquare. For each fixed odd prime $t$ the analogous result
+on $t\nmid s$ holds with the exponent $k+1$.
+\end{theorem}
+
+\begin{proof}
+Write $X=S^2$.
+\par\smallskip\noindent\textit{A two-form estimate.}\enspace
+Let \(a,b\) be distinct, fixed nonnegative powers of \(t\) (so that
+the values \(a,b\) are positive and may equal \(1\)).
+Fix \(0<A_0<B_0<1/\max(a,b)\) and put \(I=[A_0 X,B_0 X]\).
+Except for \(O_{a,b,k,B}(S(\log S)^{-B})\) of the indicated roots,
+there are \(\gg_{a,b,I/X,k}X/(\log X)^{k+1}\) integers
+\(m\in I\) with \(P^+(m)\le X^\delta\) for which both
+\(s^2-am\) and \(s^2-bm\) are prime. To verify the transference
+step, put \(L=2\operatorname{lcm}(a,b)\) and write \(s=Lr+h\) on each
+admissible residue class, with fixed \(0\le h<L\). For \(c=a,b\)
+let \(d_c\) be the residue of \(h^2\) in \([0,c)\), and set
+\[
+ P_c(r)=\frac{(Lr+h)^2-d_c}{c}\in\mathbb Z[r].
+\]
+The variable \(n=-m\) gives \(s^2-cm=c(n+P_c(r))+d_c\).
+Both polynomials have degree two, with distinct leading coefficients
+\(L^2/a\) and \(L^2/b\). Their difference has degree two and all
+coefficients are fixed.
+
+Write \(\Lambda'(v)=\log v\) on positive primes and zero elsewhere.
+Choose an integer \(M\asymp_{a,b} X\) larger than the positive prime
+arguments, set \(w=\exp((\log M)^{1/10})\), \(W=\prod_{\ell\le w}\ell\),
+and \(C_w(v)=(W/\varphi(W))1_{(v,W)=1}\). \cite[Proposition~4.4]{GS}, with
+their scale parameter \(M^2\), gives, for every fixed \(j\ge2,D>0\),
+\[
+ \|1_{[M]}(\Lambda'-C_w)\|_{U^j[M]}\ll_{D,j}(\log M)^{-D}.
+\]
+This unconditional input already accounts for the Siegel correction,
+including its conductor dependence (their (4.17)--(4.19)).
+For a fixed \(c\), the same log savings hold after replacing the
+argument by \(c v+d_c\) and restricting \(v\) to a fixed interval
+of length \(O_{a,b}(X)\). Indeed, embed the interval norms in a
+cyclic prime group of order comparable to \(M\) and large enough
+(in terms of \(j,a,b\) and the support) to prevent wraparound in
+the integer cubes. Affine pullback by a nonzero residue preserves the
+group norm. Multiplication by the interval indicator costs at most
+\(O(\log M)\), by its Fourier \(\ell^1\) norm and invariance of
+\(U^j\) under linear phases. All normalizations change by bounded
+factors. One may increase \(j\) to at least two by monotonicity.
+
+For \(F=\Lambda'\) or \(C_w\) let
+\[
+ T_F(s)=\sum_{\substack{m\in I\\P^+(m)\le X^\delta}}
+              F(s^2-am)F(s^2-bm).
+\]
+Then for every \(D>0\)
+\[
+  \sum_{\substack{s\in[S,2S],\ 2\mid s\\t\nmid s}}
+           |T_{\Lambda'}(s)-T_{C_w}(s)|
+       \ll_{a,b,D} S X(\log X)^{-D}.
+\]
+To see this, telescope the two prime weights and use the phase
+of the difference as an \(r\)-weight of modulus at most one. Apply
+\cite[Proposition~3.1]{MTW}, with \(d=2\), both nonconstant shifts,
+and \(1_{-n\in I}1_{P^+(-n)\le X^\delta}\) as the arbitrary base
+function (extended by zero). Put the error shift last, in either
+ordering. Take the \(r\)-scale comparable to \(S\) and incorporate
+the required \(r\)-interval into the phase. The argument supports are
+enclosed in fixed multiples of \(X\); the estimated prime weights
+are divided by \(O(\log X)\) to be one-bounded. The previous
+arbitrary log saving absorbs the logarithmic factors and the fixed
+power loss in Proposition 3.1.
+
+\par\smallskip\noindent\textit{A pointwise lower bound for the smooth model.}\enspace
+Choose fixed positive \(d<e\) so that \([d^k,e^k]\subset(A_0,B_0)\).
+Take \(m=H v\), where \(H\) is an ordered product of \(k-1\) primes
+in \(J=[dX^{1/k},eX^{1/k}]\), and \(v\) is an integer in \(J\).
+Every resulting \(m\) is \(X^\delta\)-smooth. All prime factors
+chosen for \(H\) exceed \(w\), while the number of such ordered
+representations per \(m\le B_0X\) is \(O_k(1)\): the number of
+prime factors of \(m\) at least \(dX^{1/k}\), with multiplicity,
+is at most \(2k\) for large \(X\).
+For fixed \(H\), let \(\nu_\ell\) count the residues of \(v\bmod\ell\)
+where \((s^2-aHv)(s^2-bHv)=0\). We have \(\nu_2=1\),
+\(\nu_t\le2<t\) (a constant form modulo \(t\) is nonzero),
+and \(\nu_\ell\le2<\ell\) elsewhere. The dimension-two fundamental
+lemma gives, uniformly in these residue sets,
+\begin{align*}
+ \#\{v\in J:((s^2-aHv)(s^2-bHv),W)=1\}
+   &\gg |J|\prod_{\ell\le w}(1-\nu_\ell/\ell)\\
+   &\gg |J|(\log w)^{-2}.
+\end{align*}
+Indeed for squarefree \(d'\mid W\) the divisibility count has
+remainder \(O(2^{\omega(d')})\) by the Chinese remainder theorem.
+At sieve level \(D_0=|J|^{1/2}\) the sum of absolute remainders
+is \(O(D_0(\log D_0)^{O(1)})\), and
+\(\log D_0/\log w\longrightarrow\infty\). The dimension bound and
+the last product estimate follow from \(\nu_\ell\le2\) and Mertens'
+theorem, treating \(2\) separately. The factor
+\((W/\varphi(W))^2\asymp(\log w)^2\) restores a model contribution
+\(\gg |J|\) per tuple. The prime number theorem supplies
+\(\gg X^{(k-1)/k}/(\log X)^{k-1}\) tuples, so that
+\[
+             T_{C_w}(s)\gg X/(\log X)^{k-1}
+\]
+for every admissible \(s\). The preceding mean absolute error and
+Markov's inequality prove the two-form estimate after division by
+\(O((\log X)^2)\). Removing all \(m\) for which either \(am\) or
+\(bm\) is a square costs \(O_{a,b}(\sqrt X)\) choices. For even
+\(s\), any surviving prime pair at these large arguments has odd
+\(m\), as needed for the odd-vertex graph.
+
+\par\smallskip\noindent\textit{Strict four-cycles with distinct prime labels.}\enspace
+Use the two-form estimate with \((a,b)=(1,t^2)\) and \(u\) in a
+short fixed proportional interval just above \(X/(8t^4)\). Use it
+again with \((a,b)=(t,t^2)\) and \(v\) in a short such interval
+just above \(X/(4t^2)\). The four complement windows for
+\[
+                 u,\quad t^2u,\quad t^2v,\quad tv
+\]
+are pairwise disjoint; for example a multiplicative width \(1.01\)
+works for every \(t\ge3\). Their upper endpoints lie below \(s^2\).
+Match distinct good \(u\)'s injectively with distinct good \(v\)'s,
+up to the smaller count. The vertices \(1,u,t^2,v\) are distinct
+for large \(S\), giving the successive colours \(0,0,0,1\).
+The product of the complements is \(t^5u^2v^2\). Within each window
+the label determines its variable, so the entire family obeys unit
+prime capacity. Similarly \((a,b)=(1,t)\) and a sufficiently narrow
+window for \(m\) give disjoint two-label certificates. Taking a union
+of the exceptional sets costs only a fixed factor. For \(t=3\), the
+progression \(s\equiv2\pmod 6\), \(s>2\), consists entirely of
+centres with no square complement, since the only possible prime
+difference of squares is \(2s-1\), divisible by \(3\).
+
+\par\smallskip\noindent\textit{Uniformity for the least admissible colour.}\enspace
+For these particular pairs, the argument also permits
+\(3\le t\le C_0\log\log S\), with the exceptional-set exponent and
+the packing log exponent allowed to lose a fixed constant. Here is
+how to keep the implicit coefficient-ratio constant in \cite{MTW} uniform.
+Keep \(L=2\operatorname{lcm}(a,b)\le2t^2\), take \(T=L^2\),
+and shear the integer averaging variable from \(n_{\rm old}\) to
+\(n_{\rm old}=n+Tr^2\). Treat the old base function as a shifted
+third function. The three shifts become
+\[
+ Tr^2,\qquad Tr^2+P_a(r),\qquad Tr^2+P_b(r).
+\]
+They have distinct leading coefficients between \(T\) and \(2T\);
+all lower coefficients have absolute value at most \(2T\), uniformly
+for \(0\le h<L\). Their pairwise differences have degree two.
+Use an MTW scale between \(2S\) and \(3S\), with the \(r\)-weight
+zero unless \(S\le Lr+h\le2S\). On this support \(Tr^2=O(X)\);
+the new base function may be taken to be the indicator of a fixed
+multiple of \([-X,X]\), and all other functions may be restricted to
+fixed multiples of this interval. The coefficient-ratio and support
+constant in Proposition 3.1 can thus be chosen absolute, while
+its explicit factor involving the last leading coefficient is
+\(O(t^{O(1)})\) and \(2T\le(2S)^\eta\) for large \(S\).
+For the cyclic-group argument above take \(M\asymp t^2X\) and
+the cyclic prime comparable to \(M\), with fixed sufficiently large
+constants. Restriction from this ambient size to an interval of
+length \(\asymp X\) costs \(O_j(t^{O_j(1)})\) in the norm
+normalizations (cube counts use \(j+1\) free coordinates).
+The cutoff \(w=\exp((\log M)^{1/10})\) is the same for both forms.
+There are \(O(t^2)\) residue classes. Thus the total mean error is
+\(\ll_D t^{O(1)}SX(\log X)^{-D}\), after increasing the input
+log-saving exponent. The exponents on \(t\) are independent of \(S\).
+For both four-cycle windows the tuple construction can use an
+interval \(J\) of relative width fixed in terms of \(k\), with
+\(|J|\gg_k (X/t^4)^{1/k}\). Mertens' product bound, the dimension
+bound and the divisor-sum remainder estimate are uniform in \(t\).
+The prime number theorem in fixed relative intervals is uniform once
+the lower endpoint tends to infinity. The model lower bound hence
+becomes \(\gg_k X/(t^4(\log X)^{k-1})\).
+The same reasoning applies to the two-label window, for instance near
+\(X/(8t^4)\).
+
+Sum the exceptional counts over the odd primes up to
+\(C_0\log\log S\), paying only powers of \(\log\log S\).
+If there is no admissible prime in that interval, \(s\) is divisible
+by their product, which is \((\log S)^{C_0+o(1)}\) by the prime
+number theorem. Taking \(C_0>B+2\) and the log-saving exponent large
+enough, gives \(O_{\delta,k,B}(S/(\log S)^B)\) exceptional even
+roots in \([S,2S]\) for their least admissible colour. The number
+of disjoint four-cycles per remaining root is at least
+\(\gg_{\delta,k,B}X/(\log X)^{k+2}\).
+
+\end{proof}
+
+\subsection{Prime anchors on hard square centres}
+
+Call an even root \(s>2\) hard if \(s^2\) has no prime label with a
+square complement. A difference \(s^2-b^2\) for \(0<b<s\) can be
+prime only when \(s-b=1\), so hardness is equivalent to the
+compositeness of \(2s-1\).
+
+\begin{theorem}\label{thm:xiao}
+Fix \(1/4\le\delta<1\). There are \(\gg S\) hard even roots
+\(s\asymp S\) with \(3\nmid s\) for which one can pack
+\(\gg S^{1/2}/\log S\) pairs consisting of a three-label odd square
+relation and a vertex-simple four-cycle of signature \((0,1)\) in
+\(G_3(s^2;s^{2\delta})\). All prime labels are distinct throughout
+the packing and all complements are \(s^{2\delta}\)-smooth
+nonsquares. The odd relation has one complement \(3m^4\), where
+\(m\asymp S^{1/2}\). The three-label certificate is a square
+relation in \(\mathbb F_2\) column parity.
+\end{theorem}
+
+\begin{proof}
+Apply Xiao's indefinite prime-value theorem
+\cite[Theorem~1.1]{Xiao} to the primitive, irreducible form
+\(4x^2-3y^2\). Its specialization at \(y=1\) is \(1\) modulo
+\(2\), as required there. The archimedean area is positive, and the
+local factor is positive. Indeed, at every odd prime the number of
+roots of \(4x^2-3\) is at most two, and the associated quadratic
+character has nonzero \(L\)-value at \(1\). Set \(s=2|x|\) and
+\(y=m^2\). Positivity and the bounds in Xiao's theorem give
+\[
+  0<s\le 2S,\qquad 1\le m\le S^{1/2},\qquad
+  0<s^2-3m^4\le S^2 .
+\]
+The number of prime pairs in this region is \(\gg
+S^{3/2}/\log S\), since the map to \((s,m)\) has multiplicity at
+most two. The prime value forces \(m\) odd and \(3\nmid s\) apart
+from the values \(2,3\), whose total contribution is \(O(S^{1/2})\)
+by strict monotonicity in \(s\) for fixed \(m\).
+
+Here are the upper sieve estimates used to extract hard roots.
+At \(\ell>3\) the local density of \(s^2-3m^4=0\) among
+\((s,m)\) modulo \(\ell\) is
+\[
+ \frac{1+(\ell-1)(1+(3/\ell))}{\ell^2}
+   =\frac{1+(3/\ell)}{\ell}+O(\ell^{-2}),
+\]
+where \((3/\ell)\) is the Legendre symbol. The overlap with
+\(2s-1=0\) has density \(O(\ell^{-2})\), since fixing \(s\)
+leaves at most four possible \(m\). In the box
+\((s,m_1,m_2)\) the overlap of the two quartic congruences also has
+density \(O(\ell^{-2})\): for every fixed \(s\) there are
+at most sixteen pairs \((m_1,m_2)\). Hence all three sieve
+products have dimensions \(1,2,2\), respectively. Their upper
+bounds follow from Mertens' theorem and the prime number theorem
+in fixed arithmetic progressions. For an integer box of volume
+\(V_0\) with shortest side \(M_0\), the Chinese remainder theorem
+and coordinate-wise counting give remainder
+\(O(C^{\omega(r)}V_0/M_0)\) for squarefree \(r\le M_0^{1/2}\)
+using the union of these local residues. In fact there are at
+most \(C^{\omega(r)}r^{j-1}\) residues for \(j\) variables,
+and the relative error for each residue is \(O(r/M_0)\).
+Take fixed-order upper sieve weights at level \(M_0^{1/2}\) and
+sieving primes up to a sufficiently small fixed power of \(M_0\).
+The sum of absolute remainders is \(V_0 M_0^{-1/2}
+(\log M_0)^{O(1)}\), using the elementary divisor moment bounds.
+This proves the claimed upper bounds for prime values exceeding
+the sieve cutoff by the upper-bound fundamental lemma \cite{HR}.
+
+Discard values of \(s^2-3m^4\) at most \(S^\epsilon\), with
+\(\epsilon>0\) fixed and small. This loses at most
+\(O(S^{1/2+\epsilon})\) pairs. The first sieve bound discards
+\(s<cS\) or \(m<cS^{1/2}\) at a cost
+\[
+ O\left((c^{3/2}+c)\frac{S^{3/2}}{\log S}\right).
+\]
+For the first box use positivity to bound \(m\ll\sqrt{cS}\).
+For the second box retain the full interval for \(s\).
+The absolute implied constant in this estimate is uniform for
+fixed \(c\) as \(S\) tends to infinity, by the preceding sieve
+calculation. Fix \(c>0\) small enough to preserve a lower bound
+\(\gg S^{3/2}/\log S\). The two-dimensional sieve on
+\((s^2-3m^4)(2s-1)\) discards all nonhard roots at a further
+cost \(O(S^{3/2}/(\log S)^2)\).
+
+Write \(R_s\) for the remaining number of anchors at root \(s\).
+The three-variable sieve gives
+\(\sum_s R_s^2\ll S^2/(\log S)^2\), and
+\(\sum_s R_s\gg S^{3/2}/\log S\). Discarding roots with
+\(R_s<aS^{1/2}/\log S\) for a sufficiently small constant
+\(a>0\), then applying Cauchy--Schwarz, gives \(\gg S\) roots
+with \(R_s\gg S^{1/2}/\log S\).
+
+For each anchor, positivity implies \(m^2<s/\sqrt 3\).
+Thus \(P^+(3m^4)\le s^{1/2}\) for large \(s\) and \(3m^4\)
+is nonsquare. Apply Theorem~\ref{thm:square} with \(t=3\)
+on finitely many dyadic root intervals, removing only \(o(S)\)
+roots. At each remaining root combine the anchor with a two-label
+pair of complements \(u,3u\). Their product is \((3m^2u)^2\).
+Reserve the at most \(O(S^{1/2})\) anchor labels first, then
+allocate two-label pairs and four-cycles in this order. Each
+forbidden label excludes at most one member of either disjoint
+family. Their sizes \(\gg S^2/(\log S)^{O_\delta(1)}\) leave
+the required capacity.
+\end{proof}
+
+\begin{proposition}\label{prop:larger-smoothness}
+Theorem~\ref{thm:xiao} has two quantitative variants. For
+\(\delta\ge 1/2\), one can obtain \(\gg S/\log S\) pairs on
+each of \(\gg S\) hard roots, with colour prime \(3\).
+For \(\delta>3/10\) and
+\(\max(0,1/2-\delta)<\eta<1/5\), one can obtain
+\(\gg_{\delta,\eta} S^{1-2\eta}/\log S\) pairs on each of
+\(\gg_{\delta,\eta}S\) hard roots, with colour prime \(17\).
+In each case the odd member is an algebraic relation, and the
+even member is a simple four-cycle.
+\end{proposition}
+
+\begin{proof}
+For \(K=\mathbb Q(\sqrt3)\), count degree-one prime ideals
+in the identity strict ray class modulo \(6\mathcal O_K\)
+with norm \(p\in[S^2,2S^2]\). The prime ideal theorem
+in a strict ray class \cite[Theorem~2.1]{PT} gives
+\(\gg S^2/\log S\) such ideals, since the degree-two prime
+ideals in the norm range contribute \(O(S)\).
+Each counted ideal has a totally positive generator congruent
+to \(1\) modulo \(6\mathcal O_K\). Multiply by
+\(2+\sqrt3\), and then by an integral power of a fixed
+positive power \(E\) of this unit with
+\(E\equiv1\bmod 6\mathcal O_K\), to arrange
+\(1\le\alpha/\sqrt p<E\) in the first real embedding.
+Thus \(\alpha=s+b\sqrt3\), where
+\[
+  p=s^2-3b^2,qquad s\asymp S,qquad
+  s\equiv2\bmod6,qquad 0<b<s/\sqrt3 .
+\]
+Here \(\alpha\equiv2+\sqrt3\bmod 6\mathcal O_K\) and
+\(\mathcal O_K=\mathbb Z[\sqrt3]\). In particular these
+roots are hard, and \(3b^2\) is \(s\)-smooth.
+
+For \(K=\mathbb Q(\sqrt{17})\), use the identity narrow
+class and a sector of angular width \(\asymp p^{-\eta}\)
+centred at zero. Apply \cite[Theorem~1.2]{Khale} to
+\(p\equiv3\bmod4\). Modulus \(4\) is permitted because
+\(H_K^+\cap\mathbb Q(i)=\mathbb Q\): the field \(K\) and
+its narrow Hilbert class field \(H_K^+\) are unramified
+above \(2\), whereas \(\mathbb Q(i)\) ramifies at \(2\).
+For the norm interval exponent \(\eta'>0\) and modulus
+exponent \(\theta>0\), choose
+\(2\theta+\max(\eta,\eta')<1/5\).
+Summing the short-interval estimate over \([S^2,2S^2]\)
+gives \(\gg S^{2-2\eta}/\log S\) rational primes.
+The archimedean constant is positive since the sector
+has positive angular length and each rational prime
+admits at most two prime ideals above it. In the real
+quadratic case the angular coordinate of a totally
+positive generator is \(\log(\alpha/\sqrt p)/\log E\)
+modulo one, up to sign, for a generator \(E>1\) of
+the totally positive units. Select its representative
+with \(|\log(\alpha/\sqrt p)|\ll p^{-\eta}\).
+The odd norm makes \(\alpha\) a unit modulo \(2\).
+Since \(2\) splits, the only such residue is \(1\) in
+\(\mathcal O_K/2\mathcal O_K\simeq\mathbb F_2^2\).
+Using \(\mathcal O_K=\mathbb Z[(1+\sqrt{17})/2]\)
+gives \(\alpha=s+b\sqrt{17}\), with integral
+\(s,b\). Hence
+\[
+  p=s^2-17b^2,qquad s\asymp S,qquad
+ 0<|b|\ll H=S^{1-2\eta}.
+\]
+Reduce modulo \(4\) to obtain even \(s\) and odd \(b\).
+Also \(17\nmid s\) for \(p\ne17\). We may replace
+\(b\) by \(|b|\); distinct rational primes give distinct
+pairs. Since \(1-2\eta<2\delta\), the complements
+\(17b^2\) are \(s^{2\delta}\)-smooth.
+
+In both cases the local count for \(s^2-db^2\) with
+\(d=3,17\), for primes away from \(2d\), has density
+\((1+(d/\ell))/\ell+O(\ell^{-2})\).
+The overlaps for simultaneous divisibility by
+\(2s-1\) or by the second norm polynomial with a
+separate variable \(b'\) are \(O(\ell^{-2})\).
+Thus the same two-dimensional sieve as in the
+proof of Theorem~\ref{thm:xiao} discards the possible
+nonhard roots for \(d=17\) at cost
+\(O(SH/(\log S)^2)\), and bounds the squared
+anchor counts by \(O(SH^2/(\log S)^2)\) for each
+family, using \(H=S\) for \(d=3\).
+Cauchy--Schwarz gives \(\gg S\) hard roots with
+\(\gg H/\log S\) anchors. Pair them with the
+two-label and four-cycle families of
+Theorem~\ref{thm:square}, with \(t=d\).
+The label reservation argument and
+\((db^2)\cdot u\cdot (du)=(dbu)^2\) complete the proof.
+\end{proof}
+
+\subsection{Five-cycle arms at prime anchors}
+
+The vertices \((b,3b,v,1,w)\) give five colour-zero offsets
+\[
+ 3b^2,\qquad 3bv,\qquad v,\qquad w,\qquad bw.
+\]
+The four nonanchor labels form two independent arms at fixed
+\((s,b)\). We give prime and almost-prime results for the arms.
+The simultaneous two-prime assertion on a single arm remains open.
+
+\begin{theorem}\label{thm:arms}
+Use the anchor pairs \((s,m)\) in Theorem~\ref{thm:xiao}, and write
+\(b=m^2\), \(X=S^2\), \(V=S\), \(N=s^2\). For \(c=1,3\) set
+\(C=cb\). On an interval \(I_v\) of length \(\asymp V\)
+with \(v\asymp V\) and both labels \(\asymp X\), put
+\[
+     p=N-v,\qquad n=N-Cv=Cp-(C-1)N.
+\]
+The intervals may be chosen to make the five vertices distinct
+and the five label windows disjoint.
+For every \(A>0\) the following conclusions hold outside
+\(O_{\delta,A}(S^{3/2}/(\log S)^A)\) anchor pairs.
+\begin{enumerate}
+\item If \(\delta>1/3\), there are
+\(\gg_\delta V/(\log X)^{O_\delta(1)}\) choices with both offsets
+\(N^\delta\)-smooth, \(p\) prime, and
+\(\Omega(n)\le K_\delta\), where \(\Omega\) counts prime factors
+with multiplicity and \(K_\delta\) is fixed.
+\item If \(\delta>5/12\), there are
+\(\gg_\delta V/(\log X)^{O_\delta(1)}\) choices with both offsets
+\(N^\delta\)-smooth, \(n\) prime and
+\(\gcd(p,\prod_{\ell\le w_0}\ell)=1\), where
+\(w_0=\exp((\log X)^{1/10})\). Here the short label satisfies
+a roughness condition.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of part (1) and the Type I estimate]
+More generally write \(b\asymp S^\beta\) and \(V=X^\theta\),
+where \(\theta=1-\beta/2\) and \(0<\beta\le1\).
+For smoothness put \(v=gk\), with \(g\asymp G=X^\gamma\) a
+product of a fixed number of distinct primes in a proportional
+interval at \(G^{1/j_0}\). Choose \(\gamma\ge0\) with
+\(\theta-\gamma<\delta\) and \(j_0\) so large that
+\(\gamma/j_0<\delta\). If \(\gamma=0\), use just \(g=1\).
+Discard factors of \(g\) dividing \(sC\).
+There are \(\gg G/(\log X)^{j_0}\) remaining choices for \(g\),
+uniformly since \(sC\) has \(O(\log X)\) distinct prime factors.
+Each \(v\) has bounded multiplicity in this construction, by the
+size of each factor prescribed for \(g\). At Xiao anchors
+\(C=cm^2\) is smooth with \((s,C)=1\), because a common prime
+divisor of \(s\) and \(m\) would give a square divisor of the
+anchor prime. Also \(3\nmid s\) by construction. It follows
+that both offsets are smooth. By choosing \(v\) and \(w\)
+in disjoint sufficiently small proportional windows, the two
+long offsets can be placed in disjoint ranges below the anchor
+offset \(3b^2\), and the short offsets are \(o(X)\).
+At Xiao anchors, \(b\asymp V\), so the upper endpoints of the
+short windows can also be taken smaller than \(b\).
+
+Write \(L=\log X\). The condition \(r\mid n\) forces \(p\)
+into a single class modulo \(gr\) for squarefree \(r\) coprime
+to \(Cg\). Primes dividing \(Cg\) cannot divide \(n\). If the
+class for \(p\) is nonreduced, its prime count is zero for
+\(r\) below a fixed power of \(X\) less than one. The same
+congruence modulo \(gr\) applies to the Type I terms for
+arbitrary \(r\) coprime to \(Cg\). Define \(a(\theta)\) to be
+the exponent denoted \(\alpha\) in Koukoulopoulos's short
+progression theorem \cite[Theorem~1.2]{Koukoulopoulos}. For any
+fixed exponent slack, it gives the range
+\begin{equation}\label{eq:arm-type-i}
+     r\le X^\kappa,qquad
+     \gamma+\kappa<\frac{\theta-a(\theta)}2.
+\end{equation}
+Here are details of the transfer to square starts. For
+\(h=VL^{-D}\), every subinterval \(I\) of a fixed window
+\([s^2-O(V),s^2+O(V)]\) has its progression error bounded by
+the integral of absolute errors over starts in that window
+enlarged by \(h\), divided by \(h\), plus the error for boundary
+strips of length \(O(h)\). This follows by integrating the
+indicator of \((y,y+h]\) with respect to \(y\) in \(I\):
+its normalized integral equals the indicator of \(I\) off the
+boundary. The sum of the boundary errors up to modulus
+\(Q=X^{\gamma+\kappa+o(1)}\) is
+\(O(h L^{O(1)}+QL^{O(1)})\) by counting integers in each
+progression and bounding the prime weights by \(O(L)\).
+The windows over all roots overlap \(O(1+V/S)\) times.
+Koukoulopoulos's estimate therefore gives
+\(O_A(SV L^{-A})\) for the sum of the maximum subinterval
+errors over the roots and moduli, for suitably large \(D\).
+Modulus divisor weights cost only log powers: Cauchy--Schwarz
+combines the unweighted estimate with the trivial
+\(O(V L/q)\) bound and the standard divisor moments.
+Partial summation admits logarithmic factors in the weights.
+
+The ordinary Cram\'er weight has the same reduced-class
+main term with arbitrary log-power accuracy throughout
+this range. Apply the fundamental lemma to each progression
+at a small fixed power of \(X\), so the total floor error
+over moduli is a power saving. The missing local factors
+at primes \(\ell\mid gr\), \(\ell>w_0\), change the main term
+by \(1+O(L/w_0)\). For a nonreduced class to contribute to
+this model, a prime \(\ell>w_0\) dividing the modulus has to
+divide \(r\) and \(N(C-1)\). Summing the bound
+\(O(L(V/(gr)+1))\) for such progressions costs at most
+\[
+ V L^{O(1)}
+     \sum_{\ell\mid N(C-1),\,\ell>w_0}\frac1\ell
+        +X^{\gamma+\kappa+o(1)} .
+\]
+This gives the corresponding Type I comparison with
+the short-prime discrepancy.
+
+In particular the sieve for \(n\) among the genuine prime
+labels \(p\) has level \(X^\kappa\) for all but
+\(O_A(SL^{-A})\) roots, uniformly in the anchor on the root.
+At a packet \(g\) its total main weight is
+\(\asymp V/\varphi(g)\). A prime \(\ell\nmid Cg\) for which
+the condition gives a reduced class has local density
+\(1/(\ell-1)\), and the density is zero otherwise. At \(2\)
+it is zero because \(s\) is even and the labels have the
+same parity. These densities satisfy the dimension-one upper
+product bound uniformly. Sieve up to \(X^\sigma\) with
+\(0<\sigma<\kappa\) sufficiently small to apply the lower
+fundamental lemma \cite{HR}. Since the remainders have
+arbitrary logarithmic savings, the weighted count is
+\(\gg V L^{-j_0-1}\). Dividing by the maximum prime weight
+and the bounded multiplicity preserves a lower bound of
+the claimed order. The surviving \(n\ll X\) have
+\(\Omega(n)\le\lceil 2/\sigma\rceil\) for large \(X\).
+At \(\theta=1/2\) the right side of \eqref{eq:arm-type-i}
+is \(1/6\), which allows \(\delta>1/3\). At
+\(\theta=5/8\) it is \(1/4\), allowing the smooth packets
+for \(\delta>3/8\) if the anchor is also smooth. Vaughan's
+two Type I cutoffs \(X^u\) fit when \(2u<\kappa\).
+\end{proof}
+
+\begin{lemma}\label{lem:long-arm}
+For a reduced class \(a\bmod q\) write
+\[
+ E_I(q,a)=\sum_{n\in I,\,n\equiv a\, (q)}\Lambda'(n)
+                       -\frac{|I|}{\varphi(q)}
+\]
+for intervals \(I\subset [1,O(X)]\), taking \(|I|\) to
+be their length. Write \(S=X^{1/2}\) and \(M=X^{1/4}\).
+For arbitrary units \(u_q\) and every \(A>0\), one has
+\begin{equation}\label{eq:square-residue}
+ \sum_{q\asymp Q}\sum_{s\asymp S,\,(s,q)=1}
+    \max_I |E_I(q,u_q s^2)|
+   \ll_{A,\epsilon} SX L^{-A}
+   \qquad (Q\le X^{3/4-\epsilon}).
+\end{equation}
+If \(m\asymp M\), \(g\asymp G\le X^\gamma\),
+\(\gamma<1/12\), \(q=cm^2g\) and \(u_{m,g}\) are arbitrary
+units, then
+\begin{equation}\label{eq:long-arm}
+ \sum_{m\asymp M,\,g\asymp G}
+ \sum_{s\asymp S,\,(s,q)=1}
+      \max_I |E_I(q,u_{m,g}s^2)|
+   \ll_{A,\gamma,c} SM\sqrt X\,L^{-A}.
+\end{equation}
+Fixed-order divisor weights on \(g\) are admissible in
+\eqref{eq:long-arm}.
+\end{lemma}
+
+\begin{proof}
+Use character orthogonality first with \(\Lambda\).
+Passing from induced to primitive characters costs
+\(O(L^2)\) per term in the sums. For \eqref{eq:square-residue}
+with \(Q\le \sqrt X/L^{B_0}\), ordinary Bombieri--Vinogradov
+suffices, with \(B_0\) large in terms of \(A\).
+In the remaining range each reduced square class has
+\(X^{o(1)}\) preimages in \(s\asymp S\), including the
+factor \(1+S/q\) from repetition of a residue. This follows
+from the elementary count of square roots modulo prime
+powers and the Chinese remainder theorem. The assertion
+holds also for the moduli in \eqref{eq:long-arm}.
+
+Split primitive conductors at \(R_0\), treating the principal
+term and conductors up to a sufficiently large log power
+by Siegel--Walfisz. For larger low conductors apply Vaughan's
+first moment \cite[Theorem~1.2]{AH}, whose bound on a dyad
+\(r\asymp R\) is
+\[
+ L^{O(1)}
+ \left(X+X^{1/2}R^2+X^{2/3}R^{3/2}+X^{5/6}R\right).
+\]
+For \eqref{eq:square-residue}, the total reciprocal-totient
+weight of moduli divisible by \(r\) is \(\ll L^{O(1)}/r\),
+so \(R_0=X^{1/3}\) gives the required saving after summing
+dyads. For \eqref{eq:long-arm} the number of pairs \((m,g)\)
+with \(r\mid cm^2g\) is
+\(O_c(\tau(r) MG/\sqrt r)\). Indeed, split \(r/(r,c)\)
+between a divisor of \(m^2\) and a divisor of \(g\).
+If \(d_1\mid m^2\), the least possible positive divisor
+imposed on \(m\) is at least \(\sqrt{d_1}\).
+The reciprocal-totient weight of each modulus is
+\(\ll L^{O(1)}/(M^2G)\).
+After multiplication by \(R^{-1/2}\), the first moment
+saves arbitrary log powers relative to \(X\) above
+log-power conductors and below \(R_0=X^{r_0}\) with
+\(r_0<1/3\). Divisor weights cost divisor factors on
+\(r\) and powers of \(L\), by the divisor moments for
+multiples of the part of \(r\) assigned to \(g\).
+For \(r\) above a log power these factors can be
+absorbed in a small fixed exponent of \(R\).
+The normalization including the \(s\)-sum is \(S/M\),
+which gives the target \(SX/M=SM\sqrt X\).
+
+For the high conductors, Parseval over the reduced
+classes followed by the multiplicative large sieve
+\cite{IK} gives the square sum
+\[
+ X L^{O(1)}(X/R_0+Q).
+\]
+Indeed, the reciprocal-totient weight of multiples
+of a conductor \(r\) contributes \(\ll L^{O(1)}/r\),
+and the primitive large sieve on each conductor dyad
+contributes \((X+R^2)X L^{O(1)}\). Dyadic interval
+decomposition gives the same bound for the square
+maximal sum at an extra cost of log powers. By the
+square-root multiplicity count, Cauchy--Schwarz
+bounds the left side of \eqref{eq:square-residue} for these
+conductors by
+\[
+ X^{o(1)}\{SQ X(X/R_0+Q)\}^{1/2}.
+\]
+For \eqref{eq:long-arm}, with \(Q\asymp M^2G\), the
+corresponding bound is
+\[
+ X^{o(1)}\{SMG X(X/R_0+M^2G)\}^{1/2}.
+\]
+Here at most \(X^{o(1)}\) factorizations of a modulus
+and the permitted divisor weights are absorbed into
+the factor \(X^{o(1)}\). The first expression
+saves a power relative to \(SX\) for \(Q\le
+X^{3/4-\epsilon}\), and the second saves a power
+relative to \(SM\sqrt X\) by choosing
+\(1/4+\gamma<r_0<1/3\).
+
+In the large-modulus ranges, powers of exponents
+two, three and four contribute \(X^{o(1)}\) per reduced
+class. For these fixed exponents the argument for
+square roots applies with their bounded torsion groups
+modulo each prime power. All exponents at least five
+contribute \(O(X^{1/5}L^{O(1)})\) per progression.
+These costs fit both error bounds. For the small moduli in
+\eqref{eq:square-residue}, the usual prime formulation
+of Bombieri--Vinogradov applies directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arms}(2)]
+Choose \(0\le\gamma<1/12\) with \(1/2-\gamma<\delta\)
+and use the same packets. To sieve the short label
+\(p=N-gk\) at \(w_0\), use the lower fundamental
+lemma with squarefree sieve divisors \(j\) bounded by
+\(w_0^{D_0}=X^{o(1)}\), for a sufficiently large fixed
+\(D_0\). The long label is in the class
+\(N\bmod Cg\), and \(j\mid p\) fixes a single class
+of \(k\bmod j\) if \((j,g)=1\), giving a single
+class of \(n\bmod Cgj\). When this class is reduced,
+its residue is a fixed unit multiple of \(s^2\);
+the unit depends only on \(C,g,j\). If \((j,g)>1\),
+the divisibility condition is impossible in the
+packets being counted. All sieve progression errors
+are bounded in absolute sum by \eqref{eq:long-arm},
+after dyadically grouping \(gj\) and allowing its
+divisor multiplicity. For the principal main term,
+the short sieve at each \(\ell\) has density
+\(1/\ell\) when \(\ell\mid C\), zero when the
+class is impossible or nonreduced, and
+\(1/(\ell-1)\) otherwise. At \(2\) the density is
+zero since a prime long label forces the short label
+to be odd. The dimension-one lower sieve gives
+\(\gg V L^{-j_0}/\log w_0\) for the log-weighted
+long-prime count at every admissible anchor outside
+the claimed exceptional set. Indeed Markov's
+inequality on the absolute error in
+\eqref{eq:long-arm} permits any prescribed log
+saving in the exceptional count. Dividing by the
+prime weight and packet multiplicity proves the claim.
+\end{proof}
+
+\subsection{The remaining bilinear comparison}
+
+Let \(\mathcal A\) be the actual norm-prime anchors \((s,m)\) of
+Theorem~\ref{thm:arms}, with \(M=X^{1/4}\). At an anchor, \(b=m^2\).
+For \(c\in\{1,3\}\), define the short-prime discrepancy
+\[
+ \Delta_{s,m}^{(c)}(n)=
+ \sum_g 1_{Cg\mid N-n}\,1_{(N-n)/C\in I_v}
+       (\Lambda'-C_{w_0})\left(N-\frac{N-n}{C}\right).
+\]
+Vaughan's identity for the long label leaves dyads of
+\begin{align*}
+ \mathcal E_{s,m}^{(c)}(J,T)
+  &=\sum_{j\asymp J,\,\ell\asymp T}
+        \alpha_j\beta_\ell\Delta_{s,m}^{(c)}(j\ell),\\
+ &\hspace{1em} JT\asymp X,\qquad X^u\ll J,T\ll X^{1-u}.
+\end{align*}
+Here \(|\alpha_j|\le1\) and \(|\beta_\ell|\ll L\).
+The following estimate for each arm and each relevant Type~II dyad
+is a sufficient condition that remains open:
+\begin{equation}\label{eq:pending-type-ii}
+ \sum_{(s,m)\in\mathcal A}\bigl|\mathcal E_{s,m}^{(c)}(J,T)\bigr|
+ \ll_A SMV L^{-A}
+ \qquad\text{for every }A>0.
+\end{equation}
+The absolute values are taken separately at each anchor. Summing over
+dyads and using Markov's inequality would give the missing two-prime
+comparison for both arms in the range \(\delta>5/12\) of the
+long-prime model, outside \(O_A(SM L^{-A})\) anchors. The separated
+windows then give a strict five-cycle. The \(O(\sqrt V)\) square
+offsets in either arm are negligible on that scale.
+The cited progression theorems average without the
+coefficient \(\beta_{(Cp-(C-1)N)/j}\).
+For a fixed packet contributing to the Cauchy square,
+the two discrepancies lie at short-prime arguments
+separated by \(j(\ell_1-\ell_2)/C\), with
+\(\ell_1\equiv\ell_2\bmod Cg\) on unit cells.
+In particular \(J,T\asymp X^{1/2}\) remains outside
+the Type I range even at \(g=1\). Equations
+\eqref{eq:square-residue} and \eqref{eq:long-arm}
+are single-prime estimates and leave this
+two-discrepancy sum open.
+
+\section{A residue-class Poisson--Dirichlet law}\label{sec:classes}
+
+We denote by \(\mathcal H\) the hypotheses of \cite[Theorem 1 and the
+table of analytic inputs]{LinPD}. These retain the four inputs in
+\cite[\S2.2, Theorem A inventory]{Aquila}: the prime-predecessor
+determinant estimates and the common block sieve, the weighted dilation
+graph estimates, Walsh's shifted-divisor graph and multiplier estimates,
+and the Hu--L\"u--Wang--Wu convolution estimates. More precisely, we
+use them with the two replacements specified in \cite[\S1]{LinPD} for
+the source principal character and the divisor progression remainder.
+We assume the zero-free half-plane \(\Re s>7/8\) for every primitive
+Dirichlet \(L\)-function, including the conductor-one case, or instead
+\(\Re s>11/12\) with the radius-\(1/64\) contour argument of
+\cite[\S2]{LinPD}. The estimates RE1 and RE2 of \cite[\S2.3]{Aquila}
+are outside \(\mathcal H\).
+
+\begin{theorem}\label{thm:residue-pd}
+Assume \(\mathcal H\). Fix \(C>0\). For even \(N\), choose \(p<N\)
+uniformly among primes in a reduced class \(a\bmod d\), where
+\(d\le(\log N)^C\). Let \(p_i(N-p)\) be its complement's prime factors
+in decreasing order with multiplicity, padding the log vector by zeros.
+Then the law of \((\log p_i(N-p)/\log N)_i\) converges to
+\(\mathrm{PD}(1)\) in the bounded-Lipschitz metric on \(\ell^1\),
+uniformly in \(N,d,a\) as \(N\to\infty\). For each fixed \(0<\eta<1\),
+\begin{equation}\label{eq:residue-smooth}
+ \#\{p<N:p\equiv a\bmod d,\ P^+(N-p)\le N^\eta\}
+ =\frac{\pi(N)}{\varphi(d)}\bigl(\rho(1/\eta)+o_{C,\eta}(1)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(u=N-p\), \(L=\log N\), and \(C>0\) fixed. We prove the same
+inner-box factorial limits and hence the same \(\ell^1\)-PD(1) limit in
+each reduced class \(p\equiv a\bmod d\), uniformly for \(d\le L^C\)
+and \(2\mid N\). Each class is normalized by \(\pi(N)/\varphi(d)\).
+We establish a weighted box statement. For an inner box
+\(B=\prod_{i=1}^r[\alpha_i,\beta_i]\) with \(\alpha_i>0\) and
+\(\beta=\sum_i\beta_i<1\), let \(\mathbf q\) run over ordered distinct
+primes \(q_i\nmid N\) in the respective power intervals. Put
+\(D_B(\mathbf q)=\prod_i q_i\) and permit arbitrary weights
+\(w(\mathbf q)\in[0,1]\). Write
+\begin{equation}\label{eq:centered-box}
+ G_B(u)=\sum_{\mathbf q}w(\mathbf q)
+       \left(1_{D_B(\mathbf q)\mid u}-\frac{1}{D_B(\mathbf q)}\right),
+ \qquad U_d=\frac{\pi(N)}{\varphi(d)}.
+\end{equation}
+We prove \(\sum_{p<N,\ p\equiv a(d)}G_B(N-p)=o(U_d)\) uniformly
+also in the weights. The weights preserve the support bound
+\(\sup_{1\le u\le N^2}|G_B(u)|=O_B(1)\) since a prime represented in a
+slot is at least \(N^{\min_i\alpha_i}\). The source is extended by
+clipping outside this bound when the graph estimate asks for global
+boundedness.
+
+\proofstep{Core estimates 1 and 2.}
+The tuple condition is \(D_B\mid u\).
+All primes of \(D_B\) are at least \(N^{a_*}\), for a fixed
+\(a_*>0\). The original auxiliary \(r\le N^{c_0}\) has
+\(c_0<a_*\) and \(\beta+c_0<1\), where \(\beta\) is the sum of
+upper box coordinates. First resolve the original marks and local
+conditions, and impose \(u\equiv N-a\bmod d\) by the generalized CRT.
+If local conditions overlap at a prime dividing \(d\), keep only
+compatible residues. For each surviving class modulo \(M\),
+\((D_B,M)=1\). Its density after imposing the tuple is
+\(1/(D_BM)\); subtracting \(1/D_B\) times
+the density for the constant test cancels exactly. This is Paper 26
+(12) term by term. The total floor error is
+\(N^{\beta+c_0+o(1)}\).
+
+In the rough endpoint of Core 2 the primes dividing \(d\) are
+below the small sieve cutoff. At them the prescribed target class
+already imposes the required unit condition. The factor of the class,
+relative to the unconditioned rough model, is exactly
+\[
+ \frac1d\prod_{\ell\mid d}(1-1/\ell)^{-1}=\frac1{\varphi(d)} .
+\]
+At primes away from \(d\) the local probabilities are unchanged.
+In particular large inert marks are unaffected. Apply the positive
+sieve sandwiches separately to the box test and its centering constant.
+They have the same local main term and their block gap retains the
+factor \(1/\varphi(d)\). Thus the first term in the normalized limsup
+is \(O(e^{-h}/\gamma)\) exactly as before. The same local argument
+applies to the mark-variance comparison in (41), with the class in
+place before taking the positive upper sieve.
+
+\proofstep{Core estimate 3, prime-to-rough replacement.}
+Use the character expansion
+\(1_{v\equiv a(d)}=\varphi(d)^{-1}\sum_{\chi\bmod d}
+\overline{\chi(a)}\chi(v)\) in the analytic replacement
+\cite[Proposition 3.13]{Aquila}. For each target factorization \(v=mn\)
+write \(\chi(mn)=\chi(m)\chi(n)\). The source invariant test is unchanged.
+Aquila Proposition 3.15 applies to the twisted endpoint coefficients,
+since it allows arbitrary coefficients bounded by a fixed power of \(L\)
+on the same rough units. In Proposition 3.16, display (27), the bank
+factor is unchanged by the target twist. At its sole resonance the
+extra twist on the distinguished \(m\) coefficient extends the conductor
+by at most a factor \(d\). Its modulus remains a fixed power of \(L\),
+so Lemma 3.12 still supplies arbitrary logarithmic accuracy.
+Away from resonance the bank bound and mean squares are unchanged.
+The \(\ell^1\) mass of the multiplicative character expansion of
+\(1_{p\equiv a(d)}\) is one. This yields \(O_A(NL^{-A})\) aggregate
+analytic remainders, hence arbitrary logarithmic savings relative
+to the size of the chosen class. The same argument works when the
+source test has a fixed logarithmic supremum, after rescaling it.
+
+\proofstep{Core estimate 3, character-weighted physical comparison.}
+The physical edge in Aquila 3.20--3.21 has endpoints \(n,n'\)
+and displacement \(n'=n-ND\). Before the operator comparison, insert
+\[
+ \chi(-n')\overline{\chi(D)}.
+\]
+The finite Fourier expansion and Parseval give
+\begin{align*}
+ \overline{\chi(D)}&=\sum_{j\bmod d}c_j e(jD/d),\\
+ c_j&=d^{-1}\sum_{x\bmod d}\overline{\chi(x)}e(-jx/d),\\
+ \sum_j|c_j|&\le\sqrt d
+       \left(d^{-1}\sum_{x\bmod d}|\chi(x)|^2\right)^{1/2}
+       \le\sqrt d .
+\end{align*}
+Each exponential on an edge is the pair of position multipliers
+\(e(jn/(Nd))\) and \(e(-jn'/(Nd))\). These are independent of marks
+at the two positions and have modulus one. The additional factor
+\(\chi(-n')\) has modulus at most one. Thus the physical and ideal
+comparison errors in Lemma 3.21 cost at most \(\sqrt d\), without
+any change to the operator moments. Use the original comparison
+family for all \(j\), by taking its required logarithmic accuracy
+before the bounded endpoint multipliers are inserted.
+
+In each unsimplified comparison put \(D=D_R D_1D_2\) and
+\(n=D_R w,\ n'=D_R(w-ND_1D_2)\), where \(D_R\) is the shared-list
+product. Every bank prime is coprime to \(d\) for large \(N\).
+The invariant endpoint functions strip as in Aquila's proof. In each
+bank of reciprocal mass \(V_g\), the factor \(V_g^{-m_{\rm pad}-t_g}\)
+times the harmonic factor \(1/(D_R)_g\) becomes
+\(V_g^{-2t_g}\prod_{q\text{ shared in }g}(V_gq)^{-1}\).
+The phase strips by the identity
+\begin{align*}
+ \chi(-n')\overline{\chi(D)}
+ &=\chi\bigl(D_R(ND_1D_2-w)\bigr)
+           \overline{\chi(D_RD_1D_2)}\\
+ &=\chi(ND_1D_2-w)\,
+           \overline{\chi(D_1)}\,\overline{\chi(D_2)}.
+\end{align*}
+The raw term has \(D_1D_2=1\). In the other terms put the first factor
+in the target positional coefficient, and put the remaining two in
+the two separate auxiliary weights. This is permitted in the
+Fourier multiplier reduction of Aquila (34)--(35).
+In Proposition 3.22 the target positional coefficients may already
+include a bounded periodic phase, and their mean square is unchanged.
+The bank sum is extracted at the source, so neither its nonprincipal
+character estimate nor its unique principal CRT cancellation is
+altered. The proof works with a single aggregate invariant source
+test, including weighted tuples. In the principal stratum, its
+centering is justified by the termwise CRT calculation above.
+
+\proofstep{Core estimate 3, selection and cutoff errors.}
+Use the ordinary active stripping of the rough convolution before
+inserting the target character in a graph evaluation. The structural
+identity for the stripped convolution (Paper 26 (37)) applies to
+the original coefficients. A character of the total product is
+independent of which factor receives an active prime.
+
+When bounding positive errors, keep \(p\equiv a\bmod d\) on the
+prime sample, and \(\prod m_i\equiv a\bmod d\) on the rough tuples.
+For a rough box of \(j\) coordinates resolve the coordinate residues
+first. There are \(\varphi(d)^{j-1}\) choices of units with specified
+product. Each has rough main mass
+\[
+   \left(\prod_i |I_i|\right)V(Z)^j/\varphi(d)^j,
+\]
+using the sitewise sieve at primes dividing \(d\). The active
+probabilities in \cite[(33)--(35)]{LinPD} are unchanged by these unit
+conditions. At an active site \(q\nmid Nd\) the source hit has
+probability \((q-1)^{j-1}/q^j\) and the target hit has probability
+\(1-(1-1/q)^j\), with disjoint hits. Formula (34) there counts any
+fixed assignment of active residues over a dyadic tuple box. At sites
+dividing \(d\), the prescribed unit residues replace those sites in
+the small sieve and give \(1/\varphi(d)\) after summation. The extra
+CRT choices cost a fixed power of \(L\), and rounding has a power
+margin because every side has length \(\gg N^\gamma\). Thus one or two
+specified banks have the same success probabilities and the same
+uniform \(o(1)\) covariance bound in the conditional box.
+The number of successful banks has mean \(\gg\log L\) and variance
+\(o((\log L)^2)\), so the failure fraction is \(o(1)\) in the
+conditional box by Chebyshev.
+The same box mass estimate controls the cutoff crossings (there
+are \(O(L^{j-3/2})\) boxes rather than \(O(L^{j-1})\)).
+Active squares and very large stripped products had arbitrarily
+strong logarithmic savings already.
+
+\proofstep{Core estimate 4 and full mass.}
+The marked limsup \cite[(38)]{LinPD} now holds in units of \(U_d\).
+For the variance bound (41) the upper sieve on the squared error of
+the averaged weight is applied inside the class. The model for the
+inert marks and their pairwise independence are unchanged because
+their prime sites exceed all prime factors of \(d\). The result is
+\(\limsup U_d^{-1}\sum_{p\equiv a(d)}\Phi H_b\ll b^{-1}\), where
+\(H_b=(\mathcal W_b-1)^2\) and \(\mathcal W_b\) is the mean of the
+normalized inert weights, as in (40). Cauchy--Schwarz removes the
+weight with error \(O(b^{-1/2})\) in the same units. Take \(N\) large
+first at fixed block depth and number of systems, then increase the
+number of systems, and finally increase the block depth.
+Siegel--Walfisz on both endpoint intervals gives an arbitrarily small
+relative loss when removing the fixed smooth interior cutoff.
+This proves the weighted box statement.
+
+Under the class probability measure, reinstating primes dividing \(N\)
+and replacing distinct prime factors by prime factors counted with
+multiplicity costs \(o(1)\). Indeed there are \(O(L)\) labels \(p\mid N\),
+and at most \(O_B(N^{1-a_*})\) integers up to \(N\) divisible by a square
+of a prime at least \(N^{a_*}\). Mertens' theorem gives the unweighted
+box limit \(\prod_i\log(\beta_i/\alpha_i)\). The full-mass normalization
+by \(\log(N-p)\) differs by \(o(1)\) in mean \(\ell^1\) distance, since
+the class probability of \(N-p<N^{1-\epsilon}\) is at most
+\(O(N^{1-\epsilon}/U_d)=o(1)\) for any fixed \(\epsilon>0\).
+On the open simplex of \(r\) successive size-biased factors \(x_i\),
+multiplying the factorial density \(\prod_i dx_i/x_i\) by the
+size-biased sampling weight gives \(\prod_i dx_i/(1-\sum_{j<i}x_j)\).
+This density has total mass one by the triangular substitution
+\(v_i=x_i/(1-\sum_{j<i}x_j)\). Thus the box limits fill the full
+simplex and give the first \(r\) pieces of a uniformly broken stick
+by \cite[\S7]{LinPD}. Their residual mean mass is \(2^{-r}\), which
+gives convergence in \(\ell^1\) after sorting. The estimates apply
+along any sequence of allowable centres and classes, so convergence
+is uniform. The largest part is atomless and its cumulative
+distribution at \(\eta\) is \(\rho(1/\eta)\), proving
+\eqref{eq:residue-smooth}.
+\end{proof}
+
+\begin{remark}[The odd-centre Lemoine interface]\label{rem:lemoine}
+For odd \(N\) and odd \(p\), the residue class \(p\equiv N+2\pmod4\)
+is exactly the condition that \(n=(N-p)/2\) is odd. In the class
+\(p\equiv N\pmod4\) the cofactor \(n\) is even, so at most the
+single label \(p=N-4\) could give a prime cofactor, namely \(n=2\).
+Any sign or valuation information in that class is subject to the
+forced divisibility by \(2\). The relevant binary sum for the odd
+cofactors is
+\[
+ \sum_{\substack{p<N\text{ prime}\\p\equiv N+2\ (4)}}
+        \Lambda\bigl((N-p)/2\bigr).
+\]
+In the cofactor coordinate the reflected relation is \(p=N-2n\).
+A prime-correlation estimate must account for the dilation by \(2\)
+and the target residue condition, and give a lower bound that
+survives removal of prime powers. Even an odd-centre analogue of
+Theorem~\ref{thm:residue-pd} would give smooth counts only at fixed
+exponents, with no estimate at the prime-cofactor endpoint.
+\end{remark}
+
+\section{Fixed-order truncation on a moving subpower scale}\label{sec:trunc}
+Throughout this section assume \(\mathcal H\).
+Let \(L=\log N\), let \(d\le L^C\), and use a reduced target class \(a\bmod d\).
+We work uniformly with sets \(E\) of primes \(q\le z_N\) coprime to \(Nd\),
+where \(\log z_N=o(L)\) and \(\sum_{q\in E}1/q\le K\).
+Let \(g(u)=(-1)^{\sum_{q\in E}v_q(u)}\) and put
+\[
+ C_E=\prod_{q\in E}\left(1-\frac{2q}{q^2-1}\right).
+\]
+As \(N\) is even, all these primes are odd and \(0<C_E\le1\).
+
+\begin{lemma}\label{lem:trunc}
+For the \(G_B\) of \eqref{eq:centered-box}, one has
+\begin{equation}\label{eq:weighted-small-mark}
+ \sum_{\substack{p<N\\ p\equiv a\bmod d}}1_{\{g(N-p)=1\}}G_B(N-p)
+       =o(U_d).
+\end{equation}
+The estimate is uniform in tuple weights, the small-prime set and the class,
+for any prescribed subpower ceiling \(z_N\) and fixed \(B,C,K\).
+With the constant test in place of \(G_B\), the normalized mean of the
+small positive mark is \((1+C_E)/2+o(1)\).
+\end{lemma}
+
+\begin{proof}
+All auxiliary truncation orders are fixed before the limit in \(N\).
+
+\proofstep{Truncation on prime samples.}
+Write
+\[
+ A_q(u)=\sum_{h=1}^J(-1)^{h-1}1_{q^h\mid u},
+ \qquad
+ P(u)=\frac12+\frac12\sum_{j=0}^{R-1}(-2)^j
+                        \sum_{F\subset E,\ |F|=j}\prod_{q\in F}A_q(u).
+\]
+The \(A_q\) take the values zero or one. When \(k=\sum A_q(u)\),
+the Taylor remainder for \((1+x)^k\) at \(x=-2\) is bounded by
+\(2^R\binom{k}{R}\). Changing the capped parity of \(v_q\) costs only
+samples divisible by \(q^{J+1}\). These valuation errors are charged
+before expanding the capped sign. For each divisor \(m\) that occurs
+in either estimate, \(m\le z_N^{JR+J+1}\) and \((m,d)=1\).
+Brun--Titchmarsh in the combined reduced class gives
+\begin{equation}\label{eq:truncation-loss}
+ \frac{\varphi(d)}{\pi(N)}
+ \sum_{p\equiv a(d)} |1_{\{g(N-p)=1\}}-P(N-p)|
+ \ll \sum_{q\ge3}\frac1{\varphi(q^{J+1})}
+       +\frac{(4K)^R}{R!}.
+\end{equation}
+Here and below prime sums have \(p<N\). The sum over \(q\ge3\) ranges
+over primes. The factorial term uses
+\(\sum_{|F|=R}\prod_{q\in F}(q-1)^{-1}\le (2K)^R/R!\).
+Fix \(J,R\) large at each prescribed accuracy.
+The finite-head alternative is insufficient: in the interval
+\([\exp(L/\log L),\exp(2L/\log L)]\) the reciprocal mass of all primes
+is \(\log2+o(1)\), while any fixed number of its primes has mass \(o(1)\).
+
+\proofstep{Making the test invariant.}
+For any fixed number of required inert systems take many mutually disjoint
+packs of that many systems. Keep a pack meeting \(E\) in reciprocal mass
+at most \(K/M\) by pigeonholing over \(M\) candidate packs. Likewise partition
+each active pool into \(M\) subfamilies of original whole banks with
+cardinalities differing by at most one, and keep a least-mass subfamily.
+It still contains \(\gg_M\log L\) banks. Remove
+from \(E\) the primes in the retained systems and pools. The total mass
+removed is \(O(K/M)\). On the prime sample in any chosen class,
+Brun--Titchmarsh at modulus \(dq\) bounds the change of the true mark by
+\(O((K/M)\pi(N)/\varphi(d))\). The limiting procedure fixes \(M\) before
+taking \(N\) to infinity. The polynomial for the reduced set is exactly
+invariant under the chosen banks. Candidate exponent systems are fixed
+in advance and finite, so their comparison thresholds can be taken
+simultaneously.
+
+\proofstep{CRT and the rough endpoint.}
+The polynomial is a sum of divisibility terms \(c_m1_{m\mid u}\) with
+\(m\le z_N^{JR}=N^{o(1)}\). A useful positive majorant for \(|P|\) is
+\[
+ P^\ast(u)=1+\sum_{j<R}2^j\sum_{\substack{F\subset E\\|F|=j}}
+                                    1_{\prod_{q\in F}q\mid u}.
+\]
+For the full signed expansion, the total absolute coefficient mass with
+harmonic divisor weights is \(O_{K,J,R}(1)\), with either \(1/m\) or
+\(1/\varphi(m)\). This follows by multiplying the finite bound
+\(\sum_{h\le J}1/\varphi(q^h)\ll 1/q\) and the elementary symmetric
+sum bound. The number of terms and their unweighted coefficient sum
+are \(N^{o(1)}\). If the product of the upper endpoints of the box is
+\(N^\beta\), choose Paper 26's \(c_0<1-\beta\). Core 1's CRT cancellation
+holds with \(m\mid u\) inserted, since all box primes exceed \(z_N\).
+The aggregate floor error for Core 2 is \(N^{\beta+c_0+o(1)}\).
+The logarithmically small Bonferroni tails in the local CRT retain the
+factor \(1/m\) or \(1/\varphi(m)\), so summation of those errors costs
+only a fixed constant depending on the truncation parameters.
+
+For the rough endpoint keep \(y=\exp(L^{2/5})\) as in
+\cite[\S4]{LinPD}. For a monomial \(m\mid u\), evaluate the upper and
+lower block polynomials with the occupancy variables at
+\(q\mid m,\ y<q\le N^\gamma\) set to zero, since \(q\mid u\) and
+\(q\nmid N\) imply \(q\nmid N-u\). The block gap is bounded by the
+same positive sums from the original sandwich: zeroing a local
+bad-event probability can only decrease their elementary symmetric
+remainders. The block-sieve density changes by
+\(\prod_{q\mid m,\ q>y}(1-1/q)^{-1}=1+o(1)\).
+Apply the positive comparison to \(f_BW1_{m\mid u}\) and
+\(C_BW1_{m\mid u}\) separately, where \(C_B\) is the reciprocal sum in
+\eqref{eq:centered-box}, then sum their centered estimates with
+\(|c_m|\). The block gap retains the factor
+\(O_{K,J,R}(e^{-h}/\gamma)\) after normalization by
+\(\pi(N)/\varphi(d)\) and the inert-mark mean. The shared CRT moduli
+include \(d\) and the support of the block sieve, and their floor error
+still has the power margin above. No growing-order Bonferroni expansion
+over all primes up to \(z_N\) is needed.
+
+\proofstep{Graph estimate and the qualitative errors.}
+In the graph and the prime-versus-rough replacement apply the analytic
+estimate once to the aggregate source \(P(u)G_B(u)\). On all relevant
+positions \(u\le N^2\), \(|P(u)|=O_{J,R}(L^{R})\).
+Clip globally at a fixed multiple of this bound when a globally bounded
+invariant test is required. Clipping preserves bank invariance and
+changes nothing on the supports. In the principal stratum of the graph
+comparison undo the clipping and use the preceding CRT expansion.
+The loss for scaling the test is a fixed power of \(L\), absorbed by the
+analytic saving. Applying a separate graph estimate to each \(m\)
+would instead spend the full number of divisibility terms.
+
+For the selection failures and the cutoff-crossing errors of
+\cite[\S5]{LinPD},
+use a uniform second moment of \(P^\ast(N-\prod m_i)\) on each rough
+tuple box, conditioned on \(\prod m_i\equiv a\bmod d\).
+On expanding \((P^\ast)^2\), merge repeated primes. For each resulting
+squarefree \(l\), the CRT condition \(\prod m_i\equiv N\bmod l\)
+has local probability at most \(1/(\ell-1)\) at every prime \(\ell\mid l\).
+For \(\ell\le Z\) count in the units, where the product is uniform on
+the units. For \(\ell>Z\), any solution has all coordinates units and
+the probability is no greater. The unit class at modulus \(d\) is
+independent of these sites. Paper 26's box lattice estimate (34),
+with the extra fixed-order modulus \(l=N^{o(1)}\), evaluates these
+probabilities with aggregate error \(N^{1-\gamma+o(1)}\)
+and arbitrarily small relative logarithmic errors. The local mass
+and the harmonic coefficient bound give
+\(\mathbb E_{\rm box}[(P^\ast)^2]\ll_{K,J,R,j}1\), where
+\(\mathbb E_{\rm box}\) is normalized by the mass in the product
+class. If the failure set \(F\) has conditional probability
+\(\epsilon_{\rm box}\), its weighted fraction satisfies
+\[
+  \mathbb E_{\rm box}[P^\ast 1_F]
+   \le \bigl(\mathbb E_{\rm box}[(P^\ast)^2]\bigr)^{1/2}
+       \epsilon_{\rm box}^{1/2}.
+\]
+This converts each \(o(1)\) exceptional fraction to \(o(1)\) in the
+correct class normalization. The stronger errors for active squares
+and large stripped products absorb the pointwise power of \(L\).
+
+Off the tail of large stripped parts, write \(m_i^\circ\) for \(m_i\)
+with the active prime parts removed. When both cutoffs
+\(m_i>N^\gamma\) and \(m_i^\circ>N^\gamma\) hold, one has
+\(\log m_i-\log m_i^\circ\le\sqrt L\), so
+\[
+ \left|\frac{(\log m_i^\circ)^{-1}}{(\log m_i)^{-1}}-1\right|
+ \le\frac{1}{\gamma\sqrt L}.
+\]
+At fixed convolution order and \(\gamma\), the product of the
+logarithmic weights thus changes by a relative \(O(L^{-1/2})\).
+Multiply this by the bounded class-normalized first moment with
+absolute rough-tuple weights and \(P^\ast\). Indeed, the box second
+moment bounds its first moment. Each of the \(O(L^{j-1})\) boxes has
+class mass \(O(NV(Z)^j/\varphi(d))\) and coefficient bound
+\((\gamma L V(Z))^{-j}\), giving total mass \(O(U_d)\).
+The bounded box test and
+the fixed inert weights preserve this bound. The logarithmic
+replacement therefore costs \(O(L^{-1/2})\) in units of \(U_d\),
+with constants allowed to depend on the fixed auxiliary parameters.
+
+On the true prime sample the same second moment follows from
+Brun--Titchmarsh. For de-weighting apply Cauchy--Schwarz to \(P\) and
+the mark-average error from (41), on the restricted prime class.
+Fix \(0<\epsilon<1/4\) and use an interior cutoff equal to one on
+\([\epsilon,1-\epsilon]\). Let \(\mathcal P_\epsilon\) be the primes
+in the chosen class in the two end intervals of width \(\epsilon N\).
+Siegel--Walfisz gives \(\#\mathcal P_\epsilon/U_d\le
+2\epsilon+o_{C,\epsilon}(1)\) uniformly. After de-weighting,
+Cauchy--Schwarz and the prime-sample second moment give
+\begin{align*}
+ \frac{1}{U_d}\sum_{p\in\mathcal P_\epsilon}|P(N-p)G_B(N-p)|
+ &\ll_B
+  \left(\frac{1}{U_d}\sum_{p\equiv a(d)}(P^\ast(N-p))^2\right)^{1/2}
+  \left(\frac{\#\mathcal P_\epsilon}{U_d}\right)^{1/2}\\
+ &\ll_{K,J,R,B}\sqrt{\epsilon}+o(1).
+\end{align*}
+First take \(N\) large with the cutoff and auxiliary parameters fixed,
+then increase the number of inert systems and the block depth in the
+order of Paper 26. The constants in the block leading bound depend
+on the chosen \(J,R,K\), which are fixed at this stage. Next let
+\(\epsilon\downarrow0\). Finally make \eqref{eq:truncation-loss} and
+the bank deletion error arbitrarily small. This proves
+\eqref{eq:weighted-small-mark}. For the
+mean without \(G_B\), Bombieri--Vinogradov on the same divisor expansion
+gives the independent local probabilities \(1/\varphi(q^h)\) for
+\(q^h\mid N-p\). Each modulus \(dm\) is subpower and occurs once, with
+\(|c_m|\le 2^R\). Errors \(O_A(NL^{-A})\) therefore remain \(o(U_d)\).
+The odd-valuation probability is
+\(\sum_{h\ge1,\ h\text{ odd}}
+[1/\varphi(q^h)-1/\varphi(q^{h+1})]=q/(q^2-1)\).
+Using \eqref{eq:truncation-loss} also for this independent model proves
+the asserted product for the mean.
+\end{proof}
+
+\section{The bounded pretentious branch}\label{sec:bounded}
+
+Let \(\mathcal S\) be the labels of the smooth columns of \(A\).
+Write \(a_p\) for the column indexed by \(p\), let \(V\) be the space
+of sign vectors indexed by primes up to \(y=N^\delta\), and let
+\(U=\langle a_p:p\in\mathcal S\rangle\subset V\). The observable sign
+space is \(V/U^\perp\), because the columnwise signs of \(b\in V\)
+are exactly \((-1)^{b\cdot a_p}\). In particular, deleting zero rows
+alone can leave nontrivial relations among the remaining rows.
+Complete every real Dirichlet character \(\chi\) at the primes of
+its modulus by arbitrary signs, and write \(b_\chi\) for its sign
+vector, with sign \(-1\) represented by \(1\). Define
+\[
+ \widetilde{\mathbb D}([b],[b_\chi];y)^2
+   =2\min_{h\in U^\perp}
+        \sum_{\substack{q\le y\text{ prime}\\ b_q+(b_\chi)_q+h_q=1}}
+                \frac1q .
+\]
+The addition in the subscript is in \(\mathbb F_2\). This distance is
+the reciprocal-prime comparison after identifying sign functions
+that agree on the sample.
+
+\begin{theorem}\label{thm:bounded}
+Assume \(\mathcal H\). Fix \(0<\delta<1\), \(C>0\), and \(K>0\).
+For all sufficiently large even \(N\), suppose that \(f\) is a
+completely multiplicative sign function with vector \(b\) at primes
+up to \(N^\delta\) and
+\(\widetilde{\mathbb D}([b],[b_\chi];N^\delta)\le K\) for a real
+character modulo \(d_0\le(\log N)^C\). Put
+\[
+ m_0=\prod_{\substack{q\mid d_0\\q\nmid N}}q^2,\qquad d=d_0m_0.
+\]
+Then \(\#\{p\in\mathcal S:f(N-p)=1\}\gg_{\delta,C,K}\pi(N)/\varphi(d)\).
+If \(d_0\mid N\), the lower bound improves to
+\(\gg_{\delta,C,K}\pi(N)\). The conclusion is uniform in \(f,\chi\)
+and in the completion convention.
+\end{theorem}
+
+\begin{proof}
+Let \(E_N\subseteq\{q\le N^\delta:q\nmid Nd\}\) have reciprocal mass
+at most a fixed \(K_1\). Along any sequence of centres and sets pass to a
+subsequence on which
+\[
+  \mu_N=\sum_{q\in E_N}\frac1q\,
+              \delta_{\log q/\log N}\ \Longrightarrow\
+  c\,\delta_0+\kappa(x)\frac{dx}{x}\quad(0\le x\le\delta).
+\]
+On every fixed interval away from zero Mertens' theorem gives
+\(0\le\kappa\le1\), and \(\int_0^\delta\kappa(x)\,dx/x\le K_1\).
+By a diagonal choice one can take \(a_N\to0\) with
+\(\mu_N([0,a_N])\to c\). Take \(z_N=N^{a_N}\); this is a subpower
+ceiling. For fixed \(\eta>0\), the residual strip
+\((z_N,N^\eta)\) has limsup mass at most
+\(\int_0^\eta\kappa(x)\,dx/x\); its sample hit count is bounded by
+Brun--Titchmarsh. After a further subsequence the small-sign product
+converges to a number \(c_\ast\ge0\).
+
+On \([\eta,1]\), apply \eqref{eq:weighted-small-mark} to the joint good
+and bad factorial
+moments, with weights given by membership of a tuple prime in \(E_N\)
+or its complement. Their limiting densities in the interior simplex
+are the PD factorial densities times the corresponding products of
+\(\kappa(x_i)\) and \(1-\kappa(x_i)\). Indeed the reciprocal sums
+over distinct primes converge by the weak convergence above and
+Mertens; the diagonal weights vanish away from zero. Boxes exhaust
+the interior simplex. Boundary contributions are bounded by the
+unmarked moments and Theorem~\ref{thm:residue-pd}. The limiting
+process has no mass on coordinate boundaries or on the total-mass
+boundary for a fixed finite tuple. Counts of points above \(\eta\)
+are bounded,
+so their factorial moments determine the limiting event of no bad
+point and no point above \(\delta\). The small positive mark has limiting
+factor \((1+c_\ast)/2\) in these mixed moments. Next let \(\eta\downarrow0\).
+The absolute error from the residual strip tends to zero. By
+monotone convergence of the avoidance event, the liminf of the
+positive-sign smooth proportion is at least
+\((1+c_\ast)/2\) times the probability that all parts lie below
+\(\delta\) and are unmarked.
+
+The limiting PD event has positive probability for every such \(\kappa\).
+To see this, choose \(r<\delta\) such that
+\(\int_0^r\kappa(x)\,dx/x<1/4\).
+There is a density point \(x_0\in(0,r/10)\) of the set
+\(\{\kappa<1/2\}\). In size-biased stick order require the first
+\(k=\lfloor(1-r/2)/x_0\rfloor\) absolute pieces to lie in a sufficiently
+small neighbourhood of \(x_0\) within this set. The pieces have positive
+joint density in the open simplex. This requirement has positive
+probability, leaves a residual mass between \(r/3\) and \(r\), and the
+probability that all chosen pieces are unmarked is positive.
+Conditional on these pieces the remainder is a rescaled PD(1).
+Its expected number of marked points is at most
+\(\int_0^r\kappa(x)\,dx/x<1/4\), by the PD one-point intensity.
+With positive probability all the remaining points are unmarked.
+Every piece is then below \(\delta\).
+
+If the normalized count of positive-sign smooth complements had
+infimum tending to zero, take a sequence attaining that infimum and
+run the preceding subsequence argument. The limit on the stronger
+event consisting of a positive small sign and no marked macroscopic
+part is strictly positive, a contradiction. This proves a uniform
+positive lower bound in units of \(\pi(N)/\varphi(d)\) on the chosen
+class. It gives no effective numerical value for the bound.
+
+\proofstep{Characters and the observable quotient.}
+Select a representative attaining the minimum in the distance. Its
+sign function has the same values as \(f\) on the smooth sample.
+The reciprocal mass of its mismatches from the completed character
+is at most \(K^2/2\). If \(d_0\mid N\), choose reduced classes with
+\(\chi(-a)=1\), numbering at least \(\varphi(d_0)/2\). In them the
+reference character is positive, and the previous result applied in
+each class gives the claimed bound in units of \(\pi(N)\).
+
+For general \(d_0\) choose \(p\equiv N-m_0\pmod d\). At a prime of
+\(d_0\) dividing \(N\), the residue is \(-m_0\ne0\) modulo that
+prime. At every other prime of \(d_0\), the residue is \(N\ne0\)
+modulo that prime. Thus the class is reduced and
+\(d=d_0m_0\le d_0^3\). In this class \(u/m_0\equiv1\pmod{d_0}\);
+the valuations at primes dividing \(d_0\) are fixed and even, so
+the completed reference character is positive and those primes use
+no mismatch budget. Any other prime \(q\mid N\) can divide a
+complement only on the label \(p=q\). Discarding these at most
+\(\omega(N)\) labels costs \(o(U_d)\). The preceding bound applies
+to the remaining mismatches off \(Nd\), finishing the proof.
+\end{proof}
+
+\begin{remark}\label{rem:parity-endpoint}
+Linear duality gives \(\mathbf 1\notin\operatorname{im}(A^\top)\)
+if and only if some \(x\in\ker A\) has \(\mathbf 1\cdot x=1\).
+The support of \(x\) is then an odd set of labels with square
+complement product. Theorem~\ref{thm:bounded} excludes any all-negative
+witness whose observable class has bounded distance from a real
+character of the stipulated modulus. The existence of such a relation
+at every sufficiently large centre would require control of the
+remaining sign assignments.
+\end{remark}
+
+\section{The pointwise rank exponent}\label{sec:rank}
+
+\begin{theorem}\label{thm:rank}
+Assume \(\mathcal H\). For fixed \(0<\delta<1\) and \(y=N^\delta\),
+as the even centre \(N\to\infty\),
+\[
+ \#\{p\in\mathcal S:a_p\ne0\}=
+       \bigl(\rho(1/\delta)+o(1)\bigr)\pi(N),
+ \qquad \operatorname{rank}_{\mathbb F_2} A=N^{\delta+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:residue-pd} with \(d=1\) counts all smooth columns,
+of which at most \(\sqrt N\) have square complements and give zero
+columns. Fix \(0<a<\delta\). The Dickman distribution gives a positive
+proportion of labels with \(N^a<P^+(N-p)\le N^\delta\). The number of
+integers at most \(N\) divisible by \(q^2\) for some prime \(q>N^a\)
+is \(O(N^{1-a})\), so a positive proportion of columns have a nonzero
+entry at a prime in \((N^a,N^\delta]\). A row of such a prime
+\(q\nmid N\) meets \(O_\delta(N^{1-a}/\log N)\) columns by
+Brun--Titchmarsh at modulus \(q\). If \(q\mid N\), it meets at most
+the single column \(p=q\). Thus at least \(\gg_{a,\delta}N^a\) rows in
+this band are nonzero. Each column meets at most \(\lfloor 1/a\rfloor\)
+of them. Since the union of the supports of a column basis covers
+every nonzero row, the rank is \(\gg_{a,\delta}N^a\).
+Let \(a\) increase to \(\delta\) and combine with the row-count upper
+bound \(\pi(N^\delta)\).
+\end{proof}
+
+\section{Local realizability and the spectrum of fixed cores}
+\label{sec:graphs}
+
+\begin{proposition}\label{prop:counterexample}
+There is an algebraic odd relation at \(N=784\) whose three labels
+cannot realize a strict odd cycle in \(G_3(784;28)\), even when
+each label can be assigned either color.
+\end{proposition}
+
+\begin{proof}
+The prime labels \(709,773,751\) have complements \(75,11,33\), and
+\(75\cdot11\cdot33=165^2\). Primality follows by trial division
+by the primes at most \(27\). The color-zero edges of those labels
+are \(1\!-\!75,3\!-\!25,5\!-\!15\), then \(1\!-\!11\), then
+\(1\!-\!33,3\!-\!11\). The additional color-one edges are
+\(1\!-\!25\) for \(75\) and \(1\!-\!11\) for \(33\).
+The factorization \(25=5\cdot5\) gives a loop and is excluded.
+All listed edges cross the cut
+\[
+ \{1,3,5\}\ \big|\ \{11,15,25,33,75\}.
+\]
+All three complements are nonsquare and \(28\)-smooth.
+\end{proof}
+
+For the spectral result let \(G\) be the color-zero factor graph with
+smoothness threshold \(y=\sqrt N\), with all factorizations into distinct
+positive odd factors retained and all square complements discarded.
+For \(k\ge1\), let \(G^{(k)}\) denote its \(k\)-core, formed by
+iteratively removing vertices of degree less than \(k\).
+Write \(B_k=D_k^{-1/2}W_kD_k^{-1/2}\), where \(W_k\) is its unweighted
+adjacency matrix and \(D_k\) is its degree matrix. Denote eigenvalues
+in increasing order with multiplicity by \(\lambda_j\).
+
+\begin{theorem}\label{thm:spectrum}
+For every fixed \(j,k\ge1\) and every sufficiently large even \(N\),
+\(G^{(k)}\) has at least \(j\) vertices, and
+\[
+ 0\le 1+\lambda_j(B_k)
+   \ll_{j,k}\frac{\log\log N}{(\log N)^2}
+   \ll_{j,k}\frac1{\log N}.
+\]
+The assertion also holds for the untruncated factor graph.
+\end{theorem}
+
+\begin{proof}
+Set \(L=\log N\). For \(N^{1/2}\le M\le N\), the number of
+factor edges with \(ab\le M\) is \(O(M)\). For \(a\le\sqrt M\),
+\((a,N)=1\), use Brun--Titchmarsh in the interval \([N-M,N]\)
+to bound its contribution by \(O(M/(\varphi(a)\log M))\) and
+sum using \(\sum_{a\le x}1/\varphi(a)\ll\log(2x)\).
+If \((a,N)>1\), the prime label divides \(N\), and such labels
+contribute at most \(\sum_{p\mid N,\ p<N}\tau(N-p)=N^{o(1)}\)
+edges. For \(M<\sqrt N\) the divisor sum gives
+\(O(\sqrt N\log N)\) edges uniformly. Consequently
+\begin{equation}
+ \sum_{\{a,b\}\in E(G)}
+       \left(\frac{\log(N/(ab))}{L}\right)^2
+       \ll \frac{N}{L^2}.
+ \label{eq:energy-sum}
+\end{equation}
+Indeed on \(Ne^{-h-1}<ab\le Ne^{-h}\), with \(ab\ge\sqrt N\),
+the bound is \(O(Ne^{-h}(h+1)^2/L^2)\). The remaining edges
+contribute \(O(\sqrt N L)\). Both estimates allow the untruncated graph.
+
+We give a lower bound in factor bands using a classical upper-bound sieve.
+Fix a sufficiently small absolute \(\varepsilon_0>0\) and any fixed
+nondegenerate closed interval
+\[
+   I=[\alpha,\beta]\subset(1/2-\varepsilon_0,1/2).
+\]
+For \(N^\alpha\le a\le N^\beta\), \((a,N)=1\), count primes
+\(N/4\le p\le N/2\) with \(p\equiv N\bmod a\) and take \(b=(N-p)/a\).
+Both factors are odd. Write \(\mathcal D_I\) for these \(a\) and
+\(J_N=[N/4,N/2]\). With \(\pi(J_N;a,N)\) counting primes in the
+specified class, Bombieri--Vinogradov and partial summation give
+\begin{align*}
+ \sum_{a\in\mathcal D_I}\pi(J_N;a,N)
+ &=
+  \bigl(\operatorname{li}(N/2)-\operatorname{li}(N/4)\bigr)
+    \sum_{a\in\mathcal D_I}\frac1{\varphi(a)}\\
+ &\quad
+   + O_A(NL^{-A}).
+\end{align*}
+Here \(a<N^{1/2-\epsilon_I}\) for fixed \(\epsilon_I>0\).
+The sum of \(1/\varphi(a)\) is at least
+\((\varphi(N)/N)(\beta-\alpha)L-O(N^{-\alpha+o(1)})\),
+by summing \(1/a\) and using inclusion--exclusion over the
+prime divisors of \(N\).
+
+If \(P^+(b)>\sqrt N\), then \(b=hq\) with \(q>\sqrt N\) prime
+and \(h\le\sqrt N/a\). Discarding the labels \(p\mid N\) allows
+\((h,N)=1\). For fixed \(a,h\), the two prime forms \(q,N-ahq\)
+in an interval of length at most \(U=N/(ah)\) have by the
+Selberg upper-bound sieve \cite{HR,IK} at most
+\begin{equation}
+  \ll \frac{N}{ah L^2}
+      \prod_{\ell\mid Nah}\frac{\ell}{\ell-1}
+  \le \frac{C N}{\varphi(a)L^2}
+       \frac{N}{\varphi(N)}\frac1{\varphi(h)}
+ \label{eq:bad-factor-sieve}
+\end{equation}
+simultaneous prime values, for an absolute \(C\).
+In fact \(U\ge\sqrt N\) for a nonempty interval, so one can
+sieve at a fixed small power of \(U\). The number of excluded
+classes at \(\ell\) is two for \(\ell\nmid Nah\), and one
+for \(\ell\mid Nah\), since \((ah,N)=1\).
+The ratio of the local factor in the latter case to the ordinary
+dimension-two factor is \((\ell-1)/(\ell-2)\) for \(\ell>2\).
+Its product differs from \(\prod_{\ell\mid Nah,\ \ell>2}\ell/(\ell-1)\)
+by an absolutely bounded factor. At \(2\) there is a single excluded
+class. The sieve remainder for two linear forms is absorbed
+uniformly since \(U\ge\sqrt N\) and the labels are of size at least
+\(\sqrt N\).
+
+For fixed \(\varepsilon_0\) and \(N\to\infty\), we have
+\begin{equation}
+ \sum_{\substack{h\le N^{\varepsilon_0}\\(h,N)=1}}
+        \frac1{\varphi(h)}
+       \ll \varepsilon_0 L\,\frac{\varphi(N)}{N}
+ \label{eq:harmonic-sieved}
+\end{equation}
+with an absolute constant. To prove this, insert
+\((N^{\varepsilon_0}/h)^\sigma\) with
+\(\sigma=(\varepsilon_0 L)^{-1}\).
+The resulting Euler product is bounded by
+\(O(\zeta(1+\sigma))\prod_{\ell\mid N}(1-\ell^{-1-\sigma})\).
+The latter product divided by \(\varphi(N)/N\) is
+\(\exp(O(\sigma\sum_{\ell\mid N}\log\ell/(\ell-1)))=1+o(1)\).
+For the sum in this bound, split at \(L^2\) and use Mertens'
+estimates below \(L^2\) and \(\sum_{\ell\mid N}\log\ell\le L\) above it.
+
+Because \(\sqrt N/a\le N^{\varepsilon_0}\), summing
+\eqref{eq:bad-factor-sieve} and using \eqref{eq:harmonic-sieved}
+shows that the bad count is
+\[
+ \ll \varepsilon_0\,\frac{N}{L}
+    \sum_{\substack{N^\alpha\le a\le N^\beta\\(a,N)=1}}
+         \frac1{\varphi(a)} .
+\]
+Choose \(\varepsilon_0\) small relative to the absolute constant here
+and the interval prime density. Square complements and \(p\mid N\)
+discard at most \(N^{1/2+o(1)}\) edges.
+Thus there are \(\gg_I \varphi(N)\gg_I N/\log\log N\)
+edges with \(\log a/L\in I\), \(ab\in[N/2,3N/4]\) and both factors
+\(\sqrt N\)-smooth. Each counted \(a\) is the smaller factor.
+For the untruncated graph the same edges are present.
+
+The endpoint set of these edges has size \(O(N^{1-\alpha})\).
+Peeling the subgraph on those edges loses at most
+\((k-1)O(N^{1-\alpha})\) edges, since each removed vertex
+has at most \(k-1\) edges to the remaining vertices at its removal.
+The resulting subcore is contained in the full \(k\)-core.
+In particular the band still supplies \(\gg_{I,k}N/\log\log N\)
+edges in \(G^{(k)}\).
+
+Choose \(j\) such intervals \(I_i\), with disjoint open enlargements
+inside \((1/2-\varepsilon_0,1/2)\).
+Take Lipschitz functions \(h_i\) supported on the enlargements and
+their reflections about \(1/2\), with \(h_i=1\) on \(I_i\) and
+\(h_i(1-x)=-h_i(x)\). For arbitrary real coefficients \(c_i\),
+let \(h=\sum_i c_i h_i\) and \(z_v=h(\log v/L)\). Since the supports
+are disjoint and each band retains its edges,
+\[
+  \sum_v d_k(v)z_v^2
+     \gg_{j,k} \frac{N}{\log\log N}\sum_i c_i^2 .
+\]
+For an edge \(\{a,b\}\) the antisymmetry gives
+\[
+ |z_a+z_b|
+   \le \operatorname{Lip}(h)
+            \frac{\log(N/(ab))}{L},
+ \qquad \operatorname{Lip}(h)^2\ll_j\sum_i c_i^2 .
+\]
+The Rayleigh quotient of \(I+B_k\) at \(D_k^{1/2}z\) is
+\begin{equation}
+ \frac{\sum_{\{a,b\}\in E(G^{(k)})}(z_a+z_b)^2}
+      {\sum_v d_k(v)z_v^2}.
+ \label{eq:rayleigh}
+\end{equation}
+The numerator follows by expanding the square, and is nonnegative.
+By \eqref{eq:energy-sum} the quotient is
+\(O_{j,k}(\log\log N/L^2)\) on this \(j\)-dimensional
+space. The min--max principle gives the result.
+\end{proof}
+
+For a two-coloring of any finite core, taking \(z_v\in\{-1,1\}\)
+in \eqref{eq:rayleigh} gives \(2E_{\mathrm{same}}/|E|\),
+where \(E_{\mathrm{same}}\) is the number of same-side edges.
+More generally a vector that is \(+1,-1\) on two disjoint sets
+and zero outside their union gives
+\((4E_{\mathrm{same}}+E_{\partial})/
+(2E_{\mathrm{int}}+E_\partial)\), with internal and boundary edges
+counted once. These identities and the local obstruction have
+finite checks in the companion formalization.
+
+\section{Finite checks and reproducibility}
+
+For comparison with the asymptotic packings, consider the full odd
+factor graph, allowing nonsquare and square complements at distinct
+endpoints and allowing either color on each edge. At each center use the
+least odd prime \(t\nmid N\).
+Assign one linear programming variable to each candidate label set of
+each signature. Each prime label has capacity one, and the total
+accepted mass of each of the two signatures is constrained to be the
+same. Summing the label constraints gives the usual packing bound.
+Any dual feasible assignment bounds the common integer packing size.
+The archived rational primal and dual solutions give the first three
+fractional optima in Table~\ref{tab:finite-packing}. In particular the
+integer packings exhibited at \(1024\) and \(3000\) attain their integer
+upper bounds.
+
+\begin{table}[htbp]
+\centering
+\caption{Full-graph certificates for equal-size triangle and
+  quadrilateral packings}
+\label{tab:finite-packing}
+\begin{tabular}{@{}rrrc@{}}
+\toprule
+\(N\)&\(t\)&Integer pairs exhibited&Fractional optimum certified\\
+\midrule
+1024  & 3 & 16  & \(620/37\)\\
+2026  & 3 & 26  & \(265507/8818\)\\
+3000  & 7 & 25  & \(25\)\\
+5000  & 3 & 57  & \(\text{--}\)\\
+10000 & 3 & 101 & \(\text{--}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the square roots \(32,40,50,64,100,128,160,192\), finite searches
+at \(y=s\) exhibit both a strict norm-anchored triangle paired with
+a strict colored quadrilateral, and a strict norm-anchored pentagon
+paired with such a quadrilateral. Each pair uses distinct labels and
+nonsquare complements. The hard roots among these eight are
+\(32,50,128,160\). In the spectral sample of the 81 even roots
+\(32\le s\le192\), 50 are hard. For those 50 roots the median same-side
+edge fractions for the split at \(s\) are \(0.238745\) in the \(2\)-core
+and \(0.279933\) in the \(3\)-core. The analogous medians of the squared
+projection of the normalized cut vector onto the bottom eigenspace
+are \(0.648768\) and \(0.649617\). Each core is recomputed after deleting
+all edges with square complements.
+
+The numerical checks use finite graph enumeration, integer arithmetic,
+exact rational certificates for the stated linear programs, and
+floating-point spectral calculations with residual checks. The
+companion Lean file checks the seven-template arithmetic and local
+residues, the counterexample, the observable quotient and character phase,
+the finite truncation and weighted Cauchy--Schwarz bounds, and the
+signless Rayleigh algebra. Its spectral statement uses the finite
+variational inequality as a premise. The analytic proofs use the
+theorems and hypotheses listed in Table~\ref{tab:dependencies}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AH}
+A.~Akbary and K.~Hambrook,
+\href{https://doi.org/10.1090/S0025-5718-2014-02919-0}
+  {\emph{A variant of the Bombieri--Vinogradov theorem with explicit
+  constants and applications}}, Math.\ Comp.\ \textbf{84} (2015),
+1901--1932.
+
+\bibitem{Aquila}
+W.~Aquila,
+\emph{Conditional results at \(N-p\): higher divisor sums,
+band-prime cofactors, and a conditional reduction},
+preprint, 2026.
+\href{https://hexagonmath.org/pdf/2611.00959v1}{HexagonMath 2611.00959v1}.
+
+\bibitem{GS}
+B.~Green and M.~Sawhney,
+\emph{Primes of the form \(p^2+nq^2\)}, accepted for publication
+in Acta Math.
+\href{https://arxiv.org/abs/2410.04189v3}{arXiv:2410.04189v3}.
+
+\bibitem{HR}
+H.~Halberstam and H.-E.~Richert,
+\emph{Sieve Methods}, London Mathematical Society Monographs, vol.~4,
+Academic Press, London, 1974.
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory}, American Mathematical Society Colloquium
+Publications, vol.~53, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{Khale}
+T.~Khale, C.~O'Kuhn, A.~Panidapu, A.~Sun and S.~Zhang,
+\href{https://doi.org/10.1016/j.jnt.2021.04.004}
+  {\emph{A Bombieri--Vinogradov theorem for primes in short intervals
+  and small sectors}}, J.\ Number Theory \textbf{229} (2021), 142--167.
+
+\bibitem{Koukoulopoulos}
+D.~Koukoulopoulos,
+\emph{Primes in short arithmetic progressions}, Int.\ J.\ Number Theory
+\textbf{11} (2015), 1499--1521.
+\href{https://arxiv.org/abs/1405.6592}{arXiv:1405.6592}.
+
+\bibitem{LinPD}
+K.~Lin,
+\emph{The Poisson--Dirichlet Law for Goldbach Complements},
+Paper~26, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24868569}{doi:10.5281/zenodo.24868569}.
+
+\bibitem{MTW}
+L.~Matthiesen, J.~Ter\"av\"ainen and M.~Wang,
+\emph{Quantitative asymptotics for polynomial patterns in the primes},
+Mathematika \textbf{72} (2026), e70103.
+\href{https://doi.org/10.1112/mtk.70103}{doi:10.1112/mtk.70103}.
+Citations to numbered results use the corrected version
+\href{https://arxiv.org/abs/2405.12190v3}{arXiv:2405.12190v3}.
+
+\bibitem{PT}
+P.~Pollack and L.~Troupe,
+\href{https://doi.org/10.1017/S0004972716001325}
+  {\emph{Two problems concerning irreducible elements in rings of integers
+  of number fields}}, Bull.\ Aust.\ Math.\ Soc.\ \textbf{96} (2017), 44--58.
+
+\bibitem{Xiao}
+S.~Y.~Xiao,
+\emph{Prime values of \(f(a,b^2)\) and \(f(a,p^2)\), \(f\) quadratic},
+Algebra Number Theory \textbf{18} (2024), 1619--1679.
+\href{https://doi.org/10.2140/ant.2024.18.1619}{doi:10.2140/ant.2024.18.1619}.
+
+\end{thebibliography}
+\end{document}

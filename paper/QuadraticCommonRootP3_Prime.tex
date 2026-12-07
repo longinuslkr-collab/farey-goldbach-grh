@@ -1,0 +1,1176 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+
+\hfuzz=0pt
+\vfuzz=0pt
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Common-root pairing for \(n^2+1\)]{Unconditional Disjoint
+Common-Root Pairing of Primes and \(P_3\) Almost-Primes for \(n^2+1\)}
+\author[KenRui Lin]{}
+\hypersetup{
+  pdfauthor={KenRui Lin},
+  pdftitle={Unconditional Disjoint Common-Root Pairing of Primes
+    and P3 Almost-Primes for n\string^2+1}
+}
+
+\begin{document}
+\begin{abstract}
+For every sufficiently large \(X\), we construct at least
+\(1.75\times10^{-6}X\) disjoint pairs of even and odd integers
+\(n,u\in[X/2,X]\). Each pair has a common root modulo an odd integer
+\(m\), with \(n^2+1=mq\) and \(u^2+1=2mV\), where \(q>X^{1.27}\) is
+prime and \(V\) is an \(X^{0.23}\)-rough \(P_3\).
+The proof combines a root-labelled bilinear sieve with a quantitative
+large-prime tail and deletes four- and five-factor incidences before
+extracting disjoint pairs. An exact arithmetic certificate verifies the
+numerical inequalities.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Author}\enspace
+KenRui Lin (Guangzhou, China), \href{mailto:longinuslkr@gmail.com}{\texttt{longinuslkr@gmail.com}}.
+\par\noindent\textbf{Program repository}\enspace
+\href{https://github.com/longinuslkr-collab/farey-goldbach-grh/tree/route-q}
+{farey-goldbach-grh}, branch \texttt{route-q}.
+\par\noindent\textbf{Zenodo concept DOI}\enspace
+\href{https://doi.org/10.5281/zenodo.24630114}{10.5281/zenodo.24630114}.
+\par\noindent\textbf{2020 Mathematics Subject Classification}\enspace
+11N36, 11N32, 11B83.
+
+\section{Introduction and main results}\label{sec:intro}
+
+Write \(\Omega(v)\) for the number of prime factors of \(v\), counted
+with multiplicity, and \(P^-(v)\) for its least prime factor, with
+\(P^-(1)=+\infty\). An integer \(v\) is a \(P_3\) if
+\(\Omega(v)\leq 3\). We use natural logarithms and
+\(\log_X v=\log v/\log X\).
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large \(X\), there are at least
+\(1.75\times10^{-6}X\) pairs of integers \((n_i,u_i)\in[X/2,X]^2\)
+whose endpoints are all distinct. Each \(n_i\) is even and each
+\(u_i\) is odd. There are positive odd \(m_i\), primes \(q_i\), and
+positive integers \(V_i\) such that
+\begin{align*}
+ n_i^2+1&=m_i q_i, &u_i^2+1&=2m_iV_i,
+ &n_i&\equiv u_i\pmod{m_i},\\
+ q_i&>X^{1.27}, &V_i&>2X, &\Omega(V_i)&\leq3,
+\end{align*}
+and \(P^-(V_i)>X^{0.23}\).
+\end{theorem}
+
+\begin{corollary}\label{cor:dyadic}
+For all sufficiently large \(X\), some dyadic modulus interval
+\([M,2M)\) contains the moduli of \(\gg X/\log X\) of the
+disjoint pairs in Theorem~\ref{thm:main}.
+\end{corollary}
+
+Large prime factors of a fixed quadratic supply the even endpoints,
+but the pairing requires an odd endpoint in the same root class.
+Section~\ref{sec:transfer} establishes the bilinear sieve estimate
+with a root label on the long variable. Section~\ref{sec:source}
+gives the quantitative source tail from the sieve decomposition of
+Merikoski \cite[Section 2.6]{M}, with the unconditional arithmetic
+ranges supplied by Grimmelt and Merikoski \cite[Sections 6--7]{GM}.
+Section~\ref{sec:deletion} uses Richert weights at small moduli and
+subtracts four- and five-factor incidences at the remaining moduli.
+After this subtraction, Section~\ref{sec:matching} bounds the
+multiplicity of a target and extracts the disjoint pairs. The
+external sieve input for the transfer is Iwaniec's unrestricted
+bilinear remainder \cite[Theorem 1, equation (9)]{IW}.
+
+To describe the relation with prime pairing, let
+\begin{align*}
+ C_X(d)&=\#\{n\leq X : n^2+1=dq,\ q>2X\text{ prime}\},\\
+ T_X&=\sum_{\substack{m\geq1\\m\ {\rm odd}}}
+              \min\{C_X(m),C_X(2m)\}.
+\end{align*}
+A pair from Theorem~\ref{thm:main} contributes to a matching counted
+by \(T_X\) when \(V_i\) is prime. If
+\(\lambda(v)=(-1)^{\Omega(v)}\), the ratio of the Liouville signs
+of the two quadratic values is \(\lambda(V_i)\). Odd values of
+\(\Omega(V_i)\) therefore give opposite signs. A linear number
+of such pairs would give positive lower natural density for both signs.
+Srinivasan \cite{S} proves infinitely many sign changes for
+\(n^2+d\), \(d\ne0\). Section~\ref{sec:parity} gives a sufficient
+estimate for a density conclusion in the present pairing.
+
+\section{Root-labelled bilinear linear sieve and local transfer}
+\label{sec:transfer}
+
+For \(F(j)=j^2+1\) or \(4j^2+1\), let \(\mathcal R_F(k)\) denote its
+roots modulo an odd integer \(k\) and let \(\rho_F(k)=|\mathcal R_F(k)|\).
+For a fixed smooth compactly supported weight \(\psi\), put
+\[
+ E_F(k,r;\psi)=
+ \sum_{j\equiv r\bmod k}\psi(j/X)
+ -\frac{X}{k}\int_{\mathbb R}\psi(t)\,dt .
+\]
+All smooth weights are fixed before taking the arithmetic limit.
+
+\begin{lemma}[Long-root-label bilinear lemma]
+\label{lem:labelled}
+Fix \(\delta>0\), and suppose \(C\le X^{1-\delta}\) and
+\(CB^4\le X^{2-\delta}\). Let \(\beta_b\) be divisor-bounded and
+supported on odd squarefree integers, and let \(\alpha(c,r)\) be
+divisor-bounded uniformly in \(r\bmod c\), with \(c\) odd. Then, for
+some \(\delta'>0\),
+\[
+ \sum_{c\sim C}\sum_{b\sim B}\beta_b
+   \sum_{r\in\mathcal R_F(cb)}
+    \alpha(c,r\bmod c) E_F(cb,r;\psi)
+ \ll X^{1-\delta'} .
+\]
+The bound is uniform in the choice of the coefficients with fixed
+divisor bounds.
+\end{lemma}
+
+\begin{proof}
+Choose a sufficiently small fixed \(\eta>0\). When
+\(CB\le X^{1-\eta}\), Poisson summation on each residue gives an error
+smaller than any prescribed negative power of \(X\).
+This handles \(B>C\), since then
+\((CB)^{5/2}\le CB^4\le X^{2-\delta}\).
+
+For the remaining range use the proof of \cite[\S6]{GM}. In a dyadic
+box write \(X_2=(CB)^{1/(1-\eta)}\), and set
+\[
+ \Psi(j)=\psi(j/X)-(X/X_2)\psi(j/X_2).
+\]
+The two weights have equal integrals in \(j\). Since
+\(X_2/(cb)\gg (CB)^{\eta/(1-\eta)}\), Poisson summation evaluates
+the second weight separately on every root with main term
+\(X\int\psi/(cb)\) and a uniform error smaller than any fixed
+inverse power of \(X\).
+
+Put \(g=(c,b)\) and write \(b=gb'\), so
+\((b',c)=1\) by squarefree support. For fixed \(c,g\), choose the
+squarefree product \(Q\) of the eligible primes up to \(2B\)
+coprime to \(c\), as in \cite[(6.1)]{GM}. Short factors with a
+prime for which there is no root contribute zero. Thus \(b'\mid Q\)
+for each remaining short factor under consideration. Averaging the
+inner residue sum over the lifts \(\ell_0\in\mathcal R_F(cgQ)\)
+introduces the factor \(\rho_F(b')/\rho_F(Q)\) by the Chinese
+remainder theorem. The lifted coefficient
+\(\alpha(c,\ell_0\bmod c)\) is independent of \(b'\).
+Apply Cauchy--Schwarz over \(g,c,\ell_0\), leaving the sum over
+\(b'\) inside the square. The squared first factor is bounded by
+\[
+ X^{o(1)}\sum_{g\ll B}
+    \sum_{\substack{c\sim C\\g\mid c}}
+       \frac{\rho_F(cgQ)}{\rho_F(Q)}
+ \ll X^{o(1)}\sum_{g\ll B}(C/g+1)
+ \ll C X^{o(1)} .
+\]
+The long coefficient has disappeared. Before expanding the square,
+insert a fixed nonnegative smooth majorant \(\varphi(c/C)\) of the
+long dyadic interval, with \(\varphi\ge1\) on \([1,2]\).
+This gives the long weight \(\psi(mt/M)\) in \cite[(6.1)]{GM}
+under \(t=g,\ m=c/g,\ M=C\). The resulting second moment is
+the \(B(M,N)\) of \cite[\S6]{GM}, with \(N=B\) and the same
+common-factor decomposition of the two short variables.
+
+The diagonal costs \(X^{1+o(1)}\). For the off-diagonal,
+set the constant term \(h=1\) in \cite[(6.5)]{GM}.
+In the notation of that equation,
+\[
+ \mathbf X_1/\mathbf Y_1=X^{1+o(1)},\qquad
+ K_1\ll X^{o(1)}XN^2/M,\qquad K_2\ll X^{o(1)}N^2 .
+\]
+Thus the off-diagonal second moment is bounded by
+\(X^{1+o(1)}N^2M^{-1/2}Z_0^\theta\), where
+\(Z_0\ll X^{o(1)}(1+X^2/(MN^4))\).
+Taking the square root and multiplying by the first
+Cauchy--Schwarz factor \(C^{1/2}X^{o(1)}\) gives the factor
+\(C^{1/2}C^{-1/4}B=C^{1/4}B\).
+Writing \(A_0=C^{1/4}B\), the combined bound is
+\[
+ X^{o(1)}\bigl((CX)^{1/2}
+   +X^{1/2}A_0(1+X/A_0^2)^\theta\bigr).
+\]
+This is the \(h=1\) scale of \cite[Theorem~1.5]{GM}, with the
+unconditional spectral exponent \(\theta<1/2\).
+The first summand saves a power by the bound on \(C\).
+For the second, \(A_0\le X^{1/2-\delta/4}\), giving an upper
+bound \(X^{1-(1-2\theta)\delta/4+o(1)}\).
+The argument of \cite[\S6]{GM} starts at \(CB>X^{1-\eta}\),
+which gives the transition to the elementary range.
+\end{proof}
+
+For the rest of the proof, write \(\rho(m)=\rho_{j^2+1}(m)\) on odd
+moduli. A root class is \((m,r)\) with \(r\in\mathcal R_{j^2+1}(m)\).
+Let \(x_{m,r}\) count even \(n\in[X/2,X]\) in that class for which
+\((n^2+1)/m\) is a prime greater than \(X^{1.27}\).
+For the odd endpoints in the same class put \(V=(u^2+1)/(2m)\), and
+let \(S_{m,r}(z)\) count those with \(P^-(V)\ge z\).
+The moduli under consideration satisfy \(m\ll X^{0.73}\), and
+consequently \(V>2X\) throughout these classes for sufficiently
+large \(X\).
+
+For an odd prime \(\ell\) and \(j\ge1\), Hensel lifting gives the
+multiplicative densities \(\rho_m(d)/d\) on both sides, where
+\[
+ \rho_m(\ell^j)=
+ \begin{cases}
+ 1,&\ell\mid m,\\
+ 1+\chi_4(\ell),&\ell\nmid m.
+ \end{cases}
+\]
+Indeed these numbers count lifts of the selected root to the
+modulus obtained on multiplying \(m\) by \(\ell^j\). For odd \(d\),
+the condition \(d\mid V\) is equivalent to \(md\mid u^2+1\).
+Both cofactors are odd, since \(u^2+1\equiv2\pmod8\) for odd \(u\).
+Count the even endpoints with \(F(j)=4j^2+1\), weight
+\(\psi(2j/X)\), and root label \(2j\bmod m\).
+Count the odd endpoints by subtracting the same even count from
+the full count for \(F(j)=j^2+1\). Each parity main term on a
+single root has length \(X/4\) before division by \(m\), in the
+limit of smoothing \([X/2,X]\).
+
+Define \(g_m(\ell)=\rho_m(\ell)/\ell\) for odd primes and set
+\(g_m(2)=0\). The singular factor is
+\[
+ \mathfrak S_m=\prod_{\ell}
+     \frac{1-g_m(\ell)}{1-1/\ell}
+ =\mathfrak S_1\prod_{\ell\mid m}
+       \left(1+\frac{1}{\ell-2}\right).
+\]
+Every prime divisor of an admissible \(m\) is split modulo \(4\).
+The Euler factors of \(\rho\) on odd integers are those of
+\(\zeta(s)L(s,\chi_4)/\zeta(2s)\) with the factor at \(2\)
+removed. The bound
+\(\sum_{m\le N}\rho(m)/m\ll\log(2N)\) follows also by convolution
+with \(1*\chi_4\) and the convergent absolute sum of the corrections
+at \(s=1\). Expanding the extra product of corrections over
+squarefree \(d\mid m\), and using
+\(\rho(dk)\le\rho(d)\rho(k)\) for split \(d\), gives
+\begin{equation}
+ \sum_{m\le N}\frac{\rho(m)\mathfrak S_m}{m}\ll\log(2N).
+ \label{eq:singular-mean}
+\end{equation}
+The additional corrections are bounded by the convergent sum
+\[
+ \sum_{\substack{d\ \mathrm{squarefree}\\
+                  \ell\mid d\ \Rightarrow\ \ell\equiv 1\bmod 4}}
+       \frac{\rho(d)}{d\prod_{\ell\mid d}(\ell-2)}.
+\]
+Mertens' formula in the two odd residue classes gives
+\[
+ \prod_{\ell<z}(1-g_m(\ell))
+ =\frac{e^{-\gamma}\mathfrak S_m}{\log z}(1+o(1))
+\]
+uniformly for \(z\ge X^c\) with fixed \(c>0\).
+For the additional factors with \(\ell\mid m\) and \(\ell\ge z\),
+there are \(O_c(1)\) factors and each is \(1+O(1/z)\).
+For \(2\le w<z\), the inverse Euler-product condition
+\cite[(1)]{IW} follows from \(g_m(p)\le g_1(p)\) at every
+prime and Mertens' formula for the split primes
+\(p\equiv1\pmod4\). In detail,
+\begin{align*}
+ \prod_{w\le p<z}(1-g_m(p))^{-1}
+ &\le \prod_{w\le p<z}(1-g_1(p))^{-1}\\
+ &\le \frac{\log z}{\log w}
+         \left(1+\frac{K}{\log w}\right).
+\end{align*}
+The prime-power tail condition \cite[(2)]{IW} follows from
+\(\rho_m(p^j)\le2\) for odd \(p\) and \(\rho_m(2^j)=0\), since
+both cofactor sequences are odd. Indeed,
+\[
+ \sum_{p\ge w}\sum_{j\ge2}\frac{\rho_m(p^j)}{p^j}
+ \le \sum_{p\ge w}\frac{2}{p(p-1)}
+ \ll w^{-1}.
+\]
+Both constants are uniform in the root class \((m,r)\).
+
+On a dyadic block \(m\sim M\), put
+\(\mu=\log_X M\), \(y=2-\mu\), \(h=1.2498-\mu\), and \(D=X^h\).
+Using \(\log_Xm\) in the smooth functions of these exponents
+changes them by \(O(1/\log X)\).
+Apply the unrestricted remainder formula \cite[(9)]{IW} with factor
+lengths \(X^{.99994}/M\) and \(X^{.24986}\). Its two coefficient
+families are independent of the local densities. The individually
+squarefree factors may have a common prime, and Hensel's formula
+above defines the remainder on their product. The optional
+restriction \(ab\mid P(z)\) would impose \((a,b)=1\) and couple
+the two factors after convolution.
+For arbitrary root weights \(|W_{m,r}|\le1\) the unrestricted
+formula gives the long coefficient
+\[
+ \alpha(c,\nu)=\sum_{\substack{ma=c\\m\sim M}}
+     A_a W_{m,\nu\bmod m}.
+\]
+It is divisor-bounded. Since
+\(.99994+4(.24986)=1.99938<2\), Lemma~\ref{lem:labelled}
+gives a power saving on the dyadic pieces, with a fixed margin
+also in the long length condition. Fixed constants in the
+lengths and the \(O((\log X)^3)\) dyadic subdivision factors are
+absorbed in this saving.
+
+For completeness, if a remainder permits a nonsquarefree short
+factor, write it as \(b=k^2b_0\) with \(b_0\) squarefree.
+For \(k\le X^\xi\), fix \(k\) and absorb \(k^2\) into \(c\) before
+applying Lemma~\ref{lem:labelled}. Choose \(\xi>0\) small compared
+with both the power saving and the size margins before summing
+over \(k\). For \(X^\xi<k\ll X^{.12493}\), divisor bounds for
+the factorizations of \(F(j)\) and elementary root counting give
+\[
+ X^{o(1)}\sum_{X^\xi<k\ll X^{.12493}}
+   \rho_F(k^2)(X/k^2+1)
+ \ll X^{1-\xi+o(1)}+X^{.12493+o(1)} .
+\]
+The density main term has the same negligible tail, by
+\(\rho_F(cb)/(cb)\ll X^{o(1)}/(cb)\) and
+\(\sum_{k>X^\xi}k^{-2}\ll X^{-\xi}\).
+
+Take \(2<s<3\), \(z=D^{1/s}\), and let
+\[
+ H_m=\frac{X}{4m}\frac{2\mathfrak S_m}{\log D}.
+\]
+The lower and upper linear-sieve factors in these units are
+\(\log(s-1)\) and \(1\), respectively.
+For any selected subset \(\mathcal E\) of the roots in a block,
+the upper sieve for the source is applicable because
+\(q>X^{1.27}>z\) in all parameters used below. The lower sieve
+counts the target. Thus
+\begin{align*}
+ \sum_{(m,r)\in\mathcal E}x_{m,r}
+ &\le \sum_{(m,r)\in\mathcal E}H_m+e_+,\\
+ \sum_{(m,r)\in\mathcal E} S_{m,r}(z)
+ &\ge \log(s-1)\sum_{(m,r)\in\mathcal E}H_m-e_- .
+\end{align*}
+One can choose \(e_\pm\ge0\) whose sums over blocks are \(o(X)\),
+uniformly in the root subsets. To see this, use fixed smooth
+majorants for the source and minorants for the target, then let
+their integral differences tend to zero after the arithmetic
+limit. Equation~\eqref{eq:singular-mean} gives \(\sum_{m,r}H_m\ll X\),
+so that the total smoothing loss and the main-term tolerance
+in \cite[Theorem 1]{IW} are arbitrarily small multiples of \(X\).
+For each fixed tolerance the bilinear remainders have a power
+saving. This also allows the finitely many fixed exponent meshes
+below to be refined after taking the arithmetic limit.
+Choose \(\mathcal E\) where \(S_{m,r}(z)<x_{m,r}\) and use
+\(\log(s-1)<1\) on its complement. It follows that
+\begin{equation}
+ \sum_{m,r}\min\{x_{m,r},S_{m,r}(z)\}
+ \ge \sum_{m,r}\log(s-1)x_{m,r}-o(X),
+ \label{eq:capacity}
+\end{equation}
+where the parameters may be chosen separately on the dyadic blocks.
+
+\subsection{The tagged upper sieve}
+\label{sec:tagged}
+
+The tagged upper sieve needed in Section~\ref{sec:deletion} has a
+similar remainder. Write \(z'=D^{1/s}\) and \(w=D^b\), where
+the scalar \(b\) lies in \((1/s,1)\). Suppose \(Mw\le X^{.9999}\).
+For a tag \(p\in[z',w)\), take level \(D_p=D/p\) and upper-sift
+at \(\zeta_p=\min(z',\sqrt{D_p})\). The actual ratio
+\(\log D_p/\log\zeta_p\) belongs to \([2,s]\), so the factor
+\(s'F(s')=2e^\gamma\) is constant on the required range.
+For a fixed exponent mesh for \(p\), take \(D/p_+\) and the
+associated cutoff throughout a subinterval with upper endpoint
+\(p_+\). Incorporate the tag in the long coefficient
+\(c=map\); the first sieve factor has length at most
+\(X^{.99994}/(Mp_+)\). This retains the same Type II margins
+as before, since \(Mp_+\le X^{.9999+o(1)}\).
+The conditioned density is \(g_m(p)\) times the ordinary density
+at every sieved prime, since the tag is outside the sifted product.
+Consequently the tagged upper main term is
+\[
+ \frac{X}{4m}\frac{2\mathfrak S_m g_m(p)}{\log(D/p)}
+\]
+after refinement of the mesh, with a summable \(o(X)\) error
+in the aggregate. In using this estimate with nonnegative penalties,
+the untagged lower term can be smoothed from below and the penalty
+terms from above.
+
+\section{Quantitative source log-mass and the integral \texorpdfstring{\(F_6\)}{F6}}
+\label{sec:source}
+
+Put \(\tau=1.27\) and \(T=1.316\).
+For \(\tau\le t\le T\) define
+\[
+ L_X(t)=\frac{4}{X\log X}
+     \sum_{\substack{X/2\le n\le X\\ n\ \mathrm{even}}}
+     \sum_{\substack{q\mid n^2+1\\q\ \mathrm{prime},\ q>X^t}}
+      \log q .
+\]
+The substitution \(n=2j\) gives the interval \([X/4,X/2]\).
+The identity \(\sum_{d\mid N}\Lambda(d)=\log N\) gives total mass
+\((2+o(1))(X/4)\log X\). For each odd prime \(p\le X\) the root
+count is \((X/4)\rho(p)/p+O(1)\). The prime number theorem for
+the split class gives total prime mass \((1+o(1))(X/4)\log X\)
+in this range.
+The contribution from higher powers in the identity is
+\(o(X\log X)\). For \(p\le X^{2/3}\), summing the lifted
+root estimate over \(p^j\mid n^2+1\), \(j\ge2\), gives
+\(O(X+X^{2/3}\log X)\). For \(p>X^{2/3}\) apply the
+negative Pell estimate in Section~\ref{sec:deletion}.
+
+For prime divisors between \(X\) and \(X^{5/4}\), the bound of
+\cite[\S2.6]{M} is
+\[
+ \frac16+F_1+F_2+F_3+F_4+F_5-F_6
+\]
+in units of \((X/4)\log X\). We use the Type I and Type II ranges
+provided unconditionally by \cite[Corollaries 7.1 and 7.2]{GM}.
+They are the admissible ranges of the calculation in
+\cite[\S2.6]{M}. Here the input polynomial is \(4j^2+1\)
+with fixed quadratic coefficient and constant term. The map
+\(j\mapsto2j\) modulo odd integers preserves all root densities.
+For the divisor model of \(j^2+1\), the Euler factor at \(2\) is
+\(1+2^{-s}\). Thus the density at \(2\) in that model is
+\(g(2)=(1/2)/(1+1/2)=1/3\). Passing to \(4j^2+1\) removes this
+factor, so the residue of the model's Dirichlet series at \(s=1\)
+is multiplied by \(2/3\). Each sifting threshold in the decomposition
+exceeds \(2\). Removing \(1-g(2)=2/3\) from its sieve product
+multiplies the product by \(3/2\). The two changes cancel exactly,
+with the interval normalization still \((X/4)\log X\).
+One may first work with fixed smooth majorants of
+the \(j\)-interval for the prime-divisor upper bounds, then let
+their integrals approach \(1/4\). The Chebyshev budget on the sharp
+interval uses that length directly. For the source tail itself,
+each even endpoint contributes at most one prime greater than
+\(X^\tau\), of weight at most \(2\log X+O(1)\). Smooth minorants
+differing from the indicator only on boundary intervals of total
+length \(O(\epsilon X)\) therefore cost \(O(\epsilon X\log X)\)
+in that tail.
+All changes from the length used in \cite{M} to \(X\) are fixed
+rescalings of the smooth weight and \(O(1/\log X)\) in the
+exponent cutoffs.
+
+The bounds of \cite[\S2.6]{M} give
+\[
+ \frac16+F_1+F_2+F_3+F_4+F_5<0.715545.
+\]
+Li \cite[\S2]{Li} obtains \(F_6>0.059841\) by numerical integration
+and applies the upper kernel \(4\alpha\) through \(1.317\).
+Drappeau and Mounier \cite[\S2.5]{DM} give a rigorous numerical
+enclosure for \(F_6\) using LattE. For the pairing constant we
+give a short elementary bound for the subtracted integral \(F_6\)
+and verify the resulting logarithmic expression by rational intervals.
+\[
+ F_6=\int_{7/6}^{5/4}
+      \int_{\alpha-1}^{(2-\alpha)/3}
+      \frac{\alpha}{\beta^2}
+      \omega(\alpha/\beta-1)\,d\beta\,d\alpha ,
+\]
+where \(\omega(t)=1/t\) on \([1,2]\) and
+\((t\omega(t))'=\omega(t-1)\) for \(t>2\).
+On \([5/2,3]\) the exact formula
+\(\omega(t)=(1+\log(t-1))/t\) gives \(\omega(t)>0.555\).
+The numerator of its derivative is decreasing, so the minimum
+is at an endpoint, and both endpoint values exceed \(0.555\).
+On \([3,7/2]\) the delay equation gives
+\[
+ t\omega(t)\ge 1+\log2+(t-3)/2.
+\]
+Dividing the right-hand side by \(t\) gives a decreasing function
+whose minimum exceeds \(0.555\), since \(\log2>0.6925\).
+If \(\omega>0.555\) on \([5/2,u]\) with \(u\ge7/2\), integration
+of the delay equation from \(u\) gives the same strict bound on
+\([u,u+1]\). This proves the assertion on the whole half-line.
+The argument of \(\omega\) in \(F_6\) is at least \(16/5\),
+and hence
+\begin{align}
+ F_6&\ge 0.555\int_{7/6}^{5/4}
+   \alpha\left(\frac1{\alpha-1}-\frac3{2-\alpha}\right)d\alpha\notag\\
+ &=0.555\left(\frac13+\log\frac32+6\log\frac9{10}\right)
+ >0.0591826178 .
+ \label{eq:F6}
+\end{align}
+Denote the exact expression on the second line, before the
+strict inequality, by \(L_6\). The bottom cost is at most
+\(0.715545-L_6<0.656362383\).
+
+Above \(5/4\), the linear upper sieve in \cite[Lemma 2 and
+\S2.6]{M} uses the Type I level \(X^{1/2-\epsilon}\), now
+available from \cite[Corollary 7.1]{GM}. With sieve cutoff
+exponent \(\alpha-1\), the normalized upper kernel tends to
+\(4\alpha\) as \(\epsilon\downarrow0\). The sieve ratio stays
+in its upper-sieve range throughout \([5/4,T]\), so this bound
+applies through \(T=1.316\). Subtracting the costs from the
+Chebyshev budget gives
+\begin{equation}
+ L_X(t)\ge E(t)-o(1),\qquad
+ E(t)=1-0.715545+L_6-2(t^2-(5/4)^2).
+ \label{eq:source-tail}
+\end{equation}
+The bound holds uniformly for \(\tau\le t\le T\).
+Alternatively, pointwise bounds at a fixed fine mesh give the
+uniform inequality in the limit by monotonicity of \(L_X\) and
+continuity of \(E\).
+
+For use in the thin range set \(Y=1.3775\) and define
+\[
+ R(y)=\log(4.5-4.1261/y),\qquad
+ g(y)=\frac{R(\min\{y,T\})}{\min\{y,T\}}
+ \quad(y\ge\tau).
+\]
+Extend \(g\) constantly just below \(\tau\) when needed for
+exponent endpoints. The function \(R(y)/y\) increases on
+\([\tau,Y]\). Indeed
+\(yR'(y)=4.1261/(4.5y-4.1261)\) is decreasing and its value at
+\(Y\) exceeds \(R(Y)\); \(R\) increases.
+If \(q\) is the prime source of \(n\), then
+\(\alpha=\log_Xq=y+O(1/\log X)\) for its root class. Either
+choice in \(yg(y)\) changes the total normalized weight by
+\(o(1)\). In particular the rough transfer in the thin range
+will use \(\log(s-1)=yg(y)\).
+
+Partial summation of \eqref{eq:source-tail} against \(g\),
+which is constant above \(T\), yields
+\begin{align}
+ \frac1X\sum_{n\ \mathrm{a\ source}}g(\alpha)\alpha
+ &\ge C_*-o(1),\notag\\
+ C_*&=\frac14\left(g(T)E(T)+4\int_\tau^T R(t)\,dt\right)
+ >0.0126470406 .
+ \label{eq:raw-source}
+\end{align}
+Before integration by parts the lower coefficient is
+\[
+ \frac14\left(g(\tau)E(\tau)+\int_\tau^T g'(t)E(t)\,dt\right).
+\]
+Since \(E'(t)=-4t\), the integral in \eqref{eq:raw-source}
+has integrand \(R(t)\). With \(A_1=4.5\) and \(B_1=4.1261\),
+one primitive is
+\[
+ \frac{A_1t-B_1}{A_1}\bigl(\log(A_1t-B_1)-1\bigr)
+      -t(\log t-1).
+\]
+The strict numerical inequality in \eqref{eq:raw-source} uses
+\(L_6\) itself in \(E(T)\), with logarithms enclosed by rational
+intervals as described in Section~\ref{sec:deletion}.
+For the small moduli let
+\[
+ U=\frac1X
+     \sum_{\substack{n\ \mathrm{a\ source}\\m\le X^{0.6225}}}
+          \log_X q .
+\]
+Their contribution to the normalized weighted sum is at most
+\(g(T)U\), and in this range \(g(\alpha)=g(T)\) for large
+\(X\). Thus the lower bound for the thin part of the normalized
+root-class capacity before deletion is \(C_*-g(T)U-o(1)\).
+
+\section{Adaptive Richert weights and deletion of the four- and five-factor layers}
+\label{sec:deletion}
+
+Put \(\mu_0=0.6225=2-Y\) and \(\kappa=0.7502\).
+On a dyadic block \(m\asymp X^\mu\) write
+\(y=2-\mu\) and \(h=y-\kappa\). Thus the sieve level is \(D=X^h\).
+We split at \(m=X^{\mu_0}\), assigning the boundary to the small
+moduli. A dyadic block intersecting the boundary is split into two
+sets of labelled roots. The exponents \(y\), \(\log_X V\), and
+\(\log_X q\) for source points of the same modulus differ by
+\(O(1/\log X)\), uniformly. All exponent inequalities in this section
+are interpreted with this tolerance. Its treatment in the upper sums is
+specified below.
+
+A root incidence is a target \(u\) together with its modulus \(m\) and
+label \(u\bmod m\). Within each label we first form a matching between
+source and target points, using the smaller population as its size.
+At this stage a target may be used under different moduli, but never
+more than once under the same modulus. Let \(A\) denote the total
+capacity obtained in the small-modulus range using the almost-prime
+condition below. Let \(B\) denote the capacity in the complementary
+range after deleting its four- and five-factor target incidences.
+In both cases we remove the repeated-prime exceptions specified below.
+
+\subsection{Small moduli}
+
+For \(Y\le y\le 2\) use the constants and functions
+\begin{align*}
+ b&=\frac{Y-1.0001}{Y-\kappa},
+ &\eta(y)&=4-\frac{y}{b(y-\kappa)}-10^{-4},\\
+ s_0&=\frac{1}{b(1-\eta(Y))},
+ & z'&=D^{1/s_0},\qquad w=D^b.
+\end{align*}
+Use the Richert weight
+\[
+ \mathcal{W}_y(V)=1-\frac{1}{\eta(y)}
+   \sum_{\substack{z'\le p<w\\p\mid V}}
+      \left(1-\frac{\log p}{\log w}\right)
+\]
+on the sequence sifted at \(z'\). Here \(2<s_0<3\),
+\(1/s_0<b<1\), and \(\eta(y)>0\).
+After excluding repeated primes \(p\ge X^{0.23}\), every prime factor
+of a sifted \(V\) occurs once. Its penalty sum is at least
+\(\Omega(V)-\log V/\log w\), since omitted factors at least \(w\)
+have nonpositive contributions to that latter expression. For
+\(\Omega(V)\ge 4\), this lower bound exceeds \(\eta(y)\) for large
+\(X\), by the fixed \(10^{-4}\) margin in its definition.
+Thus every positive weight is at most one and supported on
+\(\Omega(V)\le 3\). The least prime factor of such an entry exceeds
+\(X^{0.23}\), since
+\((Y-\kappa)/s_0=0.24533774\).
+
+The tagged upper sieve of Section~\ref{sec:tagged} applies
+throughout the penalty range since
+\[
+ b(y-\kappa)\le y-1.0001,\qquad Mw\le X^{0.9999}
+\]
+when \(M=X^\mu\). The lower-sieve main term and the weighted upper
+cost, in units of the common prime upper-sieve factor, give the
+difference
+\begin{align}
+ I&=\int_{1/s_0}^{b}\frac{1-t/b}{t(1-t)}\,dt \notag\\
+  &=\log(bs_0)+(b^{-1}-1)
+       \log\!\left(\frac{1-b}{1-1/s_0}\right), \label{eq:richert-I}\\
+ G(y)&=\log(s_0-1)-I/\eta(y). \label{eq:richert-G}
+\end{align}
+For clarity, \(t=\log p/\log D\) in \eqref{eq:richert-I}.
+The upper sieve for the tag \(p\) has the factor
+\(2/\log(D/p)\), and the Mertens sum for the tag contributes
+\(dt/t\). Prime divisors of \(m\) in the tagged range alter this
+sum by \(o(1)\) uniformly, since their number is bounded and
+\(p\gg X^{0.23}\). The lower factor is
+\((2/\log D)\log(s_0-1)\), which explains the normalization
+in \eqref{eq:richert-G}.
+
+The integral \(I\) is positive. A direct differentiation gives
+\[
+ \eta'(y)=\frac{\kappa}{b(y-\kappa)^2}>0,\qquad
+ \eta''(y)=-\frac{2\kappa}{b(y-\kappa)^3}<0,
+\]
+and hence
+\[
+ G''(y)=I\left(\frac{\eta''(y)}{\eta(y)^2}
+            -\frac{2\eta'(y)^2}{\eta(y)^3}\right)<0.
+\]
+The rational enclosures below give \(G(Y)>0.0147667785\)
+and \(G(2)/2>G(Y)/Y\). Concavity puts \(G\) above its
+endpoint chord, giving \(G(y)\ge yG(Y)/Y\) on \([Y,2]\).
+Also \(G(y)<1\), since \(\log(s_0-1)<1\).
+Using the argument for \eqref{eq:capacity},
+with the positively weighted targets in place of the rough targets,
+therefore gives
+\begin{equation}
+ \frac{A}{X}\ge \frac{G(Y)}{Y}\,U-o(1).
+ \label{eq:small-capacity}
+\end{equation}
+In this comparison the unweighted count of admissible targets dominates
+their weighted sum, while the common prime upper-sieve factor bounds
+the number of sources. The uniformly summable errors permit the
+comparison on the set of deficient labels chosen separately in
+each dyadic block.
+
+\subsection{Repeated large primes}
+
+For any fixed \(0<\zeta<2/3\), the number of \(u\le X\) for which
+\(p^2\mid u^2+1\) for some prime \(p\ge X^\zeta\) is
+\begin{equation}
+ O\!\left(X^{1-\zeta}+X^{2/3}\log X\right).
+ \label{eq:large-squares}
+\end{equation}
+For \(p\le X^{2/3}\), sum the at most two odd-prime root classes
+modulo \(p^2\), at a cost \(O(X/p^2+1)\) per prime. For
+\(p>X^{2/3}\) put \(k=(u^2+1)/p^2\ll X^{2/3}\).
+If \(k\) is square, the equation \(u^2-kp^2=-1\) has no positive
+solution by factorization. Otherwise order the positive solutions by
+the real quantity \(z=u+p\sqrt{k}\). Each \(z\) has norm \(-1\)
+in the ring \(\mathbb Z[\sqrt{k}]\). The quotient of any two ordered
+distinct such quantities belongs to the same ring and is a unit of norm
+\(1\) greater than \(1\). If \(a+b\sqrt{k}>1\) is such a quotient,
+its conjugate is its positive reciprocal, so \(b\) is a positive
+integer. Thus \(a+b\sqrt{k}>2\), independently of \(k\).
+Since \(z\ll X\), there are \(O(\log X)\) solutions for each \(k\).
+Summing over \(k\) proves \eqref{eq:large-squares}.
+
+We discard all \(u\) counted in \eqref{eq:large-squares} with
+\(\zeta=0.23\). Each such \(u\) has only boundedly many divisors \(V\)
+with \(P^-(V)>X^{0.23}\), since \(u^2+1\) has boundedly many prime
+factors above that threshold, counted with multiplicity. So this
+discarding costs \(o(X)\) incidences. In the four- and five-factor
+layers alone, any repeated prime of \(V\) lies between \(X^{0.23}\)
+and \(X^{(Y-0.46)/2+o(1)}\). Elementary counting modulo \(p^2\)
+therefore gives the sharper \(O(X^{0.77}+X^{0.459+o(1)})\) bound
+for those endpoints.
+
+\subsection{Adaptive roughness in the remaining moduli}
+
+Use \(v=5.5\), \(\tau=1.27\), and \(s_*=2.3847\). With \(g\) from
+Section~\ref{sec:source}, put
+\[
+ s(y)=1+\exp(yg(y)),\qquad
+ a(y)=\frac{y-\kappa}{s(y)},\qquad z=X^{a(y)} .
+\]
+Here \(2<s(y)<s_*<3\) on \([\tau,Y]\), with the upper endpoint
+comparison verified by rational logarithm enclosures.
+On \([\tau,T]\), \(s(y)=v(1-\kappa/y)\), and for \(y>T\)
+the function \(g\) is clipped at \(g(T)\). Since \(R(y)/y\)
+continues increasing on \([T,Y]\), this implies
+\begin{equation}
+ a(y)\ge \max\{y/v,(y-\kappa)/s_*\}.
+ \label{eq:roughness}
+\end{equation}
+In particular \(a(y)>0.23\). Up to the \(O(1/\log X)\) exponent
+tolerance, there are at most five prime factors of a sifted \(V\).
+
+The transfer factor for a thin-strip source is
+\(\log(s(y)-1)=yg(y)\). The function \(g\) is Lipschitz on its
+domain, and replacing the block exponent \(y\) with \(\log_X q\)
+changes the total by \(o(X)\). A source in the small-modulus range
+contributes at most \(g(T)\log_X q\) to the weighted source sum.
+By \eqref{eq:raw-source} the thin-strip capacity before four-
+and five-factor deletion is at least
+\[
+ (C_*-g(T)U)X-o(X).
+\]
+The remainder of this section bounds the number of deleted incidences,
+without imposing source conditions on the projected tuples.
+
+\subsection{Four factors}
+
+For a fixed odd \(u\) and a fixed residual \(V\mid (u^2+1)/2\), the
+modulus \(m=(u^2+1)/(2V)\) and its label are determined. We may therefore
+count the incidences using divisors of the odd integer \((u^2+1)/2\).
+All primes in a residual are now distinct. A prime exponent means
+\(\log_X p\). For three selected primes, let \(a\le b\le c\) be
+their exponents, put \(S=a+b+c\), and define
+\[
+ L(a)=\max(1,2-3a),\qquad
+ H(a)=\min(Y,va,\kappa+s_*a).
+\]
+For a small fixed positive \(\varepsilon\), call a triple usable if
+\(S<L(a)-\varepsilon\). When \(S<1-\varepsilon\) use elementary
+counting of roots. Otherwise apply \cite[Section 7]{GM},
+with the smallest prime as the squarefree short variable and the
+other two forming the long variable. Indeed
+\(S+3a<2-\varepsilon\), and \(b+c\le Y-2\tau/v+o(1)<1\).
+
+For a fixed exponent box compactly contained in either range, the
+resulting limiting root-counting measure, for odd \(u\in[X/2,X]\), is
+\[
+ \frac X4\,\frac{da\,db\,dc}{abc}.
+\]
+To justify this formula, split the prime ranges into dyadic intervals.
+The long coefficient counts the factorizations into the two indicated
+prime ranges and is divisor bounded. The main term counts two roots per
+distinct split prime, and the prime number theorem in the split
+class converts each \(2\sum 1/p\) to its harmonic exponent integral.
+The Type II error saves a fixed power, so logarithmically many dyadic
+pieces are harmless. Smooth majorants tend to the interval indicator
+after the arithmetic limit, giving the factor \(X/4\) for the odd
+endpoints. The same argument yields \(X\,da\,db/(4ab)\) for pairs in
+the elementary counting range. Partial boxes and ordering constraints
+are treated by rectangular approximation before passing to the
+exponent integrals. Equal grid indices give the indicated ordered
+simplex within the box, with volume divided by its permutation
+factorial. The diagonals of equal exponents have measure zero.
+
+If a quartet contains \(r\ge1\) usable triples, charge \(1/r\) to
+each of them. For \(e\le f\) define
+\[
+ L_2(e,f)=
+ \max\left(1-e-f,\ \frac{2-e-f}{4},\ 2-4e-f\right).
+\]
+The three terms express, respectively, the elementary range, the
+Type II condition with the omitted exponent as the smallest, and the
+Type II condition with \(e\) as the smallest. More explicitly,
+\(e+f+d+3\min(e,d)<2\) is the union of the conditions
+\(4d+e+f<2\) and \(4e+f+d<2\). With the fixed margin, replace
+\(1,2,2\) in the numerators by
+\(1-\varepsilon,2-\varepsilon,2-\varepsilon\).
+Every displayed term of \(L_2\) is nonincreasing in each of its two
+arguments. Consequently
+\[
+ L_2(a,b)\ge L_2(a,c)\ge L_2(b,c)\qquad(a\le b\le c).
+\]
+For a usable triple \((a,b,c)\) and omitted exponent \(d\), its
+charge is the reciprocal of one plus the number of these three
+thresholds above \(d\), with the prescribed margin.
+The roughness condition on the entire quartet gives
+\begin{align*}
+ d &\ge
+ \max\left(\tau-S,\ \frac{S}{v-1},\
+                   \frac{S-\kappa}{s_*-1}\right)-o(1),\\
+ d &\le H(a)-S+o(1).
+\end{align*}
+Indeed the total exponent is at least \(\tau-o(1)\) and at most
+\(H(\min(a,d))+o(1)\). Every distinct omitted prime for the fixed
+\(u\) and triple divides what remains of \((u^2+1)/2\).
+The sum of its omitted exponents over all the extensions is
+therefore at most \(2-S\). This is the capacity constraint in the
+integer optimization below.
+
+A quartet with no usable triple is instead charged to its two
+smallest exponents \(a,b\). Its third exponent is at least
+\(\max(b,L(a)-a-b-\varepsilon)\). If a lower bound for it is \(c_-\),
+the fourth exponent also exceeds \(c_-\), and
+\(a+b+2c_-\le H(a)+o(1)\) is necessary.
+The choice of the two missing primes has multiplicity at most
+\(\binom{\lfloor(2-a-b)/c_-\rfloor}{2}\).
+The first pair lies within the elementary counting range, since
+\(a+b\le Y/2+o(1)<1\).
+
+\subsection{Exact upper sums}
+
+Here are the outward rounding rules, with all integer indices in
+units of \(1/Q\). Write \(i,j,k\) for the left indices of the ordered
+triple and \(N=i+j+k\). Write \(i_0=\lfloor Q\tau/v\rfloor\) and
+\begin{align*}
+ H_+&=H((i+1)/Q)+1/Q,\\
+ L_+&=\max(Q,2Q-3i), & L_-&=\max(Q,2Q-3(i+1)).
+\end{align*}
+It suffices to range over \(i_0\le i\le\lceil QY/3\rceil+2\).
+Here \(Q\tau/v\) lies strictly between \(i_0\) and \(i_0+1\)
+for the certified grid, so the \(o(1)\) tolerance at the first
+endpoint does not require a smaller index.
+For pairs retain \(i+2j\le\lfloor QH_+\rfloor-i_0+1\).
+Set \(c_-=\max(j,L_--i-j-3)\) in integer units. Retain the pair
+when \(i+j+2c_-\le QH_+\), and give it multiplicity
+\(\binom{\lfloor(2Q-i-j)/c_-\rfloor}{2}\).
+For triples retain
+\[
+ N\le\min(L_++1,\lfloor QH_+\rfloor-i_0+1).
+\]
+An admissible omitted index is bounded below by \(D_-\) and above
+by \(D_+\), where
+\begin{align*}
+ D_-={}&\max\left(\lfloor Q\tau\rfloor-N-3,\
+            \left\lfloor\frac{N}{v-1}\right\rfloor,\
+            \left\lfloor\frac{N-Q\kappa}{s_*-1}\right\rfloor\right)-1,\\
+ D_+={}&\lceil QH_+\rceil+1-N .
+\end{align*}
+These bounds use the lower triple sum in increasing expressions and
+the upper triple sum in decreasing lower bounds. The extra units
+allow \(\varepsilon>0\) small relative to \(1/Q\) and the
+\(O(1/\log X)\) exponent tolerances.
+
+For a pair of grid indices \(i,j\), let
+\[
+ \ell_{ij}=\left\lfloor
+       Q L_2((i+1)/Q,(j+1)/Q)\right\rfloor-1 .
+\]
+Monotonicity makes this a lower threshold throughout the pair box.
+The subtraction of one grid unit also keeps it below the threshold
+with the fixed margin when \(Q\varepsilon<1\). Thus an omitted
+exponent whose index is below \(\ell_{ij}\) necessarily makes that
+other triple usable. In units of \(1/12\), an extension has value
+\(3,4,6,\) or \(12\). Lower bounds on its integer cost, in that
+order, are
+\[
+ D_-,\quad
+ \max(D_-,\ell_{jk}),\quad
+ \max(D_-,\ell_{ik}),\quad
+ \max(D_-,\ell_{ij}).
+\]
+A class with cost above \(D_+\) is excluded. For the fixed target
+and triple the sum of actual omitted indices is at most \(2Q-N\).
+Maximizing the total value with these class costs and this budget is
+therefore an upper bound even if the integer optimum admits
+extensions that do not occur arithmetically. The script enumerates
+the class multiplicities for values \(12,6,4\) and fills any remaining
+budget with value \(3\).
+
+The reciprocal factors of each harmonic measure decrease in each
+coordinate, so replacing their denominators by the box left endpoints
+gives an upper bound. Mesh factors cancel, leaving \(1/(ij)\) or
+\(1/(ijk)\), divided by \(2\) for each repeated pair of indices, or by
+\(6\) when three indices coincide. The pair multiplicity and the
+optimal triple value, divided by \(12\) for the latter, multiply
+these weights. Each resulting box contribution is rounded upward in
+units of \(10^{-14}\); the root-counting factor \(1/4\) is applied
+after summation. All of these operations are integer operations.
+The fixed positive margins used in the arithmetic estimates are
+chosen smaller than the outward slack, and the arithmetic limit
+precedes removal of margins or smoothing. This covers the
+boundary boxes while invoking distribution only inside the strict
+size ranges.
+
+\subsection{Five factors and the incidence surplus}
+
+For five ordered exponents \(t_1,\ldots,t_5\), group the four
+smallest and put \(a=t_1\), \(S_4=t_1+\cdots+t_4\).
+They satisfy \(S_4+3a\le 7Y/5<2\) and
+\(S_4-a\le4Y/5-\tau/v<1\). They are all covered by elementary
+counting or by the same Type II argument with the smallest prime
+short and the other three grouped on the long side.
+Put \(g_j=t_j-t_{j-1}\) for \(2\le j\le4\). Their simplex lies in
+\[
+ 4g_2+3g_3+2g_4\le\min(Y-5a,(v-5)a),
+ \qquad g_2,g_3,g_4\ge0 .
+\]
+For fixed \(a\) its volume is the cube of the right-hand side
+divided by \(144\). Each denominator of the four-prime harmonic
+measure is at least \(a\). For fixed \(u\) and the four primes, the
+number of possible fifth primes is at most
+\(\lfloor 2/a-4\rfloor\). Thus the five-factor coefficient is at most
+\begin{equation}
+ \frac{1}{576}\int_{\tau/v}^{Y/5}
+     \left\lfloor\frac2a-4\right\rfloor
+     \min(Y/a-5,v-5)^3\,\frac{da}{a}.
+ \label{eq:five-integral}
+\end{equation}
+The floor is \(4\) to the left of \(1/4\) and \(3\) to the right,
+apart from endpoints. Below \(Y/v\) the remaining antiderivative
+is \((v-5)^3\log a\). Above \(Y/v\) it is
+\[
+ -\frac{Y^3}{3a^3}+\frac{15Y^2}{2a^2}
+       -\frac{75Y}{a}-125\log a .
+\]
+Using both splits gives the upper bound \(8.52122\times10^{-5}\).
+
+The certificate uses rational bounds for the logarithms. For a
+positive rational \(x\), set \(r=(x-1)/(x+1)\) and truncate
+\(\log x=2\sum_{j\ge0}r^{2j+1}/(2j+1)\) after \(n\) terms.
+The absolute error is at most
+\(2|r|^{2n+1}/((2n+1)(1-r^2))\).
+The numerical inequalities below use \(n=32\).
+The two grid integers before the \(1/4\) factor are
+\(618852869068\) for pairs and \(4310115748889\) for triples,
+in units of \(10^{-14}\). Combining them with the analytic
+expressions gives the following ledger.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Term & Certified coefficient or bound\\
+\midrule
+Weighted source budget \(C_*\) & \(>0.0126470406402\)\\
+Four factors via usable triples & \(0.0107752893722225\)\\
+Four factors via pairs & \(0.0015471321726700\)\\
+Total upper sum for four factors & \(0.0123224215448925\)\\
+Five-factor upper bound & \(<0.000085212131597\)\\
+Surplus \(\Delta\) & \(>0.00023940696379\)\\
+\bottomrule
+\end{tabular}
+\caption{The grid \(Q=4000\) and the certified incidence constants.}
+\label{tab:deletion}
+\end{table}
+
+All comparisons are made before decimal display. The standalone
+programs \texttt{paper33\_exact\_grid.js} and
+\texttt{paper33\_certificate.py} implement the integer upper sum and
+the rational analytic enclosures, respectively. Let \(\Delta\)
+denote the certified lower source coefficient less the certified
+upper coefficients for the two deletion layers. Since no residual
+in the thin strip has more than five prime factors, we have
+\begin{equation}
+ \frac{B}{X}\ge\max\{0,\Delta-g(T)U\}-o(1).
+ \label{eq:strip-capacity}
+\end{equation}
+
+\section{Disjoint pairs and proof of the main theorem}\label{sec:matching}
+
+Take a matching within each root class and discard the incidences
+specified in Section~\ref{sec:deletion}. A source occurs in only one
+root class. Indeed, two primes greater than \(X^{1.27}\) cannot
+both divide \(n^2+1\). Also \(m\leq (X^2+1)/X^{1.27}\).
+For \(u\in[X/2,X]\), these modulus bounds show that
+\[
+ V=\frac{u^2+1}{2m}\gg X^{1.27}>2X .
+\]
+The lower bounds on the sifting exponents in the two regions give
+\(P^-(V)>X^{0.23}\) for every retained target. At a repeated-large-prime
+exception, discard the entire target along with its bounded number
+of incidences. The repeated-prime estimate of
+Section~\ref{sec:deletion} makes this an \(o(X)\) change.
+
+\subsection{Target degrees}
+
+Fix a remaining target \(u\). Let \(k\) be the number of distinct
+prime factors greater than \(X^{0.23}\) of \((u^2+1)/2\).
+Each eligible \(V\) specifies a nonempty subset of at most three
+of these primes. It determines both \(m\) and the root label at
+\(u\). Thus each such subset accounts for at most one retained
+incidence at \(u\). Any two eligible subsets must intersect.
+If they were disjoint, the product of their residuals would divide
+\((u^2+1)/2<X^2\), whereas both residuals are \(\gg X^{1.27}\).
+In particular, at most one member of each complementary pair
+of subsets is eligible.
+
+For the small-modulus region \(m\leq X^{0.6225}\), there can be at
+most two omitted primes, since \(3(0.23)=0.69>0.6225\).
+Hence \(1\leq k\leq5\) whenever \(u\) has an incidence in this region.
+For \(k=1,2,3\), complementary pairs in the full power set give
+at most \(1,2,4\) choices, respectively. If \(k=4\), only pairs
+and triples may qualify. With no eligible pair there are at most
+four triples. If there is an eligible pair, its larger prime is
+\(\gg X^{1.3775/2}\), since \(V\gg X^{1.3775}\) in this region.
+The largest of the four primes cannot belong to \(m\), as
+\(1.3775/2>0.6225\). All eligible pairs and triples therefore
+contain the largest prime, so there are at most
+\(\binom31+\binom32=6\) choices. If \(k=5\), every eligible subset
+is a triple. The largest prime is \(\gg X^{1.3775/3}\) whenever
+at least one such triple exists. Omitting it and another large prime
+would contribute exponent at least \(1.3775/3+0.23>0.6225\)
+to \(m\). All eligible triples contain it, leaving at most
+\(\binom42=6\) choices.
+
+In the union of the two regions, at most three of the large
+primes are omitted, since \(4(0.23)>0.73\), so \(k\leq6\).
+For \(k=1,2,3,4\), complementary pairs give bounds \(1,2,4,8\),
+respectively. For \(k=5\) the only eligible sizes are two and
+three. Their twenty subsets form ten complementary pairs.
+For \(k=6\) only triples are eligible, and the twenty triples
+again form ten complementary pairs. This proves the union
+degree bound of ten.
+
+Both bounds are sharp for the subset conditions and exponent
+cutoffs. In the small region, five prime labels with exponents
+\(0.88,0.28,0.28,0.28,0.28\) allow each triple consisting of the
+largest label and two of the four others. The omitted exponent
+is \(0.56\) and the residual exponent is \(1.44\), with least prime
+exponent \(0.28>(1.44-0.7502)/s_0\) for the small-region parameter \(s_0\).
+For the union, six prime labels with exponents \(0.80\) and five
+copies of \(0.24\) allow each triple containing the largest label.
+These have omitted exponent \(0.72\) and residual exponent \(1.28\),
+with \(0.24>1.28/5.5\). Distinct labels may have equal limiting
+exponents. These examples certify sharpness of the combinatorial
+bounds in the exponent model.
+
+\subsection{The uniform lower bound}
+
+Let \(A\) and \(B\) denote the retained root-class matching
+incidences in the small-modulus region and the strip, respectively.
+Keeping one edge at each right endpoint gives at least \(A/6\) pairs
+in the small region or \((A+B)/10\) pairs in the union. Both choices
+use the global uniqueness of each left endpoint. We may take the
+larger of the two counts.
+
+Write \(G_0=G(Y)\), \(g_0=g(T)\), and let \(\Delta\) be the positive
+deletion surplus in Section~\ref{sec:deletion}. The bounds there are
+\begin{align*}
+ A/X &\geq G_0U/Y-o(1),\\
+ B/X &\geq\max\{0,\Delta-g_0U\}-o(1).
+\end{align*}
+Set \(a_0=G_0/Y\). The normalized matching bound, up to \(o(1)\),
+is the maximum of
+\[
+ \frac{a_0U}{6},
+ \qquad
+ \frac{a_0U+\max\{0,\Delta-g_0U\}}{10}.
+\]
+The rational certificate gives
+\(0<a_0\le G_{\rm high}/Y<g_{\rm low}\le g_0\),
+where \(G_{\rm high}\) and \(g_{\rm low}\) are upper and lower
+enclosures of \(G(Y)\) and \(g(T)\), respectively. On
+\(0\leq U\leq\Delta/g_0\), the first function increases and
+the second decreases. They meet at
+\(U=6\Delta/(6g_0+4a_0)\), inside that interval.
+For \(U\geq\Delta/g_0\) their maximum increases. The minimum
+is therefore
+\[
+ \frac{G(Y)\Delta}{6Yg(T)+4G(Y)}
+ > 1.75735\times10^{-6}.
+\]
+The fixed strict gap absorbs the \(o(1)\) errors and proves
+Theorem~\ref{thm:main}. The moduli occupy \(O(\log X)\) dyadic
+intervals, so one interval supplies the number of pairs asserted
+in Corollary~\ref{cor:dyadic}. Taking a subcollection preserves
+disjointness.
+
+\section{Semiprime parity and a signed-moment criterion}
+\label{sec:parity}
+
+The even layer in the final graph consists of \(\Omega(V)=2\).
+To compare scales, write \(z=X^a\), \(D=X^h\),
+\(s=h/a\) and \(v=y/a\) in the strip. The ordinary-integer
+rough-semiprime coefficient is
+\[
+ \frac{c_2(v)}{y}
+   =\int_a^{y/2}\frac{dt}{t(y-t)}
+   =\frac{\log(v-1)}{y}.
+\]
+The integral follows by marking the smaller prime and applying
+the prime number theorem to the larger one. The thin-strip
+linear lower sieve has coefficient \(2\log(s-1)/h\) in units
+of the common local factor divided by \(\log X\). At
+\(\mu=0.73\) these coefficients are about \(1.18431\) and
+\(0.86197\), respectively. The ordinary-integer coefficient is a
+reference density. Its transfer to a source-weighted quadratic
+sequence would require further arithmetic information.
+
+An unconditional unweighted comparison follows by counting \(V\)
+as an odd divisor of \(u^2+1\). Each \((u,V)\) determines \(m\) and the
+root label. Throughout the strip, \(P^-(V)>X^{0.23}\) and
+\(X^{1.27}\ll V\ll X^Y\). Applying the linear upper sieve to the
+divisor \(V\), with the Type I level \(X^{1/2-\eps}\) of
+\cite[Corollary 7.1]{GM}, gives an upper bound
+\[
+ \left(\frac{Y-1.27}{2(1/2-\eps)}+o(1)\right)X .
+\]
+Indeed the upper kernel for a dyadic divisor band is \(2/\log D\)
+without a logarithmic weight on the divisor
+\cite[Section 2.6 and Lemma 2]{M}. Restricting the divisor model
+to odd integers removes the Euler factor \(1+2^{-s}\), so the
+residue gains a factor \(2/3\). The original sieve density
+\(g(2)=1/3\) gives a compensating factor \(3/2\) in the sieve
+product. This is the cancellation from Section~\ref{sec:source}.
+The target interval has odd length \(X/4+O(1)\), and summing the
+divisor bands integrates over
+\(d\log V\). Taking \(\eps\) to zero gives
+\((0.1075+o(1))X\) in the present strip. This bounds the entire
+rough-divisor family and, in particular, its semiprime incidences.
+It is larger than the deletion surplus used to prove the theorem.
+
+There is a weaker sufficient target than an asymptotic formula for
+the semiprime layer. On the retained \(P_3\) graph,
+\[
+ 2-\Omega(V)=\ind_{\Omega(V)=1}-\ind_{\Omega(V)=3},
+ \qquad |2-\Omega(V)|=\ind_{\Omega(V)\ {\rm odd}} .
+\]
+Take nonnegative weights \(W\leq1\) on retained incidences in the
+root-class matchings. If one could prove
+\(\left|\sum W(2-\Omega(V))\right|\gg X\), then the number of
+odd incidences would be \(\gg X\). The degree bound would give
+\(\gg X\) disjoint opposite-sign pairs and hence positive lower
+natural density of both signs. A positive bias
+\(\sum W(2-\Omega(V))\gg X\) would force \(\gg X\) prime-target
+incidences and yield a lower bound for \(T_X\). Neither signed
+estimate is required in the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+
+\bibitem{DM}
+S. Drappeau and A. Mounier,
+\emph{Computing sieve integrals using LattE, and the density of
+integers with a localized divisor}, preprint, 2026,
+\href{https://arxiv.org/abs/2606.30428v1}{arXiv:2606.30428v1}.
+
+\bibitem{GM}
+L. Grimmelt and J. Merikoski,
+\emph{On the greatest prime factor and uniform equidistribution
+of quadratic polynomials}, preprint, 2025,
+\href{https://arxiv.org/abs/2505.00493v2}{arXiv:2505.00493v2}.
+
+\bibitem{IW}
+H. Iwaniec, \emph{A new form of the error term in the linear sieve},
+Acta Arith. \textbf{37} (1980), 307--320,
+\href{https://doi.org/10.4064/aa-37-1-307-320}
+{doi:10.4064/aa-37-1-307-320}.
+
+\bibitem{Li}
+R. Li, \emph{On the largest prime factor of quadratic polynomials},
+preprint, 2024, revised 2025,
+\href{https://arxiv.org/abs/2406.07575v2}{arXiv:2406.07575v2}.
+
+\bibitem{M}
+J. Merikoski, \emph{On the largest prime factor of \(n^2+1\)},
+J. Eur. Math. Soc. \textbf{25} (2023), 1253--1284,
+\href{https://doi.org/10.4171/JEMS/1216}{doi:10.4171/JEMS/1216}.
+
+\bibitem{S}
+A. Srinivasan,
+\emph{Infinitely many sign changes of the Liouville function on
+\(X^2+D\)}, Proc. Amer. Math. Soc. \textbf{150} (2022), 3799--3809,
+\href{https://doi.org/10.1090/proc/15939}{doi:10.1090/proc/15939}.
+
+\end{thebibliography}
+\end{document}

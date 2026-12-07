@@ -7,8 +7,8 @@ authors:
     given-names: KenRui
     affiliation: "Independent Researcher, Guangzhou, China"
     email: "longinuslkr@gmail.com"
-version: "10.0.0"
-date-released: "2026-12-06"
+version: "11.0.0"
+date-released: "2026-12-08"
 license: Apache-2.0
 keywords:
   - binary Goldbach problem
@@ -56,6 +56,10 @@ keywords:
   - Bombieri-Vinogradov bounds
   - determinant moments
   - dynamical extremals
+  - single-prime phase transition
+  - reflected prime-cycle packings
+  - bounded pretentious distance
+  - quadratic polynomial almost-primes
 abstract: >-
   Assuming the Generalized Riemann Hypothesis (GRH) for all primitive Dirichlet
   L-functions, we prove a uniform upper bound on the exceptional set E_r(X; b_1, b_2)
@@ -235,4 +239,37 @@ abstract: >-
   (2p-1)/(2p+1) (p >= 5), the exact divisible 5-point value alpha_5({5}) =
   1847/1950, strict 5-point coupling alpha_5({7,11}) <= 10/11 - 2/8397081, and
   a four-level strictly decreasing 3-point certificate ladder (37 theorems / 58
-  declarations / 336 owned constants).
+  declarations / 336 owned constants). The route-q v11.0.0 release adds three
+  further independently blind-refereed (0/0/0 ACCEPT) preprints (82 pages),
+  three pure-Init Lean 4.36.0 modules (108 newly audited public theorems / 216
+  audited public declarations / 633 owned constants across three strict
+  --trust=0 audit files, bringing the full library to 88 modules and pushing
+  the cumulative audited extension suite past 4,000 to 4,092 audited public
+  theorems / 6,592 audited public declarations across 30 audit files under
+  --trust=0 and leanchecker), reproducible Python/Node.js certificate suites,
+  and an open-frontier technical archive: (i) odd-order ordinary Chowla
+  extremals establishing the unconditional single-prime phase transition
+  (every odd prime achieves 1/2 exactly vs. prime 2 strict gap <= 1/2 -
+  27947/(11221119573450*2^1383) via an exhaustive 376-term integer separator
+  over 8,148,910 canonical width-49 words and 1,378 telescoping shifts, plus
+  free-window infeasibility at width 3*2^1383+1), effective ordinary gaps for
+  all odd-length AP shifts and arbitrary odd shift sets via Paper 27 and F_2[z]
+  division, zero-float rational bounds on real 3-, 5-, and 7-point Liouville
+  correlations (<0.473, <0.499, <0.5), exact single-interval sharpness, and
+  summable-infinite-prime countermodel barriers (43 audited public theorems /
+  57 declarations / 115 owned constants); (ii) unconditional uniform
+  X^(1/d-o(1)) seven-prime smooth non-square (1,0)+(0,1) cycle packings in the
+  minimal missing odd prime t(N) nmid N outside O(X/(log X)^B), square-center
+  and Xiao delta=1/4 hard-root packings, the N=784 obstruction, and fixed
+  k-core spectral collapse 1+lambda_j(B_k) << log log N/(log N)^2, together
+  with Paper 26 conditional extensions to polylogarithmic residue classes
+  d <= (log N)^C, complete closure of the bounded pretentious branch without
+  scale separation, and pointwise rank exponent N^(delta+o(1)) (31 audited
+  public theorems / 66 declarations / 212 owned constants); and (iii) a 100%
+  pure classical unconditional theorem (Iwaniec 1980, Merikoski JEMS 2023,
+  Grimmelt-Merikoski 2025 only) constructing >= 1.75e-6 X pairwise-disjoint
+  common-root pairs (n_i, u_i) in [X/2, X]^2 with n_i^2+1 = m_i q_i
+  (q_i > X^1.27 prime) and u_i^2+1 = 2 m_i V_i (Omega(V_i) <= 3, P^-(V_i) >
+  X^0.23), certified by a 113,906,883-box BigInt and rational-interval ledger
+  and sharp right-endpoint degrees 6 and 10 (34 audited public theorems / 93
+  declarations / 306 owned constants).
